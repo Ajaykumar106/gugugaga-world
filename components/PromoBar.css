@@ -1,0 +1,151 @@
+/* ============================================================
+   PROMO BAR — Top-of-page urgency banner
+   ============================================================ */
+
+.promo-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: linear-gradient(135deg, rgba(111, 211, 255, 0.12), rgba(167, 139, 250, 0.12));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(111, 211, 255, 0.15);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: promoSlideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.promo-bar-shimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(111, 211, 255, 0.08),
+    transparent
+  );
+  animation: promoShimmer 4s ease-in-out infinite;
+}
+
+.promo-bar-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.promo-bar-content--exit {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.promo-bar-icon {
+  font-size: 1rem;
+  animation: promoBounce 2s ease-in-out infinite;
+}
+
+.promo-bar-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--snow-white);
+  letter-spacing: 0.03em;
+}
+
+.promo-bar-highlight {
+  color: var(--ice-blue);
+  font-weight: 700;
+}
+
+.promo-bar-cta {
+  background: var(--gradient-aurora);
+  color: var(--dark-navy);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.promo-bar-cta:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(111, 211, 255, 0.3);
+}
+
+.promo-bar-close {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 50%;
+  transition: var(--transition-smooth);
+  line-height: 1;
+}
+
+.promo-bar-close:hover {
+  color: var(--snow-white);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Keyframes ────────────────────────────────────────────── */
+
+@keyframes promoSlideIn {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes promoShimmer {
+  0%, 100% {
+    left: -100%;
+  }
+  50% {
+    left: 200%;
+  }
+}
+
+@keyframes promoBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .promo-bar {
+    padding: 8px 40px 8px 12px;
+  }
+
+  .promo-bar-text {
+    font-size: 0.7rem;
+  }
+
+  .promo-bar-cta {
+    font-size: 0.65rem;
+    padding: 4px 10px;
+  }
+}

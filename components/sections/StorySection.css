@@ -1,0 +1,347 @@
+/* ============================================================
+   StorySection — "The Gugugaga Story"
+   Cinematic origin-story layout with glassmorphism accents
+   ============================================================ */
+
+/* ── Section wrapper ─────────────────────────────────────────── */
+.story-section {
+  position: relative;
+  padding: 6rem 2rem;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ── Container ───────────────────────────────────────────────── */
+.story-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Title ───────────────────────────────────────────────────── */
+.story-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  text-align: center;
+  background: var(--gradient-aurora);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 4rem;
+}
+
+/* ── Grid ────────────────────────────────────────────────────── */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* ── Left column — mascot image ──────────────────────────────── */
+.story-image-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.story-mascot-wrapper {
+  position: relative;
+  width: 300px;
+  height: 300px;
+}
+
+.story-mascot-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(111, 211, 255, 0.18) 0%,
+    rgba(167, 139, 250, 0.08) 50%,
+    transparent 70%
+  );
+  filter: blur(18px);
+  z-index: 0;
+  animation: pulse 5s ease-in-out infinite;
+}
+
+.story-mascot-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(111, 211, 255, 0.35))
+          drop-shadow(0 12px 28px rgba(0, 0, 0, 0.3));
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── Right column — story text ───────────────────────────────── */
+.story-text-col {
+  position: relative;
+}
+
+.story-text-col p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.story-text-col p:last-child {
+  margin-bottom: 0;
+}
+
+/* Accent bar beside the first paragraph */
+.story-text-col p:first-child {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--ice-blue);
+}
+
+/* ── Glass highlight card behind text ────────────────────────── */
+.story-glass-accent {
+  position: absolute;
+  inset: -24px -20px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============================================================
+   DECORATIVE FLOATING ELEMENTS (CSS-only)
+   ============================================================ */
+
+/* ── Ice crystal (rotated square) ────────────────────────────── */
+.story-crystal {
+  position: absolute;
+  border: 1.5px solid var(--aurora-glow);
+  border-radius: 3px;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.story-crystal--1 {
+  width: 18px;
+  height: 18px;
+  top: 12%;
+  left: 6%;
+  transform: rotate(45deg);
+  animation: float 6s ease-in-out infinite;
+}
+
+.story-crystal--2 {
+  width: 12px;
+  height: 12px;
+  top: 68%;
+  right: 4%;
+  transform: rotate(30deg);
+  animation: float 7s ease-in-out 1s infinite;
+}
+
+.story-crystal--3 {
+  width: 22px;
+  height: 22px;
+  bottom: 10%;
+  left: 18%;
+  transform: rotate(60deg);
+  animation: float 8s ease-in-out 0.5s infinite;
+}
+
+/* ── Sparkle (tiny circle) ───────────────────────────────────── */
+.story-sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ice-blue);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  animation: sparkle-pulse 3s ease-in-out infinite;
+}
+
+.story-sparkle--1 {
+  top: 20%;
+  right: 12%;
+  animation-delay: 0s;
+}
+
+.story-sparkle--2 {
+  top: 50%;
+  left: 3%;
+  animation-delay: 1s;
+}
+
+.story-sparkle--3 {
+  bottom: 18%;
+  right: 22%;
+  animation-delay: 2s;
+}
+
+.story-sparkle--4 {
+  top: 8%;
+  right: 40%;
+  animation-delay: 0.5s;
+}
+
+/* ── Snowflake (CSS-drawn) ───────────────────────────────────── */
+.story-snowflake {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.2;
+}
+
+/* Cross shape created with pseudo-elements */
+.story-snowflake::before,
+.story-snowflake::after {
+  content: '';
+  position: absolute;
+  background: var(--snow-white);
+  border-radius: 1px;
+}
+
+.story-snowflake::before {
+  width: 100%;
+  height: 2px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.story-snowflake::after {
+  width: 2px;
+  height: 100%;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.story-snowflake--1 {
+  top: 6%;
+  left: 42%;
+  animation: snowflake-drift 9s linear infinite;
+}
+
+.story-snowflake--2 {
+  top: 32%;
+  right: 8%;
+  width: 6px;
+  height: 6px;
+  animation: snowflake-drift 11s linear 2s infinite;
+}
+
+.story-snowflake--3 {
+  bottom: 22%;
+  left: 10%;
+  width: 10px;
+  height: 10px;
+  animation: snowflake-drift 10s linear 4s infinite;
+}
+
+/* ============================================================
+   DECORATION KEYFRAMES
+   ============================================================ */
+
+@keyframes sparkle-pulse {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+}
+
+@keyframes snowflake-drift {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.2;
+  }
+  25% {
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(15px) rotate(90deg);
+    opacity: 0.2;
+  }
+  75% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(0) rotate(180deg);
+    opacity: 0.2;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile-first adjustments
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .story-section {
+    padding: 4rem 1.25rem;
+  }
+
+  .story-title {
+    margin-bottom: 2.5rem;
+  }
+
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .story-image-col {
+    order: -1;          /* image on top in mobile */
+  }
+
+  .story-mascot-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+
+  .story-text-col p {
+    font-size: 1rem;
+  }
+
+  .story-text-col p:first-child {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .story-glass-accent {
+    inset: -16px -12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .story-section {
+    padding: 3rem 1rem;
+  }
+
+  .story-mascot-wrapper {
+    width: 180px;
+    height: 180px;
+  }
+
+  .story-text-col p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+}

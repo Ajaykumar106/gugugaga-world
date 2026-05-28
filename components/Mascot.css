@@ -1,0 +1,333 @@
+/* ===================================================
+   Mascot.css — Interactive Mascot System
+   The emotional heart of Gugugaga World
+   =================================================== */
+
+/* ---------- Container ---------- */
+.mascot {
+  position: fixed;
+  bottom: 20px;
+  z-index: 50;
+  pointer-events: none; /* let clicks pass through wrapper */
+  transition: left 0.5s ease, bottom 0.5s ease;
+  will-change: transform, left;
+}
+
+.mascot__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto; /* re-enable on inner */
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Image wrapper ---------- */
+.mascot__image-wrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  transition: transform 0.5s ease;
+  filter: drop-shadow(0 8px 24px rgba(111, 211, 255, 0.25));
+}
+
+.mascot__image-wrapper img {
+  object-fit: contain;
+}
+
+/* Flip horizontally when facing left */
+.mascot--flip .mascot__image-wrapper {
+  transform: scaleX(-1);
+}
+
+/* ---------- State animations ---------- */
+
+/* IDLE — gentle floating */
+.mascot--idle .mascot__image-wrapper {
+  animation: mascot-float 3s ease-in-out infinite;
+}
+
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* Random blink overlay */
+.mascot__blink {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.mascot--blink .mascot__blink {
+  animation: mascot-blink 0.2s ease-in-out;
+}
+
+@keyframes mascot-blink {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 1; }
+}
+
+/* WALKING — horizontal movement + bob */
+.mascot--walking .mascot__image-wrapper {
+  animation: mascot-walk-bob 0.45s ease-in-out infinite;
+}
+
+@keyframes mascot-walk-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-6px) rotate(-2deg); }
+  75%      { transform: translateY(-6px) rotate(2deg); }
+}
+
+/* WAVING — uses waving.png, add a subtle sway */
+.mascot--waving .mascot__image-wrapper {
+  animation: mascot-wave-sway 0.8s ease-in-out 3;
+}
+
+@keyframes mascot-wave-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(4deg); }
+  75%      { transform: rotate(-4deg); }
+}
+
+/* JUMPING */
+.mascot--jumping .mascot__image-wrapper {
+  animation: mascot-jump 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes mascot-jump {
+  0%   { transform: translateY(0) scale(1); }
+  30%  { transform: translateY(-60px) scale(1.05); }
+  50%  { transform: translateY(-70px) scale(1.02); }
+  80%  { transform: translateY(-10px) scale(0.98); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* SLEEPING — gentle breathing */
+.mascot--sleeping .mascot__image-wrapper {
+  animation: mascot-sleep 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 24px rgba(167, 139, 250, 0.3));
+}
+
+@keyframes mascot-sleep {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+
+/* Zzz particles */
+.mascot__zzz {
+  position: absolute;
+  top: -20px;
+  right: -10px;
+  font-size: 1.2rem;
+  color: var(--soft-purple, #A78BFA);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mascot--sleeping .mascot__zzz {
+  animation: mascot-zzz 2.5s ease-in-out infinite;
+}
+
+.mascot--sleeping .mascot__zzz:nth-child(2) {
+  animation-delay: 0.8s;
+  right: -25px;
+  top: -35px;
+  font-size: 1rem;
+}
+
+.mascot--sleeping .mascot__zzz:nth-child(3) {
+  animation-delay: 1.6s;
+  right: -5px;
+  top: -50px;
+  font-size: 0.8rem;
+}
+
+@keyframes mascot-zzz {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(15px, -30px) rotate(20deg); }
+}
+
+/* SLIDING — fast horizontal sweep */
+.mascot--sliding .mascot__image-wrapper {
+  animation: mascot-slide-tilt 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes mascot-slide-tilt {
+  0%   { transform: rotate(-8deg) translateY(-2px); }
+  100% { transform: rotate(-5deg) translateY(2px); }
+}
+
+/* PEEKING — from viewport edge */
+.mascot--peeking .mascot__image-wrapper {
+  animation: mascot-peek 0.6s ease-out forwards;
+}
+
+@keyframes mascot-peek {
+  0%   { transform: translateX(var(--peek-from, 80px)) scale(0.9); opacity: 0.5; }
+  60%  { transform: translateX(0) scale(1.03); opacity: 1; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+.mascot--peeking-left {
+  --peek-from: -80px;
+}
+
+.mascot--peeking-right {
+  --peek-from: 80px;
+}
+
+
+/* ---------- Speech Bubble ---------- */
+.mascot__bubble {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 12px;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--snow-white, #FFFFFF);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow:
+    0 4px 20px rgba(111, 211, 255, 0.15),
+    inset 0 0 20px rgba(111, 211, 255, 0.05);
+
+  /* entrance */
+  animation: bubble-bounce-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Bubble tail */
+.mascot__bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Fade-out variant */
+.mascot__bubble--exiting {
+  animation: bubble-fade-out 0.5s ease-in forwards;
+}
+
+@keyframes bubble-bounce-in {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(10px) scale(0.6); }
+  60%  { opacity: 1; transform: translateX(-50%) translateY(-4px) scale(1.05); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+@keyframes bubble-fade-out {
+  0%   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-10px) scale(0.85); }
+}
+
+/* Bubble text shimmer */
+.mascot__bubble-text {
+  background: linear-gradient(90deg,
+    var(--snow-white, #fff),
+    var(--ice-blue, #6FD3FF),
+    var(--soft-purple, #A78BFA),
+    var(--snow-white, #fff)
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: bubble-shimmer 2s ease-in-out infinite;
+}
+
+@keyframes bubble-shimmer {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+
+/* ---------- Glow ring on interaction ---------- */
+.mascot__glow {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(111, 211, 255, 0.2) 0%,
+    transparent 70%
+  );
+  transition: opacity 0.4s ease;
+}
+
+.mascot--jumping .mascot__glow,
+.mascot--waving .mascot__glow {
+  opacity: 1;
+  animation: glow-pulse 1s ease-in-out;
+}
+
+@keyframes glow-pulse {
+  0%   { transform: scale(0.8); opacity: 0; }
+  50%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .mascot__image-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+
+  .mascot__bubble {
+    font-size: 0.85rem;
+    padding: 8px 14px;
+  }
+
+  .mascot__zzz {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .mascot__image-wrapper {
+    width: 120px;
+    height: 120px;
+  }
+
+  .mascot {
+    bottom: 12px;
+  }
+}
+
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .mascot__image-wrapper,
+  .mascot__bubble,
+  .mascot__zzz,
+  .mascot__glow {
+    animation: none !important;
+    transition: none !important;
+  }
+}

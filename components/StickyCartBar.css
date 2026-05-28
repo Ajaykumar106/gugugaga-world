@@ -1,0 +1,177 @@
+/* ============================================================
+   STICKY CART BAR — Bottom purchase CTA
+   ============================================================ */
+
+.sticky-cart {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 95;
+  background: rgba(11, 16, 32, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid rgba(111, 211, 255, 0.12);
+  padding: 12px 24px;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4);
+
+  /* Hidden by default */
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.3s ease;
+}
+
+.sticky-cart--visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.sticky-cart--bounce {
+  animation: cartBounce 0.4s ease;
+}
+
+.sticky-cart-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ── Info ──────────────────────────────────────────────────── */
+
+.sticky-cart-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sticky-cart-hot {
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+  animation: hotPulse 2s ease-in-out infinite;
+}
+
+.sticky-cart-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.sticky-cart-text strong {
+  color: var(--snow-white);
+  font-weight: 600;
+}
+
+.sticky-cart-price {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--ice-blue);
+}
+
+.sticky-cart-original {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* ── Button ───────────────────────────────────────────────── */
+
+.sticky-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gradient-aurora);
+  color: var(--dark-navy);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 12px 28px;
+  border: none;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  position: relative;
+  white-space: nowrap;
+}
+
+.sticky-cart-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: var(--shadow-glow);
+}
+
+.sticky-cart-btn:active {
+  transform: scale(0.97);
+}
+
+.sticky-cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #ff4757;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 800;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: badgePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Keyframes ────────────────────────────────────────────── */
+
+@keyframes cartBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes hotPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes badgePop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .sticky-cart {
+    padding: 10px 16px;
+  }
+
+  .sticky-cart-inner {
+    gap: 10px;
+  }
+
+  .sticky-cart-text {
+    display: none;
+  }
+
+  .sticky-cart-btn {
+    font-size: 0.8rem;
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sticky-cart-original {
+    display: none;
+  }
+
+  .sticky-cart-hot {
+    font-size: 0.6rem;
+    padding: 2px 8px;
+  }
+}

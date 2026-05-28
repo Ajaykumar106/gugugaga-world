@@ -1,0 +1,142 @@
+/* AuroraBackground — dreamy aurora borealis effect */
+
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Shared blob style */
+.aurora__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+/* ── Individual blobs ──────────────────────────────── */
+
+/* Blob 1 — large ice-blue sweep */
+.aurora__blob--1 {
+  width: 300%;
+  height: 300%;
+  top: -80%;
+  left: -60%;
+  opacity: 0.20;
+  background: radial-gradient(
+    ellipse at 40% 50%,
+    var(--ice-blue) 0%,
+    transparent 70%
+  );
+  animation: aurora-drift-1 20s ease-in-out infinite alternate;
+}
+
+/* Blob 2 — soft-purple arc */
+.aurora__blob--2 {
+  width: 250%;
+  height: 250%;
+  top: -50%;
+  right: -70%;
+  opacity: 0.18;
+  background: radial-gradient(
+    ellipse at 60% 40%,
+    var(--soft-purple) 0%,
+    transparent 65%
+  );
+  animation: aurora-drift-2 25s ease-in-out infinite alternate;
+}
+
+/* Blob 3 — aurora-glow undertone */
+.aurora__blob--3 {
+  width: 350%;
+  height: 350%;
+  bottom: -120%;
+  left: -40%;
+  opacity: 0.15;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    var(--aurora-glow) 0%,
+    transparent 60%
+  );
+  animation: aurora-drift-3 15s ease-in-out infinite alternate;
+}
+
+/* Blob 4 — accent shimmer (mixed ice-blue & purple) */
+.aurora__blob--4 {
+  width: 200%;
+  height: 200%;
+  top: -30%;
+  left: 10%;
+  opacity: 0.25;
+  background: radial-gradient(
+    ellipse at 45% 55%,
+    var(--ice-blue) 0%,
+    var(--soft-purple) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+  animation: aurora-drift-4 18s ease-in-out infinite alternate;
+}
+
+/* ── Keyframes ─────────────────────────────────────── */
+
+@keyframes aurora-drift-1 {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(8%, 5%) rotate(3deg) scale(1.05);
+  }
+  100% {
+    transform: translate(-5%, 10%) rotate(-2deg) scale(0.97);
+  }
+}
+
+@keyframes aurora-drift-2 {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(-10%, 6%) rotate(-4deg) scale(1.08);
+  }
+  100% {
+    transform: translate(6%, -8%) rotate(2deg) scale(0.95);
+  }
+}
+
+@keyframes aurora-drift-3 {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(5%, -7%) rotate(2deg) scale(1.04);
+  }
+  100% {
+    transform: translate(-8%, 4%) rotate(-3deg) scale(1.02);
+  }
+}
+
+@keyframes aurora-drift-4 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate(-6%, 3%) scale(1.1);
+    opacity: 0.30;
+  }
+  100% {
+    transform: translate(4%, -5%) scale(0.96);
+    opacity: 0.18;
+  }
+}
+
+/* Accessibility: disable animation for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .aurora__blob {
+    animation: none !important;
+  }
+}
