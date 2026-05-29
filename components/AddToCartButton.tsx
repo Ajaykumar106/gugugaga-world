@@ -11,14 +11,14 @@ interface AddToCartButtonProps {
 }
 
 export default function AddToCartButton({ variantId, availableForSale = true }: AddToCartButtonProps) {
-  const { addToCart, isLoading } = useCart();
+  const { addItem, loading } = useCart();
   const { playClickSound, playHoverSound } = useSound();
   const [quantity, setQuantity] = useState(1);
 
   const handleAddToCart = () => {
     if (variantId && availableForSale) {
       playClickSound();
-      addToCart(variantId, quantity);
+      addItem(variantId, quantity);
     }
   };
 
@@ -44,12 +44,12 @@ export default function AddToCartButton({ variantId, availableForSale = true }: 
         </button>
       </div>
       <button 
-        className={`add-to-cart-btn ${isLoading ? 'loading' : ''}`}
+        className={`add-to-cart-btn ${loading ? 'loading' : ''}`}
         onClick={handleAddToCart}
         onMouseEnter={playHoverSound}
-        disabled={isLoading}
+        disabled={loading}
       >
-        {isLoading ? 'Adding...' : 'Add to Cart'}
+        {loading ? 'Adding...' : 'Add to Cart'}
       </button>
     </div>
   );

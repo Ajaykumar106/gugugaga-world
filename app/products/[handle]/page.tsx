@@ -69,7 +69,6 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
             {product.variants.length > 0 ? (
               <ProductForm 
                 variants={product.variants} 
-                totalInventory={product.totalInventory}
               />
             ) : (
               <p className="product-page__error">Product currently unavailable.</p>

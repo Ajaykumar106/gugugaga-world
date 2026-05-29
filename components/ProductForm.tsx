@@ -14,10 +14,9 @@ interface Variant {
 
 interface ProductFormProps {
   variants: Variant[];
-  totalInventory?: number;
 }
 
-export default function ProductForm({ variants, totalInventory }: ProductFormProps) {
+export default function ProductForm({ variants }: ProductFormProps) {
   const { addItem, loading: isAdding } = useCart();
   const { playClickSound, playHoverSound } = useSound();
   
@@ -66,7 +65,7 @@ export default function ProductForm({ variants, totalInventory }: ProductFormPro
         {selectedVariant.availableForSale ? (
           <span className="in-stock">
             <span className="dot pulse"></span>
-            In Stock {totalInventory ? `(${totalInventory} available)` : 'and ready to ship'}
+            In Stock and ready to ship
           </span>
         ) : (
           <span className="out-of-stock-text">Currently out of stock</span>

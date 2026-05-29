@@ -47,7 +47,6 @@ const PRODUCTS_QUERY = `
             }
           }
           options { name values }
-          totalInventory
           productType
         }
       }
@@ -78,7 +77,6 @@ const PRODUCT_BY_HANDLE_QUERY = `
         }
       }
       options { name values }
-      totalInventory
       productType
     }
   }
@@ -222,7 +220,6 @@ export function normalizeProduct(node: any) {
     price: node.priceRange.minVariantPrice,
     variants: node.variants.edges.map((e: any) => e.node),
     options: node.options,
-    totalInventory: node.totalInventory || 0,
     productType: node.productType || '',
   };
 }
