@@ -227,14 +227,24 @@ export function normalizeProduct(node: any) {
 // ─── Exports ───────────────────────────────────────────────────────────────
 
 export async function getProducts(first = 8) {
-  const data = await shopifyFetch(PRODUCTS_QUERY, { first });
-  return data.products.edges.map((e: any) => normalizeProduct(e.node));
+  try {
+    const data = await shopifyFetch(PRODUCTS_QUERY, { first });
+    return data.products.edges.map((e: any) => normalizeProduct(e.node));
+  } catch (error) {
+    console.error('Failed to fetch products from Shopify:', error);
+    return []; // Return empty array so build doesn't crash
+  }
 }
 
 export async function getProductByHandle(handle: string) {
-  const data = await shopifyFetch(PRODUCT_BY_HANDLE_QUERY, { handle });
-  if (!data.productByHandle) return null;
-  return normalizeProduct(data.productByHandle);
+  try {
+    const data = await shopifyFetch(PRODUCT_BY_HANDLE_QUERY, { handle });
+    if (!data?.productByHandle) return null;
+    return normalizeProduct(data.productByHandle);
+  } catch (error) {
+    console.error(`Failed to fetch product ${handle} from Shopify:`, error);
+    return null; // Return null so build doesn't crash
+  }
 }
 
 export async function createCart(variantId?: string, quantity = 1) {
