@@ -7,7 +7,7 @@ import { ShopifyCartLine } from '../lib/shopify';
 import './CartDrawer.css';
 
 export default function CartDrawer() {
-  const { cart, isCartOpen, closeCart, isLoading } = useCart();
+  const { cart, isCartOpen, closeCart, isLoading, updateQuantity } = useCart();
   const drawerRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
@@ -66,17 +66,50 @@ export default function CartDrawer() {
             </div>
           ) : (
             <ul className="cart-drawer__list">
-              {items.map((item: ShopifyCartLine, i: number) => (
-                <li key={i} className="cart-drawer__item">
-                  <div className="cart-drawer__item-info">
-                    <h4>{item.node.merchandise.title || 'Gugugaga Product'}</h4>
-                    <p>${item.node.merchandise.price.amount} {item.node.merchandise.price.currencyCode}</p>
-                    <div className="cart-drawer__quantity">
-                      Qty: {item.node.quantity}
+              {items.map((item: ShopifyCartLine, i: number) => {
+                const merch = item.node.merchandise;
+                const isVariant = merch.title && merch.title !== 'Default Title';
+                const image = merch.image?.url || '/products/plush.png';
+
+                return (
+                  <li key={item.node.id} className="cart-drawer__item">
+                    <div className="cart-drawer__item-img">
+                      <img src={image} alt={merch.product?.title || merch.title} />
                     </div>
-                  </div>
-                </li>
-              ))}
+                    <div className="cart-drawer__item-info">
+                      <h4>{merch.product?.title || 'Gugugaga Product'}</h4>
+                      {isVariant && <p className="cart-drawer__variant">{merch.title}</p>}
+                      <p className="cart-drawer__price">${merch.price.amount} {merch.price.currencyCode}</p>
+                      
+                      <div className="cart-drawer__quantity-controls">
+                        <button 
+                          onClick={() => updateQuantity(item.node.id, Math.max(0, item.node.quantity - 1))}
+                          aria-label="Decrease quantity"
+                          disabled={isLoading}
+                        >
+                          -
+                        </button>
+                        <span>{item.node.quantity}</span>
+                        <button 
+                          onClick={() => updateQuantity(item.node.id, item.node.quantity + 1)}
+                          aria-label="Increase quantity"
+                          disabled={isLoading}
+                        >
+                          +
+                        </button>
+                        <button 
+                          className="cart-drawer__remove"
+                          onClick={() => updateQuantity(item.node.id, 0)}
+                          disabled={isLoading}
+                          aria-label="Remove item"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>

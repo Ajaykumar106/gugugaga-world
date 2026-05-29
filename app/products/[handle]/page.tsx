@@ -1,11 +1,12 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { getProduct } from '@/lib/shopify';
+import { getProduct, getProducts } from '@/lib/shopify';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import AddToCartButton from '@/components/AddToCartButton';
+import ProductForm from '@/components/ProductForm';
 import ProductGallery from '@/components/ProductGallery';
+import ProductCard from '@/components/ProductCard';
 import './product-page.css';
 
 export async function generateMetadata(props: PageProps<'/products/[handle]'>): Promise<Metadata> {
@@ -40,8 +41,11 @@ export default async function ProductPage(props: PageProps<'/products/[handle]'>
     notFound();
   }
 
-  const variant = product.variants.edges[0]?.node;
+
   const image = product.images.edges[0]?.node.url || '/products/plush.png';
+
+  const allProducts = await getProducts();
+  const relatedProducts = allProducts.filter(p => p.handle !== handle).slice(0, 4);
 
   return (
     <>
@@ -65,8 +69,11 @@ export default async function ProductPage(props: PageProps<'/products/[handle]'>
               <p>{product.description || 'Experience the magic of Gugugaga World with this premium item.'}</p>
             </div>
 
-            {variant ? (
-              <AddToCartButton variantId={variant.id} />
+            {product.variants.edges.length > 0 ? (
+              <ProductForm 
+                variants={product.variants.edges.map(e => e.node)} 
+                totalInventory={product.totalInventory}
+              />
             ) : (
               <p className="product-page__error">Product currently unavailable.</p>
             )}
@@ -80,6 +87,26 @@ export default async function ProductPage(props: PageProps<'/products/[handle]'>
             </div>
           </div>
         </div>
+
+        {relatedProducts.length > 0 && (
+          <section className="related-products">
+            <h2>You May Also Like</h2>
+            <div className="related-products__grid">
+              {relatedProducts.map(p => (
+                <div key={p.id}>
+                  <ProductCard
+                    name={p.title}
+                    price={`$${p.priceRange.minVariantPrice.amount}`}
+                    image={p.images.edges[0]?.node.url || '/products/plush.png'}
+                    category={p.productType || 'General'}
+                    handle={p.handle}
+                    variantId={p.variants.edges[0]?.node.id}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
       <Footer />
     </>

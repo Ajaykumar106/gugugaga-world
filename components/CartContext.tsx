@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
-import { createCart, getCart, addToCart as shopifyAddToCart, ShopifyCart } from '../lib/shopify';
+import { createCart, getCart, addToCart as shopifyAddToCart, updateCartLines as shopifyUpdateCartLines, ShopifyCart } from '../lib/shopify';
 
 interface CartContextType {
   cart: ShopifyCart | null;
@@ -9,6 +9,7 @@ interface CartContextType {
   openCart: () => void;
   closeCart: () => void;
   addToCart: (variantId: string, quantity: number) => Promise<void>;
+  updateQuantity: (lineId: string, quantity: number) => Promise<void>;
   isLoading: boolean;
 }
 
@@ -18,6 +19,7 @@ const CartContext = createContext<CartContextType>({
   openCart: () => {},
   closeCart: () => {},
   addToCart: async () => {},
+  updateQuantity: async () => {},
   isLoading: false,
 });
 
@@ -75,8 +77,23 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [openCart]);
 
+  const updateQuantity = useCallback(async (lineId: string, quantity: number) => {
+    setIsLoading(true);
+    try {
+      const cartId = localStorage.getItem('shopify_cart_id');
+      if (cartId) {
+        const updatedCart = await shopifyUpdateCartLines(cartId, [{ id: lineId, quantity }]);
+        setCart(updatedCart);
+      }
+    } catch (e) {
+      console.error('Could not update cart.', e);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
   return (
-    <CartContext.Provider value={{ cart, isCartOpen, openCart, closeCart, addToCart, isLoading }}>
+    <CartContext.Provider value={{ cart, isCartOpen, openCart, closeCart, addToCart, updateQuantity, isLoading }}>
       {children}
     </CartContext.Provider>
   );

@@ -87,16 +87,9 @@ export default function ProductCard({
         </Link>
         <p className="product-card__price">{price}</p>
 
-        <button 
-          className="product-card__cta" 
-          type="button" 
-          onClick={handleAddToCart}
-          onMouseEnter={playHoverSound}
-          disabled={!variantId || isLoading}
-        >
-          <CartIcon />
-          {isLoading ? 'Adding...' : 'Add to Cart'}
-        </button>
+        <Link href={`/products/${handle}`} className="product-card__cta" style={{ textDecoration: 'none', display: 'flex', justifyContent: 'center' }}>
+          View Product
+        </Link>
       </div>
     </article>
   );

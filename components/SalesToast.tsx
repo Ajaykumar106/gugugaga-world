@@ -12,18 +12,17 @@ interface ToastData {
   timeAgo: string;
 }
 
-const TOAST_DATA: ToastData[] = [
-  { name: 'Sarah M.', location: 'New York, USA', product: 'Gugugaga Plush Buddy', image: '/products/plush.png', timeAgo: '2 min ago' },
-  { name: 'Yuki T.', location: 'Tokyo, Japan', product: 'Arctic Explorer Hoodie', image: '/products/hoodie.png', timeAgo: '5 min ago' },
-  { name: 'Emma L.', location: 'London, UK', product: 'Emoji Sticker Pack', image: '/products/stickers.png', timeAgo: '8 min ago' },
-  { name: 'Lucas R.', location: 'São Paulo, Brazil', product: 'Collector Figure Set', image: '/products/figure.png', timeAgo: '12 min ago' },
-  { name: 'Sophie K.', location: 'Berlin, Germany', product: 'Aurora Dreams Poster', image: '/products/poster.png', timeAgo: '15 min ago' },
-  { name: 'Min-Jun P.', location: 'Seoul, Korea', product: 'Gugugaga Plush Buddy', image: '/products/plush.png', timeAgo: '18 min ago' },
-  { name: 'Aria N.', location: 'Melbourne, Australia', product: 'Digital Gugugaga NFT', image: '/products/digital.png', timeAgo: '22 min ago' },
-  { name: 'Marco V.', location: 'Milan, Italy', product: 'Arctic Explorer Hoodie', image: '/products/hoodie.png', timeAgo: '25 min ago' },
-];
+interface SalesToastProps {
+  products: any[];
+}
 
-export default function SalesToast() {
+const LOCATIONS = [
+  'New York, USA', 'Tokyo, Japan', 'London, UK', 'São Paulo, Brazil', 
+  'Berlin, Germany', 'Seoul, Korea', 'Melbourne, Australia', 'Milan, Italy'
+];
+const NAMES = ['Sarah M.', 'Yuki T.', 'Emma L.', 'Lucas R.', 'Sophie K.', 'Min-Jun P.', 'Aria N.', 'Marco V.'];
+
+export default function SalesToast({ products = [] }: SalesToastProps) {
   const [currentToast, setCurrentToast] = useState<ToastData | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const indexRef = useRef(0);
@@ -57,8 +56,22 @@ export default function SalesToast() {
   }, [currentToast]);
 
   const showNextToast = () => {
-    const toast = TOAST_DATA[indexRef.current % TOAST_DATA.length];
-    indexRef.current++;
+    if (products.length === 0) return;
+    
+    // Pick a random product
+    const randomProduct = products[Math.floor(Math.random() * products.length)];
+    const randomName = NAMES[Math.floor(Math.random() * NAMES.length)];
+    const randomLoc = LOCATIONS[Math.floor(Math.random() * LOCATIONS.length)];
+    const randomTime = Math.floor(Math.random() * 58) + 2; // 2 to 60 mins
+    
+    const toast: ToastData = {
+      name: randomName,
+      location: randomLoc,
+      product: randomProduct.title,
+      image: randomProduct.images?.edges[0]?.node?.url || '/products/plush.png',
+      timeAgo: `${randomTime} min ago`
+    };
+
     setCurrentToast(toast);
     setIsVisible(true);
   };

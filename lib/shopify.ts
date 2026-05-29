@@ -56,6 +56,8 @@ export interface ShopifyProduct {
   handle: string;
   title: string;
   description: string;
+  availableForSale: boolean;
+  totalInventory?: number;
   priceRange: {
     minVariantPrice: {
       amount: string;
@@ -75,6 +77,8 @@ export interface ShopifyProduct {
       node: {
         id: string;
         title: string;
+        availableForSale: boolean;
+        quantityAvailable?: number;
       };
     }[];
   };
@@ -88,6 +92,10 @@ export interface ShopifyCartLine {
     merchandise: {
       id: string;
       title: string;
+      image?: {
+        url: string;
+        altText: string;
+      };
       price: {
         amount: string;
         currencyCode: string;
@@ -120,6 +128,8 @@ export async function getProducts(): Promise<ShopifyProduct[]> {
             handle
             title
             description
+            availableForSale
+            totalInventory
             productType
             priceRange {
               minVariantPrice {
@@ -135,11 +145,13 @@ export async function getProducts(): Promise<ShopifyProduct[]> {
                 }
               }
             }
-            variants(first: 1) {
+            variants(first: 10) {
               edges {
                 node {
                   id
                   title
+                  availableForSale
+                  quantityAvailable
                 }
               }
             }
@@ -167,6 +179,8 @@ export async function getProduct(handle: string): Promise<ShopifyProduct | null>
         handle
         title
         description
+        availableForSale
+        totalInventory
         productType
         priceRange {
           minVariantPrice {
@@ -187,6 +201,8 @@ export async function getProduct(handle: string): Promise<ShopifyProduct | null>
             node {
               id
               title
+              availableForSale
+              quantityAvailable
             }
           }
         }
@@ -218,6 +234,10 @@ export async function getCart(cartId: string): Promise<ShopifyCart | null> {
                 ... on ProductVariant {
                   id
                   title
+                  image {
+                    url
+                    altText
+                  }
                   price {
                     amount
                     currencyCode
@@ -261,6 +281,10 @@ export async function createCart(): Promise<ShopifyCart> {
                   ... on ProductVariant {
                     id
                     title
+                    image {
+                      url
+                      altText
+                    }
                     price {
                       amount
                       currencyCode
@@ -295,6 +319,10 @@ export async function addToCart(cartId: string, lines: { merchandiseId: string; 
                   ... on ProductVariant {
                     id
                     title
+                    image {
+                      url
+                      altText
+                    }
                     price {
                       amount
                       currencyCode
@@ -315,4 +343,45 @@ export async function addToCart(cartId: string, lines: { merchandiseId: string; 
   const response = await shopifyFetch<{ data: { cartLinesAdd: { cart: ShopifyCart } } }>(query, { cartId, lines });
   console.log('[Shopify] Added to cart, items:', response.body.data.cartLinesAdd.cart.lines.edges.length);
   return response.body.data.cartLinesAdd.cart;
+}
+
+export async function updateCartLines(cartId: string, lines: { id: string; quantity: number }[]): Promise<ShopifyCart> {
+  const query = \
+    mutation cartLinesUpdate($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
+      cartLinesUpdate(cartId: $cartId, lines: $lines) {
+        cart {
+          id
+          checkoutUrl
+          lines(first: 100) {
+            edges {
+              node {
+                id
+                quantity
+                merchandise {
+                  ... on ProductVariant {
+                    id
+                    title
+                    image {
+                      url
+                      altText
+                    }
+                    price {
+                      amount
+                      currencyCode
+                    }
+                    product {
+                      title
+                      handle
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  \;
+  const response = await shopifyFetch<{ data: { cartLinesUpdate: { cart: ShopifyCart } } }>(query, { cartId, lines });
+  return response.body.data.cartLinesUpdate.cart;
 }

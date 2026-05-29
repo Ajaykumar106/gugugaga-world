@@ -13,7 +13,10 @@ import PromoBar from "@/components/PromoBar";
 import SalesToast from "@/components/SalesToast";
 
 
-export default function Home() {
+import { getProducts } from "@/lib/shopify";
+
+export default async function Home() {
+  const products = await getProducts();
   return (
     <>
       {/* Top-level overlays */}
@@ -49,7 +52,7 @@ export default function Home() {
       <SplineAssistant />
 
       {/* Conversion Boosters */}
-      <SalesToast />
+      <SalesToast products={products} />
     </>
   );
 }
