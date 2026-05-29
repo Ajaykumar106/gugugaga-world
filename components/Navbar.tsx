@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { useSound } from './SoundContext';
 import { useCart } from './CartContext';
 import './Navbar.css';
@@ -18,6 +19,8 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('');
   const { playHoverSound, playClickSound } = useSound();
   const { openCart, itemCount: cartItemCount } = useCart();
+  const pathname = usePathname();
+  const router = useRouter();
 
   // Setup Intersection Observer for active nav links
   useEffect(() => {
@@ -71,13 +74,25 @@ export default function Navbar() {
   }, [menuOpen]);
 
   const scrollToTop = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (pathname !== '/') {
+      router.push('/');
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     setMenuOpen(false);
-  }, []);
+  }, [pathname, router]);
 
   const handleNavClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
       e.preventDefault();
+      
+      if (pathname !== '/') {
+        router.push(`/${href}`);
+        setMenuOpen(false);
+        playClickSound();
+        return;
+      }
+
       const target = document.querySelector(href) as HTMLElement;
       if (target) {
         const headerOffset = 80;
@@ -92,7 +107,7 @@ export default function Navbar() {
       playClickSound();
       setMenuOpen(false);
     },
-    [playClickSound]
+    [playClickSound, pathname, router]
   );
 
   const toggleMenu = useCallback(() => {

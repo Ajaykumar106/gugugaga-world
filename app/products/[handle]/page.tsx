@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProductByHandle, getProducts, formatPrice } from '@/lib/shopify';
 import Navbar from '@/components/Navbar';
@@ -68,6 +69,9 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
       <main className="product-page">
         <div className="product-page__inner">
           <div className="product-page__image-col">
+            <Link href="/#collection" className="back-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)', marginBottom: '1.5rem', textDecoration: 'none', fontSize: '0.9rem', transition: 'color 0.2s' }}>
+              <span>←</span> Back to Shop
+            </Link>
             <ProductGallery 
               images={product.images.map((i: any) => i.url)} 
               altText={product.title} 
@@ -77,9 +81,17 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           <div className="product-page__info-col">
             <h1 className="product-page__title">{product.title}</h1>
             
-            <div className="product-page__description">
-              <p>{product.description || 'Experience the magic of Gugugaga World with this premium item.'}</p>
-            </div>
+            {product.descriptionHtml ? (
+              <div 
+                className="product-page__description" 
+                dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} 
+                style={{ lineHeight: '1.6', marginBottom: '2rem' }}
+              />
+            ) : (
+              <div className="product-page__description" style={{ lineHeight: '1.6', marginBottom: '2rem' }}>
+                <p>{product.description || 'Experience the magic of Gugugaga World with this premium item.'}</p>
+              </div>
+            )}
 
             {product.variants.length > 0 ? (
               <ProductForm 

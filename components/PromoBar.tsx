@@ -3,11 +3,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import './PromoBar.css';
 
+import Link from 'next/link';
+
 const PROMO_MESSAGES = [
   { icon: '🎁', text: 'FREE SHIPPING on orders over $50', highlight: 'FREE SHIPPING' },
-  { icon: '⚡', text: 'FLASH SALE — 30% off all plushies', highlight: 'FLASH SALE' },
   { icon: '🌍', text: 'Now shipping to 120+ countries worldwide', highlight: '120+ countries' },
-  { icon: '💝', text: 'Buy 2, Get 1 FREE — Limited time offer!', highlight: 'Get 1 FREE' },
 ];
 
 export default function PromoBar() {
@@ -51,7 +51,7 @@ export default function PromoBar() {
             </span>
           ))}
         </span>
-        <button className="promo-bar-cta">Shop Now →</button>
+        <Link href="/#collection" className="promo-bar-cta" onClick={handleDismiss}>Shop Now →</Link>
       </div>
       <button
         className="promo-bar-close"
