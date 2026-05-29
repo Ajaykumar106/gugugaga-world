@@ -1,11 +1,21 @@
 // Shopify Storefront API Utility
 // Placeholders are used here until environment variables are configured.
 
-const SHOPIFY_DOMAIN = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || 'your-store.myshopify.com';
-const SHOPIFY_STOREFRONT_TOKEN = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN || 'placeholder-token';
-const API_URL = `https://${SHOPIFY_DOMAIN}/api/2024-01/graphql.json`;
+const SHOPIFY_DOMAIN = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || '';
+const SHOPIFY_STOREFRONT_TOKEN = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN || '';
+const API_URL = SHOPIFY_DOMAIN ? `https://${SHOPIFY_DOMAIN}/api/2024-10/graphql.json` : '';
+
+if (typeof window !== 'undefined') {
+  console.log('[Shopify] Domain:', SHOPIFY_DOMAIN || 'NOT SET');
+  console.log('[Shopify] Token:', SHOPIFY_STOREFRONT_TOKEN ? `SET (${SHOPIFY_STOREFRONT_TOKEN.length} chars)` : 'NOT SET');
+  console.log('[Shopify] API URL:', API_URL || 'NOT SET');
+}
 
 async function shopifyFetch<T>(query: string, variables: Record<string, unknown> = {}): Promise<{ status: number; body: T } | never> {
+  if (!API_URL || !SHOPIFY_STOREFRONT_TOKEN) {
+    throw new Error('[Shopify] Missing NEXT_PUBLIC_SHOPIFY_DOMAIN or NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN');
+  }
+
   try {
     const result = await fetch(API_URL, {
       method: 'POST',
@@ -13,10 +23,7 @@ async function shopifyFetch<T>(query: string, variables: Record<string, unknown>
         'Content-Type': 'application/json',
         'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT_TOKEN,
       },
-      body: JSON.stringify({
-        ...(query && { query }),
-        ...(variables && { variables })
-      })
+      body: JSON.stringify({ query, variables })
     });
 
     const body = await result.json();
@@ -137,8 +144,15 @@ export async function getProducts(): Promise<ShopifyProduct[]> {
       }
     }
   `;
-  const response = await shopifyFetch<{ data: { products: { edges: { node: ShopifyProduct }[] } } }>(query);
-  return response.body.data.products.edges.map(edge => edge.node);
+  try {
+    const response = await shopifyFetch<{ data: { products: { edges: { node: ShopifyProduct }[] } } }>(query);
+    const products = response.body.data.products.edges.map(edge => edge.node);
+    console.log(`[Shopify] Fetched ${products.length} products`);
+    return products;
+  } catch (error) {
+    console.error('[Shopify] getProducts failed:', error);
+    return [];
+  }
 }
 
 export async function getProduct(handle: string): Promise<ShopifyProduct | null> {

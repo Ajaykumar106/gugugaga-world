@@ -7,14 +7,9 @@ import Footer from '@/components/Footer';
 import AddToCartButton from '@/components/AddToCartButton';
 import './product-page.css';
 
-interface ProductPageProps {
-  params: {
-    handle: string;
-  };
-}
-
-export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
-  const product = await getProduct(params.handle);
+export async function generateMetadata(props: PageProps<'/products/[handle]'>): Promise<Metadata> {
+  const { handle } = await props.params;
+  const product = await getProduct(handle);
   
   if (!product) {
     return { title: 'Product Not Found - Gugugaga World' };
@@ -36,8 +31,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   };
 }
 
-export default async function ProductPage({ params }: ProductPageProps) {
-  const product = await getProduct(params.handle);
+export default async function ProductPage(props: PageProps<'/products/[handle]'>) {
+  const { handle } = await props.params;
+  const product = await getProduct(handle);
 
   if (!product) {
     notFound();

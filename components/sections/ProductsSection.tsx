@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ProductCard from '@/components/ProductCard';
-import { getProducts, ShopifyProduct } from '@/lib/shopify';
+import { getProducts } from '@/lib/shopify';
 import { useSound } from '@/components/SoundContext';
 import './ProductsSection.css';
 
@@ -29,8 +29,6 @@ interface Product {
 
 
 
-const CATEGORIES = ['All', 'Plush Toys', 'Apparel', 'Stickers', 'Art', 'Collectibles'];
-
 /* ------------------------------------------------------------------ */
 /*  Component                                                          */
 /* ------------------------------------------------------------------ */
@@ -38,6 +36,7 @@ const CATEGORIES = ['All', 'Plush Toys', 'Apparel', 'Stickers', 'Art', 'Collecti
 export default function ProductsSection() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<string[]>(['All']);
   const [isLoading, setIsLoading] = useState(true);
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -59,6 +58,9 @@ export default function ProductsSection() {
             handle: p.handle,
           }));
           setProducts(mapped);
+          // Build dynamic category tabs from actual Shopify data
+          const uniqueCategories = ['All', ...Array.from(new Set(mapped.map(p => p.category)))];
+          setCategories(uniqueCategories);
         }
       } catch (err) {
         console.error('Failed to load Shopify products', err);
@@ -153,7 +155,7 @@ export default function ProductsSection() {
 
         {/* ── Filter Tabs ─────────────────────────────── */}
         <div className="products-section__filters" role="tablist" aria-label="Filter by category">
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
               type="button"
