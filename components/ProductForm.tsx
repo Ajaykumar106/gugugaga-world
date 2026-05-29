@@ -3,13 +3,17 @@
 import { useState } from 'react';
 import { useCart } from './CartContext';
 import { useSound } from './SoundContext';
+import { formatPrice } from '../lib/shopify';
 import './ProductForm.css';
 
 interface Variant {
   id: string;
   title: string;
   availableForSale: boolean;
-  quantityAvailable?: number;
+  price: {
+    amount: string;
+    currencyCode: string;
+  };
 }
 
 interface ProductFormProps {
@@ -35,6 +39,12 @@ export default function ProductForm({ variants }: ProductFormProps) {
 
   return (
     <div className="product-form">
+      <div className="product-form__price-wrap">
+        <p className="product-page__price" style={{ margin: '0 0 1.5rem 0', fontSize: '1.5rem', fontWeight: '700', color: 'var(--ice-blue)' }}>
+          {selectedVariant && selectedVariant.price ? formatPrice(selectedVariant.price.amount, selectedVariant.price.currencyCode) : ''}
+        </p>
+      </div>
+
       {/* Variant Selector */}
       {hasMultipleVariants && (
         <div className="product-form__variants">

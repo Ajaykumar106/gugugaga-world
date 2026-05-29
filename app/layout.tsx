@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SoundProvider } from "@/components/SoundContext";
-import SoundToggle from "@/components/SoundToggle";
 import { CartProvider } from "@/components/CartContext";
 import CartDrawer from "@/components/CartDrawer";
 import "./globals.css";
@@ -51,7 +50,6 @@ export default function RootLayout({
         <CartProvider>
           <SoundProvider>
             {children}
-            <SoundToggle />
             <CartDrawer />
           </SoundProvider>
         </CartProvider>

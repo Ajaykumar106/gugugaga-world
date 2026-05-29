@@ -58,9 +58,6 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           
           <div className="product-page__info-col">
             <h1 className="product-page__title">{product.title}</h1>
-            <p className="product-page__price">
-              {formatPrice(product.price.amount, product.price.currencyCode)}
-            </p>
             
             <div className="product-page__description">
               <p>{product.description || 'Experience the magic of Gugugaga World with this premium item.'}</p>

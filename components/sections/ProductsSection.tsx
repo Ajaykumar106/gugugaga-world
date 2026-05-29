@@ -36,14 +36,19 @@ export default function ProductsSection() {
         console.log('[ProductsSection] Got products:', shopifyData.length);
 
         if (shopifyData.length > 0) {
-          const mapped: Product[] = shopifyData.map((p: any) => ({
-            name: p.title,
-            price: formatPrice(p.price.amount, p.price.currencyCode),
-            image: p.images[0]?.url || '/products/plush.png',
-            category: p.productType || 'General',
-            variantId: p.variants[0]?.id,
-            handle: p.handle,
-          }));
+          const mapped: Product[] = shopifyData.map((p: any) => {
+            const priceAmount = p.variants?.[0]?.price?.amount || p.price?.amount || '0';
+            const priceCurrency = p.variants?.[0]?.price?.currencyCode || p.price?.currencyCode || 'USD';
+            
+            return {
+              name: p.title,
+              price: formatPrice(priceAmount, priceCurrency),
+              image: p.featuredImage?.url || p.images?.[0]?.url || '/products/plush.png',
+              category: p.productType || 'General',
+              variantId: p.variants[0]?.id,
+              handle: p.handle,
+            };
+          });
           console.log('[ProductsSection] Mapped:', mapped);
           setProducts(mapped);
         } else {
