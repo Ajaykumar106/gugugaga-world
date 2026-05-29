@@ -26,6 +26,7 @@ async function shopifyFetch<T>(query: string, variables: Record<string, unknown>
   const result = await fetch(API_URL, {
     method: 'POST',
     headers,
+    cache: 'no-store',
     body: JSON.stringify({ query, variables }),
   });
 
