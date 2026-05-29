@@ -11,7 +11,7 @@ import Mascot from "@/components/Mascot";
 import SplineAssistant from "@/components/SplineAssistant";
 import PromoBar from "@/components/PromoBar";
 import SalesToast from "@/components/SalesToast";
-import StickyCartBar from "@/components/StickyCartBar";
+
 
 export default function Home() {
   return (
@@ -50,7 +50,6 @@ export default function Home() {
 
       {/* Conversion Boosters */}
       <SalesToast />
-      <StickyCartBar />
     </>
   );
 }

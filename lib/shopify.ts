@@ -174,7 +174,7 @@ export async function getProduct(handle: string): Promise<ShopifyProduct | null>
             currencyCode
           }
         }
-        images(first: 5) {
+        images(first: 20) {
           edges {
             node {
               url

@@ -5,6 +5,7 @@ import { getProduct } from '@/lib/shopify';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import AddToCartButton from '@/components/AddToCartButton';
+import ProductGallery from '@/components/ProductGallery';
 import './product-page.css';
 
 export async function generateMetadata(props: PageProps<'/products/[handle]'>): Promise<Metadata> {
@@ -48,31 +49,10 @@ export default async function ProductPage(props: PageProps<'/products/[handle]'>
       <main className="product-page">
         <div className="product-page__inner">
           <div className="product-page__image-col">
-            <div className="product-page__image-wrapper">
-              <Image 
-                src={image} 
-                alt={product.title} 
-                fill 
-                className="product-page__image" 
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
-            
-            {product.images.edges.length > 1 && (
-              <div className="product-page__gallery">
-                {product.images.edges.slice(1).map((edge, i) => (
-                  <div key={i} className="product-page__gallery-thumb">
-                    <Image 
-                      src={edge.node.url} 
-                      alt={`${product.title} view ${i + 2}`}
-                      fill 
-                      className="product-page__thumb-img" 
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
+            <ProductGallery 
+              images={product.images.edges.map(e => e.node.url)} 
+              altText={product.title} 
+            />
           </div>
           
           <div className="product-page__info-col">
