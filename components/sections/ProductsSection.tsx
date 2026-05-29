@@ -24,16 +24,10 @@ interface Product {
   image: string;
   category: string;
   variantId?: string;
+  handle: string;
 }
 
-const PRODUCTS: Product[] = [
-  { name: 'Gugugaga Plush Buddy', price: '$39.99', image: '/products/plush.png', category: 'Plush Toys' },
-  { name: 'Arctic Explorer Hoodie', price: '$59.99', image: '/products/hoodie.png', category: 'Apparel' },
-  { name: 'Emoji Sticker Pack', price: '$12.99', image: '/products/stickers.png', category: 'Stickers' },
-  { name: 'Aurora Dreams Poster', price: '$24.99', image: '/products/poster.png', category: 'Art' },
-  { name: 'Collector Figure Set', price: '$49.99', image: '/products/figure.png', category: 'Collectibles' },
-  { name: 'Digital Gugugaga NFT', price: '$19.99', image: '/products/digital.png', category: 'Collectibles' },
-];
+
 
 const CATEGORIES = ['All', 'Plush Toys', 'Apparel', 'Stickers', 'Art', 'Collectibles'];
 
@@ -43,7 +37,8 @@ const CATEGORIES = ['All', 'Plush Toys', 'Apparel', 'Stickers', 'Art', 'Collecti
 
 export default function ProductsSection() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
@@ -61,11 +56,14 @@ export default function ProductsSection() {
             image: p.images.edges[0]?.node.url || '/products/plush.png',
             category: p.productType || 'Collectibles',
             variantId: p.variants.edges[0]?.node.id,
+            handle: p.handle,
           }));
           setProducts(mapped);
         }
       } catch (err) {
         console.error('Failed to load Shopify products', err);
+      } finally {
+        setIsLoading(false);
       }
     }
     loadShopifyProducts();
@@ -176,7 +174,11 @@ export default function ProductsSection() {
 
         {/* ── Product Grid ────────────────────────────── */}
         <div className="products-section__grid" ref={gridRef}>
-          {filteredProducts.length > 0 ? (
+          {isLoading ? (
+            <p className="products-section__empty" style={{ gridColumn: '1 / -1' }}>
+              Loading magical items from Shopify...
+            </p>
+          ) : filteredProducts.length > 0 ? (
             filteredProducts.map((product) => (
               <div key={product.name} className="products-section__card-wrapper">
                 <ProductCard
@@ -185,11 +187,12 @@ export default function ProductsSection() {
                   image={product.image}
                   category={product.category}
                   variantId={product.variantId}
+                  handle={product.handle}
                 />
               </div>
             ))
           ) : (
-            <p className="products-section__empty">
+            <p className="products-section__empty" style={{ gridColumn: '1 / -1' }}>
               No products found in this category.
             </p>
           )}

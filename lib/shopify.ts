@@ -137,14 +137,93 @@ export async function getProducts(): Promise<ShopifyProduct[]> {
       }
     }
   `;
-
-  // If missing token, return mock data immediately to preserve frontend layout during development
-  if (SHOPIFY_STOREFRONT_TOKEN === 'placeholder-token') {
-    return mockProducts();
-  }
-
   const response = await shopifyFetch<{ data: { products: { edges: { node: ShopifyProduct }[] } } }>(query);
   return response.body.data.products.edges.map(edge => edge.node);
+}
+
+export async function getProduct(handle: string): Promise<ShopifyProduct | null> {
+  const query = `
+    query getProduct($handle: String!) {
+      product(handle: $handle) {
+        id
+        handle
+        title
+        description
+        productType
+        priceRange {
+          minVariantPrice {
+            amount
+            currencyCode
+          }
+        }
+        images(first: 5) {
+          edges {
+            node {
+              url
+              altText
+            }
+          }
+        }
+        variants(first: 10) {
+          edges {
+            node {
+              id
+              title
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  try {
+    const response = await shopifyFetch<{ data: { product: ShopifyProduct } }>(query, { handle });
+    return response.body.data.product || null;
+  } catch (error) {
+    console.error('Failed to fetch product:', error);
+    return null;
+  }
+}
+
+export async function getCart(cartId: string): Promise<ShopifyCart | null> {
+  const query = `
+    query getCart($cartId: ID!) {
+      cart(id: $cartId) {
+        id
+        checkoutUrl
+        lines(first: 100) {
+          edges {
+            node {
+              id
+              quantity
+              merchandise {
+                ... on ProductVariant {
+                  id
+                  title
+                  price {
+                    amount
+                    currencyCode
+                  }
+                  product {
+                    title
+                    handle
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  try {
+    const response = await shopifyFetch<{ data: { cart: ShopifyCart } }>(query, { cartId });
+    return response.body.data.cart || null;
+  } catch (error) {
+    console.error('Failed to fetch cart:', error);
+    return null;
+  }
 }
 
 export async function createCart(): Promise<ShopifyCart> {
@@ -217,70 +296,3 @@ export async function addToCart(cartId: string, lines: { merchandiseId: string; 
   return response.body.data.cartLinesAdd.cart;
 }
 
-// ── Mock Data for Frontend Continuation ─────────────────────────────
-// This ensures the frontend doesn't break while waiting for real Shopify credentials
-
-function mockProducts(): ShopifyProduct[] {
-  return [
-    {
-      id: 'gid://shopify/Product/1',
-      handle: 'plush-buddy',
-      title: 'Gugugaga Plush Buddy',
-      description: 'The cutest penguin plush.',
-      productType: 'Plush Toys',
-      priceRange: { minVariantPrice: { amount: '39.99', currencyCode: 'USD' } },
-      images: { edges: [{ node: { url: '/products/plush.png', altText: 'Plush Buddy' } }] },
-      variants: { edges: [{ node: { id: 'gid://shopify/ProductVariant/1', title: 'Default Title' } }] }
-    },
-    {
-      id: 'gid://shopify/Product/2',
-      handle: 'hoodie',
-      title: 'Arctic Explorer Hoodie',
-      description: 'Warm and cozy hoodie.',
-      productType: 'Apparel',
-      priceRange: { minVariantPrice: { amount: '59.99', currencyCode: 'USD' } },
-      images: { edges: [{ node: { url: '/products/hoodie.png', altText: 'Hoodie' } }] },
-      variants: { edges: [{ node: { id: 'gid://shopify/ProductVariant/2', title: 'Default Title' } }] }
-    },
-    {
-      id: 'gid://shopify/Product/3',
-      handle: 'stickers',
-      title: 'Emoji Sticker Pack',
-      description: 'Stickers for your laptop.',
-      productType: 'Stickers',
-      priceRange: { minVariantPrice: { amount: '12.99', currencyCode: 'USD' } },
-      images: { edges: [{ node: { url: '/products/stickers.png', altText: 'Stickers' } }] },
-      variants: { edges: [{ node: { id: 'gid://shopify/ProductVariant/3', title: 'Default Title' } }] }
-    },
-    {
-      id: 'gid://shopify/Product/4',
-      handle: 'poster',
-      title: 'Aurora Dreams Poster',
-      description: 'Beautiful poster.',
-      productType: 'Art',
-      priceRange: { minVariantPrice: { amount: '24.99', currencyCode: 'USD' } },
-      images: { edges: [{ node: { url: '/products/poster.png', altText: 'Poster' } }] },
-      variants: { edges: [{ node: { id: 'gid://shopify/ProductVariant/4', title: 'Default Title' } }] }
-    },
-    {
-      id: 'gid://shopify/Product/5',
-      handle: 'figure',
-      title: 'Collector Figure Set',
-      description: 'Premium vinyl figures.',
-      productType: 'Collectibles',
-      priceRange: { minVariantPrice: { amount: '49.99', currencyCode: 'USD' } },
-      images: { edges: [{ node: { url: '/products/figure.png', altText: 'Figures' } }] },
-      variants: { edges: [{ node: { id: 'gid://shopify/ProductVariant/5', title: 'Default Title' } }] }
-    },
-    {
-      id: 'gid://shopify/Product/6',
-      handle: 'digital',
-      title: 'Digital Gugugaga NFT',
-      description: 'Digital collectible.',
-      productType: 'Collectibles',
-      priceRange: { minVariantPrice: { amount: '19.99', currencyCode: 'USD' } },
-      images: { edges: [{ node: { url: '/products/digital.png', altText: 'Digital' } }] },
-      variants: { edges: [{ node: { id: 'gid://shopify/ProductVariant/6', title: 'Default Title' } }] }
-    }
-  ];
-}

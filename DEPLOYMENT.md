@@ -43,8 +43,16 @@ git push -u origin main
 
 ## 3. Headless Shopify Configuration
 
-To ensure your cart and checkout system work perfectly, you need to configure your Shopify Store:
+To ensure your cart, checkout, and dynamic product pages work perfectly, you need two environment variables from your Shopify Store.
 
+### 1. NEXT_PUBLIC_SHOPIFY_DOMAIN
+This is your Shopify store's permanent domain (ending in `.myshopify.com`).
+1. Log in to your Shopify Admin.
+2. Look at your URL bar or go to **Settings** > **Domains**.
+3. Find your `.myshopify.com` domain (e.g., `gugugagaworld.myshopify.com`). Do NOT use your custom domain here.
+
+### 2. NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN
+This is the secure key that allows your Next.js frontend to securely fetch products and create checkouts.
 1. Log in to your Shopify Admin.
 2. Go to **Settings** > **Apps and sales channels**.
 3. Click **Develop apps** (or enable custom app development if you haven't yet).
@@ -56,7 +64,7 @@ To ensure your cart and checkout system work perfectly, you need to configure yo
    - `unauthenticated_write_checkouts`
    - `unauthenticated_read_checkouts`
 7. Click **Install app**.
-8. Copy the **Storefront API access token** and paste it into your Vercel Environment Variables (`NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN`).
+8. Copy the **Storefront API access token** (it usually starts with `shpat_` or similar) and paste it into your Vercel Environment Variables.
 
 ---
 

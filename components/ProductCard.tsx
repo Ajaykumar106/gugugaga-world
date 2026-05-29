@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useCart } from './CartContext';
 import { useSound } from './SoundContext';
 import './ProductCard.css';
@@ -15,6 +16,7 @@ interface ProductCardProps {
   image: string;
   category: string;
   variantId?: string;
+  handle: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -53,6 +55,7 @@ export default function ProductCard({
   image,
   category,
   variantId,
+  handle,
 }: ProductCardProps) {
   const { addToCart, isLoading } = useCart();
   const { playClickSound, playHoverSound } = useSound();
@@ -66,7 +69,7 @@ export default function ProductCard({
   return (
     <article className="product-card">
       {/* ── Image ───────────────────────────────────── */}
-      <div className="product-card__image-wrapper">
+      <Link href={`/products/${handle}`} className="product-card__image-wrapper">
         <Image
           className="product-card__image"
           src={image}
@@ -75,11 +78,13 @@ export default function ProductCard({
           sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
         />
         <span className="product-card__badge">{category}</span>
-      </div>
+      </Link>
 
       {/* ── Body ────────────────────────────────────── */}
       <div className="product-card__body">
-        <h3 className="product-card__name">{name}</h3>
+        <Link href={`/products/${handle}`} style={{ textDecoration: 'none' }}>
+          <h3 className="product-card__name">{name}</h3>
+        </Link>
         <p className="product-card__price">{price}</p>
 
         <button 

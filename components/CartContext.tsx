@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
-import { createCart, addToCart as shopifyAddToCart, ShopifyCart } from '../lib/shopify';
+import { createCart, getCart, addToCart as shopifyAddToCart, ShopifyCart } from '../lib/shopify';
 
 interface CartContextType {
   cart: ShopifyCart | null;
@@ -32,17 +32,24 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     async function initCart() {
       const storedCartId = localStorage.getItem('shopify_cart_id');
-      if (!storedCartId) {
+      if (storedCartId) {
         try {
-          const newCart = await createCart();
-          localStorage.setItem('shopify_cart_id', newCart.id);
-          setCart(newCart);
+          const existingCart = await getCart(storedCartId);
+          if (existingCart) {
+            setCart(existingCart);
+            return;
+          }
         } catch (e) {
-          console.warn('Could not create cart (Shopify credentials missing)');
+          console.warn('Failed to fetch existing cart, creating a new one.');
         }
-      } else {
-        // Here we would fetch existing cart by ID if we had the query implemented
-        // For now, assume it's created or we are using mock mode
+      }
+      
+      try {
+        const newCart = await createCart();
+        localStorage.setItem('shopify_cart_id', newCart.id);
+        setCart(newCart);
+      } catch (e) {
+        console.error('Could not create cart. Ensure Shopify credentials are set in Vercel environment variables.');
       }
     }
     initCart();
@@ -62,19 +69,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         setCart(updatedCart);
       }
     } catch (e) {
-      console.warn('Could not add to cart - fallback mock action');
-      // Mock logic for demo without credentials
-      setCart((prev: ShopifyCart | null) => ({
-        ...prev,
-        id: prev?.id || 'mock-id',
-        checkoutUrl: prev?.checkoutUrl || '#',
-        lines: {
-          edges: [
-            ...(prev?.lines?.edges || []),
-            { node: { id: variantId, quantity, merchandise: { id: variantId, title: 'Item', price: { amount: '39.99', currencyCode: 'USD' } } } }
-          ]
-        }
-      }));
+      console.error('Could not add to cart. Ensure Shopify credentials are valid.', e);
     } finally {
       setIsLoading(false);
     }
