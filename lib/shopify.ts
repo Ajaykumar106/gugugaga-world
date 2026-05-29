@@ -346,7 +346,7 @@ export async function addToCart(cartId: string, lines: { merchandiseId: string; 
 }
 
 export async function updateCartLines(cartId: string, lines: { id: string; quantity: number }[]): Promise<ShopifyCart> {
-  const query = \
+  const query = `
     mutation cartLinesUpdate($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
       cartLinesUpdate(cartId: $cartId, lines: $lines) {
         cart {
@@ -381,7 +381,7 @@ export async function updateCartLines(cartId: string, lines: { id: string; quant
         }
       }
     }
-  \;
+  `;
   const response = await shopifyFetch<{ data: { cartLinesUpdate: { cart: ShopifyCart } } }>(query, { cartId, lines });
   return response.body.data.cartLinesUpdate.cart;
 }
