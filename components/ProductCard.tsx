@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCart } from './CartContext';
 import { useSound } from './SoundContext';
 import './ProductCard.css';
 
@@ -57,15 +56,7 @@ export default function ProductCard({
   variantId,
   handle,
 }: ProductCardProps) {
-  const { addToCart, isLoading } = useCart();
   const { playClickSound, playHoverSound } = useSound();
-
-  const handleAddToCart = () => {
-    if (variantId) {
-      playClickSound();
-      addToCart(variantId, 1);
-    }
-  };
   return (
     <article className="product-card">
       {/* ── Image ───────────────────────────────────── */}

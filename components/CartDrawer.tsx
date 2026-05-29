@@ -1,106 +1,73 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
 import { useCart } from './CartContext';
-import { ShopifyCartLine } from '../lib/shopify';
+import { formatPrice } from '../lib/shopify';
 import './CartDrawer.css';
 
 export default function CartDrawer() {
-  const { cart, isCartOpen, closeCart, isLoading, updateQuantity } = useCart();
-  const drawerRef = useRef<HTMLDivElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!drawerRef.current || !overlayRef.current) return;
-
-    if (isCartOpen) {
-      document.body.style.overflow = 'hidden'; // prevent background scroll
-      gsap.to(overlayRef.current, { opacity: 1, duration: 0.3, display: 'block' });
-      gsap.to(drawerRef.current, { x: 0, duration: 0.5, ease: 'power3.out' });
-    } else {
-      document.body.style.overflow = '';
-      gsap.to(drawerRef.current, { x: '100%', duration: 0.4, ease: 'power2.in' });
-      gsap.to(overlayRef.current, { opacity: 0, duration: 0.3, display: 'none' });
-    }
-  }, [isCartOpen]);
+  const { lines, totalAmount, isOpen, closeCart, loading, updateItem, removeItem, goToCheckout, itemCount } = useCart();
 
   if (!isOpen) return null;
 
   return (
     <>
-      <div 
-        ref={overlayRef}
-        className={`cart-drawer__overlay ${isOpen ? 'active' : ''}`}
-        onClick={closeCart}
-      />
-      <div 
-        ref={drawerRef}
-        className={`cart-drawer ${isOpen ? 'active' : ''}`}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="cart-title"
-      >
+      {/* Backdrop */}
+      <div className="cart-backdrop" onClick={closeCart} />
+
+      {/* Drawer */}
+      <div className={`cart-drawer cart-drawer--open`}>
         <div className="cart-drawer__header">
-          <h2 id="cart-title">Your Cart ({itemCount})</h2>
-          <button 
-            className="cart-drawer__close" 
-            onClick={closeCart}
-            aria-label="Close Cart"
-          >
-            ×
-          </button>
+          <h2>Your Cart {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}</h2>
+          <button className="cart-drawer__close" onClick={closeCart} aria-label="Close cart">✕</button>
         </div>
 
-        <div className="cart-drawer__content">
+        <div className="cart-drawer__body">
           {lines.length === 0 ? (
             <div className="cart-drawer__empty">
-              <p>Your cart is empty.</p>
-              <button className="btn-primary" onClick={closeCart}>
-                Continue Shopping
-              </button>
+              <div className="cart-drawer__empty-icon">🐧</div>
+              <p>Your cart is empty!</p>
+              <button className="cart-drawer__empty-btn" onClick={closeCart}>Continue Shopping</button>
             </div>
           ) : (
             <ul className="cart-drawer__list">
               {lines.map((item: any) => {
-                const merch = item.merchandise;
-                const isVariant = merch.title && merch.title !== 'Default Title';
-                const image = merch.image?.url || merch.product?.featuredImage?.url || '/products/plush.png';
+                const { id, quantity, merchandise } = item;
+                const { title: variantTitle, price, product, image } = merchandise;
+                const imgUrl = image?.url || product?.featuredImage?.url || '/products/plush.png';
+                const lineTotal = formatPrice(
+                  parseFloat(price.amount) * quantity,
+                  price.currencyCode
+                );
 
                 return (
-                  <li key={item.id} className="cart-drawer__item">
+                  <li key={id} className="cart-drawer__item">
                     <div className="cart-drawer__item-img">
-                      <img src={image} alt={merch.product?.title || merch.title} />
+                      <img src={imgUrl} alt={product?.title || variantTitle} />
                     </div>
                     <div className="cart-drawer__item-info">
-                      <h4>{merch.product?.title || 'Gugugaga Product'}</h4>
-                      {isVariant && <p className="cart-drawer__variant">{merch.title}</p>}
-                      <p className="cart-drawer__price">{formatPrice(merch.price.amount, merch.price.currencyCode)}</p>
-                      
+                      <h4>{product?.title || 'Gugugaga Product'}</h4>
+                      {variantTitle && variantTitle !== 'Default Title' && (
+                        <p className="cart-drawer__variant">{variantTitle}</p>
+                      )}
+                      <p className="cart-drawer__price">{lineTotal}</p>
                       <div className="cart-drawer__quantity-controls">
-                        <button 
-                          onClick={() => updateItem(item.id, Math.max(1, item.quantity - 1))}
-                          aria-label="Decrease quantity"
-                          disabled={loading || item.quantity <= 1}
-                        >
-                          -
-                        </button>
-                        <span>{item.quantity}</span>
-                        <button 
-                          onClick={() => updateItem(item.id, item.quantity + 1)}
-                          aria-label="Increase quantity"
+                        <button
+                          onClick={() => quantity > 1 ? updateItem(id, quantity - 1) : removeItem(id)}
                           disabled={loading}
-                        >
-                          +
-                        </button>
-                        <button 
+                          aria-label="Decrease quantity"
+                        >−</button>
+                        <span>{quantity}</span>
+                        <button
+                          onClick={() => updateItem(id, quantity + 1)}
+                          disabled={loading}
+                          aria-label="Increase quantity"
+                        >+</button>
+                        <button
                           className="cart-drawer__remove"
-                          onClick={() => removeItem(item.id)}
+                          onClick={() => removeItem(id)}
                           disabled={loading}
                           aria-label="Remove item"
-                        >
-                          Remove
-                        </button>
+                        >🗑</button>
                       </div>
                     </div>
                   </li>
@@ -113,16 +80,15 @@ export default function CartDrawer() {
         {lines.length > 0 && (
           <div className="cart-drawer__footer">
             <div className="cart-drawer__subtotal">
-              <span>Subtotal</span>
-              <span>{formatPrice(totalAmount.amount, totalAmount.currencyCode)}</span>
+              <span>Total</span>
+              <strong>{formatPrice(totalAmount.amount, totalAmount.currencyCode)}</strong>
             </div>
-            <p className="cart-drawer__tax-note">Taxes and shipping calculated at checkout</p>
-            <button 
-              className="btn-primary cart-drawer__checkout"
+            <button
+              className="cart-drawer__checkout"
               onClick={goToCheckout}
               disabled={loading}
             >
-              {loading ? 'Updating...' : 'Checkout securely'}
+              {loading ? 'Loading...' : 'Checkout →'}
             </button>
           </div>
         )}

@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { getProductByHandle, getProducts } from '@/lib/shopify';
+import { getProductByHandle, getProducts, formatPrice } from '@/lib/shopify';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ProductForm from '@/components/ProductForm';
@@ -59,7 +59,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           <div className="product-page__info-col">
             <h1 className="product-page__title">{product.title}</h1>
             <p className="product-page__price">
-              {product.price.currencyCode} ${product.price.amount}
+              {formatPrice(product.price.amount, product.price.currencyCode)}
             </p>
             
             <div className="product-page__description">
@@ -93,7 +93,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
                 <div key={p.id}>
                   <ProductCard
                     name={p.title}
-                    price={`$${p.price.amount}`}
+                    price={formatPrice(p.price.amount, p.price.currencyCode)}
                     image={p.images[0]?.url || '/products/plush.png'}
                     category={p.productType || 'General'}
                     handle={p.handle}

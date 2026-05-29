@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ProductCard from '@/components/ProductCard';
-import { getProducts } from '@/lib/shopify';
+import { getProducts, formatPrice } from '@/lib/shopify';
 import { useSound } from '@/components/SoundContext';
 import './ProductsSection.css';
 
@@ -38,7 +38,7 @@ export default function ProductsSection() {
         if (shopifyData.length > 0) {
           const mapped: Product[] = shopifyData.map((p: any) => ({
             name: p.title,
-            price: `$${parseFloat(p.price.amount).toFixed(2)}`,
+            price: formatPrice(p.price.amount, p.price.currencyCode),
             image: p.images[0]?.url || '/products/plush.png',
             category: p.productType || 'General',
             variantId: p.variants[0]?.id,

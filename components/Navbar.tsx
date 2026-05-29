@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useSound } from './SoundContext';
 import { useCart } from './CartContext';
-import { ShopifyCartLine } from '../lib/shopify';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -19,9 +18,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const { playHoverSound, playClickSound } = useSound();
-  const { openCart, cart } = useCart();
-  
-  const cartItemCount = cart?.lines?.edges?.reduce((acc: number, item: ShopifyCartLine) => acc + item.node.quantity, 0) || 0;
+  const { openCart, itemCount: cartItemCount } = useCart();
 
   // Setup Intersection Observer for active nav links
   useEffect(() => {
