@@ -93,14 +93,26 @@ export default function ProductsSection() {
           body: JSON.stringify({ query }),
         });
 
+        const text = await res.text();
         console.log('[ProductsSection] Response status:', res.status);
+        console.log('[ProductsSection] Raw response body:', text);
 
-        const json = await res.json();
-        console.log('[ProductsSection] Raw API response:', JSON.stringify(json, null, 2));
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch {
+          console.error('[ProductsSection] Response is not JSON:', text);
+          setError(`Non-JSON response (status ${res.status}): ${text.substring(0, 300)}`);
+          setIsLoading(false);
+          return;
+        }
+
+        console.log('[ProductsSection] Parsed JSON:', JSON.stringify(json, null, 2));
 
         if (json.errors) {
-          console.error('[ProductsSection] GraphQL errors:', json.errors);
-          setError(`Shopify API error: ${json.errors[0]?.message || 'Unknown'}`);
+          const fullError = JSON.stringify(json.errors, null, 2);
+          console.error('[ProductsSection] GraphQL errors (full):', fullError);
+          setError(`Shopify API error: ${fullError}`);
           setIsLoading(false);
           return;
         }
