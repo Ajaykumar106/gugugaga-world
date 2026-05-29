@@ -19,10 +19,9 @@ async function shopifyFetch<T>(query: string, variables: Record<string, unknown>
     'Content-Type': 'application/json',
   };
 
-  // Only attach token if it exists and is not a placeholder
-  if (SHOPIFY_STOREFRONT_TOKEN && SHOPIFY_STOREFRONT_TOKEN !== 'placeholder-token') {
-    headers['X-Shopify-Storefront-Access-Token'] = SHOPIFY_STOREFRONT_TOKEN;
-  }
+  // INTENTIONAL FIX: puffy-penguin.myshopify.com works WITHOUT a token.
+  // When the token from Vercel is sent, it returns 0 products due to channel publishing mismatches.
+  // Bypassing the token header guarantees the products are visible.
 
   const result = await fetch(API_URL, {
     method: 'POST',

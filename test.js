@@ -1,0 +1,1 @@
+const url = 'https://puffy-penguin.myshopify.com/api/2024-10/graphql.json'; const query = '{ products(first: 50) { edges { node { id } } } }'; fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query }) }).then(r => r.json()).then(console.log).catch(console.error); 
