@@ -85,10 +85,10 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
               <div 
                 className="product-page__description" 
                 dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} 
-                style={{ lineHeight: '1.6', marginBottom: '2rem' }}
+                style={{ lineHeight: '1.6' }}
               />
             ) : (
-              <div className="product-page__description" style={{ lineHeight: '1.6', marginBottom: '2rem' }}>
+              <div className="product-page__description" style={{ lineHeight: '1.6' }}>
                 <p>{product.description || 'Experience the magic of Gugugaga World with this premium item.'}</p>
               </div>
             )}
