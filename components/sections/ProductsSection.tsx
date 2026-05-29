@@ -4,19 +4,11 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ProductCard from '@/components/ProductCard';
-import { getProducts } from '@/lib/shopify';
 import { useSound } from '@/components/SoundContext';
+import { ShopifyProduct } from '@/lib/shopify';
 import './ProductsSection.css';
 
-/* ------------------------------------------------------------------ */
-/*  Register GSAP plugin (idempotent)                                  */
-/* ------------------------------------------------------------------ */
-
 gsap.registerPlugin(ScrollTrigger);
-
-/* ------------------------------------------------------------------ */
-/*  Static data                                                        */
-/* ------------------------------------------------------------------ */
 
 interface Product {
   name: string;
@@ -27,116 +19,142 @@ interface Product {
   handle: string;
 }
 
-
-
-/* ------------------------------------------------------------------ */
-/*  Component                                                          */
-/* ------------------------------------------------------------------ */
-
 export default function ProductsSection() {
-  const [activeCategory, setActiveCategory] = useState('All');
   const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<string[]>(['All']);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
-  const triggerRef = useRef<ScrollTrigger | null>(null);
   const { playClickSound } = useSound();
 
   useEffect(() => {
-    async function loadShopifyProducts() {
+    async function loadProducts() {
+      const domain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || '';
+      const token = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN || '';
+      const apiUrl = domain ? `https://${domain}/api/2024-10/graphql.json` : '';
+
+      console.log('[ProductsSection] Domain:', domain || 'NOT SET');
+      console.log('[ProductsSection] Token:', token ? `SET (${token.length} chars)` : 'NOT SET');
+      console.log('[ProductsSection] API URL:', apiUrl || 'NOT SET');
+
+      if (!apiUrl || !token) {
+        console.error('[ProductsSection] Missing env vars. Cannot fetch products.');
+        setError('Shopify credentials not configured.');
+        setIsLoading(false);
+        return;
+      }
+
       try {
-        const shopifyData = await getProducts();
-        if (shopifyData && shopifyData.length > 0) {
-          const mapped = shopifyData.map((p) => ({
-            name: p.title,
-            price: `$${p.priceRange.minVariantPrice.amount}`,
-            image: p.images.edges[0]?.node.url || '/products/plush.png',
-            category: p.productType || 'Collectibles',
-            variantId: p.variants.edges[0]?.node.id,
-            handle: p.handle,
-          }));
-          setProducts(mapped);
-          // Build dynamic category tabs from actual Shopify data
-          const uniqueCategories = ['All', ...Array.from(new Set(mapped.map(p => p.category)))];
-          setCategories(uniqueCategories);
+        const query = `{
+          products(first: 50) {
+            edges {
+              node {
+                id
+                handle
+                title
+                description
+                productType
+                priceRange {
+                  minVariantPrice {
+                    amount
+                    currencyCode
+                  }
+                }
+                images(first: 1) {
+                  edges {
+                    node {
+                      url
+                      altText
+                    }
+                  }
+                }
+                variants(first: 1) {
+                  edges {
+                    node {
+                      id
+                      title
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }`;
+
+        console.log('[ProductsSection] Sending GraphQL request...');
+
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Shopify-Storefront-Access-Token': token,
+          },
+          body: JSON.stringify({ query }),
+        });
+
+        console.log('[ProductsSection] Response status:', res.status);
+
+        const json = await res.json();
+        console.log('[ProductsSection] Raw API response:', JSON.stringify(json, null, 2));
+
+        if (json.errors) {
+          console.error('[ProductsSection] GraphQL errors:', json.errors);
+          setError(`Shopify API error: ${json.errors[0]?.message || 'Unknown'}`);
+          setIsLoading(false);
+          return;
         }
+
+        const edges: { node: ShopifyProduct }[] = json?.data?.products?.edges || [];
+        console.log('[ProductsSection] Product count:', edges.length);
+
+        if (edges.length === 0) {
+          console.warn('[ProductsSection] API returned 0 products.');
+          setError('Shopify returned 0 products. Check that products are published to your Headless sales channel.');
+          setIsLoading(false);
+          return;
+        }
+
+        const mapped: Product[] = edges.map(({ node: p }) => ({
+          name: p.title,
+          price: `$${parseFloat(p.priceRange.minVariantPrice.amount).toFixed(2)}`,
+          image: p.images.edges[0]?.node.url || '/products/plush.png',
+          category: p.productType || 'General',
+          variantId: p.variants.edges[0]?.node.id,
+          handle: p.handle,
+        }));
+
+        console.log('[ProductsSection] Mapped products:', mapped);
+        setProducts(mapped);
       } catch (err) {
-        console.error('Failed to load Shopify products', err);
+        console.error('[ProductsSection] Fetch failed:', err);
+        setError(`Fetch failed: ${err instanceof Error ? err.message : String(err)}`);
       } finally {
         setIsLoading(false);
       }
     }
-    loadShopifyProducts();
+
+    loadProducts();
   }, []);
 
-  /* ── Derived filtered list ────────────────────────────────── */
-  const filteredProducts =
-    activeCategory === 'All'
-      ? products
-      : products.filter((p) => p.category === activeCategory);
-
-  /* ── Animate cards whenever the filtered list changes ─────── */
+  /* ── Animate cards ─────────────────────────────────────────── */
   const animateCards = useCallback(() => {
     if (!gridRef.current) return;
-
     const cards = gridRef.current.querySelectorAll('.products-section__card-wrapper');
     if (cards.length === 0) return;
-
-    /* Kill any previous tween to avoid conflicts */
     tweenRef.current?.kill();
-
-    /* Reset to initial hidden state */
     gsap.set(cards, { opacity: 0, y: 40 });
-
-    /* Staggered reveal */
     tweenRef.current = gsap.to(cards, {
-      opacity: 1,
-      y: 0,
-      duration: 0.6,
-      stagger: 0.1,
-      ease: 'power3.out',
-      delay: 0.05,
+      opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out', delay: 0.05,
     });
   }, []);
 
-  /* ── ScrollTrigger: first reveal on scroll ───────────────── */
   useEffect(() => {
-    if (!sectionRef.current || !gridRef.current) return;
-
-    const cards = gridRef.current.querySelectorAll('.products-section__card-wrapper');
-    if (cards.length === 0) return;
-
-    /* Ensure cards start hidden */
-    gsap.set(cards, { opacity: 0, y: 40 });
-
-    triggerRef.current = ScrollTrigger.create({
-      trigger: sectionRef.current,
-      start: 'top 80%',
-      once: true,
-      onEnter: () => animateCards(),
-    });
-
-    return () => {
-      triggerRef.current?.kill();
-      tweenRef.current?.kill();
-    };
-    // Run only on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  /* ── Re-animate when filter changes (after initial mount) ── */
-  const isFirstRender = useRef(true);
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
+    if (products.length > 0) {
+      animateCards();
     }
-    animateCards();
-  }, [activeCategory, animateCards]);
+  }, [products, animateCards]);
 
-  /* ── Render ───────────────────────────────────────────────── */
   return (
     <section
       className="products-section"
@@ -145,7 +163,6 @@ export default function ProductsSection() {
       aria-labelledby="products-heading"
     >
       <div className="products-section__inner">
-        {/* ── Header ──────────────────────────────────── */}
         <h2 className="products-section__title" id="products-heading">
           Featured Collection
         </h2>
@@ -153,36 +170,18 @@ export default function ProductsSection() {
           Explore our magical world of premium collectibles
         </p>
 
-        {/* ── Filter Tabs ─────────────────────────────── */}
-        <div className="products-section__filters" role="tablist" aria-label="Filter by category">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={activeCategory === cat}
-              className={`products-section__filter-btn${
-                activeCategory === cat ? ' products-section__filter-btn--active' : ''
-              }`}
-              onClick={() => {
-                playClickSound();
-                setActiveCategory(cat);
-              }}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* ── Product Grid ────────────────────────────── */}
         <div className="products-section__grid" ref={gridRef}>
           {isLoading ? (
             <p className="products-section__empty" style={{ gridColumn: '1 / -1' }}>
-              Loading magical items from Shopify...
+              Loading products from Shopify...
             </p>
-          ) : filteredProducts.length > 0 ? (
-            filteredProducts.map((product) => (
-              <div key={product.name} className="products-section__card-wrapper">
+          ) : error ? (
+            <p className="products-section__empty" style={{ gridColumn: '1 / -1' }}>
+              {error}
+            </p>
+          ) : products.length > 0 ? (
+            products.map((product) => (
+              <div key={product.handle} className="products-section__card-wrapper">
                 <ProductCard
                   name={product.name}
                   price={product.price}
@@ -195,7 +194,7 @@ export default function ProductsSection() {
             ))
           ) : (
             <p className="products-section__empty" style={{ gridColumn: '1 / -1' }}>
-              No products found in this category.
+              No products available.
             </p>
           )}
         </div>
