@@ -18,32 +18,36 @@ interface FAQItem {
 
 const FAQ_ITEMS: FAQItem[] = [
   {
-    question: 'Do you ship internationally?',
-    answer: 'Yes! Gugugaga World ships to 120+ countries worldwide.',
+    question: 'How long are your shipping times?',
+    answer: 'Orders are processed within 1-3 business days. Delivery typically takes 7-15 business days depending on your location.',
   },
   {
-    question: 'How long does delivery take?',
-    answer: 'Most orders arrive within 7–15 business days depending on region.',
+    question: 'Do you offer worldwide delivery?',
+    answer: 'Yes! We ship our magical companions globally to over 120 countries.',
   },
   {
-    question: 'Are the plushies safe for kids?',
-    answer: 'Absolutely. All plush toys use soft premium materials and are child-safe.',
+    question: 'How can I track my order?',
+    answer: 'Once your order ships, you will receive an email with a tracking link that updates in real-time as your package travels to you.',
   },
   {
-    question: 'Can I track my order?',
-    answer: 'Yes. Tracking details are sent automatically after shipping.',
+    question: 'What is your returns and refunds policy?',
+    answer: 'We offer a 30-Day Happiness Guarantee. If you are not completely satisfied, you can return your unused item within 30 days for a full refund.',
   },
   {
-    question: 'What payment methods are accepted?',
-    answer: 'Accept Visa, Mastercard, PayPal, Apple Pay, Google Pay, and international cards.',
+    question: 'Where can I find product sizes?',
+    answer: 'Exact dimensions and sizing guides are listed in the description section of every product page.',
   },
   {
-    question: 'Do you offer refunds?',
-    answer: 'Yes. Damaged or incorrect items are eligible for replacement or refund.',
+    question: 'Is my payment secure?',
+    answer: 'Absolutely. Our checkout is powered by Shopify, featuring bank-level SSL encryption to ensure your payment details are 100% safe.',
   },
   {
-    question: 'Will more Gugugaga characters come?',
-    answer: 'Yes. Future mascot characters, collectibles, hoodies, stickers, and digital items are planned.',
+    question: 'What if I receive a damaged item?',
+    answer: 'If your item arrives damaged, please email support@gugugagaworld.com within 48 hours with photos, and we will dispatch a free replacement immediately.',
+  },
+  {
+    question: 'How can I contact customer support?',
+    answer: 'You can reach us through our Contact Us page or email us directly at support@gugugagaworld.com. We respond within 24-48 hours.',
   },
 ];
 

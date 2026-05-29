@@ -226,7 +226,7 @@ export function normalizeProduct(node: any) {
 
 // ─── Exports ───────────────────────────────────────────────────────────────
 
-export async function getProducts(first = 8) {
+export async function getProducts(first = 50) {
   try {
     const data = await shopifyFetch(PRODUCTS_QUERY, { first });
     return data.products.edges.map((e: any) => normalizeProduct(e.node));

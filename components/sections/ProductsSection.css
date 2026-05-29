@@ -143,3 +143,18 @@
   font-size: 1.1rem;
   font-weight: 500;
 }
+
+.products-section__empty-category {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--glass-bg);
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+}
+
+.products-section__empty-category p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}

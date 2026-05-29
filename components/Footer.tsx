@@ -30,10 +30,10 @@ export default function Footer() {
           <div className="footer-column">
             <h4 className="footer-column-title">Quick Links</h4>
             <ul className="footer-links">
-              <li><a href="#hero">Home</a></li>
-              <li><a href="#collection">Collection</a></li>
-              <li><a href="#story">About</a></li>
-              <li><a href="#reviews">Reviews</a></li>
+              <li><a href="/#hero">Home</a></li>
+              <li><a href="/#collection">Collection</a></li>
+              <li><a href="/#story">About</a></li>
+              <li><a href="/contact">Contact Us</a></li>
             </ul>
           </div>
 
@@ -41,10 +41,11 @@ export default function Footer() {
           <div className="footer-column">
             <h4 className="footer-column-title">Support</h4>
             <ul className="footer-links">
-              <li><a href="#faq">FAQ</a></li>
-              <li><a href="#faq">Shipping Info</a></li>
-              <li><a href="#faq">Returns</a></li>
-              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="/#faq">FAQ</a></li>
+              <li><a href="/policies/shipping">Shipping Info</a></li>
+              <li><a href="/policies/returns">Returns Policy</a></li>
+              <li><a href="/policies/privacy">Privacy Policy</a></li>
+              <li><a href="/policies/terms">Terms of Service</a></li>
             </ul>
           </div>
 

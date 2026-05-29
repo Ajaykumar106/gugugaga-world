@@ -9,7 +9,6 @@ const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'Story', href: '#story' },
   { label: 'Collection', href: '#collection' },
-  { label: 'Reviews', href: '#reviews' },
   { label: 'FAQ', href: '#faq' },
 ];
 

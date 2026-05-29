@@ -44,8 +44,26 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
   const allProducts = await getProducts();
   const relatedProducts = allProducts.filter((p: any) => p.handle !== handle).slice(0, 4);
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.title,
+    image: product.images.map((img: any) => img.url),
+    description: product.description || `Buy ${product.title} at Gugugaga World`,
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: product.price.currencyCode,
+      price: product.price.amount,
+      availability: 'https://schema.org/InStock',
+    }
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navbar />
       <main className="product-page">
         <div className="product-page__inner">
@@ -71,12 +89,16 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
               <p className="product-page__error">Product currently unavailable.</p>
             )}
 
-            <div className="product-page__features">
-              <ul>
-                <li>✨ Official Gugugaga Merchandise</li>
-                <li>🌍 Worldwide Shipping Available</li>
-                <li>🛡️ 30-Day Happiness Guarantee</li>
-              </ul>
+            <div className="product-page__trust-badges" style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '0.8rem', padding: '1.5rem', background: 'rgba(255,255,255,0.03)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-primary)', fontSize: '0.95rem' }}>
+                <span style={{ color: '#4ade80' }}>✓</span> Secure Checkout (SSL Encrypted)
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-primary)', fontSize: '0.95rem' }}>
+                <span style={{ color: '#4ade80' }}>✓</span> Worldwide Shipping Available
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-primary)', fontSize: '0.95rem' }}>
+                <span style={{ color: '#4ade80' }}>✓</span> 30-Day Happiness Guarantee (Returns)
+              </div>
             </div>
           </div>
         </div>
