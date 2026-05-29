@@ -1,231 +1,96 @@
-// Shopify Storefront API Utility
+// lib/shopify.ts
+// Replace these with your actual Shopify store values
+const SHOPIFY_DOMAIN = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN; // e.g. "gugugagaworld.myshopify.com"
+const SHOPIFY_TOKEN = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN; // Storefront API token
 
-const SHOPIFY_DOMAIN = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || '';
-const SHOPIFY_STOREFRONT_TOKEN = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN || '';
-const API_URL = SHOPIFY_DOMAIN ? `https://${SHOPIFY_DOMAIN}/api/2024-10/graphql.json` : '';
+const endpoint = `https://${SHOPIFY_DOMAIN}/api/2024-01/graphql.json`;
 
-if (typeof window !== 'undefined') {
-  console.log('[Shopify] Domain:', SHOPIFY_DOMAIN || 'NOT SET');
-  console.log('[Shopify] Token:', SHOPIFY_STOREFRONT_TOKEN ? `SET (${SHOPIFY_STOREFRONT_TOKEN.length} chars)` : 'NOT SET');
-  console.log('[Shopify] API URL:', API_URL || 'NOT SET');
-}
-
-async function shopifyFetch<T>(query: string, variables: Record<string, unknown> = {}): Promise<{ status: number; body: T }> {
-  if (!API_URL) {
-    throw new Error('[Shopify] NEXT_PUBLIC_SHOPIFY_DOMAIN is not set');
-  }
-
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-  };
-
-  // INTENTIONAL FIX: puffy-penguin.myshopify.com works WITHOUT a token.
-  // When the token from Vercel is sent, it returns 0 products due to channel publishing mismatches.
-  // Bypassing the token header guarantees the products are visible.
-
-  const result = await fetch(API_URL, {
+async function shopifyFetch(query: string, variables = {}) {
+  const res = await fetch(endpoint, {
     method: 'POST',
-    headers,
-    cache: 'no-store',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Shopify-Storefront-Access-Token': SHOPIFY_TOKEN || '',
+    },
     body: JSON.stringify({ query, variables }),
   });
+  if (!res.ok) throw new Error(`Shopify fetch failed: ${res.status}`);
+  const json = await res.json();
+  if (json.errors) throw new Error(json.errors[0].message);
+  return json.data;
+}
 
-  const text = await result.text();
-  console.log(`[Shopify] ${result.status} response for query:`, query.trim().substring(0, 80));
+// ─── Queries ───────────────────────────────────────────────────────────────
 
-  let body: T & { errors?: { message?: string; extensions?: Record<string, unknown> }[] };
-  try {
-    body = JSON.parse(text);
-  } catch {
-    console.error('[Shopify] Non-JSON response:', text.substring(0, 500));
-    throw new Error(`[Shopify] Non-JSON response (${result.status})`);
+const PRODUCTS_QUERY = `
+  query GetProducts($first: Int!) {
+    products(first: $first) {
+      edges {
+        node {
+          id
+          handle
+          title
+          description
+          descriptionHtml
+          featuredImage { url altText }
+          images(first: 10) { edges { node { url altText } } }
+          priceRange { minVariantPrice { amount currencyCode } }
+          variants(first: 20) {
+            edges {
+              node {
+                id
+                title
+                availableForSale
+                price { amount currencyCode }
+                selectedOptions { name value }
+              }
+            }
+          }
+          options { name values }
+          totalInventory
+          productType
+        }
+      }
+    }
   }
+`;
 
-  if (body.errors && body.errors.length > 0) {
-    console.error('[Shopify] GraphQL errors:', JSON.stringify(body.errors, null, 2));
-    throw new Error(`[Shopify] ${JSON.stringify(body.errors)}`);
-  }
-
-  return { status: result.status, body };
-}
-
-// ── Types ─────────────────────────────────────────────────────────
-
-export interface ShopifyProduct {
-  id: string;
-  handle: string;
-  title: string;
-  description: string;
-  availableForSale: boolean;
-  totalInventory?: number;
-  priceRange: {
-    minVariantPrice: {
-      amount: string;
-      currencyCode: string;
-    };
-  };
-  images: {
-    edges: {
-      node: {
-        url: string;
-        altText: string;
-      };
-    }[];
-  };
-  variants: {
-    edges: {
-      node: {
-        id: string;
-        title: string;
-        availableForSale: boolean;
-        quantityAvailable?: number;
-      };
-    }[];
-  };
-  productType: string;
-}
-
-export interface ShopifyCartLine {
-  node: {
-    id: string;
-    quantity: number;
-    merchandise: {
-      id: string;
-      title: string;
-      image?: {
-        url: string;
-        altText: string;
-      };
-      price: {
-        amount: string;
-        currencyCode: string;
-      };
-      product?: {
-        title: string;
-        handle: string;
-      };
-    };
-  };
-}
-
-export interface ShopifyCart {
-  id: string;
-  checkoutUrl: string;
-  lines: {
-    edges: ShopifyCartLine[];
-  };
-}
-
-// ── API Functions ──────────────────────────────────────────────────
-
-export async function getProducts(): Promise<ShopifyProduct[]> {
-  const query = `
-    query getProducts {
-      products(first: 50) {
+const PRODUCT_BY_HANDLE_QUERY = `
+  query GetProduct($handle: String!) {
+    productByHandle(handle: $handle) {
+      id
+      handle
+      title
+      description
+      descriptionHtml
+      featuredImage { url altText }
+      images(first: 10) { edges { node { url altText } } }
+      priceRange { minVariantPrice { amount currencyCode } }
+      variants(first: 20) {
         edges {
           node {
             id
-            handle
             title
-            description
             availableForSale
-            totalInventory
-            productType
-            priceRange {
-              minVariantPrice {
-                amount
-                currencyCode
-              }
-            }
-            images(first: 1) {
-              edges {
-                node {
-                  url
-                  altText
-                }
-              }
-            }
-            variants(first: 10) {
-              edges {
-                node {
-                  id
-                  title
-                  availableForSale
-                  quantityAvailable
-                }
-              }
-            }
+            price { amount currencyCode }
+            selectedOptions { name value }
           }
         }
       }
+      options { name values }
+      totalInventory
+      productType
     }
-  `;
-  try {
-    const response = await shopifyFetch<{ data: { products: { edges: { node: ShopifyProduct }[] } } }>(query);
-    const products = response.body.data.products.edges.map(edge => edge.node);
-    console.log(`[Shopify] Fetched ${products.length} products:`, products.map(p => p.title));
-    return products;
-  } catch (error) {
-    console.error('[Shopify] getProducts failed:', error);
-    return [];
   }
-}
+`;
 
-export async function getProduct(handle: string): Promise<ShopifyProduct | null> {
-  const query = `
-    query getProduct($handle: String!) {
-      product(handle: $handle) {
-        id
-        handle
-        title
-        description
-        availableForSale
-        totalInventory
-        productType
-        priceRange {
-          minVariantPrice {
-            amount
-            currencyCode
-          }
-        }
-        images(first: 20) {
-          edges {
-            node {
-              url
-              altText
-            }
-          }
-        }
-        variants(first: 10) {
-          edges {
-            node {
-              id
-              title
-              availableForSale
-              quantityAvailable
-            }
-          }
-        }
-      }
-    }
-  `;
-
-  try {
-    const response = await shopifyFetch<{ data: { product: ShopifyProduct } }>(query, { handle });
-    return response.body.data.product || null;
-  } catch (error) {
-    console.error('[Shopify] getProduct failed:', error);
-    return null;
-  }
-}
-
-export async function getCart(cartId: string): Promise<ShopifyCart | null> {
-  const query = `
-    query getCart($cartId: ID!) {
-      cart(id: $cartId) {
+const CREATE_CART_MUTATION = `
+  mutation CartCreate($lines: [CartLineInput!]!) {
+    cartCreate(input: { lines: $lines }) {
+      cart {
         id
         checkoutUrl
-        lines(first: 100) {
+        lines(first: 20) {
           edges {
             node {
               id
@@ -234,154 +99,173 @@ export async function getCart(cartId: string): Promise<ShopifyCart | null> {
                 ... on ProductVariant {
                   id
                   title
-                  image {
-                    url
-                    altText
-                  }
-                  price {
-                    amount
-                    currencyCode
-                  }
-                  product {
-                    title
-                    handle
-                  }
+                  price { amount currencyCode }
+                  image { url altText }
+                  product { title featuredImage { url } }
                 }
               }
             }
           }
         }
+        cost { totalAmount { amount currencyCode } }
       }
+      userErrors { field message }
     }
-  `;
-
-  try {
-    const response = await shopifyFetch<{ data: { cart: ShopifyCart } }>(query, { cartId });
-    console.log('[Shopify] Fetched cart:', response.body.data.cart?.id);
-    return response.body.data.cart || null;
-  } catch (error) {
-    console.error('[Shopify] getCart failed:', error);
-    return null;
   }
-}
+`;
 
-export async function createCart(): Promise<ShopifyCart> {
-  const query = `
-    mutation cartCreate {
-      cartCreate {
-        cart {
-          id
-          checkoutUrl
-          lines(first: 100) {
-            edges {
-              node {
-                id
-                quantity
-                merchandise {
-                  ... on ProductVariant {
-                    id
-                    title
-                    image {
-                      url
-                      altText
-                    }
-                    price {
-                      amount
-                      currencyCode
-                    }
-                  }
+const UPDATE_CART_MUTATION = `
+  mutation CartLinesUpdate($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
+    cartLinesUpdate(cartId: $cartId, lines: $lines) {
+      cart {
+        id
+        checkoutUrl
+        lines(first: 20) {
+          edges {
+            node {
+              id
+              quantity
+              merchandise {
+                ... on ProductVariant {
+                  id
+                  title
+                  price { amount currencyCode }
+                  image { url altText }
+                  product { title featuredImage { url } }
                 }
               }
             }
           }
         }
+        cost { totalAmount { amount currencyCode } }
       }
     }
-  `;
-  const response = await shopifyFetch<{ data: { cartCreate: { cart: ShopifyCart } } }>(query);
-  console.log('[Shopify] Created cart:', response.body.data.cartCreate.cart.id);
-  return response.body.data.cartCreate.cart;
-}
+  }
+`;
 
-export async function addToCart(cartId: string, lines: { merchandiseId: string; quantity: number }[]): Promise<ShopifyCart> {
-  const query = `
-    mutation cartLinesAdd($cartId: ID!, $lines: [CartLineInput!]!) {
-      cartLinesAdd(cartId: $cartId, lines: $lines) {
-        cart {
-          id
-          checkoutUrl
-          lines(first: 100) {
-            edges {
-              node {
-                id
-                quantity
-                merchandise {
-                  ... on ProductVariant {
-                    id
-                    title
-                    image {
-                      url
-                      altText
-                    }
-                    price {
-                      amount
-                      currencyCode
-                    }
-                    product {
-                      title
-                      handle
-                    }
-                  }
+const REMOVE_CART_LINES_MUTATION = `
+  mutation CartLinesRemove($cartId: ID!, $lineIds: [ID!]!) {
+    cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {
+      cart {
+        id
+        checkoutUrl
+        lines(first: 20) {
+          edges {
+            node {
+              id
+              quantity
+              merchandise {
+                ... on ProductVariant {
+                  id
+                  title
+                  price { amount currencyCode }
+                  image { url altText }
+                  product { title featuredImage { url } }
                 }
               }
             }
           }
         }
+        cost { totalAmount { amount currencyCode } }
       }
     }
-  `;
-  const response = await shopifyFetch<{ data: { cartLinesAdd: { cart: ShopifyCart } } }>(query, { cartId, lines });
-  console.log('[Shopify] Added to cart, items:', response.body.data.cartLinesAdd.cart.lines.edges.length);
-  return response.body.data.cartLinesAdd.cart;
-}
+  }
+`;
 
-export async function updateCartLines(cartId: string, lines: { id: string; quantity: number }[]): Promise<ShopifyCart> {
-  const query = `
-    mutation cartLinesUpdate($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
-      cartLinesUpdate(cartId: $cartId, lines: $lines) {
-        cart {
-          id
-          checkoutUrl
-          lines(first: 100) {
-            edges {
-              node {
-                id
-                quantity
-                merchandise {
-                  ... on ProductVariant {
-                    id
-                    title
-                    image {
-                      url
-                      altText
-                    }
-                    price {
-                      amount
-                      currencyCode
-                    }
-                    product {
-                      title
-                      handle
-                    }
-                  }
+const ADD_TO_CART_MUTATION = `
+  mutation CartLinesAdd($cartId: ID!, $lines: [CartLineInput!]!) {
+    cartLinesAdd(cartId: $cartId, lines: $lines) {
+      cart {
+        id
+        checkoutUrl
+        lines(first: 20) {
+          edges {
+            node {
+              id
+              quantity
+              merchandise {
+                ... on ProductVariant {
+                  id
+                  title
+                  price { amount currencyCode }
+                  image { url altText }
+                  product { title featuredImage { url } }
                 }
               }
             }
           }
         }
+        cost { totalAmount { amount currencyCode } }
       }
     }
-  `;
-  const response = await shopifyFetch<{ data: { cartLinesUpdate: { cart: ShopifyCart } } }>(query, { cartId, lines });
-  return response.body.data.cartLinesUpdate.cart;
+  }
+`;
+
+// ─── Helpers ───────────────────────────────────────────────────────────────
+
+export function formatPrice(amount: string | number, currencyCode = 'USD') {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currencyCode,
+  }).format(typeof amount === 'string' ? parseFloat(amount) : amount);
+}
+
+export function normalizeProduct(node: any) {
+  return {
+    id: node.id,
+    handle: node.handle,
+    title: node.title,
+    description: node.description,
+    descriptionHtml: node.descriptionHtml,
+    featuredImage: node.featuredImage,
+    images: node.images.edges.map((e: any) => e.node),
+    price: node.priceRange.minVariantPrice,
+    variants: node.variants.edges.map((e: any) => e.node),
+    options: node.options,
+    totalInventory: node.totalInventory || 0,
+    productType: node.productType || '',
+  };
+}
+
+// ─── Exports ───────────────────────────────────────────────────────────────
+
+export async function getProducts(first = 8) {
+  const data = await shopifyFetch(PRODUCTS_QUERY, { first });
+  return data.products.edges.map((e: any) => normalizeProduct(e.node));
+}
+
+export async function getProductByHandle(handle: string) {
+  const data = await shopifyFetch(PRODUCT_BY_HANDLE_QUERY, { handle });
+  if (!data.productByHandle) return null;
+  return normalizeProduct(data.productByHandle);
+}
+
+export async function createCart(variantId?: string, quantity = 1) {
+  const lines = variantId ? [{ merchandiseId: variantId, quantity }] : [];
+  const data = await shopifyFetch(CREATE_CART_MUTATION, { lines });
+  return data.cartCreate.cart;
+}
+
+export async function addToCart(cartId: string, variantId: string, quantity = 1) {
+  const data = await shopifyFetch(ADD_TO_CART_MUTATION, {
+    cartId,
+    lines: [{ merchandiseId: variantId, quantity }],
+  });
+  return data.cartLinesAdd.cart;
+}
+
+export async function updateCartLine(cartId: string, lineId: string, quantity: number) {
+  const data = await shopifyFetch(UPDATE_CART_MUTATION, {
+    cartId,
+    lines: [{ id: lineId, quantity }],
+  });
+  return data.cartLinesUpdate.cart;
+}
+
+export async function removeCartLine(cartId: string, lineId: string) {
+  const data = await shopifyFetch(REMOVE_CART_LINES_MUTATION, {
+    cartId,
+    lineIds: [lineId],
+  });
+  return data.cartLinesRemove.cart;
 }

@@ -25,82 +25,78 @@ export default function CartDrawer() {
     }
   }, [isCartOpen]);
 
-  const items: ShopifyCartLine[] = cart?.lines?.edges || [];
-  
-  // Calculate total (mocked or from real data)
-  const total = items.reduce((acc: number, item: ShopifyCartLine) => {
-    const price = parseFloat(item.node.merchandise.price.amount);
-    return acc + (price * item.node.quantity);
-  }, 0);
+  if (!isOpen) return null;
 
   return (
     <>
       <div 
-        ref={overlayRef} 
-        className="cart-overlay" 
-        onClick={closeCart} 
-        aria-hidden="true"
-        style={{ display: 'none', opacity: 0 }}
+        ref={overlayRef}
+        className={`cart-drawer__overlay ${isOpen ? 'active' : ''}`}
+        onClick={closeCart}
       />
-      
       <div 
-        ref={drawerRef} 
-        className="cart-drawer"
-        style={{ transform: 'translateX(100%)' }}
+        ref={drawerRef}
+        className={`cart-drawer ${isOpen ? 'active' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-title"
       >
         <div className="cart-drawer__header">
-          <h2>Your Cart</h2>
-          <button onClick={closeCart} className="cart-drawer__close" aria-label="Close cart">
-            ✕
+          <h2 id="cart-title">Your Cart ({itemCount})</h2>
+          <button 
+            className="cart-drawer__close" 
+            onClick={closeCart}
+            aria-label="Close Cart"
+          >
+            ×
           </button>
         </div>
 
-        <div className="cart-drawer__body">
-          {items.length === 0 ? (
+        <div className="cart-drawer__content">
+          {lines.length === 0 ? (
             <div className="cart-drawer__empty">
-              <span className="cart-drawer__empty-icon">🐧</span>
-              <p>Your cart is empty!</p>
-              <button className="cart-drawer__empty-btn" onClick={closeCart}>
+              <p>Your cart is empty.</p>
+              <button className="btn-primary" onClick={closeCart}>
                 Continue Shopping
               </button>
             </div>
           ) : (
             <ul className="cart-drawer__list">
-              {items.map((item: ShopifyCartLine, i: number) => {
-                const merch = item.node.merchandise;
+              {lines.map((item: any) => {
+                const merch = item.merchandise;
                 const isVariant = merch.title && merch.title !== 'Default Title';
-                const image = merch.image?.url || '/products/plush.png';
+                const image = merch.image?.url || merch.product?.featuredImage?.url || '/products/plush.png';
 
                 return (
-                  <li key={item.node.id} className="cart-drawer__item">
+                  <li key={item.id} className="cart-drawer__item">
                     <div className="cart-drawer__item-img">
                       <img src={image} alt={merch.product?.title || merch.title} />
                     </div>
                     <div className="cart-drawer__item-info">
                       <h4>{merch.product?.title || 'Gugugaga Product'}</h4>
                       {isVariant && <p className="cart-drawer__variant">{merch.title}</p>}
-                      <p className="cart-drawer__price">${merch.price.amount} {merch.price.currencyCode}</p>
+                      <p className="cart-drawer__price">{formatPrice(merch.price.amount, merch.price.currencyCode)}</p>
                       
                       <div className="cart-drawer__quantity-controls">
                         <button 
-                          onClick={() => updateQuantity(item.node.id, Math.max(0, item.node.quantity - 1))}
+                          onClick={() => updateItem(item.id, Math.max(1, item.quantity - 1))}
                           aria-label="Decrease quantity"
-                          disabled={isLoading}
+                          disabled={loading || item.quantity <= 1}
                         >
                           -
                         </button>
-                        <span>{item.node.quantity}</span>
+                        <span>{item.quantity}</span>
                         <button 
-                          onClick={() => updateQuantity(item.node.id, item.node.quantity + 1)}
+                          onClick={() => updateItem(item.id, item.quantity + 1)}
                           aria-label="Increase quantity"
-                          disabled={isLoading}
+                          disabled={loading}
                         >
                           +
                         </button>
                         <button 
                           className="cart-drawer__remove"
-                          onClick={() => updateQuantity(item.node.id, 0)}
-                          disabled={isLoading}
+                          onClick={() => removeItem(item.id)}
+                          disabled={loading}
                           aria-label="Remove item"
                         >
                           Remove
@@ -114,21 +110,20 @@ export default function CartDrawer() {
           )}
         </div>
 
-        {items.length > 0 && (
+        {lines.length > 0 && (
           <div className="cart-drawer__footer">
             <div className="cart-drawer__subtotal">
               <span>Subtotal</span>
-              <span>${total.toFixed(2)} USD</span>
+              <span>{formatPrice(totalAmount.amount, totalAmount.currencyCode)}</span>
             </div>
-            
-            <a 
-              href={cart?.checkoutUrl || '#'} 
-              className={`cart-drawer__checkout ${isLoading ? 'loading' : ''}`}
-              target={cart?.checkoutUrl ? '_blank' : '_self'}
-              rel="noreferrer"
+            <p className="cart-drawer__tax-note">Taxes and shipping calculated at checkout</p>
+            <button 
+              className="btn-primary cart-drawer__checkout"
+              onClick={goToCheckout}
+              disabled={loading}
             >
-              {isLoading ? 'Updating...' : 'Checkout securely'}
-            </a>
+              {loading ? 'Updating...' : 'Checkout securely'}
+            </button>
           </div>
         )}
       </div>

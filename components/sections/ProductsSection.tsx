@@ -36,12 +36,12 @@ export default function ProductsSection() {
         console.log('[ProductsSection] Got products:', shopifyData.length);
 
         if (shopifyData.length > 0) {
-          const mapped: Product[] = shopifyData.map((p) => ({
+          const mapped: Product[] = shopifyData.map((p: any) => ({
             name: p.title,
-            price: `$${parseFloat(p.priceRange.minVariantPrice.amount).toFixed(2)}`,
-            image: p.images.edges[0]?.node.url || '/products/plush.png',
+            price: `$${parseFloat(p.price.amount).toFixed(2)}`,
+            image: p.images[0]?.url || '/products/plush.png',
             category: p.productType || 'General',
-            variantId: p.variants.edges[0]?.node.id,
+            variantId: p.variants[0]?.id,
             handle: p.handle,
           }));
           console.log('[ProductsSection] Mapped:', mapped);

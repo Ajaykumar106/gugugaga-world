@@ -68,7 +68,7 @@ export default function SalesToast({ products = [] }: SalesToastProps) {
       name: randomName,
       location: randomLoc,
       product: randomProduct.title,
-      image: randomProduct.images?.edges[0]?.node?.url || '/products/plush.png',
+      image: randomProduct.images?.[0]?.url || '/products/plush.png',
       timeAgo: `${randomTime} min ago`
     };
 

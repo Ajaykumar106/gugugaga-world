@@ -18,7 +18,7 @@ interface ProductFormProps {
 }
 
 export default function ProductForm({ variants, totalInventory }: ProductFormProps) {
-  const { addToCart, isLoading } = useCart();
+  const { addItem, loading: isAdding } = useCart();
   const { playClickSound, playHoverSound } = useSound();
   
   // Default to first variant
@@ -28,7 +28,7 @@ export default function ProductForm({ variants, totalInventory }: ProductFormPro
   const handleAddToCart = () => {
     if (selectedVariant && selectedVariant.availableForSale) {
       playClickSound();
-      addToCart(selectedVariant.id, quantity);
+      addItem(selectedVariant.id, quantity);
     }
   };
 
@@ -94,12 +94,12 @@ export default function ProductForm({ variants, totalInventory }: ProductFormPro
         </div>
 
         <button 
-          className={`product-form__add-btn ${isLoading ? 'loading' : ''}`}
+          className={`product-form__add-btn ${isAdding ? 'loading' : ''}`}
           onClick={handleAddToCart}
           onMouseEnter={playHoverSound}
-          disabled={isLoading || !selectedVariant.availableForSale}
+          disabled={isAdding || !selectedVariant.availableForSale}
         >
-          {isLoading ? 'Adding...' : 'Add to Cart'}
+          {isAdding ? 'Adding...' : 'Add to Cart'}
         </button>
       </div>
     </div>

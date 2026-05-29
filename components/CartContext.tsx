@@ -1,100 +1,145 @@
+// components/CartContext.tsx
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
-import { createCart, getCart, addToCart as shopifyAddToCart, updateCartLines as shopifyUpdateCartLines, ShopifyCart } from '../lib/shopify';
+import {
+  createCart,
+  addToCart,
+  updateCartLine,
+  removeCartLine,
+} from '../lib/shopify';
 
 interface CartContextType {
-  cart: ShopifyCart | null;
-  isCartOpen: boolean;
+  cart: any;
+  lines: any[];
+  totalAmount: { amount: string; currencyCode: string };
+  checkoutUrl: string | null;
+  isOpen: boolean;
+  loading: boolean;
   openCart: () => void;
   closeCart: () => void;
-  addToCart: (variantId: string, quantity: number) => Promise<void>;
-  updateQuantity: (lineId: string, quantity: number) => Promise<void>;
-  isLoading: boolean;
+  addItem: (variantId: string, quantity?: number) => Promise<void>;
+  updateItem: (lineId: string, quantity: number) => Promise<void>;
+  removeItem: (lineId: string) => Promise<void>;
+  goToCheckout: () => void;
+  itemCount: number;
 }
 
-const CartContext = createContext<CartContextType>({
-  cart: null,
-  isCartOpen: false,
-  openCart: () => {},
-  closeCart: () => {},
-  addToCart: async () => {},
-  updateQuantity: async () => {},
-  isLoading: false,
-});
-
-export const useCart = () => useContext(CartContext);
+const CartContext = createContext<CartContextType | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState<ShopifyCart | null>(null);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [cart, setCart] = useState<any>(null); // Shopify cart object
+  const [isOpen, setIsOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  // Initialize cart from local storage or create new one
+  // Initialize cart from localStorage on mount
   useEffect(() => {
-    async function initCart() {
-      const storedCartId = localStorage.getItem('shopify_cart_id');
-      if (storedCartId) {
-        try {
-          const existingCart = await getCart(storedCartId);
-          if (existingCart) {
-            setCart(existingCart);
-            return;
-          }
-        } catch (e) {
-          console.warn('Failed to fetch existing cart, creating a new one.');
-        }
-      }
-      
+    const savedCart = localStorage.getItem('shopify_cart');
+    if (savedCart) {
       try {
-        const newCart = await createCart();
-        localStorage.setItem('shopify_cart_id', newCart.id);
-        setCart(newCart);
+        setCart(JSON.parse(savedCart));
       } catch (e) {
-        console.error('Could not create cart. Ensure Shopify credentials are set in Vercel environment variables.');
+        console.error('Error parsing saved cart:', e);
       }
     }
-    initCart();
   }, []);
 
-  const openCart = useCallback(() => setIsCartOpen(true), []);
-  const closeCart = useCallback(() => setIsCartOpen(false), []);
-
-  const addToCart = useCallback(async (variantId: string, quantity: number) => {
-    setIsLoading(true);
-    openCart(); // UX: Open drawer immediately to show loading state
-    
-    try {
-      const cartId = localStorage.getItem('shopify_cart_id');
-      if (cartId) {
-        const updatedCart = await shopifyAddToCart(cartId, [{ merchandiseId: variantId, quantity }]);
-        setCart(updatedCart);
-      }
-    } catch (e) {
-      console.error('Could not add to cart. Ensure Shopify credentials are valid.', e);
-    } finally {
-      setIsLoading(false);
+  // Sync cart to localStorage
+  useEffect(() => {
+    if (cart) {
+      localStorage.setItem('shopify_cart', JSON.stringify(cart));
     }
-  }, [openCart]);
+  }, [cart]);
 
-  const updateQuantity = useCallback(async (lineId: string, quantity: number) => {
-    setIsLoading(true);
-    try {
-      const cartId = localStorage.getItem('shopify_cart_id');
-      if (cartId) {
-        const updatedCart = await shopifyUpdateCartLines(cartId, [{ id: lineId, quantity }]);
-        setCart(updatedCart);
+  const lines = cart?.lines?.edges?.map((e: any) => e.node) ?? [];
+  const totalAmount = cart?.cost?.totalAmount ?? { amount: '0', currencyCode: 'USD' };
+  const checkoutUrl = cart?.checkoutUrl ?? null;
+
+  const openCart = () => setIsOpen(true);
+  const closeCart = () => setIsOpen(false);
+
+  const addItem = useCallback(
+    async (variantId: string, quantity = 1) => {
+      setLoading(true);
+      openCart(); // show drawer instantly
+      try {
+        if (!cart) {
+          const newCart = await createCart(variantId, quantity);
+          setCart(newCart);
+        } else {
+          const updated = await addToCart(cart.id, variantId, quantity);
+          setCart(updated);
+        }
+      } catch (e) {
+        console.error('addItem error:', e);
+      } finally {
+        setLoading(false);
       }
-    } catch (e) {
-      console.error('Could not update cart.', e);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+    },
+    [cart]
+  );
+
+  const updateItem = useCallback(
+    async (lineId: string, quantity: number) => {
+      if (!cart) return;
+      setLoading(true);
+      try {
+        const updated = await updateCartLine(cart.id, lineId, quantity);
+        setCart(updated);
+      } catch (e) {
+        console.error('updateItem error:', e);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [cart]
+  );
+
+  const removeItem = useCallback(
+    async (lineId: string) => {
+      if (!cart) return;
+      setLoading(true);
+      try {
+        const updated = await removeCartLine(cart.id, lineId);
+        setCart(updated);
+      } catch (e) {
+        console.error('removeItem error:', e);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [cart]
+  );
+
+  const goToCheckout = () => {
+    if (checkoutUrl) window.location.href = checkoutUrl;
+  };
 
   return (
-    <CartContext.Provider value={{ cart, isCartOpen, openCart, closeCart, addToCart, updateQuantity, isLoading }}>
+    <CartContext.Provider
+      value={{
+        cart,
+        lines,
+        totalAmount,
+        checkoutUrl,
+        isOpen,
+        loading,
+        openCart,
+        closeCart,
+        addItem,
+        updateItem,
+        removeItem,
+        goToCheckout,
+        itemCount: lines.reduce((sum: number, l: any) => sum + l.quantity, 0),
+      }}
+    >
       {children}
     </CartContext.Provider>
   );
 }
+
+export const useCart = () => {
+  const ctx = useContext(CartContext);
+  if (!ctx) throw new Error('useCart must be inside CartProvider');
+  return ctx;
+};
