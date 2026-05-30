@@ -121,7 +121,10 @@ export default function Navbar() {
           {/* Logo */}
           <button className="navbar-logo" onClick={scrollToTop} aria-label="Scroll to top">
             <span className="navbar-logo-icon">🐧</span>
-            <span className="navbar-logo-text gradient-text">GUGUGAGA</span>
+            <div className="navbar-logo-text-stack">
+              <span className="navbar-logo-main">GUGUGAGA</span>
+              <span className="navbar-logo-sub">✦ WORLD ✦</span>
+            </div>
           </button>
 
           {/* Desktop Nav Links */}

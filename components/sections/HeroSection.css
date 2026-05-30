@@ -38,19 +38,77 @@
   z-index: -1;
 }
 
-/* ── Mascot Image ─────────────────────────────────────────── */
+/* ── Background Crystals ──────────────────────────────────── */
+.hero-crystals {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.crystal-shard {
+  position: absolute;
+  opacity: 0.6;
+  filter: drop-shadow(0 0 15px var(--ice-blue));
+  animation: floatCrystal 8s ease-in-out infinite alternate;
+}
+
+.shard-1 {
+  width: 60px;
+  top: 20%;
+  left: 15%;
+  transform: rotate(15deg);
+  animation-delay: -2s;
+}
+
+.shard-2 {
+  width: 40px;
+  top: 40%;
+  right: 15%;
+  transform: rotate(-25deg);
+  animation-duration: 10s;
+}
+
+@keyframes floatCrystal {
+  0% { transform: translateY(0) rotate(10deg); opacity: 0.4; }
+  100% { transform: translateY(-30px) rotate(-5deg); opacity: 0.8; }
+}
+
+/* ── Mascot ───────────────────────────────────────────────── */
 .hero-mascot-wrapper {
   position: relative;
-  width: clamp(220px, 35vw, 350px);
-  aspect-ratio: 1;
-  margin-bottom: 1.5rem;
-  flex-shrink: 0;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  z-index: 10;
+  will-change: transform;
+}
+
+/* Crystal Cave Spotlight Glow behind Mascot */
+.hero-mascot-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.4) 0%, rgba(29, 78, 216, 0.15) 40%, transparent 70%);
+  filter: blur(20px);
+  z-index: -1;
+  animation: spotlightPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes spotlightPulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
 }
 
 .hero-mascot {
   animation: float 3s ease-in-out infinite;
-  filter: drop-shadow(0 20px 40px rgba(111, 211, 255, 0.3))
-          drop-shadow(0 8px 16px rgba(167, 139, 250, 0.15));
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
   will-change: transform;
 }
 

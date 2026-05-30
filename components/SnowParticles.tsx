@@ -23,14 +23,14 @@ interface Snowflake {
 /*  Constants                                                          */
 /* ------------------------------------------------------------------ */
 
-const PARTICLE_COUNT = 100;
+const PARTICLE_COUNT = 30;
 const MIN_RADIUS = 1;
-const MAX_RADIUS = 5;
-const MIN_SPEED = 0.3;
-const MAX_SPEED = 1.5;
-const MIN_OPACITY = 0.3;
-const MAX_OPACITY = 1.0;
-const WIND_FREQ = 0.008; // Controls how "tight" the sine wave is
+const MAX_RADIUS = 4;
+const MIN_SPEED = 0.1;
+const MAX_SPEED = 0.6;
+const MIN_OPACITY = 0.2;
+const MAX_OPACITY = 0.7;
+const WIND_FREQ = 0.003; // Calmer cinematic drift
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */

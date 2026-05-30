@@ -75,6 +75,30 @@ export default function HeroSection() {
 
   return (
     <section ref={sectionRef} className="hero" aria-label="Hero">
+      {/* ── Background Crystal Shards ───────────────────────── */}
+      <div className="hero-crystals" aria-hidden="true">
+        <svg className="crystal-shard shard-1" viewBox="0 0 100 200" fill="currentColor">
+          <polygon points="50,0 100,80 50,200 0,80" fill="url(#crystal-grad-1)" />
+          <polygon points="50,0 100,80 50,200" fill="rgba(255,255,255,0.2)" />
+          <defs>
+            <linearGradient id="crystal-grad-1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="var(--ice-blue)" />
+              <stop offset="100%" stopColor="var(--royal-blue)" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <svg className="crystal-shard shard-2" viewBox="0 0 80 160" fill="currentColor">
+          <polygon points="40,0 80,60 40,160 0,60" fill="url(#crystal-grad-2)" />
+          <polygon points="40,0 80,60 40,160" fill="rgba(255,255,255,0.3)" />
+          <defs>
+            <linearGradient id="crystal-grad-2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="var(--aurora-glow)" />
+              <stop offset="100%" stopColor="var(--dark-navy-light)" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
       {/* ── Mascot ──────────────────────────────────────────── */}
       <div ref={mascotRef} className="hero-mascot-wrapper">
         <Image

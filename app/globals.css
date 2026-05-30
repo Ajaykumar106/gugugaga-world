@@ -9,16 +9,18 @@
 /* ── Custom Properties ────────────────────────────────────── */
 :root {
   /* Brand Colors */
-  --ice-blue: #6FD3FF;
-  --soft-purple: #A78BFA;
-  --dark-navy: #0B1020;
-  --dark-navy-light: #111A3A;
+  --ice-blue: #7dd3fc;
+  --royal-blue: #1d4ed8;
+  --soft-purple: #e0e7ff;
+  --dark-navy: #0a1128;
+  --dark-navy-light: #16244f;
   --snow-white: #FFFFFF;
-  --aurora-glow: #D6F4FF;
+  --aurora-glow: #bae6fd;
+  --crystal-gold: #f59e0b;
 
   /* Gradients */
-  --gradient-aurora: linear-gradient(135deg, #6FD3FF, #A78BFA);
-  --gradient-bg: linear-gradient(180deg, #0B1020, #1a1a3e);
+  --gradient-aurora: linear-gradient(135deg, #7dd3fc, #1d4ed8);
+  --gradient-bg: radial-gradient(circle at 50% 0%, #16244f 0%, #0a1128 70%);
 
   /* Glass */
   --glass-bg: rgba(255, 255, 255, 0.05);

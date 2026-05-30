@@ -57,16 +57,36 @@
   line-height: 1;
 }
 
-.navbar-logo-text {
+.navbar-logo-text-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.navbar-logo-main {
   font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  background: var(--gradient-aurora);
-  background-size: 200% auto;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--snow-white);
+  background: linear-gradient(180deg, #FFFFFF 0%, #93c5fd 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: transparent;
+  filter: drop-shadow(0px 2px 0px var(--dark-navy-light));
+}
+
+.navbar-logo-sub {
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--ice-blue);
+  text-transform: uppercase;
+  margin-top: 0.15rem;
+  background: var(--dark-navy-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
 }
 
 /* ── Desktop Nav Links ────────────────────────────────────── */
