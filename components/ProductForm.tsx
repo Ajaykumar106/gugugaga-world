@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useCart } from './CartContext';
 import { useSound } from './SoundContext';
 import { formatPrice } from '../lib/shopify';
+import StickyCartBar from './StickyCartBar';
 import './ProductForm.css';
 
 interface Variant {
@@ -73,10 +74,15 @@ export default function ProductForm({ variants }: ProductFormProps) {
       {/* Inventory Status */}
       <div className="product-form__inventory">
         {selectedVariant.availableForSale ? (
-          <span className="in-stock">
-            <span className="dot pulse"></span>
-            In Stock and ready to ship
-          </span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <span className="in-stock">
+              <span className="dot pulse"></span>
+              In Stock and ready to ship
+            </span>
+            <span style={{ color: '#ff6b6b', fontSize: '0.9rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '5px' }}>
+              🔥 High demand - Only a few left in stock!
+            </span>
+          </div>
         ) : (
           <span className="out-of-stock-text">Currently out of stock</span>
         )}
@@ -111,6 +117,13 @@ export default function ProductForm({ variants }: ProductFormProps) {
           {isAdding ? 'Adding...' : 'Add to Cart'}
         </button>
       </div>
+
+      <StickyCartBar 
+        title={selectedVariant.title !== 'Default Title' ? `${variants[0].title} - ${selectedVariant.title}` : selectedVariant.title}
+        price={selectedVariant.price ? formatPrice(selectedVariant.price.amount, selectedVariant.price.currencyCode) : ''}
+        onAdd={handleAddToCart}
+        isAdding={isAdding || !selectedVariant.availableForSale}
+      />
     </div>
   );
 }

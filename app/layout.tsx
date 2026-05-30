@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SoundProvider } from "@/components/SoundContext";
 import { CartProvider } from "@/components/CartContext";
 import CartDrawer from "@/components/CartDrawer";
+import SnowParticles from "@/components/SnowParticles";
 import "./globals.css";
 
 export const viewport = {
@@ -55,6 +56,7 @@ export default function RootLayout({
       <body>
         <CartProvider>
           <SoundProvider>
+            <SnowParticles />
             {children}
             <CartDrawer />
           </SoundProvider>

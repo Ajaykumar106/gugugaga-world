@@ -8,6 +8,9 @@ import Footer from '@/components/Footer';
 import ProductForm from '@/components/ProductForm';
 import ProductGallery from '@/components/ProductGallery';
 import ProductCard from '@/components/ProductCard';
+import ProductAccordions from '@/components/ProductAccordions';
+import ProductReviews from '@/components/ProductReviews';
+import TrustBadges from '@/components/TrustBadges';
 import './product-page.css';
 
 export async function generateMetadata(props: { params: Promise<{ handle: string }> }): Promise<Metadata> {
@@ -69,8 +72,12 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
       <main className="product-page">
         <div className="product-page__inner">
           <div className="product-page__image-col">
-            <Link href="/#collection" className="back-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)', marginBottom: '1.5rem', textDecoration: 'none', fontSize: '0.9rem', transition: 'color 0.2s' }}>
-              <span>←</span> Back to Shop
+            <Link href="/#collection" className="back-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              Back to Collection
             </Link>
             <ProductGallery 
               images={product.images.map((i: any) => i.url)} 
@@ -79,19 +86,29 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           </div>
           
           <div className="product-page__info-col">
+            {/* Breadcrumbs */}
+            <nav className="product-breadcrumbs" aria-label="Breadcrumb">
+              <ol>
+                <li><Link href="/">Home</Link></li>
+                <li className="separator">/</li>
+                <li><Link href="/#collection">Collection</Link></li>
+                <li className="separator">/</li>
+                <li className="current" aria-current="page">{product.title}</li>
+              </ol>
+            </nav>
+
             <h1 className="product-page__title">{product.title}</h1>
             
-            {product.descriptionHtml ? (
-              <div 
-                className="product-page__description" 
-                dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} 
-                style={{ lineHeight: '1.6' }}
-              />
-            ) : (
-              <div className="product-page__description" style={{ lineHeight: '1.6' }}>
-                <p>{product.description || 'Experience the magic of Gugugaga World with this premium item.'}</p>
-              </div>
-            )}
+            {/* Reviews Summary */}
+            <div className="product-stars-summary">
+              <span className="stars">★★★★★</span>
+              <span className="reviews-count">(0 Reviews)</span>
+            </div>
+            
+            {/* Short Description */}
+            <div className="product-page__short-description">
+              <p>{product.description ? product.description.split('\n')[0] : 'Experience the magic of Gugugaga World with this premium item.'}</p>
+            </div>
 
             {product.variants.length > 0 ? (
               <ProductForm 
@@ -101,19 +118,13 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
               <p className="product-page__error">Product currently unavailable.</p>
             )}
 
-            <div className="product-page__trust-badges" style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '0.8rem', padding: '1.5rem', background: 'rgba(255,255,255,0.03)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-primary)', fontSize: '0.95rem' }}>
-                <span style={{ color: '#4ade80' }}>✓</span> Secure Checkout (SSL Encrypted)
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-primary)', fontSize: '0.95rem' }}>
-                <span style={{ color: '#4ade80' }}>✓</span> Worldwide Shipping Available
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-primary)', fontSize: '0.95rem' }}>
-                <span style={{ color: '#4ade80' }}>✓</span> 30-Day Happiness Guarantee (Returns)
-              </div>
-            </div>
+            <TrustBadges />
+            
+            <ProductAccordions descriptionHtml={product.descriptionHtml} />
           </div>
         </div>
+
+        <ProductReviews productTitle={product.title} />
 
         {relatedProducts.length > 0 && (
           <section className="related-products">

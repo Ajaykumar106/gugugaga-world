@@ -109,10 +109,22 @@ export default function HeroSection() {
 
       {/* ── CTA Buttons ─────────────────────────────────────── */}
       <div ref={buttonsRef} className="hero-buttons">
-        <button className="hero-btn-primary" type="button">
-          Shop Toys
+        <button 
+          className="hero-btn-primary" 
+          type="button"
+          onClick={() => {
+            document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+        >
+          Shop Collection
         </button>
-        <button className="hero-btn-secondary" type="button">
+        <button 
+          className="hero-btn-secondary" 
+          type="button"
+          onClick={() => {
+            document.getElementById('story')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+        >
           Meet Gugugaga
         </button>
       </div>

@@ -69,6 +69,9 @@ export default function ProductCard({
           sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
         />
         <span className="product-card__badge">{category}</span>
+        <div className="product-card__quick-view">
+          <span>Quick View</span>
+        </div>
       </Link>
 
       {/* ── Body ────────────────────────────────────── */}

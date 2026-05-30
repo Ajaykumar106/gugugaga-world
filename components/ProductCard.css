@@ -61,6 +61,41 @@
   transform: scale(1.08);
 }
 
+/* ── Quick View Overlay ────────────────────────────────────── */
+.product-card__quick-view {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 16, 32, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.product-card__quick-view span {
+  background: var(--snow-white);
+  color: var(--dark-navy);
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--radius-xl);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transform: translateY(10px);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.product-card:hover .product-card__quick-view {
+  opacity: 1;
+}
+
+.product-card:hover .product-card__quick-view span {
+  transform: translateY(0);
+}
+
 /* ── Category Badge ────────────────────────────────────────── */
 
 .product-card__badge {
