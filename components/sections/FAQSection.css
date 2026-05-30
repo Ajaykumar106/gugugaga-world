@@ -4,7 +4,8 @@
 
 .faq {
   position: relative;
-  padding: 6rem 2rem;
+  padding: 8rem 2rem 6rem;
+  scroll-margin-top: 80px;
 }
 
 .faq__inner {

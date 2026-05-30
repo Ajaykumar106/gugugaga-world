@@ -42,10 +42,11 @@ export default function Footer() {
             <h4 className="footer-column-title">Support</h4>
             <ul className="footer-links">
               <li><a href="/#faq">FAQ</a></li>
-              <li><a href="/policies/shipping">Shipping Info</a></li>
-              <li><a href="/policies/returns">Returns Policy</a></li>
+              <li><a href="/policies/shipping">Shipping Policy</a></li>
+              <li><a href="/policies/refunds">Return & Refund Policy</a></li>
               <li><a href="/policies/privacy">Privacy Policy</a></li>
               <li><a href="/policies/terms">Terms of Service</a></li>
+              <li><a href="/policies/legal">Legal Notice</a></li>
             </ul>
           </div>
 

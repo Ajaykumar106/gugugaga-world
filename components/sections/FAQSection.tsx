@@ -18,36 +18,24 @@ interface FAQItem {
 
 const FAQ_ITEMS: FAQItem[] = [
   {
-    question: 'How long are your shipping times?',
+    question: 'How long does shipping take?',
     answer: 'Orders are processed within 1-3 business days. Delivery typically takes 7-15 business days depending on your location.',
   },
   {
-    question: 'Do you offer worldwide delivery?',
+    question: 'Do you ship worldwide?',
     answer: 'Yes! We ship our magical companions globally to over 120 countries.',
   },
   {
-    question: 'How can I track my order?',
-    answer: 'Once your order ships, you will receive an email with a tracking link that updates in real-time as your package travels to you.',
-  },
-  {
-    question: 'What is your returns and refunds policy?',
+    question: 'What is your return policy?',
     answer: 'We offer a 30-Day Happiness Guarantee. If you are not completely satisfied, you can return your unused item within 30 days for a full refund.',
   },
   {
-    question: 'Where can I find product sizes?',
-    answer: 'Exact dimensions and sizing guides are listed in the description section of every product page.',
-  },
-  {
-    question: 'Is my payment secure?',
-    answer: 'Absolutely. Our checkout is powered by Shopify, featuring bank-level SSL encryption to ensure your payment details are 100% safe.',
-  },
-  {
-    question: 'What if I receive a damaged item?',
-    answer: 'If your item arrives damaged, please email support@gugugagaworld.com within 48 hours with photos, and we will dispatch a free replacement immediately.',
-  },
-  {
-    question: 'How can I contact customer support?',
+    question: 'How can I contact support?',
     answer: 'You can reach us through our Contact Us page or email us directly at support@gugugagaworld.com. We respond within 24-48 hours.',
+  },
+  {
+    question: 'How do I track my order?',
+    answer: 'Once your order ships, you will receive an email with a tracking link that updates in real-time as your package travels to you.',
   },
 ];
 
@@ -71,34 +59,38 @@ export default function FAQSection() {
 
     const ctx = gsap.context(() => {
       /* Heading */
-      gsap.from('.faq .section-title, .faq .section-subtitle', {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          toggleActions: 'play none none none',
-        },
-      });
+      gsap.fromTo('.faq .section-title, .faq .section-subtitle', 
+        { y: 30, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 80%',
+          },
+        }
+      );
 
       /* FAQ items stagger */
       const items = sectionRef.current?.querySelectorAll('.faq__item');
       if (items?.length) {
-        gsap.from(items, {
-          y: 30,
-          opacity: 0,
-          duration: 0.5,
-          stagger: 0.1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: sectionRef.current?.querySelector('.faq__list'),
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-          },
-        });
+        gsap.fromTo(items, 
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: sectionRef.current?.querySelector('.faq__list'),
+              start: 'top 85%',
+            },
+          }
+        );
       }
     }, sectionRef);
 

@@ -199,6 +199,19 @@ const ADD_TO_CART_MUTATION = `
   }
 `;
 
+const SHOP_POLICIES_QUERY = `
+  query GetShopPolicies {
+    shop {
+      privacyPolicy { title body url }
+      termsOfService { title body url }
+      refundPolicy { title body url }
+      shippingPolicy { title body url }
+      subscriptionPolicy { title body url }
+      legalNotice { title body url }
+    }
+  }
+`;
+
 // ─── Helpers ───────────────────────────────────────────────────────────────
 
 export function formatPrice(amount: string | number, currencyCode = 'USD') {
@@ -275,4 +288,14 @@ export async function removeCartLine(cartId: string, lineId: string) {
     lineIds: [lineId],
   });
   return data.cartLinesRemove.cart;
+}
+
+export async function getShopPolicies() {
+  try {
+    const data = await shopifyFetch(SHOP_POLICIES_QUERY);
+    return data?.shop || null;
+  } catch (error) {
+    console.error('Failed to fetch policies from Shopify:', error);
+    return null;
+  }
 }

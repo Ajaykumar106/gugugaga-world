@@ -6,8 +6,7 @@ import './PromoBar.css';
 import Link from 'next/link';
 
 const PROMO_MESSAGES = [
-  { icon: '🎁', text: 'FREE SHIPPING on orders over $50', highlight: 'FREE SHIPPING' },
-  { icon: '🌍', text: 'Now shipping to 120+ countries worldwide', highlight: '120+ countries' },
+  { icon: '🌍', text: 'FREE WORLDWIDE SHIPPING ON ALL ORDERS', highlight: 'FREE WORLDWIDE SHIPPING' },
 ];
 
 export default function PromoBar() {
@@ -15,8 +14,10 @@ export default function PromoBar() {
   const [isVisible, setIsVisible] = useState(true);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  // Rotate messages every 5 seconds
+  // Rotate messages every 5 seconds (only if there are multiple messages)
   useEffect(() => {
+    if (PROMO_MESSAGES.length <= 1) return;
+
     const interval = setInterval(() => {
       setIsAnimating(true);
       setTimeout(() => {
