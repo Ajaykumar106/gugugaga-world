@@ -20,7 +20,7 @@ export default function HeroSection() {
       </div>
       <div className="hero-banner__image">
         <img
-          src="https://placehold.co/600x600/ffffff/111827?text=Replace+With%5CnFinal+Product+Photo"
+          src="/hero-plush.jpg"
           alt="Gugu Gaga Plush Toy"
           style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '16px' }}
         />

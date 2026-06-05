@@ -89,7 +89,7 @@ export default function Footer() {
             </p>
             <div className="premium-footer__mascot">
               <img 
-                src="https://placehold.co/400x400/ffffff/111827?text=Replace+With%5CnReal+Plush+Photo" 
+                src="/footer-mascot.png" 
                 alt="Gugu Gaga Plush" 
                 className="premium-footer__mascot-img"
               />

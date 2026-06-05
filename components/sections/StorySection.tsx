@@ -9,7 +9,7 @@ export default function StorySection() {
       <div className="story-card">
         <div className="story-card__image">
           <img
-            src="https://placehold.co/600x600/ffffff/111827?text=Replace+With%5CnBrand+Photography"
+            src="/story-photo.jpg"
             alt="Gugu Story Photography"
             style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '16px' }}
           />
