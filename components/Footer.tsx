@@ -108,14 +108,6 @@ export default function Footer() {
                 <strong>Email Support:</strong><br/>
                 <a href="mailto:support@gugugagaworld.com">support@gugugagaworld.com</a>
               </li>
-              <li className="premium-footer__contact-item">
-                <strong>Contact Number:</strong><br/>
-                <a href="tel:+18001234567">+1 (800) 123-4567</a>
-              </li>
-              <li className="premium-footer__contact-item">
-                <strong>Business Address:</strong><br/>
-                123 Penguin Way, Arctic City, AC 12345
-              </li>
             </ul>
           </div>
 
