@@ -133,24 +133,24 @@
 
 .product-form__add-btn {
   flex: 1;
-  background: var(--mint-green);
-  color: var(--charcoal);
+  background: #AEE6FF;
+  color: #111827;
   font-weight: 800;
   font-size: 1.05rem;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: 99px;
   cursor: pointer;
   transition: var(--transition-smooth);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 14px rgba(174, 230, 255, 0.5);
 }
 
 .product-form__add-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  background: #a7dcb8;
-  box-shadow: var(--shadow-md);
+  background: #99dfff;
+  box-shadow: 0 6px 20px rgba(174, 230, 255, 0.6);
 }
 
 .product-form__add-btn:disabled {
