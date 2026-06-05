@@ -8,12 +8,10 @@ export default function StorySection() {
     <section className="story-card-section" id="story">
       <div className="story-card">
         <div className="story-card__image">
-          <Image
-            src="/mascot-placeholder.svg"
-            alt="Gugu Story"
-            width={300}
-            height={200}
-            style={{ objectFit: 'contain' }}
+          <img
+            src="https://placehold.co/600x600/ffffff/111827?text=Replace+With%5CnBrand+Photography"
+            alt="Gugu Story Photography"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '16px' }}
           />
         </div>
         <div className="story-card__text">

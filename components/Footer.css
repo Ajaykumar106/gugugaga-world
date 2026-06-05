@@ -1,228 +1,379 @@
 /* ============================================================
-   FOOTER — Premium Mint Green Design
+   PREMIUM FOOTER — Cinematic, Spacious, Apple/Disney Style
    ============================================================ */
 
-.footer {
+.premium-footer {
   position: relative;
-  background: var(--mint-green);
+  background: linear-gradient(180deg, #0B1020 0%, #1a1a3e 100%);
+  color: var(--snow-white);
+  padding: 6rem 2rem 2rem;
+  overflow: hidden;
   margin-top: 4rem;
-  border-top-left-radius: var(--radius-xl);
-  border-top-right-radius: var(--radius-xl);
-  color: var(--charcoal);
+}
+
+/* ── Background Cinematic Effects ───────────────────────────── */
+
+.premium-footer__background-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
   overflow: hidden;
 }
 
-.footer-content {
+.premium-footer__glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  animation: slowPulse 10s ease-in-out infinite alternate;
+}
+
+.premium-footer__glow--left {
+  top: -200px;
+  left: -200px;
+  background: var(--ice-blue, #6FD3FF);
+}
+
+.premium-footer__glow--right {
+  bottom: -200px;
+  right: -200px;
+  background: var(--soft-purple, #A78BFA);
+  animation-delay: -5s;
+}
+
+@keyframes slowPulse {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.1; }
+  100% { transform: scale(1.2) translate(50px, 50px); opacity: 0.2; }
+}
+
+/* ── Layout ────────────────────────────────────────────────── */
+
+.premium-footer__inner {
+  position: relative;
+  z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 4rem 2rem 2rem;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 2fr;
-  gap: 3rem;
-}
-
-.footer-brand {
   display: flex;
   flex-direction: column;
+  gap: 4rem;
 }
 
-.footer-logo {
-  font-size: 1.5rem;
+/* ── Top Row: Newsletter & Trust Badges ─────────────────────── */
+
+.premium-footer__top-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 900px) {
+  .premium-footer__top-row {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+  }
+}
+
+.premium-footer__newsletter-title {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
   font-weight: 900;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.75rem;
-  color: var(--charcoal);
+  margin-bottom: 0.5rem;
+  color: var(--snow-white);
+  letter-spacing: -0.01em;
 }
 
-.footer-tagline {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
+.premium-footer__newsletter-sub {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 2rem;
+  max-width: 500px;
 }
 
-.footer-mascot-wrapper {
-  width: 80px;
-  height: 80px;
-}
-
-.footer-mascot {
-  animation: float 4s ease-in-out infinite;
-  border-radius: 50%;
-}
-
-.footer-column-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--charcoal);
-  margin-bottom: 1.25rem;
-}
-
-.footer-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.footer-links li {
-  margin-bottom: 0.75rem;
-}
-
-.footer-links a {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  font-weight: 600;
-  transition: var(--transition-smooth);
-}
-
-.footer-links a:hover {
-  color: #10b981;
-}
-
-.footer-newsletter-text {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-  line-height: 1.5;
-}
-
-.newsletter-form {
-  margin-bottom: 1.5rem;
-}
-
-.newsletter-input-group {
+.premium-newsletter-form {
   display: flex;
   gap: 0.5rem;
-  background: var(--snow-white);
-  border-radius: var(--radius-pill);
-  padding: 0.25rem;
-  box-shadow: var(--shadow-sm);
+  max-width: 450px;
+  position: relative;
 }
 
-.newsletter-input {
+.premium-newsletter-input {
   flex: 1;
-  background: transparent;
-  border: none;
-  padding: 0.75rem 1.25rem;
-  color: var(--charcoal);
-  font-size: 0.9rem;
-  font-family: inherit;
-  font-weight: 600;
-  outline: none;
-}
-
-.newsletter-input::placeholder {
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.newsletter-btn {
-  background: var(--pastel-yellow);
-  color: var(--charcoal);
-  border: none;
+  padding: 16px 24px;
   border-radius: var(--radius-pill);
-  padding: 0.75rem 1.5rem;
-  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--snow-white);
+  font-size: 1rem;
+  transition: var(--transition-smooth);
+}
+
+.premium-newsletter-input:focus {
+  outline: none;
+  border-color: var(--mint-green);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.premium-newsletter-btn {
+  padding: 16px 32px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--mint-green);
+  color: var(--charcoal);
   font-weight: 800;
-  font-family: inherit;
+  font-size: 1rem;
   cursor: pointer;
   transition: var(--transition-smooth);
-  white-space: nowrap;
 }
 
-.newsletter-btn:hover:not(:disabled) {
-  background: #fce35e;
-  transform: translateY(-1px);
-}
-
-.newsletter-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.newsletter-msg {
-  font-size: 0.85rem;
-  margin-top: 0.5rem;
-  font-weight: 600;
-  padding: 0 1rem;
-}
-
-.newsletter-msg.success {
-  color: #059669; /* Dark green */
-}
-
-.newsletter-msg.error {
-  color: #dc2626; /* Red */
-}
-
-.social-icons {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.social-icon {
-  color: var(--snow-white);
+.premium-newsletter-btn:hover {
   background: #a7dcb8;
-  transition: var(--transition-smooth);
+  transform: translateY(-2px);
+}
+
+.premium-newsletter-msg {
+  position: absolute;
+  top: 100%;
+  left: 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.premium-newsletter-msg.success { color: #10b981; }
+.premium-newsletter-msg.error { color: #ef4444; }
+
+/* ── Trust Badges ─────────────────────────────────────────── */
+
+.premium-footer__trust-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .premium-footer__trust-badges {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 2rem;
+  }
+}
+
+.premium-trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.premium-trust-icon {
+  font-size: 1.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  width: 50px;
+  height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
   border-radius: 50%;
 }
 
-.social-icon:hover {
-  background: #10b981;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
+.premium-trust-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--snow-white);
 }
 
-.footer-bottom {
-  margin-top: 4rem;
+/* ── Main Links Grid ──────────────────────────────────────── */
+
+.premium-footer__main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
 }
 
-.footer-divider {
-  height: 1px;
-  background: rgba(0, 0, 0, 0.05);
+@media (min-width: 768px) {
+  .premium-footer__main-grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .premium-footer__main-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+.premium-footer__logo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  color: var(--snow-white);
+}
+
+.premium-footer__brand-desc {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  max-width: 350px;
+  margin-bottom: 2rem;
+}
+
+/* ── Animated Product Mascot Placeholder ────────────────────── */
+
+.premium-footer__mascot {
+  width: 180px;
+  height: 180px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: floatProduct 6s ease-in-out infinite;
+}
+
+.premium-footer__mascot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes floatProduct {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ── Columns & Links ──────────────────────────────────────── */
+
+.premium-footer__col-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--snow-white);
   margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-.footer-copyright {
+.premium-footer__link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.premium-footer__link-list a {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.05rem;
+  transition: var(--transition-smooth);
+}
+
+.premium-footer__link-list a:hover {
+  color: var(--mint-green);
+  padding-left: 4px;
+}
+
+.premium-footer__contact-item {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.premium-footer__contact-item strong {
+  color: var(--snow-white);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+/* ── Social Icons ─────────────────────────────────────────── */
+
+.premium-social-icons {
+  display: flex;
+  gap: 1rem;
+}
+
+.premium-social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: var(--snow-white);
+  transition: var(--transition-smooth);
+}
+
+.premium-social-icons a:hover {
+  background: var(--mint-green);
+  color: var(--charcoal);
+  transform: translateY(-3px);
+}
+
+/* ── Bottom Bar ───────────────────────────────────────────── */
+
+.premium-footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2rem;
   text-align: center;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
 }
 
-/* Responsive */
-@media (max-width: 968px) {
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-  }
+.premium-footer__copyright {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.95rem;
 }
 
-@media (max-width: 640px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 2rem;
+/* ── Mobile Optimization (Apple/Disney Level Spacing) ─────── */
+
+@media (max-width: 768px) {
+  .premium-footer {
+    padding: 5rem 1.5rem 3rem;
   }
 
-  .footer-mascot-wrapper {
-    margin: 0 auto;
+  .premium-newsletter-form {
+    flex-direction: column;
   }
 
-  .social-icons {
-    justify-content: center;
+  .premium-newsletter-input,
+  .premium-newsletter-btn {
+    width: 100%;
+    padding: 18px 24px;
   }
 
-  .footer-content {
-    padding: 3rem 1.5rem 1.5rem;
+  .premium-footer__newsletter-title {
+    font-size: 2rem;
+  }
+
+  .premium-footer__trust-badges {
+    margin-top: 1rem;
+    gap: 1.5rem;
+  }
+
+  .premium-footer__main-grid {
+    gap: 3.5rem;
+  }
+
+  .premium-footer__col-title {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .premium-footer__link-list {
+    gap: 1.5rem;
+  }
+
+  .premium-footer__link-list a {
+    font-size: 1.15rem;
+    display: block;
+    padding: 0.5rem 0; /* Massive tap targets for mobile */
+  }
+
+  .premium-footer__contact-item {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .premium-footer__mascot {
+    margin: 2rem auto 0;
   }
 }

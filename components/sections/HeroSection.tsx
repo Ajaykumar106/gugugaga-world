@@ -19,13 +19,10 @@ export default function HeroSection() {
         <p className="hero-banner__sub">Explore New Poses &amp; Collectibles</p>
       </div>
       <div className="hero-banner__image">
-        <Image
-          src="/mascot-placeholder.svg"
-          alt="Gugu Gaga mascot"
-          width={400}
-          height={400}
-          priority
-          style={{ objectFit: 'contain' }}
+        <img
+          src="https://placehold.co/600x600/ffffff/111827?text=Replace+With%5CnFinal+Product+Photo"
+          alt="Gugu Gaga Plush Toy"
+          style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '16px' }}
         />
       </div>
     </section>
