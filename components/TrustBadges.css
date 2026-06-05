@@ -1,10 +1,11 @@
+/* ============================================================
+   TRUST BADGES — Clean minimal style
+   ============================================================ */
+
 .trust-badges {
   margin-top: 2rem;
   padding: 1.5rem;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
+  background: var(--mint-green-light);
   border-radius: var(--radius-lg);
 }
 
@@ -24,14 +25,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ice-blue);
+  color: #10b981;
   flex-shrink: 0;
 }
 
 .trust-badge-title {
-  color: var(--text-primary);
+  color: var(--charcoal);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.2;
 }
 

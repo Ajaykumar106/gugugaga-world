@@ -1,244 +1,68 @@
 /* ============================================================
-   STORY SECTION — Interactive Storybook
+   STORY CARD — Small, simple book-style card
    ============================================================ */
 
-.story-section {
-  padding: 6rem 2rem;
-  background: var(--bg-primary);
-  position: relative;
-  overflow: hidden;
-}
-
-.story-container {
-  max-width: 1000px;
+.story-card-section {
+  max-width: 1200px;
   margin: 0 auto;
+  padding: 3rem 2rem;
 }
 
-/* ── Storybook Layout ─────────────────────────────────────── */
-.storybook-wrapper {
-  position: relative;
+.story-card {
   display: flex;
   align-items: center;
-  justify-content: center;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  padding: 2.5rem 3rem;
   gap: 2rem;
-  margin-top: 3rem;
-  perspective: 1500px; /* Enable 3D space */
-}
-
-.book-nav {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--snow-white);
-  border: 2px solid var(--charcoal);
-  color: var(--charcoal);
-  font-size: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: var(--transition-smooth);
-  z-index: 10;
   box-shadow: var(--shadow-sm);
 }
 
-.book-nav:hover:not(:disabled) {
-  background: var(--pastel-yellow);
-  transform: translateY(-2px);
-}
-
-.book-nav:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-}
-
-/* ── The Book Itself ──────────────────────────────────────── */
-.storybook {
-  position: relative;
-  width: 100%;
-  max-width: 800px;
-  height: 500px;
-  transform-style: preserve-3d;
-}
-
-.page {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.8s ease;
-  transform-origin: center;
-}
-
-.page-current {
-  transform: translateX(0) rotateY(0deg);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.page-flipped-left {
-  transform: translateX(-50px) rotateY(-10deg);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.page-flipped-right {
-  transform: translateX(50px) rotateY(10deg);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.page-front {
-  position: absolute;
-  inset: 0;
-  background: #fdfbf7; /* Paper color */
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg), inset 0 0 40px rgba(0,0,0,0.02);
+.story-card__image {
+  flex: 0 0 auto;
+  width: 240px;
   display: flex;
-  overflow: hidden;
-  backface-visibility: hidden;
-}
-
-/* Paper texture overlay */
-.page-texture {
-  position: absolute;
-  inset: 0;
-  opacity: 0.4;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  z-index: 1;
-  mix-blend-mode: multiply;
-}
-
-/* ── Page Halves (Desktop) ────────────────────────────────── */
-.page-half {
-  flex: 1;
-  position: relative;
-  padding: 3rem;
-  display: flex;
-  flex-direction: column;
-  z-index: 2;
-}
-
-/* Book binding shadow in the middle */
-.page-left {
-  border-right: 1px solid rgba(0,0,0,0.05);
-  box-shadow: inset -15px 0 20px -15px rgba(0,0,0,0.1);
   align-items: center;
   justify-content: center;
 }
 
-.page-right {
-  box-shadow: inset 15px 0 20px -15px rgba(0,0,0,0.1);
-  justify-content: center;
+.story-card__text {
+  flex: 1;
 }
 
-.story-image-container {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  border: 4px solid var(--snow-white);
-  box-shadow: var(--shadow-md);
-  background: var(--mint-green-light);
-  transform: rotate(-2deg);
-  transition: transform 0.3s ease;
-}
-
-.story-image-container:hover {
-  transform: rotate(0deg) scale(1.02);
-}
-
-.story-img {
-  object-fit: contain;
-  padding: 1rem;
-}
-
-.story-caption {
-  margin-top: 1.5rem;
-  font-family: 'Comic Sans MS', cursive, sans-serif; /* Playful handwritten font fallback */
-  font-size: 1rem;
-  color: var(--text-secondary);
-  transform: rotate(1deg);
-}
-
-.chapter-title {
-  font-size: 1.8rem;
+.story-card__title {
+  font-size: 2rem;
   font-weight: 900;
   color: var(--charcoal);
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
+  margin-bottom: 0.5rem;
 }
 
-.chapter-text {
+.story-card__subtitle {
   font-size: 1.1rem;
   color: var(--text-secondary);
-  line-height: 1.8;
-  font-weight: 500;
+  line-height: 1.6;
+  font-weight: 600;
 }
 
-.page-corner-hint {
-  position: absolute;
-  bottom: 2rem;
-  right: 2rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--charcoal);
-  cursor: pointer;
-  opacity: 0.5;
-  transition: opacity 0.3s ease;
-}
-
-.page-corner-hint:hover {
-  opacity: 1;
-}
-
-/* ── Responsive Mobile ────────────────────────────────────── */
-@media (max-width: 860px) {
-  .storybook-wrapper {
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .story-card {
     flex-direction: column;
-    gap: 1rem;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    gap: 1.5rem;
   }
 
-  .storybook {
-    height: 650px;
+  .story-card__image {
+    width: 180px;
   }
 
-  .page-front {
-    flex-direction: column;
+  .story-card__title {
+    font-size: 1.5rem;
   }
 
-  .page-left, .page-right {
-    box-shadow: none;
-    border: none;
-    padding: 1.5rem;
-  }
-
-  .page-left {
-    flex: 0 0 auto;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-    box-shadow: inset 0 -15px 20px -15px rgba(0,0,0,0.05);
-  }
-
-  .story-image-container {
-    width: 200px;
-    height: 200px;
-  }
-
-  .book-nav {
-    display: none; /* Hide desktop arrows on mobile to rely on native-like feel or corner taps */
-  }
-
-  .page-corner-hint {
-    bottom: 1rem;
-    right: 1rem;
-    background: var(--pastel-yellow);
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-pill);
-    opacity: 1;
-    box-shadow: var(--shadow-sm);
+  .story-card__subtitle {
+    font-size: 1rem;
   }
 }
