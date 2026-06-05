@@ -1,145 +1,113 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './StorySection.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
-/* ------------------------------------------------------------------ */
-/*  Story paragraphs                                                   */
-/* ------------------------------------------------------------------ */
-
-const STORY_PARAGRAPHS = [
-  'In a magical arctic world far beyond the northern lights, there lives a little penguin with the biggest heart and the most chaotic cute energy you\u2019ve ever seen.',
-  'Gugugaga was born from pure joy \u2014 a companion who brings warmth to cold days, laughter to quiet moments, and imagination to everyone who believes in a little bit of magic.',
-  'From the sparkling ice caves of the aurora realm, Gugugaga set out on a mission: to become the world\u2019s most lovable friend. One gugugaa~ at a time.',
+const STORY_CHAPTERS = [
+  {
+    title: 'Chapter 1: The Dreamer',
+    content: "Gugu's adventures began in a soft, dreamy world. Bring Gugu's exploring heart to your life. He loves finding the perfect headphones and listening to the sounds of the aurora.",
+    image: '/mascot-placeholder.svg',
+    caption: 'Finding the perfect headphones!',
+  },
+  {
+    title: 'Chapter 2: Making a Splash',
+    content: "Exploring sunny beaches and learning to swim! Gugu finds joy in the simple things, like a perfect summer day and a trusty floatie.",
+    image: '/mascot-placeholder.svg',
+    caption: 'His first butterfly encounter!',
+  },
+  {
+    title: 'Chapter 3: Sweet Dreams',
+    content: "After a long day of adventuring, Gugu loves to wrap up in a warm blanket. A true companion for your cozy nights.",
+    image: '/mascot-placeholder.svg',
+    caption: 'Cozy bedtime stories.',
+  }
 ];
 
-/* ------------------------------------------------------------------ */
-/*  Component                                                          */
-/* ------------------------------------------------------------------ */
-
 export default function StorySection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const imageColRef = useRef<HTMLDivElement>(null);
-  const textColRef = useRef<HTMLDivElement>(null);
-  const paragraphRefs = useRef<(HTMLParagraphElement | null)[]>([]);
+  const [currentPage, setCurrentPage] = useState(0);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      /* ── Title reveal ───────────────────────────────────────── */
-      gsap.from(titleRef.current, {
-        opacity: 0,
-        y: 40,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-        },
-      });
+  const nextPage = () => {
+    if (currentPage < STORY_CHAPTERS.length - 1) {
+      setCurrentPage(prev => prev + 1);
+    }
+  };
 
-      /* ── Left column slide-in ───────────────────────────────── */
-      gsap.from(imageColRef.current, {
-        opacity: 0,
-        x: -80,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-        },
-      });
-
-      /* ── Right column slide-in ──────────────────────────────── */
-      gsap.from(textColRef.current, {
-        opacity: 0,
-        x: 80,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-        },
-      });
-
-      /* ── Paragraph stagger fadeInUp ─────────────────────────── */
-      const paragraphs = paragraphRefs.current.filter(Boolean);
-      if (paragraphs.length) {
-        gsap.from(paragraphs, {
-          opacity: 0,
-          y: 30,
-          duration: 0.7,
-          stagger: 0.2,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: textColRef.current,
-            start: 'top 80%',
-          },
-        });
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const prevPage = () => {
+    if (currentPage > 0) {
+      setCurrentPage(prev => prev - 1);
+    }
+  };
 
   return (
-    <section ref={sectionRef} className="story-section" id="story">
-      {/* ── Decorative floating elements ───────────────────────── */}
-      <span className="story-crystal story-crystal--1" aria-hidden="true" />
-      <span className="story-crystal story-crystal--2" aria-hidden="true" />
-      <span className="story-crystal story-crystal--3" aria-hidden="true" />
-
-      <span className="story-sparkle story-sparkle--1" aria-hidden="true" />
-      <span className="story-sparkle story-sparkle--2" aria-hidden="true" />
-      <span className="story-sparkle story-sparkle--3" aria-hidden="true" />
-      <span className="story-sparkle story-sparkle--4" aria-hidden="true" />
-
-      <span className="story-snowflake story-snowflake--1" aria-hidden="true" />
-      <span className="story-snowflake story-snowflake--2" aria-hidden="true" />
-      <span className="story-snowflake story-snowflake--3" aria-hidden="true" />
-
+    <section className="story-section" id="story">
       <div className="story-container">
-        {/* ── Section heading ──────────────────────────────────── */}
-        <h2 ref={titleRef} className="story-title">
-          The Gugugaga Story
-        </h2>
+        <h2 className="section-title">The Journey of Gugu</h2>
+        <p className="section-subtitle">From Dreams to Your Home</p>
 
-        {/* ── Two-column grid ─────────────────────────────────── */}
-        <div className="story-grid">
-          {/* Left — Mascot */}
-          <div ref={imageColRef} className="story-image-col">
-            <div className="story-mascot-wrapper">
-              <div className="story-mascot-glow" />
-              <Image
-                className="story-mascot-img"
-                src="/mascot/waving.png"
-                alt="Gugugaga the penguin waving enthusiastically"
-                width={300}
-                height={300}
-                priority={false}
-              />
-            </div>
+        <div className="storybook-wrapper">
+          {/* Navigation Arrows */}
+          <button 
+            className="book-nav prev" 
+            onClick={prevPage} 
+            disabled={currentPage === 0}
+            aria-label="Previous page"
+          >
+            ←
+          </button>
+          
+          <div className="storybook">
+            {STORY_CHAPTERS.map((chapter, index) => {
+              // Determine if page is before, current, or after
+              let pageClass = 'page';
+              if (index < currentPage) pageClass += ' page-flipped-left';
+              else if (index === currentPage) pageClass += ' page-current';
+              else pageClass += ' page-flipped-right';
+
+              return (
+                <div key={index} className={pageClass} style={{ zIndex: STORY_CHAPTERS.length - index }}>
+                  <div className="page-front">
+                    {/* Left side of the page (Image) */}
+                    <div className="page-half page-left">
+                      <div className="page-texture" />
+                      <div className="story-image-container">
+                        <Image
+                          src={chapter.image}
+                          alt={chapter.title}
+                          fill
+                          className="story-img"
+                        />
+                      </div>
+                      <span className="story-caption">{chapter.caption}</span>
+                    </div>
+
+                    {/* Right side of the page (Text) */}
+                    <div className="page-half page-right">
+                      <div className="page-texture" />
+                      <div className="page-content">
+                        <h3 className="chapter-title">{chapter.title}</h3>
+                        <p className="chapter-text">{chapter.content}</p>
+                      </div>
+                      {/* Swipe indicator for mobile */}
+                      <div className="page-corner-hint" onClick={nextPage}>
+                        Turn Page ⤵
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
-          {/* Right — Story text */}
-          <div ref={textColRef} className="story-text-col">
-            <div className="story-glass-accent" />
-            {STORY_PARAGRAPHS.map((text, i) => (
-              <p
-                key={i}
-                ref={(el) => {
-                  paragraphRefs.current[i] = el;
-                }}
-              >
-                {text}
-              </p>
-            ))}
-          </div>
+          <button 
+            className="book-nav next" 
+            onClick={nextPage} 
+            disabled={currentPage === STORY_CHAPTERS.length - 1}
+            aria-label="Next page"
+          >
+            →
+          </button>
         </div>
       </div>
     </section>

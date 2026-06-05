@@ -1,8 +1,12 @@
+/* ============================================================
+   PRODUCT FORM — Variant Selector & Add to Cart
+   ============================================================ */
+
 .product-form {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
   width: 100%;
 }
 
@@ -12,7 +16,7 @@
   margin-bottom: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .product-form__variant-grid {
@@ -22,26 +26,26 @@
 }
 
 .product-form__variant-btn {
-  padding: 0.75rem 1.25rem;
-  border-radius: var(--radius-sm);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  color: var(--text-primary);
-  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--snow-white);
+  border: 2px solid rgba(0,0,0,0.05);
+  color: var(--charcoal);
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: var(--transition-smooth);
 }
 
 .product-form__variant-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: var(--mint-green-light);
+  transform: translateY(-1px);
 }
 
 .product-form__variant-btn.active {
-  background: var(--gradient-aurora);
-  border-color: transparent;
-  color: var(--dark-navy);
-  box-shadow: 0 4px 15px rgba(111, 211, 255, 0.3);
+  background: var(--mint-green);
+  border-color: var(--mint-green);
+  color: var(--charcoal);
+  box-shadow: var(--shadow-sm);
 }
 
 .product-form__variant-btn.out-of-stock {
@@ -51,21 +55,21 @@
 }
 
 .product-form__inventory {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .product-form__inventory .in-stock {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #4ade80;
-  font-weight: 500;
+  color: #059669; /* darker green for readability on light */
+  font-weight: 700;
 }
 
 .product-form__inventory .dot {
   width: 8px;
   height: 8px;
-  background-color: #4ade80;
+  background-color: #059669;
   border-radius: 50%;
   display: inline-block;
 }
@@ -75,80 +79,84 @@
 }
 
 @keyframes pulse-green {
-  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-  70% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(5, 150, 105, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
 }
 
 .product-form__inventory .out-of-stock-text {
-  color: #f87171;
-  font-weight: 500;
+  color: #dc2626; /* darker red for readability */
+  font-weight: 700;
 }
 
 .product-form__actions {
   display: flex;
   gap: 1rem;
   align-items: stretch;
-  height: 54px;
+  height: 56px;
 }
 
 .product-form__quantity {
   display: flex;
   align-items: center;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
+  background: var(--snow-white);
+  border: 2px solid rgba(0,0,0,0.05);
+  border-radius: var(--radius-pill);
   padding: 0 0.5rem;
 }
 
 .product-form__quantity button {
   background: none;
   border: none;
-  color: var(--text-primary);
+  color: var(--charcoal);
   font-size: 1.25rem;
-  width: 36px;
+  width: 40px;
   height: 100%;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: color 0.2s;
+  font-weight: 700;
 }
 
 .product-form__quantity button:hover {
-  color: var(--ice-blue);
+  color: #10b981;
 }
 
 .product-form__quantity span {
-  min-width: 32px;
+  min-width: 36px;
   text-align: center;
-  font-weight: 600;
+  font-weight: 800;
+  color: var(--charcoal);
 }
 
 .product-form__add-btn {
   flex: 1;
-  background: var(--gradient-aurora);
-  color: var(--dark-navy);
-  font-weight: 700;
-  font-size: 1rem;
+  background: var(--mint-green);
+  color: var(--charcoal);
+  font-weight: 800;
+  font-size: 1.05rem;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: var(--transition-smooth);
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: var(--shadow-sm);
 }
 
 .product-form__add-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(111, 211, 255, 0.4);
+  background: #a7dcb8;
+  box-shadow: var(--shadow-md);
 }
 
 .product-form__add-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  filter: grayscale(1);
+  filter: grayscale(0.5);
 }
 
 .product-form__add-btn.loading {

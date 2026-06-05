@@ -1,49 +1,45 @@
 /* ============================================================
    GUGUGAGA WORLD — Global Design System
-   Premium Arctic Fantasy Aesthetic
+   Premium Mobile-First Pastel Kawaii Aesthetic
    ============================================================ */
 
 /* ── Google Fonts ─────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
 /* ── Custom Properties ────────────────────────────────────── */
 :root {
   /* Brand Colors */
-  --ice-blue: #7dd3fc;
-  --royal-blue: #1d4ed8;
-  --soft-purple: #e0e7ff;
-  --dark-navy: #0a1128;
-  --dark-navy-light: #16244f;
-  --snow-white: #FFFFFF;
-  --aurora-glow: #bae6fd;
-  --crystal-gold: #f59e0b;
+  --mint-green: #c8ebd4;
+  --mint-green-light: #e6f7eb;
+  --pastel-yellow: #fde047;
+  --pastel-yellow-light: #fef3c7;
+  --snow-white: #ffffff;
+  --charcoal: #111827;
+  --text-muted: #4b5563;
+  --text-primary: #111827;
+  --text-secondary: #374151;
 
-  /* Gradients */
-  --gradient-aurora: linear-gradient(135deg, #7dd3fc, #1d4ed8);
-  --gradient-bg: radial-gradient(circle at 50% 0%, #16244f 0%, #0a1128 70%);
-
-  /* Glass */
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-blur: blur(20px);
-
-  /* Typography */
-  --text-primary: #FFFFFF;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --text-muted: rgba(255, 255, 255, 0.5);
-
+  /* UI Colors */
+  --bg-primary: var(--snow-white);
+  --bg-secondary: var(--mint-green);
+  --card-bg: var(--pastel-yellow-light);
+  --btn-primary: var(--pastel-yellow);
+  
   /* Radii */
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-xl: 32px;
+  --radius-pill: 9999px;
 
   /* Motion */
-  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Shadows */
-  --shadow-glow: 0 0 30px rgba(111, 211, 255, 0.3);
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 6px 16px rgba(0, 0, 0, 0.06);
 }
 
 /* ── CSS Reset ────────────────────────────────────────────── */
@@ -62,9 +58,8 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
-  background: var(--dark-navy);
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
   min-height: 100vh;
@@ -109,21 +104,23 @@ ol {
 h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
   line-height: 1.2;
+  color: var(--charcoal);
 }
 
 p {
   overflow-wrap: break-word;
+  color: var(--text-secondary);
 }
 
 /* ── Selection ────────────────────────────────────────────── */
 ::selection {
-  background: rgba(111, 211, 255, 0.35);
-  color: var(--snow-white);
+  background: var(--pastel-yellow);
+  color: var(--charcoal);
 }
 
 ::-moz-selection {
-  background: rgba(111, 211, 255, 0.35);
-  color: var(--snow-white);
+  background: var(--pastel-yellow);
+  color: var(--charcoal);
 }
 
 /* ── Scrollbar ────────────────────────────────────────────── */
@@ -132,193 +129,26 @@ p {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--dark-navy);
+  background: var(--snow-white);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--ice-blue), var(--soft-purple));
-  border-radius: 999px;
+  background: var(--mint-green);
+  border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #8CE0FF, #BFA3FF);
+  background: #a7dcb8;
 }
 
-/* Firefox scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--ice-blue) var(--dark-navy);
-}
-
-/* ============================================================
-   KEYFRAME ANIMATIONS
-   ============================================================ */
-
-/* Gentle floating / bobbing */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-/* Pulsing glow halo */
-@keyframes glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(111, 211, 255, 0.2),
-                0 0 40px rgba(111, 211, 255, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(111, 211, 255, 0.4),
-                0 0 60px rgba(111, 211, 255, 0.2),
-                0 0 80px rgba(167, 139, 250, 0.15);
-  }
-}
-
-/* Gradient shimmer for text highlights */
-@keyframes shimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
-
-/* Snow particles drifting down */
-@keyframes snowfall {
-  0% {
-    transform: translateY(-10vh) translateX(0);
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateY(110vh) translateX(20px);
-    opacity: 0;
-  }
-}
-
-/* Hue-rotating aurora background */
-@keyframes aurora-shift {
-  0% {
-    filter: hue-rotate(0deg);
-  }
-  100% {
-    filter: hue-rotate(360deg);
-  }
-}
-
-/* Fade-in rising from below */
-@keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Slide in from left */
-@keyframes slideInLeft {
-  0% {
-    opacity: 0;
-    transform: translateX(-60px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* Slide in from right */
-@keyframes slideInRight {
-  0% {
-    opacity: 0;
-    transform: translateX(60px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* Soft breathing pulse */
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-/* Playful bounce */
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  20% {
-    transform: translateY(-14px);
-  }
-  40% {
-    transform: translateY(-6px);
-  }
-  60% {
-    transform: translateY(-10px);
-  }
-  80% {
-    transform: translateY(-2px);
-  }
-}
-
-/* Cursor / indicator blink */
-@keyframes blink {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Continuous rotation */
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+  scrollbar-color: var(--mint-green) var(--snow-white);
 }
 
 /* ============================================================
    UTILITY CLASSES
    ============================================================ */
-
-/* ── Glassmorphism Card ───────────────────────────────────── */
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-}
-
-/* ── Gradient Text ────────────────────────────────────────── */
-.gradient-text {
-  background: var(--gradient-aurora);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent; /* fallback for non-webkit */
-}
 
 /* ── Buttons ──────────────────────────────────────────────── */
 .btn-primary {
@@ -326,37 +156,24 @@ p {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 36px;
-  background: var(--gradient-aurora);
-  color: var(--dark-navy);
-  font-weight: 700;
-  font-size: 1rem;
+  padding: 12px 28px;
+  background: var(--btn-primary);
+  color: var(--charcoal);
+  font-weight: 800;
+  font-size: 0.95rem;
   border: none;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: var(--transition-smooth);
-  position: relative;
-  overflow: hidden;
-  letter-spacing: 0.02em;
-}
-
-.btn-primary::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-glow),
-              0 4px 20px rgba(111, 211, 255, 0.25);
-}
-
-.btn-primary:hover::before {
-  opacity: 1;
+  box-shadow: var(--shadow-md);
+  background: #fce35e;
 }
 
 .btn-primary:active {
@@ -368,25 +185,23 @@ p {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 36px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  color: var(--snow-white);
-  font-weight: 600;
-  font-size: 1rem;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
+  padding: 12px 28px;
+  background: var(--snow-white);
+  color: var(--charcoal);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 2px solid var(--charcoal);
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: var(--transition-smooth);
   letter-spacing: 0.02em;
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: var(--charcoal);
+  color: var(--snow-white);
   transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-secondary:active {
@@ -395,28 +210,23 @@ p {
 
 /* ── Section Typography ───────────────────────────────────── */
 .section-title {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
   text-align: center;
-  background: var(--gradient-aurora);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin-bottom: 16px;
+  color: var(--charcoal);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
 }
 
 .section-subtitle {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  font-weight: 400;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 500;
   text-align: center;
   color: var(--text-muted);
   max-width: 600px;
-  margin: 0 auto 48px;
-  line-height: 1.7;
+  margin: 0 auto 40px;
+  line-height: 1.6;
 }
 
 /* ── Misc Utilities ───────────────────────────────────────── */

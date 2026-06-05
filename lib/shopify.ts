@@ -212,6 +212,15 @@ const SHOP_POLICIES_QUERY = `
   }
 `;
 
+const CUSTOMER_CREATE_MUTATION = `
+  mutation customerCreate($input: CustomerCreateInput!) {
+    customerCreate(input: $input) {
+      customer { id }
+      customerUserErrors { code field message }
+    }
+  }
+`;
+
 // ─── Helpers ───────────────────────────────────────────────────────────────
 
 export function formatPrice(amount: string | number, currencyCode = 'USD') {
@@ -297,5 +306,23 @@ export async function getShopPolicies() {
   } catch (error) {
     console.error('Failed to fetch policies from Shopify:', error);
     return null;
+  }
+}
+
+export async function subscribeNewsletter(email: string) {
+  try {
+    const data = await shopifyFetch(CUSTOMER_CREATE_MUTATION, {
+      input: { email, acceptsMarketing: true },
+    });
+    
+    if (data?.customerCreate?.customerUserErrors?.length > 0) {
+      // Often means email is already taken, which we can treat as success for a newsletter signup
+      return { success: true, message: 'Already subscribed!' };
+    }
+    
+    return { success: true, message: 'Subscribed successfully!' };
+  } catch (error) {
+    console.error('Newsletter subscription failed:', error);
+    return { success: false, message: 'Failed to subscribe. Please try again.' };
   }
 }

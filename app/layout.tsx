@@ -27,23 +27,53 @@ export const metadata: Metadata = {
     "arctic toys",
   ],
   openGraph: {
-    title: "Gugugaga World — Cute Penguin Mascot Toys & Collectibles",
+    title: "Gugugaga World | Premium Penguin Mascot Collectibles",
     description:
-      "A magical arctic universe of cute penguin mascot toys, plush companions, and collectibles.",
+      "A premium universe of adorable penguin mascot collectibles, plushies, and art. Bring Gugu home today.",
+    url: "https://gugugagaworld.vercel.app",
     type: "website",
     locale: "en_US",
     siteName: "Gugugaga World",
+    images: [
+      {
+        url: "https://gugugagaworld.vercel.app/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Gugugaga World Premium Collectibles",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gugugaga World",
-    description:
-      "Cute companions from a magical arctic universe. Shop premium penguin mascot toys & collectibles.",
+    title: "Gugugaga World | Collectibles",
+    description: "Shop premium penguin mascot toys & collectibles from Gugugaga World.",
+    images: ["https://gugugagaworld.vercel.app/og-image.jpg"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Gugugaga World",
+  "url": "https://gugugagaworld.vercel.app",
+  "logo": "https://gugugagaworld.vercel.app/logo.png",
+  "description": "Premium penguin mascot collectibles and toys.",
+  "sameAs": [
+    "https://instagram.com/gugugagaworld",
+    "https://tiktok.com/@gugugagaworld",
+    "https://twitter.com/gugugagaworld"
+  ]
 };
 
 export default function RootLayout({
@@ -54,6 +84,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <CartProvider>
           <SoundProvider>
             <SnowParticles />

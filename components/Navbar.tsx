@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useSound } from './SoundContext';
 import { useCart } from './CartContext';
+import Image from 'next/image';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -118,12 +119,20 @@ export default function Navbar() {
     <>
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="navbar-inner">
-          {/* Logo */}
-          <button className="navbar-logo" onClick={scrollToTop} aria-label="Scroll to top">
-            <span className="navbar-logo-icon">🐧</span>
+          {/* Logo - Prepared for official mascot */}
+          <button className="navbar-logo" onClick={scrollToTop} aria-label="Home">
+            <div className="navbar-logo-image-wrapper">
+              <Image 
+                src="/mascot-placeholder.svg" 
+                alt="Gugu Gaga Mascot" 
+                width={40} 
+                height={40} 
+                className="navbar-logo-img"
+              />
+            </div>
             <div className="navbar-logo-text-stack">
-              <span className="navbar-logo-main">GUGUGAGA</span>
-              <span className="navbar-logo-sub">✦ WORLD ✦</span>
+              <span className="navbar-logo-main">Gugu Gaga</span>
+              <span className="navbar-logo-sub">Penguin</span>
             </div>
           </button>
 

@@ -6,6 +6,7 @@
   position: relative;
   padding: 6rem 2rem;
   width: 100%;
+  background: var(--bg-primary);
 }
 
 .products-section__inner {
@@ -17,27 +18,22 @@
 
 .products-section__title {
   font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 800;
+  font-weight: 900;
   text-align: center;
-  background: var(--gradient-aurora);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: var(--charcoal);
   line-height: 1.15;
   letter-spacing: -0.02em;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .products-section__subtitle {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  font-weight: 400;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 500;
   text-align: center;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   max-width: 600px;
-  margin: 0 auto 48px;
-  line-height: 1.7;
+  margin: 0 auto 40px;
+  line-height: 1.6;
 }
 
 /* ── Filter Tabs ───────────────────────────────────────────── */
@@ -61,38 +57,35 @@
 
 .products-section__filter-btn {
   flex-shrink: 0;
-  padding: 10px 22px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  background: var(--snow-white);
+  border: 2px solid rgba(0,0,0,0.05);
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: var(--transition-smooth);
   white-space: nowrap;
-  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-sm);
 }
 
 .products-section__filter-btn:hover {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.15);
+  background: var(--mint-green-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .products-section__filter-btn--active {
-  background: var(--gradient-aurora);
-  color: var(--snow-white);
-  border-color: transparent;
-  box-shadow: 0 0 20px rgba(111, 211, 255, 0.25);
+  background: var(--mint-green);
+  color: var(--charcoal);
+  border-color: var(--mint-green);
+  box-shadow: var(--shadow-sm);
 }
 
 .products-section__filter-btn--active:hover {
-  background: var(--gradient-aurora);
-  color: var(--snow-white);
-  filter: brightness(1.1);
+  background: #a7dcb8;
+  transform: translateY(-2px);
 }
 
 /* ── Product Grid ──────────────────────────────────────────── */
@@ -141,20 +134,20 @@
   padding: 4rem 2rem;
   color: var(--text-muted);
   font-size: 1.1rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .products-section__empty-category {
   grid-column: 1 / -1;
   text-align: center;
   padding: 4rem 2rem;
-  background: var(--glass-bg);
-  border: 1px dashed var(--glass-border);
+  background: var(--mint-green-light);
   border-radius: var(--radius-lg);
-  color: var(--text-secondary);
+  color: var(--charcoal);
 }
 
 .products-section__empty-category p {
   font-size: 1.1rem;
+  font-weight: 700;
   margin-bottom: 1.5rem;
 }
