@@ -28,6 +28,10 @@ export default function HeroGallery({ images: propImages }: { images?: Array<{ u
 
   const [mainImage, setMainImage] = useState(images[0]);
 
+  React.useEffect(() => {
+    setMainImage(images[0]);
+  }, [images[0]?.src]);
+
 
   return (
     <div className="space-y-6">

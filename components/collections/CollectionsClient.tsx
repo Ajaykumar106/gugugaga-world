@@ -14,15 +14,16 @@ interface Product {
   image: string;
   isSignature?: boolean;
   softness?: number;
+  variantId?: string;
 }
 
-export default function CollectionsClient() {
+export default function CollectionsClient({ initialProducts }: { initialProducts?: any[] }) {
   const { addItem } = useCart();
   const [activeMood, setActiveMood] = useState<string>('All Moods');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [addingId, setAddingId] = useState<string | null>(null);
 
-  const products: Product[] = [
+  const staticProducts: Product[] = [
     {
       id: "gid://shopify/Product/2",
       handle: "gugu-penguin-noir",
@@ -30,9 +31,10 @@ export default function CollectionsClient() {
       description: "Our flagship emotional companion. Crafted with high-density plush fiber for ultimate squishiness.",
       price: "$85.00",
       vibe: "Study Buddy",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCZO7WbAke_3V_j9pyyrXHaMZF8etAgUHTbeU6mkmRcJY7nUYJJZ4-_xjo8AnSafbQM--zZ17PwGA6kMIlFQBfYGVy9B0Kp4xW5WK1W5-eJQl2Aq5oPTWoV5DTt8YtgKA0kNQsgTGefm1wK1BXgNCP2TB49yRTds37gESMwjwwX9ZXgHtZKa2sFAurfVaGXndxnkSy0h_mM6UYSt_3bpFQbgimzX4DMZStMOnpmdDqNrhja9a9l3i7zA6GDWcX1P3OniXZXFRT9OuY",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCZO7WbAke_3V_j9pyyrXHaMZF8etAgUHTbeU6mkmRcJY7nUYJJZ4-_xjo8AnSafbQM--zZ17PwGA6kMIlFQBfYGVy9B0Kp4xW5WK1W5-eJQl2Aq5oPTWoV5DTt8YtgKA0kNQsgTGefm1wK1BXgNCP2TB49yRTds37gESMwjwwX9ZXgHtZKa2sFAurfVaGXndxnkSy0h_mM6UYSt_3bpFQbgimzX4DOMZStMOnpmdDqNrhja9a9l3i7zA6GDWcX1P3OniXZXFRT9OuY",
       isSignature: true,
-      softness: 5
+      softness: 5,
+      variantId: "gid://shopify/ProductVariant/201"
     },
     {
       id: "gid://shopify/Product/3",
@@ -42,7 +44,8 @@ export default function CollectionsClient() {
       price: "$62.00",
       vibe: "Sleepy",
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDnjupEEVaB6dNb2kMXTTZan4Myp0RRwLra_hsd0Is5qKrMuvm96FKiYOYFGTwEA0rq5ke_X8UHWFwwAQ0mP8AN5KjjicgtVXnxHjznrxDk1w6WaJ5hPzFWKExOIC4POFoRBnUxJJtQP5aSdJ7mWJ0RWNnuRqS7biPoFKNr0U3HdpI7SFCc-LykOlDm2SAoylN45QR3hDSdnEJ2e4PFXr07NRMCySmiTMzKQi130iy06MwiIUB4ggxxKH_iAH7eRMsFIn2R1GwVUUU",
-      softness: 4
+      softness: 4,
+      variantId: "gid://shopify/ProductVariant/301"
     },
     {
       id: "gid://shopify/Product/4",
@@ -52,7 +55,8 @@ export default function CollectionsClient() {
       price: "$34.00",
       vibe: "Energetic",
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAUJDLYbWZ6NAVMkJ2S8BUbdtyRREdLKwpDD87YJEV8Jx8rlsqFe3lWlxHXCKHGJGraTt3o0IHf2hDWTv5Y_Rc8erAY1Z5Qg02EMAgrQlO_nhIftLyXuUh3rwBP8l_3u_qInCm6Lw8zlX3drUrr51ZmPlsrcmruciMk8CwVRI6LEwTQl7t3KrhGBL8mfb9Chq0mu48Okt7szzgLNDunzRGXbGUOYutlU4_sEhsbXhmcrzBAhzPM7j7d87bSox4-JKUNNCLx5Wt6-1k",
-      softness: 3
+      softness: 3,
+      variantId: "gid://shopify/ProductVariant/401"
     },
     {
       id: "gid://shopify/Product/5",
@@ -62,20 +66,57 @@ export default function CollectionsClient() {
       price: "$74.00",
       vibe: "Comforting",
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuA_NVcAx9fVjJJGIeNI4PzNcdiHvBj6bOrc00DOMnfsewH_w9NFJLtg3H4gJfJdI5gW_q9k--TmA15J0_BdWEiSkj8x3ujbXb-NrCMo9oF0ABIqSbLiiqC7w1-0eNxUC4G-4CmYRJdJSvs-1n93ShRuJYjQW7Ki0LQB07FZjD88p5kScWwDyYNNnRdYX42sWKiMomJr-bjVN8XhLQrLO-Ho5BHVlVllzhwSnkN8RH3xfbudFf5rDKKSWUq9D1vPh-ZqAV5KUZ1WlxQ",
-      softness: 4
+      softness: 4,
+      variantId: "gid://shopify/ProductVariant/501"
     }
   ];
+
+  const mapShopifyProducts = (items: any[]) => {
+    return items.map((p, idx) => {
+      const vibes = ['Sleepy', 'Energetic', 'Comforting', 'Study Buddy'];
+      const vibe = p.productType && vibes.includes(p.productType)
+        ? p.productType
+        : vibes[idx % vibes.length];
+
+      const isSignature = idx === 0;
+      const softness = (idx % 3) + 3;
+      const priceText = p.price?.amount 
+        ? `$${parseFloat(p.price.amount).toFixed(2)}` 
+        : "$89.00";
+      const variantId = p.variants?.[0]?.id || "";
+
+      return {
+        id: p.id,
+        handle: p.handle,
+        title: p.title,
+        description: p.description || "",
+        price: priceText,
+        vibe,
+        image: p.featuredImage?.url || "https://lh3.googleusercontent.com/aida-public/AB6AXuDRKmzH5YZ1Z0b-JUfsWqjmhxmB_VgAsLVpBNYmr-lCXf-yONDmN7xZxusOlsWwu0BjMJe48e_r9s9CiEbrV77U5sV6maRwNXfGWhbn-caMC--MxAOM3r6EjIfeSx-GFEOBTh4WH_IILRcuRL4_hiycosk-m8zP1hWHyOjqOKEaORg3DkW4MvkqrTqKH_R6jTIPqcDXMO3blkokPo5qWkfnG9op4OLF8Sj7TJ0TJ6mr_GYJcqneifC-7L651KeTGoJWNMHZsIey1PU",
+        isSignature,
+        softness,
+        variantId,
+      };
+    });
+  };
+
+  const products = initialProducts && initialProducts.length > 0
+    ? mapShopifyProducts(initialProducts)
+    : staticProducts;
 
   const handleAddToCart = async (e: React.MouseEvent, productId: string) => {
     e.preventDefault();
     e.stopPropagation();
     
-    // Find variant id (mock mapping or actual product id variant)
-    let variantId = "";
-    if (productId === "gid://shopify/Product/2") variantId = "gid://shopify/ProductVariant/201";
-    else if (productId === "gid://shopify/Product/3") variantId = "gid://shopify/ProductVariant/301";
-    else if (productId === "gid://shopify/Product/4") variantId = "gid://shopify/ProductVariant/401";
-    else if (productId === "gid://shopify/Product/5") variantId = "gid://shopify/ProductVariant/501";
+    const product = products.find(p => p.id === productId);
+    let variantId = product?.variantId || "";
+    
+    if (!variantId) {
+      if (productId === "gid://shopify/Product/2") variantId = "gid://shopify/ProductVariant/201";
+      else if (productId === "gid://shopify/Product/3") variantId = "gid://shopify/ProductVariant/301";
+      else if (productId === "gid://shopify/Product/4") variantId = "gid://shopify/ProductVariant/401";
+      else if (productId === "gid://shopify/Product/5") variantId = "gid://shopify/ProductVariant/501";
+    }
     
     if (!variantId) return;
 
@@ -190,7 +231,7 @@ export default function CollectionsClient() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-elegant-charcoal/20 to-transparent"></div>
                       </div>
-                      <div className="md:w-1/3 p-8 flex flex-col justify-between glass-card border-l border-white/20">
+                      <div className="w-full md:w-1/3 p-8 flex flex-col justify-between glass-card border-t md:border-t-0 md:border-l border-white/20">
                         <div>
                           <div className="flex items-center gap-2 mb-2">
                             <span className="material-symbols-outlined text-soft-sage text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
@@ -227,7 +268,7 @@ export default function CollectionsClient() {
             )}
 
             {/* Grid for other secondary products */}
-            <div className={`${filteredProducts.some(p => p.isSignature) && (activeMood === 'All Moods' || activeMood === 'Study Buddy') ? 'md:col-span-4' : 'md:col-span-12'} grid grid-cols-1 md:grid-cols-1 gap-gutter`}>
+            <div className={`${filteredProducts.some(p => p.isSignature) && (activeMood === 'All Moods' || activeMood === 'Study Buddy') ? 'md:col-span-4 grid grid-cols-1' : 'md:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'} gap-gutter`}>
               {filteredProducts.filter(p => !p.isSignature).map((product) => (
                 <div key={product.id} className="group bg-surface-container overflow-hidden rounded-lg plush-shadow hover:scale-[1.02] hover:-translate-y-1 transition-all duration-500">
                   <Link href={`/products/${product.handle}`}>
@@ -342,10 +383,10 @@ export default function CollectionsClient() {
       </section>
 
       {/* The Softness Scale Informational Section */}
-      <section className="bg-surface-container-low py-section-gap">
+      <section className="bg-surface-container-low py-section-gap max-md:py-12">
         <div className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="order-2 md:order-1">
-            <h2 className="font-display-lg text-display-lg mb-6">The Science of <br /><span className="text-primary">Emotional Comfort</span></h2>
+            <h2 className="font-display-lg text-display-lg mb-6 max-md:text-display-lg-mobile">The Science of <br /><span className="className-primary text-primary">Emotional Comfort</span></h2>
             <p className="font-body-lg text-body-lg text-on-surface-variant mb-8">Every Gugugaga companion is graded on our proprietary Softness Scale. From &apos;Firm Support&apos; to &apos;Cloud Squish&apos;, find the exact density your sanctuary needs.</p>
             <div className="space-y-6">
               <div className="flex items-center gap-6 p-6 rounded-lg glass-card border border-white/50">

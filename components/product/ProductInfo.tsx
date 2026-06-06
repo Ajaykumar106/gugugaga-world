@@ -51,12 +51,12 @@ export default function ProductInfo({ product }: { product?: any }) {
             <span className="ml-2 text-label-sm font-label-sm text-elegant-charcoal/60">4.9 (248 reviews)</span>
           </div>
         </div>
-        <h1 className="font-display-lg text-display-lg md:text-display-lg-mobile leading-tight text-elegant-charcoal" dangerouslySetInnerHTML={{ __html: title }}></h1>
-        <p className="font-body-lg text-body-lg text-primary/80 max-w-lg">{description}</p>
+        <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight text-elegant-charcoal" dangerouslySetInnerHTML={{ __html: title }}></h1>
+        <p className="font-body-md md:font-body-lg text-body-md md:text-body-lg text-primary/80 max-w-lg">{description}</p>
       </div>
 
       <div className="flex items-end gap-4">
-        <span className="text-display-lg font-display-lg text-elegant-charcoal">{price}</span>
+        <span className="text-headline-lg md:text-display-lg font-display-lg text-elegant-charcoal">{price}</span>
         <span className="text-body-md text-elegant-charcoal/40 line-through mb-2">{originalPrice}</span>
         <span className="mb-2 px-2 py-0.5 bg-error-container text-on-error-container rounded text-label-sm font-bold">Save {savePercent}%</span>
       </div>

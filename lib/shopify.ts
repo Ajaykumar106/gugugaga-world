@@ -1,11 +1,19 @@
 // lib/shopify.ts
 // Replace these with your actual Shopify store values
-const SHOPIFY_DOMAIN = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN; // e.g. "gugugagaworld.myshopify.com"
-const SHOPIFY_TOKEN = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN; // Storefront API token
+const cleanDomain = (domain: string | undefined) => {
+  if (!domain) return '';
+  return domain.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+};
 
-const endpoint = `https://${SHOPIFY_DOMAIN}/api/2024-01/graphql.json`;
+const SHOPIFY_DOMAIN = cleanDomain(process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.SHOPIFY_DOMAIN);
+const SHOPIFY_TOKEN = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN || process.env.SHOPIFY_STOREFRONT_TOKEN;
+
+const endpoint = SHOPIFY_DOMAIN ? `https://${SHOPIFY_DOMAIN}/api/2024-01/graphql.json` : '';
 
 async function shopifyFetch(query: string, variables = {}) {
+  if (!endpoint) {
+    throw new Error('Shopify storefront domain is not configured.');
+  }
   const res = await fetch(endpoint, {
     method: 'POST',
     headers: {

@@ -1,16 +1,60 @@
 import { MetadataRoute } from 'next';
+import { getProducts } from '@/lib/shopify';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gugugagaworld.vercel.app';
 
-  return [
+  const staticPaths = [
     {
       url: baseUrl,
       lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1,
+      changeFrequency: 'daily' as const,
+      priority: 1.0,
     },
-    // We would dynamically map over products if we had dynamic product pages
-    // For a single page cinematic experience, the root URL is sufficient.
+    {
+      url: `${baseUrl}/collections`,
+      lastModified: new Date(),
+      changeFrequency: 'daily' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/policies/privacy`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/policies/terms`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/policies/refunds`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/policies/shipping`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.3,
+    },
   ];
+
+  try {
+    const products = await getProducts(100);
+    const productPaths = products.map((product: any) => ({
+      url: `${baseUrl}/products/${product.handle}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    }));
+
+    return [...staticPaths, ...productPaths];
+  } catch (error) {
+    console.error('Failed to generate dynamic product sitemap paths:', error);
+    return staticPaths;
+  }
 }
