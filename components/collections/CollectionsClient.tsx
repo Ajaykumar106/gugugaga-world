@@ -31,7 +31,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
       description: "Our flagship emotional companion. Crafted with high-density plush fiber for ultimate squishiness.",
       price: "$85.00",
       vibe: "Study Buddy",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCZO7WbAke_3V_j9pyyrXHaMZF8etAgUHTbeU6mkmRcJY7nUYJJZ4-_xjo8AnSafbQM--zZ17PwGA6kMIlFQBfYGVy9B0Kp4xW5WK1W5-eJQl2Aq5oPTWoV5DTt8YtgKA0kNQsgTGefm1wK1BXgNCP2TB49yRTds37gESMwjwwX9ZXgHtZKa2sFAurfVaGXndxnkSy0h_mM6UYSt_3bpFQbgimzX4DOMZStMOnpmdDqNrhja9a9l3i7zA6GDWcX1P3OniXZXFRT9OuY",
+      image: "/images/hero.png",
       isSignature: true,
       softness: 5,
       variantId: "gid://shopify/ProductVariant/201"
@@ -43,7 +43,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
       description: "A soft, peach-toned plushie character sitting gracefully.",
       price: "$62.00",
       vibe: "Sleepy",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDnjupEEVaB6dNb2kMXTTZan4Myp0RRwLra_hsd0Is5qKrMuvm96FKiYOYFGTwEA0rq5ke_X8UHWFwwAQ0mP8AN5KjjicgtVXnxHjznrxDk1w6WaJ5hPzFWKExOIC4POFoRBnUxJJtQP5aSdJ7mWJ0RWNnuRqS7biPoFKNr0U3HdpI7SFCc-LykOlDm2SAoylN45QR3hDSdnEJ2e4PFXr07NRMCySmiTMzKQi130iy06MwiIUB4ggxxKH_iAH7eRMsFIn2R1GwVUUU",
+      image: "/images/lifestyle.png",
       softness: 4,
       variantId: "gid://shopify/ProductVariant/301"
     },
@@ -54,7 +54,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
       description: "A collection of miniature accessory plushies displayed beautifully.",
       price: "$34.00",
       vibe: "Energetic",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAUJDLYbWZ6NAVMkJ2S8BUbdtyRREdLKwpDD87YJEV8Jx8rlsqFe3lWlxHXCKHGJGraTt3o0IHf2hDWTv5Y_Rc8erAY1Z5Qg02EMAgrQlO_nhIftLyXuUh3rwBP8l_3u_qInCm6Lw8zlX3drUrr51ZmPlsrcmruciMk8CwVRI6LEwTQl7t3KrhGBL8mfb9Chq0mu48Okt7szzgLNDunzRGXbGUOYutlU4_sEhsbXhmcrzBAhzPM7j7d87bSox4-JKUNNCLx5Wt6-1k",
+      image: "/images/hero.png",
       softness: 3,
       variantId: "gid://shopify/ProductVariant/401"
     },
@@ -65,7 +65,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
       description: "A lifestyle product companion. Comforting presence in soft sage.",
       price: "$74.00",
       vibe: "Comforting",
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuA_NVcAx9fVjJJGIeNI4PzNcdiHvBj6bOrc00DOMnfsewH_w9NFJLtg3H4gJfJdI5gW_q9k--TmA15J0_BdWEiSkj8x3ujbXb-NrCMo9oF0ABIqSbLiiqC7w1-0eNxUC4G-4CmYRJdJSvs-1n93ShRuJYjQW7Ki0LQB07FZjD88p5kScWwDyYNNnRdYX42sWKiMomJr-bjVN8XhLQrLO-Ho5BHVlVllzhwSnkN8RH3xfbudFf5rDKKSWUq9D1vPh-ZqAV5KUZ1WlxQ",
+      image: "/images/texture.png",
       softness: 4,
       variantId: "gid://shopify/ProductVariant/501"
     }
@@ -92,7 +92,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
         description: p.description || "",
         price: priceText,
         vibe,
-        image: p.featuredImage?.url || "https://lh3.googleusercontent.com/aida-public/AB6AXuDRKmzH5YZ1Z0b-JUfsWqjmhxmB_VgAsLVpBNYmr-lCXf-yONDmN7xZxusOlsWwu0BjMJe48e_r9s9CiEbrV77U5sV6maRwNXfGWhbn-caMC--MxAOM3r6EjIfeSx-GFEOBTh4WH_IILRcuRL4_hiycosk-m8zP1hWHyOjqOKEaORg3DkW4MvkqrTqKH_R6jTIPqcDXMO3blkokPo5qWkfnG9op4OLF8Sj7TJ0TJ6mr_GYJcqneifC-7L651KeTGoJWNMHZsIey1PU",
+        image: p.featuredImage?.url || "/images/hero.png",
         isSignature,
         softness,
         variantId,
@@ -309,7 +309,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
                     <img 
                       alt="Lifestyle Friends" 
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_NVcAx9fVjJJGIeNI4PzNcdiHvBj6bOrc00DOMnfsewH_w9NFJLtg3H4gJfJdI5gW_q9k--TmA15J0_BdWEiSkj8x3ujbXb-NrCMo9oF0ABIqSbLiiqC7w1-0eNxUC4G-4CmYRJdJSvs-1n93ShRuJYjQW7Ki0LQB07FZjD88p5kScWwDyYNNnRdYX42sWKiMomJr-bjVN8XhLQrLO-Ho5BHVlVllzhwSnkN8RH3xfbudFf5rDKKSWUq9D1vPh-ZqAV5KUZ1WlxQ" 
+                      src="/images/lifestyle.png" 
                     />
                   </div>
                   <div className="p-6">
@@ -327,7 +327,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
                     <img 
                       alt="Tactile Zoom texture" 
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5PRK6UfykH2TWEfBSyHhF1RzLo7nfmbpmscfPKSu5bnmLLfk89FBwW_a3tUAyBnP8CaXQfaoV9dHLZ6wCrMDVsgbftlTGGccwrKtGff7nXi2FWZfpbfG4nU5WJ9k79qDmxNwcBPTEkd9YafkgBu3onKhL--1F3HzntcLVhQKbW5k56rQjVZ8m0Cgx7PxvUs66HzZbrRczYcyEWYlr8yPKHGVGPg9H8jDNqZBCIOdFmwTZpjSqQWEz-rSaBgVZ3gXJYjC7g-5RLeE" 
+                      src="/images/texture.png" 
                     />
                     <div className="absolute inset-0 bg-elegant-charcoal/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-sm">
                       <div className="text-center text-warm-cream">
@@ -411,7 +411,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
             <img 
               alt="Softness scales designer workbench" 
               className="rounded-lg plush-shadow object-cover w-full h-full relative z-10" 
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt2ZIxhORoIbwLenBom-2lO6aN89mW4SX-36nQdGoHSVHyqFGXjhZ9oHro20mNHqMOexTL_dBEc7a8gQ2qX4Kg1c9sUAUidodEuCDT_oxw8eSNlk1xKV1mh4NJGzhOr58WeZvs8PZDLiJy_tor4eniLeOTfKMNX0zd2Dn8HPTzlPVw96e94-jBA6qJRJEoS3Ofm05U4hijXZn1YXT1cd3zJrgRCoeX3jaExh5ZX7Liwt8odlBVTpEO4QRRwT76Hr1Rrlk-8s7lfGM"
+              src="/images/lifestyle.png"
             />
           </div>
         </div>

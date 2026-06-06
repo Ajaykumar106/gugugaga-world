@@ -96,9 +96,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${quicksand.variable} light`}>
       <body className="bg-warm-cream text-elegant-charcoal font-body-md selection:bg-digital-lavender selection:text-elegant-charcoal">
-        {/* Material Symbols font */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

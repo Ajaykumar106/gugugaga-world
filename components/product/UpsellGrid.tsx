@@ -16,7 +16,7 @@ export default function UpsellGrid() {
           <img 
             alt="Matching Hoodie" 
             className="absolute bottom-[-10%] right-[-10%] w-2/3 object-contain group-hover:scale-110 transition-transform duration-700" 
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv6XhvryDIzOErwTxbkVM00pRKgeYAwOGjdrDfJxWveJ-zr6-0I3JP94nwoo_zmfI-BcjIIV05K1hCaj49TtVa9Ff151EJti3QymerKzlTlI66jyO6ywzw0WzyISvVC9ZWzl2O8G2wVQPlzFwi0la86NNvOlEDVJLWwM1RUw8Gw0aVuNWvSrVAt4ifn9g9ndabS2l18gm0Qcn0XLbqHEvevfxMKAo3bVqsnLo9C8rsppdqcOFB1tPmXkqyV3_7ep30TbpUlKiB9X8"
+            src="/images/lifestyle.png"
           />
         </div>
 

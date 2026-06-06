@@ -8,7 +8,7 @@ export default function MaterialBreakdown() {
         <img 
           alt="Material texture" 
           className="w-full h-full object-cover" 
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuALlI_rYIs5PAyQZgIl8EEj4u7u5AJ7HI5u9Y7bB_o1opULeTnTXhst_cO3yTfkrIeE00ncGQ1CowfdyOUVjQyRSAfHJ9Xxpd44rQK8a4iwQwJETUlwztiIgkGF1i-ExfIh3rueC9gbEOdXXAJg6KFB8J-1nQF2IAegkzyQtW5okQ_9JALgX7EJmh2ncvDwVCnpvbbH-JRqypPj_LNXfqT4PLUvO2c64kabItAQAkpI2E-Kj6OjElMQoj37IFayys9KenYsd0aidlM"
+          src="/images/texture.png"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-elegant-charcoal/60 to-transparent flex items-end p-12">
           <div className="text-warm-cream max-w-sm">

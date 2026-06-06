@@ -7,9 +7,9 @@ export default function HeroSection() {
       <div className="absolute inset-0 z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          alt="Architectural minimalist interior"
+          alt="Gugugaga fluffy penguin lifestyle"
           className="w-full h-full object-cover opacity-90"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAETByGpXu0rSspqT_tIvSQ72Ks_ovx_nSCqkSixVNuppEB2b7q2dJABtjKyW6UJb1WqB0tZLXMrjAdlnAG2crZjKn-eKn4RQ4IT8SkqZOlKQThGCMkRb-ByY_4wWsHITBy34j9ycgNufmMmzUO_AtlSxLI5GHHfTViuwABP3d5Tt1oBAZ6lX8Yuy1ndvTjDSLJJCD6vGTxoQ8EIyStt6ET1w8-GpSszsLbf377_s3VvDg-IUS7WebfrsYuv347d_HKHtKBMc8DIA8"
+          src="/images/lifestyle.png"
         />
       </div>
       <div className="relative z-10 px-margin-desktop w-full max-w-container-max-width mx-auto max-md:px-margin-mobile">

@@ -56,7 +56,7 @@ export default function SoftnessScale() {
             <img
               alt="Tactile Softness"
               className="w-full h-full object-contain"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc_xhxvn9YXkD8i1r-zf-EtZh_rxV6lLFTxRULomuS90X94GDSDgr2-u5YpX7jDnYaXBGM4EH2DUqsKKGSXnap_KSN4bROYDC57m0h9MwGgiaNtaRaipheUOcV59rBuIfy84FfqY6DhAskH7OS_bCeK3n4fBOjW1x42AGPaYw78S30Y7Ff3r19GQgIZ1TsjiYX4pm6uCNAkm8-0GbFSl8ZrW7eU3P8GgYwfQdGPvQSZDJVN4xBCIGRtXUUtoCyEoDjGCR2YsIXqzk"
+              src="/images/texture.png"
             />
             <div className="absolute bottom-10 left-10 right-10 glass-card p-6 rounded-xl flex items-center justify-between">
               <div>
