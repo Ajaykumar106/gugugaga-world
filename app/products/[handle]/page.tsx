@@ -3,8 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProductByHandle, getProducts, formatPrice } from '@/lib/shopify';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import ProductNav from '@/components/product/ProductNav';
+import ProductFooter from '@/components/product/ProductFooter';
 import ProductForm from '@/components/ProductForm';
 import ProductGallery from '@/components/ProductGallery';
 import ProductCard from '@/components/ProductCard';
@@ -68,7 +68,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Navbar />
+      <ProductNav />
       <main className="product-page">
         <div className="product-page__inner">
           <div className="product-page__image-col">
@@ -146,7 +146,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           </section>
         )}
       </main>
-      <Footer />
+      <ProductFooter />
     </>
   );
 }

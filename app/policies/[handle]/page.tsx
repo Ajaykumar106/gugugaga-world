@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getShopPolicies } from '@/lib/shopify';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import ProductNav from '@/components/product/ProductNav';
+import ProductFooter from '@/components/product/ProductFooter';
 import './policies.css';
 
 interface PolicyProps {
@@ -56,7 +56,7 @@ export default async function PolicyPage(props: PolicyProps) {
 
   return (
     <>
-      <Navbar />
+      <ProductNav />
       <main className="policy-page">
         <div className="policy-page__inner">
           <h1 className="policy-page__title">{policy.title}</h1>
@@ -73,7 +73,7 @@ export default async function PolicyPage(props: PolicyProps) {
           )}
         </div>
       </main>
-      <Footer />
+      <ProductFooter />
     </>
   );
 }
