@@ -473,13 +473,73 @@ export async function removeCartLine(cartId: string, lineId: string) {
   return data.cartLinesRemove.cart;
 }
 
+const MOCK_POLICIES = {
+  privacyPolicy: {
+    title: "Privacy Policy",
+    body: `
+      <h2>1. Introduction</h2>
+      <p>Welcome to Gugugaga Sanctuary. We value your privacy and are committed to protecting your personal data.</p>
+      <h2>2. Data We Collect</h2>
+      <p>We collect email addresses for newsletters and transaction information to process orders.</p>
+      <h2>3. How We Use Data</h2>
+      <p>Your data is used solely to fulfill orders and send updates about our comfort drops.</p>
+    `,
+    url: "/policies/privacy"
+  },
+  termsOfService: {
+    title: "Terms of Service",
+    body: `
+      <h2>1. General Terms</h2>
+      <p>By accessing Gugugaga Sanctuary, you agree to follow these Terms of Service.</p>
+      <h2>2. E-commerce Conditions</h2>
+      <p>All transactions are securely processed. Prices and availability of our emotional companions are subject to change.</p>
+      <h2>3. Shipping & Delivery</h2>
+      <p>We provide worldwide shipping. Delivery times depend on your destination.</p>
+    `,
+    url: "/policies/terms"
+  },
+  refundPolicy: {
+    title: "Refund Policy",
+    body: `
+      <h2>1. Returns</h2>
+      <p>We want you to love your companion. We offer a 30-day return policy if the item is in its original, squishy condition.</p>
+      <h2>2. Refunds</h2>
+      <p>Once received, refunds are processed back to your original payment method within 5-7 business days.</p>
+    `,
+    url: "/policies/refunds"
+  },
+  shippingPolicy: {
+    title: "Shipping Policy",
+    body: `
+      <h2>1. Shipping rates</h2>
+      <p>Free express shipping on all orders over $150. Standard rates apply otherwise.</p>
+      <h2>2. Delivery times</h2>
+      <p>Orders are dispatched within 2 business days. International shipping takes 5-10 business days.</p>
+    `,
+    url: "/policies/shipping"
+  },
+  legalNotice: {
+    title: "Legal Notice",
+    body: `
+      <h2>Gugugaga Sanctuary Ltd.</h2>
+      <p>Operational headquarters: Tokyo / London / New York.</p>
+      <p>Contact: support@gugugagaworld.com</p>
+    `,
+    url: "/policies/legal"
+  }
+};
+
 export async function getShopPolicies() {
   try {
+    if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
+      return MOCK_POLICIES;
+    }
     const data = await shopifyFetch(SHOP_POLICIES_QUERY);
-    return data?.shop || null;
+    if (!data?.shop) return MOCK_POLICIES;
+    return data.shop;
   } catch (error) {
-    console.error('Failed to fetch policies from Shopify:', error);
-    return null;
+    console.error('Failed to fetch policies from Shopify, using mock data:', error);
+    return MOCK_POLICIES;
   }
 }
 
