@@ -2,11 +2,13 @@
 
 import React, { useState } from 'react';
 import { useCart } from '../CartContext';
+import { isShopifyEnabled, createCartAction } from '@/app/actions/cart';
 
 export default function ProductInfo({ product }: { product?: any }) {
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [cartState, setCartState] = useState<'idle' | 'adding' | 'added'>('idle');
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
 
   const title = product?.title || "The Pipsy Penguin Emotional Support Companion";
   const description = product?.description || "Designed as more than a toy—Pipsy is a tactile sanctuary. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and anchor your space in comfort.";
@@ -37,6 +39,28 @@ export default function ProductInfo({ product }: { product?: any }) {
     }
   };
 
+  const handleExpressCheckout = async () => {
+    if (checkoutLoading) return;
+    setCheckoutLoading(true);
+    try {
+      const enabled = await isShopifyEnabled();
+      if (enabled && variantId && !variantId.includes('101')) {
+        const newCart = await createCartAction(variantId, quantity);
+        if (newCart?.checkoutUrl) {
+          window.location.href = newCart.checkoutUrl;
+          return;
+        }
+      }
+      // Mock / fallback checkout
+      alert('This is a demo checkout. Real checkout redirects directly to Shopify in Vercel production.');
+    } catch (err) {
+      console.error('Express Checkout failed, adding to cart as fallback:', err);
+      await addItem(variantId, quantity);
+    } finally {
+      setCheckoutLoading(false);
+    }
+  };
+
   return (
     <div className="space-y-10">
       <div className="space-y-4">
@@ -55,10 +79,10 @@ export default function ProductInfo({ product }: { product?: any }) {
         <p className="font-body-md md:font-body-lg text-body-md md:text-body-lg text-primary/80 max-w-lg">{description}</p>
       </div>
 
-      <div className="flex items-end gap-4">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
         <span className="text-headline-lg md:text-display-lg font-display-lg text-elegant-charcoal">{price}</span>
-        <span className="text-body-md text-elegant-charcoal/40 line-through mb-2">{originalPrice}</span>
-        <span className="mb-2 px-2 py-0.5 bg-error-container text-on-error-container rounded text-label-sm font-bold">Save {savePercent}%</span>
+        <span className="text-body-md text-elegant-charcoal/40 line-through">{originalPrice}</span>
+        <span className="px-2 py-0.5 bg-error-container text-on-error-container rounded text-label-sm font-bold">Save {savePercent}%</span>
       </div>
 
       {/* Sensory UX: Softness Scale */}
@@ -108,9 +132,13 @@ export default function ProductInfo({ product }: { product?: any }) {
           </button>
         </div>
         
-        <button className="w-full bg-[#5A31F4] text-white rounded-full py-4 font-bold flex items-center justify-center gap-2 shadow-md hover:opacity-90 transition-opacity">
+        <button 
+          onClick={handleExpressCheckout}
+          disabled={checkoutLoading}
+          className="w-full bg-[#5A31F4] text-white rounded-full py-4 font-bold flex items-center justify-center gap-2 shadow-md hover:opacity-90 transition-opacity disabled:opacity-80 active:scale-98 transition-transform"
+        >
           <span className="material-symbols-outlined">payments</span>
-          Express Checkout
+          {checkoutLoading ? 'REDIRECTING TO SECURE CHECKOUT...' : 'EXPRESS CHECKOUT'}
         </button>
         
         <div className="flex items-center justify-center gap-4 py-4 opacity-40">

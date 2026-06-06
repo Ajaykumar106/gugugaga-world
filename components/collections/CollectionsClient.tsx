@@ -189,7 +189,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
 
       {/* Dynamic Filtering */}
       <section className="sticky top-[72px] z-40 bg-background/90 backdrop-blur-md py-6 border-y border-surface-variant/30 px-margin-mobile md:px-margin-desktop">
-        <div className="max-w-container-max-width mx-auto flex items-center gap-4 overflow-x-auto no-scrollbar pb-2 md:pb-0">
+        <div className="max-w-container-max-width mx-auto flex items-center gap-4 overflow-x-auto hide-scrollbar pb-2 md:pb-0">
           <span className="font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap">Filter by Vibe:</span>
           {moods.map((mood) => (
             <button
