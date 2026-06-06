@@ -1,20 +1,40 @@
 "use client";
 
 import React, { useState } from 'react';
+import { useCart } from '../CartContext';
 
-export default function ProductInfo() {
+export default function ProductInfo({ product }: { product?: any }) {
+  const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [cartState, setCartState] = useState<'idle' | 'adding' | 'added'>('idle');
 
-  const handleAddToCart = () => {
+  const title = product?.title || "The Pipsy Penguin Emotional Support Companion";
+  const description = product?.description || "Designed as more than a toy—Pipsy is a tactile sanctuary. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and anchor your space in comfort.";
+  
+  const price = product?.price ? `$${parseFloat(product.price.amount).toFixed(2)}` : "$89.00";
+  
+  // Fallback to show comparison price
+  const compareAtPrice = product?.variants?.[0]?.compareAtPrice || product?.compareAtPrice;
+  const originalPrice = compareAtPrice ? `$${parseFloat(compareAtPrice.amount).toFixed(2)}` : "$115.00";
+  const savePercent = compareAtPrice && product?.price
+    ? Math.round(((parseFloat(compareAtPrice.amount) - parseFloat(product.price.amount)) / parseFloat(compareAtPrice.amount)) * 100)
+    : 22;
+
+  const variantId = product?.variants?.[0]?.id || "gid://shopify/ProductVariant/101";
+
+  const handleAddToCart = async () => {
     if (cartState !== 'idle') return;
     setCartState('adding');
-    setTimeout(() => {
+    try {
+      await addItem(variantId, quantity);
       setCartState('added');
       setTimeout(() => {
         setCartState('idle');
       }, 2000);
-    }, 800);
+    } catch (e) {
+      console.error(e);
+      setCartState('idle');
+    }
   };
 
   return (
@@ -31,14 +51,14 @@ export default function ProductInfo() {
             <span className="ml-2 text-label-sm font-label-sm text-elegant-charcoal/60">4.9 (248 reviews)</span>
           </div>
         </div>
-        <h1 className="font-display-lg text-display-lg md:text-display-lg-mobile leading-tight text-elegant-charcoal">The Pipsy Penguin <br/>Emotional Support Companion</h1>
-        <p className="font-body-lg text-body-lg text-primary/80 max-w-lg">Designed as more than a toy—Pipsy is a tactile sanctuary. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and anchor your space in comfort.</p>
+        <h1 className="font-display-lg text-display-lg md:text-display-lg-mobile leading-tight text-elegant-charcoal" dangerouslySetInnerHTML={{ __html: title }}></h1>
+        <p className="font-body-lg text-body-lg text-primary/80 max-w-lg">{description}</p>
       </div>
 
       <div className="flex items-end gap-4">
-        <span className="text-display-lg font-display-lg text-elegant-charcoal">$89.00</span>
-        <span className="text-body-md text-elegant-charcoal/40 line-through mb-2">$115.00</span>
-        <span className="mb-2 px-2 py-0.5 bg-error-container text-on-error-container rounded text-label-sm font-bold">Save 22%</span>
+        <span className="text-display-lg font-display-lg text-elegant-charcoal">{price}</span>
+        <span className="text-body-md text-elegant-charcoal/40 line-through mb-2">{originalPrice}</span>
+        <span className="mb-2 px-2 py-0.5 bg-error-container text-on-error-container rounded text-label-sm font-bold">Save {savePercent}%</span>
       </div>
 
       {/* Sensory UX: Softness Scale */}

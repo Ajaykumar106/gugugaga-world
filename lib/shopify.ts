@@ -246,28 +246,202 @@ export function normalizeProduct(node: any) {
   };
 }
 
+
+// ─── Mock Data Fallback ───────────────────────────────────────────────────
+
+export const MOCK_PRODUCTS = [
+  {
+    id: "gid://shopify/Product/1",
+    handle: "pipsy-penguin",
+    title: "The Pipsy Penguin",
+    description: "Designed as more than a toy—Pipsy is a tactile sanctuary. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and anchor your space in comfort.",
+    descriptionHtml: "<p>Designed as more than a toy—Pipsy is a tactile sanctuary. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and anchor your space in comfort.</p>",
+    featuredImage: {
+      url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDRKmzH5YZ1Z0b-JUfsWqjmhxmB_VgAsLVpBNYmr-lCXf-yONDmN7xZxusOlsWwu0BjMJe48e_r9s9CiEbrV77U5sV6maRwNXfGWhbn-caMC--MxAOM3r6EjIfeSx-GFEOBTh4WH_IILRcuRL4_hiycosk-m8zP1hWHyOjqOKEaORg3DkW4MvkqrTqKH_R6jTIPqcDXMO3blkokPo5qWkfnG9op4OLF8Sj7TJ0TJ6mr_GYJcqneifC-7L651KeTGoJWNMHZsIey1PU",
+      altText: "Gugugaga Penguin Plushie Hero"
+    },
+    images: [
+      {
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDRKmzH5YZ1Z0b-JUfsWqjmhxmB_VgAsLVpBNYmr-lCXf-yONDmN7xZxusOlsWwu0BjMJe48e_r9s9CiEbrV77U5sV6maRwNXfGWhbn-caMC--MxAOM3r6EjIfeSx-GFEOBTh4WH_IILRcuRL4_hiycosk-m8zP1hWHyOjqOKEaORg3DkW4MvkqrTqKH_R6jTIPqcDXMO3blkokPo5qWkfnG9op4OLF8Sj7TJ0TJ6mr_GYJcqneifC-7L651KeTGoJWNMHZsIey1PU",
+        altText: "Gugugaga Penguin Plushie Hero"
+      },
+      {
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDq22gDBjt-dqA10UNXGZmyhXU24bWVsykIVBEcxKBFeAaWmI66nuO24Z48KBlTWsFeAt5EJDGMKtErR-YnSLYt5fCG9R0eOBwfDvUqjOb0D35ZzFnG4Wh08db2gmunN35AN_qA3xqlBUSozTILb-A5GMUXKH79E70Hjq-0048v651-RWBncv66JdR3Qi_jRuI-qvwdbFRm-8vcOWfPTZYEeKcWhMKf9MSTfMAg8qYthdBBFD0c-eNmtQHxTygs5YYlQJ2Wwuae0eE",
+        altText: "Detail 1"
+      },
+      {
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBFoCadxX7ecR2Modiqp1-O_xeuR_WKX0jQlD9CPzJs1RHSvbbiL5688OdNOaeDWubgRJiCrYZt5d_6baY3EoP3sR058978JM2xRSeLyWlfZucRsGpbm9ebrC9JWj8EjFFBn7M2xwIh1Zd7DBEfML83-BNHhjK7HsKs_ZF4LEYyaLscNNgMxYTcA3OfszGr76CAzbY_8q7e2r7oxgg5zhUuZP3BV2_lCLFbifalMXHQNhxHILmXd2DAkfgTN4mEnQkl3xpRvqh1jfw",
+        altText: "Detail 2"
+      },
+      {
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuCngQrVC2W_LQcf3UBeT0QPKta5ooPTR3VkaeMxoN_qUjrHtW13NRN3hBv9YDBBx6cghkfC2nZH7AQDX0f06XWtkHvJ96FFauVqFY5eGvUANf8d7lQy6iTkTfJqPSHRwWndL4rBkeTVeHGUYTNPNLcOj0z23l3Qp1Jkd_K4fk9CP8LROM9KAhdFLN8lz0USSPQLwORicscHD_HwKpFybxZEFH_cIE_bA5-sBbsrlNOO9aBfELKsE0WumnGpSw8Gpob4yc9jOAHIbuc",
+        altText: "Detail 3"
+      }
+    ],
+    price: { amount: "89.00", currencyCode: "USD" },
+    variants: [
+      {
+        id: "gid://shopify/ProductVariant/101",
+        title: "Default Title",
+        availableForSale: true,
+        price: { amount: "89.00", currencyCode: "USD" },
+        selectedOptions: [{ name: "Title", value: "Default Title" }]
+      }
+    ],
+    options: [{ name: "Title", values: ["Default Title"] }],
+    productType: "Plushies"
+  },
+  {
+    id: "gid://shopify/Product/2",
+    handle: "gugu-penguin-noir",
+    title: "Gugu Penguin Noir",
+    description: "Our flagship emotional companion. Crafted with high-density plush fiber for ultimate squishiness. Premium close-up stitch quality.",
+    descriptionHtml: "<p>Our flagship emotional companion. Crafted with high-density plush fiber for ultimate squishiness. Premium close-up stitch quality.</p>",
+    featuredImage: {
+      url: "https://lh3.googleusercontent.com/aida-public/AB6AXuCZO7WbAke_3V_j9pyyrXHaMZF8etAgUHTbeU6mkmRcJY7nUYJJZ4-_xjo8AnSafbQM--zZ17PwGA6kMIlFQBfYGVy9B0Kp4xW5WK1W5-eJQl2Aq5oPTWoV5DTt8YtgKA0kNQsgTGefm1wK1BXgNCP2TB49yRTds37gESMwjwwX9ZXgHtZKa2sFAurfVaGXndxnkSy0h_mM6UYSt_3bpFQbgimzX4DMZStMOnpmdDqNrhja9a9l3i7zA6GDWcX1P3OniXZXFRT9OuY",
+      altText: "Gugu Penguin Noir"
+    },
+    images: [
+      {
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuCZO7WbAke_3V_j9pyyrXHaMZF8etAgUHTbeU6mkmRcJY7nUYJJZ4-_xjo8AnSafbQM--zZ17PwGA6kMIlFQBfYGVy9B0Kp4xW5WK1W5-eJQl2Aq5oPTWoV5DTt8YtgKA0kNQsgTGefm1wK1BXgNCP2TB49yRTds37gESMwjwwX9ZXgHtZKa2sFAurfVaGXndxnkSy0h_mM6UYSt_3bpFQbgimzX4DMZStMOnpmdDqNrhja9a9l3i7zA6GDWcX1P3OniXZXFRT9OuY",
+        altText: "Gugu Penguin Noir"
+      }
+    ],
+    price: { amount: "85.00", currencyCode: "USD" },
+    variants: [
+      {
+        id: "gid://shopify/ProductVariant/201",
+        title: "Default Title",
+        availableForSale: true,
+        price: { amount: "85.00", currencyCode: "USD" },
+        selectedOptions: [{ name: "Title", value: "Default Title" }]
+      }
+    ],
+    options: [{ name: "Title", values: ["Default Title"] }],
+    productType: "Plushies"
+  },
+  {
+    id: "gid://shopify/Product/3",
+    handle: "momo-cloud",
+    title: "Momo Cloud",
+    description: "A soft, peach-toned plushie character sitting gracefully. Sleepy vibe, designed for calming sanctuaries.",
+    descriptionHtml: "<p>A soft, peach-toned plushie character sitting gracefully. Sleepy vibe, designed for calming sanctuaries.</p>",
+    featuredImage: {
+      url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDnjupEEVaB6dNb2kMXTTZan4Myp0RRwLra_hsd0Is5qKrMuvm96FKiYOYFGTwEA0rq5ke_X8UHWFwwAQ0mP8AN5KjjicgtVXnxHjznrxDk1w6WaJ5hPzFWKExOIC4POFoRBnUxJJtQP5aSdJ7mWJ0RWNnuRqS7biPoFKNr0U3HdpI7SFCc-LykOlDm2SAoylN45QR3hDSdnEJ2e4PFXr07NRMCySmiTMzKQi130iy06MwiIUB4ggxxKH_iAH7eRMsFIn2R1GwVUUU",
+      altText: "Momo Cloud"
+    },
+    images: [
+      {
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDnjupEEVaB6dNb2kMXTTZan4Myp0RRwLra_hsd0Is5qKrMuvm96FKiYOYFGTwEA0rq5ke_X8UHWFwwAQ0mP8AN5KjjicgtVXnxHjznrxDk1w6WaJ5hPzFWKExOIC4POFoRBnUxJJtQP5aSdJ7mWJ0RWNnuRqS7biPoFKNr0U3HdpI7SFCc-LykOlDm2SAoylN45QR3hDSdnEJ2e4PFXr07NRMCySmiTMzKQi130iy06MwiIUB4ggxxKH_iAH7eRMsFIn2R1GwVUUU",
+        altText: "Momo Cloud"
+      }
+    ],
+    price: { amount: "62.00", currencyCode: "USD" },
+    variants: [
+      {
+        id: "gid://shopify/ProductVariant/301",
+        title: "Default Title",
+        availableForSale: true,
+        price: { amount: "62.00", currencyCode: "USD" },
+        selectedOptions: [{ name: "Title", value: "Default Title" }]
+      }
+    ],
+    options: [{ name: "Title", values: ["Default Title"] }],
+    productType: "Plushies"
+  },
+  {
+    id: "gid://shopify/Product/4",
+    handle: "key-bundle-xl",
+    title: "Key Bundle XL",
+    description: "A collection of miniature accessory plushies displayed beautifully. Energetic vibe.",
+    descriptionHtml: "<p>A collection of miniature accessory plushies displayed beautifully. Energetic vibe.</p>",
+    featuredImage: {
+      url: "https://lh3.googleusercontent.com/aida-public/AB6AXuAUJDLYbWZ6NAVMkJ2S8BUbdtyRREdLKwpDD87YJEV8Jx8rlsqFe3lWlxHXCKHGJGraTt3o0IHf2hDWTv5Y_Rc8erAY1Z5Qg02EMAgrQlO_nhIftLyXuUh3rwBP8l_3u_qInCm6Lw8zlX3drUrr51ZmPlsrcmruciMk8CwVRI6LEwTQl7t3KrhGBL8mfb9Chq0mu48Okt7szzgLNDunzRGXbGUOYutlU4_sEhsbXhmcrzBAhzPM7j7d87bSox4-JKUNNCLx5Wt6-1k",
+      altText: "Key Bundle XL"
+    },
+    images: [
+      {
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuAUJDLYbWZ6NAVMkJ2S8BUbdtyRREdLKwpDD87YJEV8Jx8rlsqFe3lWlxHXCKHGJGraTt3o0IHf2hDWTv5Y_Rc8erAY1Z5Qg02EMAgrQlO_nhIftLyXuUh3rwBP8l_3u_qInCm6Lw8zlX3drUrr51ZmPlsrcmruciMk8CwVRI6LEwTQl7t3KrhGBL8mfb9Chq0mu48Okt7szzgLNDunzRGXbGUOYutlU4_sEhsbXhmcrzBAhzPM7j7d87bSox4-JKUNNCLx5Wt6-1k",
+        altText: "Key Bundle XL"
+      }
+    ],
+    price: { amount: "34.00", currencyCode: "USD" },
+    variants: [
+      {
+        id: "gid://shopify/ProductVariant/401",
+        title: "Default Title",
+        availableForSale: true,
+        price: { amount: "34.00", currencyCode: "USD" },
+        selectedOptions: [{ name: "Title", value: "Default Title" }]
+      }
+    ],
+    options: [{ name: "Title", values: ["Default Title"] }],
+    productType: "Accessories"
+  },
+  {
+    id: "gid://shopify/Product/5",
+    handle: "sage-forest-friend",
+    title: "Sage Forest Friend",
+    description: "A lifestyle product companion. Comforting presence in soft sage, perfect as a design asset.",
+    descriptionHtml: "<p>A lifestyle product companion. Comforting presence in soft sage, perfect as a design asset.</p>",
+    featuredImage: {
+      url: "https://lh3.googleusercontent.com/aida-public/AB6AXuA_NVcAx9fVjJJGIeNI4PzNcdiHvBj6bOrc00DOMnfsewH_w9NFJLtg3H4gJfJdI5gW_q9k--TmA15J0_BdWEiSkj8x3ujbXb-NrCMo9oF0ABIqSbLiiqC7w1-0eNxUC4G-4CmYRJdJSvs-1n93ShRuJYjQW7Ki0LQB07FZjD88p5kScWwDyYNNnRdYX42sWKiMomJr-bjVN8XhLQrLO-Ho5BHVlVllzhwSnkN8RH3xfbudFf5rDKKSWUq9D1vPh-ZqAV5KUZ1WlxQ",
+      altText: "Sage Forest Friend"
+    },
+    images: [
+      {
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuA_NVcAx9fVjJJGIeNI4PzNcdiHvBj6bOrc00DOMnfsewH_w9NFJLtg3H4gJfJdI5gW_q9k--TmA15J0_BdWEiSkj8x3ujbXb-NrCMo9oF0ABIqSbLiiqC7w1-0eNxUC4G-4CmYRJdJSvs-1n93ShRuJYjQW7Ki0LQB07FZjD88p5kScWwDyYNNnRdYX42sWKiMomJr-bjVN8XhLQrLO-Ho5BHVlVllzhwSnkN8RH3xfbudFf5rDKKSWUq9D1vPh-ZqAV5KUZ1WlxQ",
+        altText: "Sage Forest Friend"
+      }
+    ],
+    price: { amount: "74.00", currencyCode: "USD" },
+    variants: [
+      {
+        id: "gid://shopify/ProductVariant/501",
+        title: "Default Title",
+        availableForSale: true,
+        price: { amount: "74.00", currencyCode: "USD" },
+        selectedOptions: [{ name: "Title", value: "Default Title" }]
+      }
+    ],
+    options: [{ name: "Title", values: ["Default Title"] }],
+    productType: "Plushies"
+  }
+];
+
 // ─── Exports ───────────────────────────────────────────────────────────────
 
 export async function getProducts(first = 50) {
   try {
+    if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
+      return MOCK_PRODUCTS;
+    }
     const data = await shopifyFetch(PRODUCTS_QUERY, { first });
-    return data.products.edges.map((e: any) => normalizeProduct(e.node));
+    const normalized = data.products.edges.map((e: any) => normalizeProduct(e.node));
+    if (normalized.length === 0) return MOCK_PRODUCTS;
+    return normalized;
   } catch (error) {
-    console.error('Failed to fetch products from Shopify:', error);
-    return []; // Return empty array so build doesn't crash
+    console.error('Failed to fetch products from Shopify, using mock data:', error);
+    return MOCK_PRODUCTS;
   }
 }
 
 export async function getProductByHandle(handle: string) {
   try {
+    if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
+      return MOCK_PRODUCTS.find(p => p.handle === handle) || null;
+    }
     const data = await shopifyFetch(PRODUCT_BY_HANDLE_QUERY, { handle });
-    if (!data?.productByHandle) return null;
+    if (!data?.productByHandle) {
+      return MOCK_PRODUCTS.find(p => p.handle === handle) || null;
+    }
     return normalizeProduct(data.productByHandle);
   } catch (error) {
-    console.error(`Failed to fetch product ${handle} from Shopify:`, error);
-    return null; // Return null so build doesn't crash
+    console.error(`Failed to fetch product ${handle} from Shopify, using mock data:`, error);
+    return MOCK_PRODUCTS.find(p => p.handle === handle) || null;
   }
 }
+
 
 export async function createCart(variantId?: string, quantity = 1) {
   const lines = variantId ? [{ merchandiseId: variantId, quantity }] : [];

@@ -1,9 +1,8 @@
 import ProductNav from "@/components/product/ProductNav";
-import HeroGallery from "@/components/product/HeroGallery";
-import ProductInfo from "@/components/product/ProductInfo";
-import MaterialBreakdown from "@/components/product/MaterialBreakdown";
-import ReviewReels from "@/components/product/ReviewReels";
-import UpsellGrid from "@/components/product/UpsellGrid";
+import HeroSection from "@/components/home/HeroSection";
+import ShopTheRoom from "@/components/home/ShopTheRoom";
+import SoftnessScale from "@/components/home/SoftnessScale";
+import NewsletterSection from "@/components/home/NewsletterSection";
 import ProductFooter from "@/components/product/ProductFooter";
 
 export default function Home() {
@@ -11,16 +10,18 @@ export default function Home() {
     <>
       <ProductNav />
 
-      <main className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop mt-8">
-        {/* Hero PDP Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          <HeroGallery />
-          <ProductInfo />
-        </div>
+      <main>
+        {/* Hero Banner */}
+        <HeroSection />
 
-        <MaterialBreakdown />
-        <ReviewReels />
-        <UpsellGrid />
+        {/* Shop the Room - Bento Grid */}
+        <ShopTheRoom />
+
+        {/* Interactive Softness Scale */}
+        <SoftnessScale />
+
+        {/* Newsletter CTA */}
+        <NewsletterSection />
       </main>
 
       <ProductFooter />

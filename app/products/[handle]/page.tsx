@@ -1,17 +1,13 @@
 import { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getProductByHandle, getProducts, formatPrice } from '@/lib/shopify';
+import { getProductByHandle } from '@/lib/shopify';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
-import ProductForm from '@/components/ProductForm';
-import ProductGallery from '@/components/ProductGallery';
-import ProductCard from '@/components/ProductCard';
-import ProductAccordions from '@/components/ProductAccordions';
-import ProductReviews from '@/components/ProductReviews';
-import TrustBadges from '@/components/TrustBadges';
-import './product-page.css';
+import HeroGallery from '@/components/product/HeroGallery';
+import ProductInfo from '@/components/product/ProductInfo';
+import MaterialBreakdown from '@/components/product/MaterialBreakdown';
+import ReviewReels from '@/components/product/ReviewReels';
+import UpsellGrid from '@/components/product/UpsellGrid';
 
 export async function generateMetadata(props: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await props.params;
@@ -45,9 +41,6 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
     notFound();
   }
 
-  const allProducts = await getProducts();
-  const relatedProducts = allProducts.filter((p: any) => p.handle !== handle).slice(0, 4);
-
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -69,82 +62,21 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ProductNav />
-      <main className="product-page">
-        <div className="product-page__inner">
-          <div className="product-page__image-col">
-            <Link href="/#collection" className="back-link">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-              Back to Collection
-            </Link>
-            <ProductGallery 
-              images={product.images.map((i: any) => i.url)} 
-              altText={product.title} 
-            />
-          </div>
-          
-          <div className="product-page__info-col">
-            {/* Breadcrumbs */}
-            <nav className="product-breadcrumbs" aria-label="Breadcrumb">
-              <ol>
-                <li><Link href="/">Home</Link></li>
-                <li className="separator">/</li>
-                <li><Link href="/#collection">Collection</Link></li>
-                <li className="separator">/</li>
-                <li className="current" aria-current="page">{product.title}</li>
-              </ol>
-            </nav>
-
-            <h1 className="product-page__title">{product.title}</h1>
-            
-            {/* Reviews Summary */}
-            <div className="product-stars-summary">
-              <span className="stars">★★★★★</span>
-              <span className="reviews-count">(0 Reviews)</span>
-            </div>
-            
-            {/* Short Description */}
-            <div className="product-page__short-description">
-              <p>{product.description ? product.description.split('\n')[0] : 'Experience the magic of Gugugaga World with this premium item.'}</p>
-            </div>
-
-            {product.variants.length > 0 ? (
-              <ProductForm 
-                variants={product.variants} 
-              />
-            ) : (
-              <p className="product-page__error">Product currently unavailable.</p>
-            )}
-
-            <TrustBadges />
-            
-            <ProductAccordions descriptionHtml={product.descriptionHtml} />
-          </div>
+      <main className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop mt-8 min-h-screen">
+        {/* Hero PDP Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <HeroGallery images={product.images} />
+          <ProductInfo product={product} />
         </div>
 
-        <ProductReviews productTitle={product.title} />
+        {/* Asymmetric Material Section */}
+        <MaterialBreakdown />
 
-        {relatedProducts.length > 0 && (
-          <section className="related-products">
-            <h2>You May Also Like</h2>
-            <div className="related-products__grid">
-              {relatedProducts.map((p: any) => (
-                <div key={p.id}>
-                  <ProductCard
-                    name={p.title}
-                    price={formatPrice(p.price.amount, p.price.currencyCode)}
-                    image={p.images[0]?.url || '/products/plush.png'}
-                    category={p.productType || 'General'}
-                    handle={p.handle}
-                    variantId={p.variants[0]?.id}
-                  />
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        {/* Community Review Videos */}
+        <ReviewReels />
+
+        {/* Complete the Vibe Upsell */}
+        <UpsellGrid />
       </main>
       <ProductFooter />
     </>

@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 
-export default function HeroGallery() {
-  const images = [
+export default function HeroGallery({ images: propImages }: { images?: Array<{ url: string; altText?: string }> | string[] }) {
+  const defaultImages = [
     {
       src: "https://lh3.googleusercontent.com/aida-public/AB6AXuDRKmzH5YZ1Z0b-JUfsWqjmhxmB_VgAsLVpBNYmr-lCXf-yONDmN7xZxusOlsWwu0BjMJe48e_r9s9CiEbrV77U5sV6maRwNXfGWhbn-caMC--MxAOM3r6EjIfeSx-GFEOBTh4WH_IILRcuRL4_hiycosk-m8zP1hWHyOjqOKEaORg3DkW4MvkqrTqKH_R6jTIPqcDXMO3blkokPo5qWkfnG9op4OLF8Sj7TJ0TJ6mr_GYJcqneifC-7L651KeTGoJWNMHZsIey1PU",
       alt: "Gugugaga Penguin Plushie Hero"
@@ -22,7 +22,12 @@ export default function HeroGallery() {
     }
   ];
 
+  const images = propImages && propImages.length > 0
+    ? propImages.map((img) => typeof img === 'string' ? { src: img, alt: "Product Image" } : { src: img.url, alt: img.altText || "Product Image" })
+    : defaultImages;
+
   const [mainImage, setMainImage] = useState(images[0]);
+
 
   return (
     <div className="space-y-6">
