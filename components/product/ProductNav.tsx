@@ -11,9 +11,9 @@ export default function ProductNav() {
   return (
     <>
       <header className="docked full-width top-0 sticky z-50 bg-warm-cream/80 backdrop-blur-xl shadow-sm">
-        <nav className="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max-width mx-auto max-md:px-margin-mobile">
+        <nav className="flex justify-between items-center w-full px-4 md:px-margin-desktop py-3 md:py-4 max-w-container-max-width mx-auto">
           <div className="flex items-center gap-12">
-            <Link className="text-headline-lg font-display-lg text-primary tracking-tight" href="/">
+            <Link className="text-xl md:text-headline-lg font-display-lg text-primary tracking-tight whitespace-nowrap" href="/">
               Gugugaga World
             </Link>
             <div className="hidden md:flex gap-8 items-center">
@@ -23,7 +23,7 @@ export default function ProductNav() {
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/#vibe">Our Vibe</Link>
             </div>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-2 md:gap-6">
             <div className="relative hidden sm:block">
               <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
               <input className="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-digital-lavender w-48 text-label-lg font-label-lg focus:outline-none" placeholder="Find comfort..." type="text" />
@@ -67,12 +67,12 @@ export default function ProductNav() {
           {/* Drawer Content */}
           <div className="relative flex w-full max-w-xs flex-col bg-warm-cream p-6 shadow-xl transition-transform duration-300 ease-in-out h-full border-r border-primary/10">
             <div className="flex items-center justify-between pb-6 border-b border-primary/10">
-              <span className="text-headline-md font-display-lg text-primary">Gugugaga World</span>
+              <span className="text-2xl font-display-lg text-primary">Menu</span>
               <button 
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container-high text-elegant-charcoal"
+                className="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container-high text-elegant-charcoal"
               >
-                <span className="material-symbols-outlined text-lg">close</span>
+                <span className="material-symbols-outlined text-xl">close</span>
               </button>
             </div>
 
@@ -83,34 +83,38 @@ export default function ProductNav() {
             </div>
 
             {/* Mobile links */}
-            <div className="flex flex-col gap-6 font-body-lg text-body-lg text-elegant-charcoal mt-2">
+            <div className="flex flex-col mt-4">
               <Link 
                 onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-primary transition-colors py-2 border-b border-surface-container/50 font-medium" 
+                className="flex items-center justify-between hover:bg-surface-container-low transition-colors py-4 px-2 border-b border-surface-container/50 font-label-lg text-lg text-elegant-charcoal group" 
                 href="/collections"
               >
-                Plushies
+                <span>Plushies</span>
+                <span className="material-symbols-outlined text-sm opacity-50 group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
               </Link>
               <Link 
                 onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-primary transition-colors py-2 border-b border-surface-container/50 font-medium" 
+                className="flex items-center justify-between hover:bg-surface-container-low transition-colors py-4 px-2 border-b border-surface-container/50 font-label-lg text-lg text-elegant-charcoal group" 
                 href="/collections"
               >
-                Apparel
+                <span>Apparel</span>
+                <span className="material-symbols-outlined text-sm opacity-50 group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
               </Link>
               <Link 
                 onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-primary transition-colors py-2 border-b border-surface-container/50 font-medium" 
+                className="flex items-center justify-between hover:bg-surface-container-low transition-colors py-4 px-2 border-b border-surface-container/50 font-label-lg text-lg text-elegant-charcoal group" 
                 href="/collections"
               >
-                Accessories
+                <span>Accessories</span>
+                <span className="material-symbols-outlined text-sm opacity-50 group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
               </Link>
               <Link 
                 onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-primary transition-colors py-2 font-medium" 
+                className="flex items-center justify-between hover:bg-surface-container-low transition-colors py-4 px-2 font-label-lg text-lg text-elegant-charcoal group" 
                 href="/#vibe"
               >
-                Our Vibe
+                <span>Our Vibe</span>
+                <span className="material-symbols-outlined text-sm opacity-50 group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
               </Link>
             </div>
           </div>
