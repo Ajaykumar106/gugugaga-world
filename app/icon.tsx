@@ -14,18 +14,20 @@ export default function Icon() {
     (
       <div
         style={{
-          fontSize: 24,
-          background: '#0B1020',
+          fontSize: 22,
+          fontWeight: 700,
+          background: '#FDF5E6', // warm-cream
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: 'white',
+          color: '#333333', // elegant-charcoal
           borderRadius: '50%',
+          fontFamily: 'serif',
         }}
       >
-        🐧
+        G
       </div>
     ),
     {
