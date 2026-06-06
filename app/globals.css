@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* ============================================================
    GUGUGAGA WORLD — Global Design System
    Premium Mobile-First Pastel Kawaii Aesthetic
@@ -253,5 +257,21 @@ p {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
 }
+
+/* ============================================================
+   KAWAII SANCTUARY CUSTOM UTILITIES
+   ============================================================ */
+.glass-effect {
+    backdrop-filter: blur(20px);
+    background: rgba(253, 245, 230, 0.8);
+}
+.squish-hover:hover {
+    transform: scale(1.03) translateY(-4px);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.softness-meter-node {
+    transition: all 0.5s ease;
+}
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

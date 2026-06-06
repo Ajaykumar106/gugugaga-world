@@ -1,31 +1,29 @@
-import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/sections/HeroSection";
-import ProductsSection from "@/components/sections/ProductsSection";
-import FAQSection from "@/components/sections/FAQSection";
-import StorySection from "@/components/sections/StorySection";
-import Footer from "@/components/Footer";
+import ProductNav from "@/components/product/ProductNav";
+import HeroGallery from "@/components/product/HeroGallery";
+import ProductInfo from "@/components/product/ProductInfo";
+import MaterialBreakdown from "@/components/product/MaterialBreakdown";
+import ReviewReels from "@/components/product/ReviewReels";
+import UpsellGrid from "@/components/product/UpsellGrid";
+import ProductFooter from "@/components/product/ProductFooter";
 
-export default async function Home() {
+export default function Home() {
   return (
     <>
-      <Navbar />
+      <ProductNav />
 
-      <main>
-        {/* 1 — Hero Banner */}
-        <HeroSection />
+      <main className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop mt-8">
+        {/* Hero PDP Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <HeroGallery />
+          <ProductInfo />
+        </div>
 
-        {/* 2 — Featured Products */}
-        <ProductsSection />
-
-        {/* 3 — FAQ */}
-        <FAQSection />
-
-        {/* 4 — Small Brand Story */}
-        <StorySection />
+        <MaterialBreakdown />
+        <ReviewReels />
+        <UpsellGrid />
       </main>
 
-      {/* 5 — Footer (includes Newsletter) */}
-      <Footer />
+      <ProductFooter />
     </>
   );
 }

@@ -1,0 +1,103 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  darkMode: "class",
+  content: [
+    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        "on-secondary-fixed-variant": "#4b472b",
+        "surface-container-low": "#f6f3f2",
+        "primary-fixed": "#e1e1f5",
+        "warm-cream": "#FDF5E6",
+        "on-tertiary-fixed-variant": "#4b463c",
+        "primary-fixed-dim": "#c5c5d8",
+        "on-secondary": "#ffffff",
+        "on-primary-container": "#656677",
+        "surface-dim": "#dcd9d9",
+        "on-secondary-fixed": "#1f1c04",
+        "inverse-surface": "#303030",
+        "surface-container": "#f0eded",
+        "inverse-primary": "#c5c5d8",
+        "surface-container-highest": "#e4e2e1",
+        "surface-bright": "#fbf9f8",
+        "surface-container-lowest": "#ffffff",
+        "tertiary-fixed-dim": "#cdc6b8",
+        "surface-tint": "#5c5d6e",
+        "secondary-fixed": "#eae3bc",
+        "on-background": "#1b1c1c",
+        "on-secondary-container": "#686344",
+        "elegant-charcoal": "#333333",
+        "secondary-fixed-dim": "#cec7a2",
+        "on-primary-fixed-variant": "#444655",
+        "tertiary-container": "#efe7d8",
+        "on-error": "#ffffff",
+        "surface": "#fbf9f8",
+        "primary": "#5c5d6e",
+        "surface-container-high": "#eae8e7",
+        "on-tertiary-fixed": "#1e1b13",
+        "soft-sage": "#B2AC88",
+        "digital-lavender": "#E6E6FA",
+        "outline": "#77767d",
+        "on-primary-fixed": "#191b29",
+        "primary-container": "#e6e6fa",
+        "on-surface": "#1b1c1c",
+        "outline-variant": "#c7c5cc",
+        "tertiary": "#635e53",
+        "tertiary-fixed": "#e9e2d3",
+        "on-tertiary-container": "#6c675c",
+        "secondary": "#635f40",
+        "on-surface-variant": "#46464c",
+        "on-primary": "#ffffff",
+        "error-container": "#ffdad6",
+        "surface-variant": "#e4e2e1",
+        "background": "#fbf9f8",
+        "on-tertiary": "#ffffff",
+        "on-error-container": "#93000a",
+        "inverse-on-surface": "#f3f0f0",
+        "secondary-container": "#e8e0ba",
+        "error": "#ba1a1a"
+      },
+      borderRadius: {
+        "DEFAULT": "1rem",
+        "lg": "2rem",
+        "xl": "3rem",
+        "full": "9999px"
+      },
+      spacing: {
+        "container-max-width": "1280px",
+        "section-gap": "120px",
+        "gutter": "24px",
+        "margin-desktop": "64px",
+        "margin-mobile": "20px",
+        "unit": "8px"
+      },
+      fontFamily: {
+        "body-md": ["var(--font-quicksand)", "Quicksand", "sans-serif"],
+        "label-sm": ["var(--font-quicksand)", "Quicksand", "sans-serif"],
+        "display-lg": ["var(--font-playfair)", "Playfair Display", "serif"],
+        "display-lg-mobile": ["var(--font-playfair)", "Playfair Display", "serif"],
+        "headline-md": ["var(--font-playfair)", "Playfair Display", "serif"],
+        "body-lg": ["var(--font-quicksand)", "Quicksand", "sans-serif"],
+        "label-lg": ["var(--font-quicksand)", "Quicksand", "sans-serif"],
+        "headline-lg": ["var(--font-playfair)", "Playfair Display", "serif"]
+      },
+      fontSize: {
+        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+        "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+      }
+    },
+  },
+  plugins: [],
+};
+export default config;
