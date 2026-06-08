@@ -12,7 +12,7 @@ export default function SoftnessScale() {
           <span className="text-soft-sage font-label-lg uppercase tracking-widest mb-4 block">The Sensory Experience</span>
           <h2 className="font-display-lg text-display-lg text-elegant-charcoal mb-8 max-md:text-display-lg-mobile">Measure the Comfort.</h2>
           <p className="font-body-lg text-body-lg text-on-surface-variant mb-12">
-            We believe softness is a science. Every Gugugaga creation is rated on our custom scale, ensuring you find the exact level of &quot;squish&quot; your sanctuary needs.
+            We believe softness is a science. Every Gugugaga creation is rated on our custom scale, ensuring you find the exact level of &quot;squish&quot; you need.
           </p>
           <div className="space-y-10">
             <div className="flex items-center gap-6">

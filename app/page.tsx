@@ -10,8 +10,8 @@ import ProductFooter from "@/components/product/ProductFooter";
 
 export const metadata: Metadata = {
   title: "Gugugaga World | Premium Penguin Mascot Plushies & Home Decor",
-  description: "Welcome to Gugugaga World, your digital sanctuary of softness. Shop our premium cloud-touch plushie companions, oversized velvet loungewear, and minimalist home decor.",
-  keywords: ["Gugugaga", "Gugugaga World", "penguin plushie", "cute toys", "kawaii plushies", "home sanctuary", "soft toys"],
+  description: "Welcome to Gugugaga World. Shop our premium penguin plushies, exclusive collectibles, apparel, and cute gifts.",
+  keywords: ["Gugugaga", "Gugugaga World", "penguin plushie", "cute toys", "kawaii plushies", "collectibles", "penguin gifts"],
 };
 
 export default function Home() {

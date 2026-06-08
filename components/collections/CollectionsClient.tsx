@@ -163,11 +163,11 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
               New Arrivals
             </span>
             <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight mb-4">
-              Curated Comfort for <br />
-              <span className="text-soft-sage italic">Intentional Living</span>
+              Premium Plushies <br />
+              <span className="text-soft-sage italic">&amp; Collectibles</span>
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant">
-              Emotional assets designed as premium home decor. Find the &quot;vibe&quot; that resonates with your sanctuary today.
+              Discover our exclusive collection of the softest, highest-quality penguin companions and gifts.
             </p>
           </div>
           <div className="flex gap-4 pb-2">
@@ -257,7 +257,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
                             className="w-full py-4 rounded-full bg-digital-lavender text-elegant-charcoal font-label-lg text-label-lg hover:scale-105 transition-all plush-shadow flex items-center justify-center gap-2"
                           >
                             <span className="material-symbols-outlined">shopping_bag</span> 
-                            {addingId === signatureProd.id ? 'Adding...' : 'Add to Sanctuary'}
+                            {addingId === signatureProd.id ? 'Adding...' : 'Add to Cart'}
                           </button>
                         </div>
                       </div>
@@ -371,7 +371,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
                         onClick={(e) => handleAddToCart(e, product.id)}
                         className="px-6 py-3 rounded-full bg-elegant-charcoal text-warm-cream font-label-lg text-label-lg hover:scale-105 transition-all shadow-md"
                       >
-                        {addingId === product.id ? 'Adding...' : 'Add to Sanctuary'}
+                        {addingId === product.id ? 'Adding...' : 'Add to Cart'}
                       </button>
                     </div>
                   </div>
@@ -386,8 +386,8 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
       <section className="bg-surface-container-low py-section-gap max-md:py-12">
         <div className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="order-2 md:order-1">
-            <h2 className="font-display-lg text-display-lg mb-6 max-md:text-display-lg-mobile">The Science of <br /><span className="className-primary text-primary">Emotional Comfort</span></h2>
-            <p className="font-body-lg text-body-lg text-on-surface-variant mb-8">Every Gugugaga companion is graded on our proprietary Softness Scale. From &apos;Firm Support&apos; to &apos;Cloud Squish&apos;, find the exact density your sanctuary needs.</p>
+            <h2 className="font-display-lg text-display-lg mb-6 max-md:text-display-lg-mobile">The Science of <br /><span className="className-primary text-primary">Softness</span></h2>
+            <p className="font-body-lg text-body-lg text-on-surface-variant mb-8">Every Gugugaga companion is graded on our proprietary Softness Scale. From &apos;Firm Support&apos; to &apos;Cloud Squish&apos;, find the exact density you need for the perfect cuddle.</p>
             <div className="space-y-6">
               <div className="flex items-center gap-6 p-6 rounded-lg glass-card border border-white/50">
                 <span className="w-12 h-12 rounded-full bg-soft-sage flex items-center justify-center text-warm-cream font-bold">1</span>

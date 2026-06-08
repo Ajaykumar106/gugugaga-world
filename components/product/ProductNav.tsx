@@ -31,8 +31,8 @@ export default function ProductNav() {
             </Link>
             <div className="hidden md:flex gap-8 items-center">
               <Link className="font-label-lg text-label-lg text-primary border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-300" href="/collections">Plushies</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/collections">Apparel</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/collections">Accessories</Link>
+              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/collections/apparel">Apparel</Link>
+              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/collections/accessories">Accessories</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/#vibe">Our Vibe</Link>
             </div>
           </div>
@@ -113,9 +113,9 @@ export default function ProductNav() {
 
             {/* Value Proposition */}
             <div className="p-6 bg-gradient-to-b from-surface-container-low to-transparent border-b border-surface-container">
-              <h3 className="font-display-lg text-xl text-elegant-charcoal mb-2">Premium Plushies & Decor</h3>
+              <h3 className="font-display-lg text-xl text-elegant-charcoal mb-2">Penguin Plushies &amp; Gifts</h3>
               <p className="text-sm text-on-surface-variant leading-relaxed">
-                Your digital sanctuary of softness. We craft high-fidelity, ultra-soft emotional assets for intentional living.
+                Your destination for premium penguin collectibles, apparel, and extremely soft plushies.
               </p>
             </div>
 
@@ -144,7 +144,7 @@ export default function ProductNav() {
               <Link 
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-between hover:bg-surface-container transition-colors py-4 px-4 rounded-xl font-label-lg text-lg text-elegant-charcoal group" 
-                href="/collections"
+                href="/collections/apparel"
               >
                 <div className="flex items-center gap-3">
                   <span className="w-8 h-8 rounded-full bg-digital-lavender/40 flex items-center justify-center text-primary">👕</span>
@@ -156,7 +156,7 @@ export default function ProductNav() {
               <Link 
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-between hover:bg-surface-container transition-colors py-4 px-4 rounded-xl font-label-lg text-lg text-elegant-charcoal group" 
-                href="/collections"
+                href="/collections/accessories"
               >
                 <div className="flex items-center gap-3">
                   <span className="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-primary">✨</span>

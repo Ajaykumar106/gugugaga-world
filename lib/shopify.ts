@@ -255,198 +255,34 @@ export function normalizeProduct(node: any) {
 }
 
 
-// ─── Mock Data Fallback ───────────────────────────────────────────────────
-
-export const MOCK_PRODUCTS = [
-  {
-    id: "gid://shopify/Product/1",
-    handle: "pipsy-penguin",
-    title: "The Pipsy Penguin",
-    description: "Designed as more than a toy—Pipsy is a tactile sanctuary. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and anchor your space in comfort.",
-    descriptionHtml: "<p>Designed as more than a toy—Pipsy is a tactile sanctuary. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and anchor your space in comfort.</p>",
-    featuredImage: {
-      url: "/images/hero.png",
-      altText: "Gugugaga Penguin Plushie Hero"
-    },
-    images: [
-      {
-        url: "/images/hero.png",
-        altText: "Gugugaga Penguin Plushie Hero"
-      },
-      {
-        url: "/images/texture.png",
-        altText: "Detail 1"
-      },
-      {
-        url: "/images/lifestyle.png",
-        altText: "Detail 2"
-      },
-      {
-        url: "/images/hero.png",
-        altText: "Detail 3"
-      }
-    ],
-    price: { amount: "89.00", currencyCode: "USD" },
-    variants: [
-      {
-        id: "gid://shopify/ProductVariant/101",
-        title: "Default Title",
-        availableForSale: true,
-        price: { amount: "89.00", currencyCode: "USD" },
-        selectedOptions: [{ name: "Title", value: "Default Title" }]
-      }
-    ],
-    options: [{ name: "Title", values: ["Default Title"] }],
-    productType: "Plushies"
-  },
-  {
-    id: "gid://shopify/Product/2",
-    handle: "gugu-penguin-noir",
-    title: "Gugu Penguin Noir",
-    description: "Our flagship emotional companion. Crafted with high-density plush fiber for ultimate squishiness. Premium close-up stitch quality.",
-    descriptionHtml: "<p>Our flagship emotional companion. Crafted with high-density plush fiber for ultimate squishiness. Premium close-up stitch quality.</p>",
-    featuredImage: {
-      url: "/images/hero.png",
-      altText: "Gugu Penguin Noir"
-    },
-    images: [
-      {
-        url: "/images/hero.png",
-        altText: "Gugu Penguin Noir"
-      }
-    ],
-    price: { amount: "85.00", currencyCode: "USD" },
-    variants: [
-      {
-        id: "gid://shopify/ProductVariant/201",
-        title: "Default Title",
-        availableForSale: true,
-        price: { amount: "85.00", currencyCode: "USD" },
-        selectedOptions: [{ name: "Title", value: "Default Title" }]
-      }
-    ],
-    options: [{ name: "Title", values: ["Default Title"] }],
-    productType: "Plushies"
-  },
-  {
-    id: "gid://shopify/Product/3",
-    handle: "momo-cloud",
-    title: "Momo Cloud",
-    description: "A soft, peach-toned plushie character sitting gracefully. Sleepy vibe, designed for calming sanctuaries.",
-    descriptionHtml: "<p>A soft, peach-toned plushie character sitting gracefully. Sleepy vibe, designed for calming sanctuaries.</p>",
-    featuredImage: {
-      url: "/images/lifestyle.png",
-      altText: "Momo Cloud"
-    },
-    images: [
-      {
-        url: "/images/lifestyle.png",
-        altText: "Momo Cloud"
-      }
-    ],
-    price: { amount: "62.00", currencyCode: "USD" },
-    variants: [
-      {
-        id: "gid://shopify/ProductVariant/301",
-        title: "Default Title",
-        availableForSale: true,
-        price: { amount: "62.00", currencyCode: "USD" },
-        selectedOptions: [{ name: "Title", value: "Default Title" }]
-      }
-    ],
-    options: [{ name: "Title", values: ["Default Title"] }],
-    productType: "Plushies"
-  },
-  {
-    id: "gid://shopify/Product/4",
-    handle: "key-bundle-xl",
-    title: "Key Bundle XL",
-    description: "A collection of miniature accessory plushies displayed beautifully. Energetic vibe.",
-    descriptionHtml: "<p>A collection of miniature accessory plushies displayed beautifully. Energetic vibe.</p>",
-    featuredImage: {
-      url: "/images/hero.png",
-      altText: "Key Bundle XL"
-    },
-    images: [
-      {
-        url: "/images/hero.png",
-        altText: "Key Bundle XL"
-      }
-    ],
-    price: { amount: "34.00", currencyCode: "USD" },
-    variants: [
-      {
-        id: "gid://shopify/ProductVariant/401",
-        title: "Default Title",
-        availableForSale: true,
-        price: { amount: "34.00", currencyCode: "USD" },
-        selectedOptions: [{ name: "Title", value: "Default Title" }]
-      }
-    ],
-    options: [{ name: "Title", values: ["Default Title"] }],
-    productType: "Accessories"
-  },
-  {
-    id: "gid://shopify/Product/5",
-    handle: "sage-forest-friend",
-    title: "Sage Forest Friend",
-    description: "A lifestyle product companion. Comforting presence in soft sage, perfect as a design asset.",
-    descriptionHtml: "<p>A lifestyle product companion. Comforting presence in soft sage, perfect as a design asset.</p>",
-    featuredImage: {
-      url: "/images/texture.png",
-      altText: "Sage Forest Friend"
-    },
-    images: [
-      {
-        url: "/images/texture.png",
-        altText: "Sage Forest Friend"
-      }
-    ],
-    price: { amount: "74.00", currencyCode: "USD" },
-    variants: [
-      {
-        id: "gid://shopify/ProductVariant/501",
-        title: "Default Title",
-        availableForSale: true,
-        price: { amount: "74.00", currencyCode: "USD" },
-        selectedOptions: [{ name: "Title", value: "Default Title" }]
-      }
-    ],
-    options: [{ name: "Title", values: ["Default Title"] }],
-    productType: "Plushies"
-  }
-];
-
-// ─── Exports ───────────────────────────────────────────────────────────────
-
 export async function getProducts(first = 50) {
   try {
     if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
-      return MOCK_PRODUCTS;
+      console.warn('Shopify credentials missing. Returning empty products array.');
+      return [];
     }
     const data = await shopifyFetch(PRODUCTS_QUERY, { first });
     const normalized = data.products.edges.map((e: any) => normalizeProduct(e.node));
-    if (normalized.length === 0) return MOCK_PRODUCTS;
-    return normalized;
+    return normalized || [];
   } catch (error) {
-    console.error('Failed to fetch products from Shopify, using mock data:', error);
-    return MOCK_PRODUCTS;
+    console.error('Failed to fetch products from Shopify:', error);
+    return [];
   }
 }
 
 export async function getProductByHandle(handle: string) {
   try {
     if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
-      return MOCK_PRODUCTS.find(p => p.handle === handle) || null;
+      return null;
     }
     const data = await shopifyFetch(PRODUCT_BY_HANDLE_QUERY, { handle });
     if (!data?.productByHandle) {
-      return MOCK_PRODUCTS.find(p => p.handle === handle) || null;
+      return null;
     }
     return normalizeProduct(data.productByHandle);
   } catch (error) {
-    console.error(`Failed to fetch product ${handle} from Shopify, using mock data:`, error);
-    return MOCK_PRODUCTS.find(p => p.handle === handle) || null;
+    console.error(`Failed to fetch product ${handle} from Shopify:`, error);
+    return null;
   }
 }
 
@@ -481,73 +317,17 @@ export async function removeCartLine(cartId: string, lineId: string) {
   return data.cartLinesRemove.cart;
 }
 
-const MOCK_POLICIES = {
-  privacyPolicy: {
-    title: "Privacy Policy",
-    body: `
-      <h2>1. Introduction</h2>
-      <p>Welcome to Gugugaga Sanctuary. We value your privacy and are committed to protecting your personal data.</p>
-      <h2>2. Data We Collect</h2>
-      <p>We collect email addresses for newsletters and transaction information to process orders.</p>
-      <h2>3. How We Use Data</h2>
-      <p>Your data is used solely to fulfill orders and send updates about our comfort drops.</p>
-    `,
-    url: "/policies/privacy"
-  },
-  termsOfService: {
-    title: "Terms of Service",
-    body: `
-      <h2>1. General Terms</h2>
-      <p>By accessing Gugugaga Sanctuary, you agree to follow these Terms of Service.</p>
-      <h2>2. E-commerce Conditions</h2>
-      <p>All transactions are securely processed. Prices and availability of our emotional companions are subject to change.</p>
-      <h2>3. Shipping & Delivery</h2>
-      <p>We provide worldwide shipping. Delivery times depend on your destination.</p>
-    `,
-    url: "/policies/terms"
-  },
-  refundPolicy: {
-    title: "Refund Policy",
-    body: `
-      <h2>1. Returns</h2>
-      <p>We want you to love your companion. We offer a 30-day return policy if the item is in its original, squishy condition.</p>
-      <h2>2. Refunds</h2>
-      <p>Once received, refunds are processed back to your original payment method within 5-7 business days.</p>
-    `,
-    url: "/policies/refunds"
-  },
-  shippingPolicy: {
-    title: "Shipping Policy",
-    body: `
-      <h2>1. Shipping rates</h2>
-      <p>Free express shipping on all orders over $150. Standard rates apply otherwise.</p>
-      <h2>2. Delivery times</h2>
-      <p>Orders are dispatched within 2 business days. International shipping takes 5-10 business days.</p>
-    `,
-    url: "/policies/shipping"
-  },
-  legalNotice: {
-    title: "Legal Notice",
-    body: `
-      <h2>Gugugaga Sanctuary Ltd.</h2>
-      <p>Operational headquarters: Tokyo / London / New York.</p>
-      <p>Contact: support@gugugagaworld.com</p>
-    `,
-    url: "/policies/legal"
-  }
-};
-
 export async function getShopPolicies() {
   try {
     if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
-      return MOCK_POLICIES;
+      return null;
     }
     const data = await shopifyFetch(SHOP_POLICIES_QUERY);
-    if (!data?.shop) return MOCK_POLICIES;
+    if (!data?.shop) return null;
     return data.shop;
   } catch (error) {
-    console.error('Failed to fetch policies from Shopify, using mock data:', error);
-    return MOCK_POLICIES;
+    console.error('Failed to fetch policies from Shopify:', error);
+    return null;
   }
 }
 

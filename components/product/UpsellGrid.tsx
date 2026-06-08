@@ -39,7 +39,7 @@ export default function UpsellGrid() {
         {/* Newsletter / Join */}
         <div className="md:col-span-2 bg-warm-cream border border-outline-variant rounded-xl p-8 flex items-center justify-between group overflow-hidden">
           <div className="max-w-[60%] z-10">
-            <h4 className="font-display-lg text-headline-md">Join the Sanctuary</h4>
+            <h4 className="font-display-lg text-headline-md">Join the Waddle</h4>
             <p className="text-label-sm mt-2">Get 15% off your first restock and early access to drops.</p>
             <div className="mt-6 flex">
               <input 

@@ -9,7 +9,7 @@ export default function ProductFooter() {
           <Link className="font-display-lg text-headline-md text-primary block mb-6" href="/">
             Gugugaga World
           </Link>
-          <p className="font-body-md text-on-surface-variant mb-6">Crafting high-fidelity emotional assets for your premium living spaces.</p>
+          <p className="font-body-md text-on-surface-variant mb-6">Premium penguin plushies, collectibles, and gifts.</p>
           <div className="flex gap-4">
             <a className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" href="#">
               <span className="material-symbols-outlined text-elegant-charcoal">share</span>
@@ -24,7 +24,7 @@ export default function ProductFooter() {
           <ul className="space-y-4">
             <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Signature Plushies</Link></li>
             <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Limited Drops</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Sanctuary Apparel</Link></li>
+            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Apparel &amp; Wearables</Link></li>
             <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Gift Cards</Link></li>
           </ul>
         </div>

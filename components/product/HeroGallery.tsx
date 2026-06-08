@@ -35,7 +35,7 @@ export default function HeroGallery({ images: propImages }: { images?: Array<{ u
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl overflow-hidden glass-effect shadow-sm squish-hover aspect-square transition-all duration-300">
+      <div className="rounded-[2rem] overflow-hidden glass-effect shadow-md squish-hover aspect-square transition-all duration-300">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img 
           alt={mainImage.alt} 
@@ -47,7 +47,7 @@ export default function HeroGallery({ images: propImages }: { images?: Array<{ u
         {images.map((img, idx) => (
           <div 
             key={idx}
-            className={`aspect-square rounded-lg overflow-hidden glass-effect cursor-pointer transition-opacity ${mainImage.src === img.src ? 'border-2 border-primary opacity-100' : 'opacity-60 hover:opacity-100'}`}
+            className={`aspect-square rounded-[1.5rem] overflow-hidden glass-effect cursor-pointer transition-opacity ${mainImage.src === img.src ? 'border-2 border-primary opacity-100' : 'opacity-60 hover:opacity-100'}`}
             onClick={() => setMainImage(img)}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -55,7 +55,7 @@ export default function HeroGallery({ images: propImages }: { images?: Array<{ u
           </div>
         ))}
         {/* Video placeholder as per design */}
-        <div className="aspect-square rounded-lg bg-primary-container flex flex-col items-center justify-center cursor-pointer text-primary hover:bg-digital-lavender transition-colors">
+        <div className="aspect-square rounded-[1.5rem] bg-primary-container flex flex-col items-center justify-center cursor-pointer text-primary hover:bg-digital-lavender transition-colors">
           <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>videocam</span>
           <span className="text-[10px] font-bold uppercase mt-1">Video</span>
         </div>

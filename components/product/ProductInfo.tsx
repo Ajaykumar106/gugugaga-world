@@ -25,7 +25,7 @@ export default function ProductInfo({ product }: { product?: any }) {
   }, []);
 
   const title = product?.title || "The Pipsy Penguin Emotional Support Companion";
-  const description = product?.description || "Designed as more than a toy—Pipsy is a tactile sanctuary. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and anchor your space in comfort.";
+  const description = product?.description || "Meet Pipsy, your new favorite penguin plushie. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and bring joy.";
   
   const rawPrice = product?.price ? parseFloat(product.price.amount) : 89.00;
   

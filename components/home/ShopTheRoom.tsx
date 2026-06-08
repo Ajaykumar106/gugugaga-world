@@ -6,11 +6,11 @@ export default function ShopTheRoom() {
     <section className="py-section-gap px-margin-desktop max-w-container-max-width mx-auto max-md:px-margin-mobile">
       <div className="mb-16">
         <h2 className="font-headline-lg text-headline-lg text-elegant-charcoal mb-4">Shop the Room</h2>
-        <p className="font-body-md text-body-md text-on-surface-variant">Curated pairings for a cohesive sanctuary aesthetic.</p>
+        <p className="font-body-md text-body-md text-on-surface-variant">Curated pairings for a cohesive aesthetic.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
         {/* Large Feature Card */}
-        <div className="md:col-span-7 aspect-[4/5] relative rounded-lg overflow-hidden group">
+        <div className="md:col-span-7 aspect-[4/5] relative rounded-[2rem] overflow-hidden group shadow-xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt="Penguin Plushie Lifestyle"
@@ -27,7 +27,7 @@ export default function ShopTheRoom() {
 
         {/* Vertical Cards */}
         <div className="md:col-span-5 grid grid-rows-2 gap-gutter">
-          <div className="bg-surface-container-low rounded-lg p-8 flex flex-col justify-between group overflow-hidden relative min-h-[240px]">
+          <div className="bg-surface-container-low rounded-[2rem] p-8 flex flex-col justify-between group overflow-hidden relative min-h-[240px] shadow-xl">
             <div className="relative z-10">
               <h3 className="font-headline-md text-headline-md text-elegant-charcoal mb-2">Silk-Touch Apparel</h3>
               <p className="font-body-md text-on-surface-variant mb-4">Oversized loungewear in Digital Lavender.</p>
@@ -42,7 +42,7 @@ export default function ShopTheRoom() {
               src="/images/texture.png"
             />
           </div>
-          <div className="bg-secondary-container/30 rounded-lg p-8 flex flex-col justify-between group overflow-hidden relative min-h-[240px]">
+          <div className="bg-secondary-container/30 rounded-[2rem] p-8 flex flex-col justify-between group overflow-hidden relative min-h-[240px] shadow-xl">
             <div className="relative z-10">
               <h3 className="font-headline-md text-headline-md text-elegant-charcoal mb-2">Curated Accessories</h3>
               <p className="font-body-md text-on-surface-variant mb-4">Emotional accents for your everyday.</p>

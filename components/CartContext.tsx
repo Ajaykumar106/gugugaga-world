@@ -9,7 +9,6 @@ import {
   updateCartLineAction,
   removeCartLineAction,
 } from '@/app/actions/cart';
-import { MOCK_PRODUCTS } from '../lib/shopify';
 
 interface CartContextType {
   cart: any;
@@ -72,11 +71,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const openCart = () => setIsOpen(true);
   const closeCart = () => setIsOpen(false);
 
-  // Helper for mock cart calculation
   const getMockProductInfo = (variantId: string) => {
-    const product = MOCK_PRODUCTS.find(p => p.variants.some(v => v.id === variantId)) || MOCK_PRODUCTS[0];
-    const variant = product.variants.find(v => v.id === variantId) || product.variants[0];
-    return { product, variant };
+    return {
+      product: { title: "Demo Product", featuredImage: { url: "/images/hero.png" } },
+      variant: { title: "Default Variant", price: { amount: "89.00", currencyCode: "USD" } }
+    };
   };
 
   const simulateAddMockItem = (currentCart: any, variantId: string, quantity = 1) => {

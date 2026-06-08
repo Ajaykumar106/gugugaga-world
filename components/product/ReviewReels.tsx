@@ -5,7 +5,7 @@ export default function ReviewReels() {
     {
       id: 1,
       image: "/images/lifestyle.png",
-      username: "@sanctuary_stays",
+      username: "@penguin_stays",
       text: '"Literally the softest thing I\'ve ever touched. My anxiety level = zero."'
     },
     {
@@ -32,7 +32,7 @@ export default function ReviewReels() {
     <section className="mt-section-gap space-y-8">
       <div className="flex justify-between items-end">
         <div>
-          <h2 className="font-display-lg text-headline-lg">Shared Sanctuary Moments</h2>
+          <h2 className="font-display-lg text-headline-lg">Shared Community Moments</h2>
           <p className="text-body-md text-primary/60">See how Pipsy lives in our community.</p>
         </div>
         <button className="text-label-lg font-bold text-primary flex items-center gap-2 group">

@@ -33,7 +33,7 @@ export default function SocialProof() {
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop">
         <div className="text-center mb-12">
           <h2 className="font-display-lg text-3xl md:text-4xl text-elegant-charcoal mb-4">Loved by 10,000+ Curators</h2>
-          <p className="text-on-surface-variant max-w-2xl mx-auto">Don&apos;t just take our word for it. Join our global sanctuary.</p>
+          <p className="text-on-surface-variant max-w-2xl mx-auto">Don&apos;t just take our word for it. Join our global waddle.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
