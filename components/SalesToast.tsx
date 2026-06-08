@@ -56,10 +56,16 @@ export default function SalesToast({ products = [] }: SalesToastProps) {
   }, [currentToast]);
 
   const showNextToast = () => {
-    if (products.length === 0) return;
+    const defaultProducts = [
+      { title: "The OG Penguin", images: [{ url: "/products/plush.png" }] },
+      { title: "Digital Lavender Hoodie", images: [{ url: "/images/texture.png" }] },
+      { title: "Sleepy Pipsy Keychain", images: [{ url: "/images/lifestyle.png" }] },
+    ];
+    
+    const productList = products.length > 0 ? products : defaultProducts;
     
     // Pick a random product
-    const randomProduct = products[Math.floor(Math.random() * products.length)];
+    const randomProduct = productList[Math.floor(Math.random() * productList.length)];
     const randomName = NAMES[Math.floor(Math.random() * NAMES.length)];
     const randomLoc = LOCATIONS[Math.floor(Math.random() * LOCATIONS.length)];
     const randomTime = Math.floor(Math.random() * 58) + 2; // 2 to 60 mins

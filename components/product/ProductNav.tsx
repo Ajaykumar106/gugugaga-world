@@ -2,11 +2,15 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useCart } from '../CartContext';
+import { useCurrency, CurrencyCode } from '../CurrencyContext';
 import { SearchIcon, FavoriteIcon, ShoppingBagIcon, MenuIcon, CloseIcon, ArrowForwardIosIcon } from '../Icons';
 
 export default function ProductNav() {
+  const router = useRouter();
   const { openCart, itemCount } = useCart();
+  const { currency, setCurrency } = useCurrency();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -14,7 +18,15 @@ export default function ProductNav() {
       <header className="docked full-width top-0 sticky z-50 bg-warm-cream/80 backdrop-blur-xl shadow-sm">
         <nav className="flex justify-between items-center w-full px-4 md:px-margin-desktop py-3 md:py-4 max-w-container-max-width mx-auto">
           <div className="flex items-center gap-2 md:gap-12 flex-shrink-0">
-            <Link className="text-lg md:text-3xl font-display-lg text-primary tracking-tight whitespace-nowrap" href="/">
+            {/* Mobile Back Button */}
+            <button 
+              onClick={() => router.back()}
+              className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] hover:bg-surface-container-low rounded-full transition-colors"
+              aria-label="Go back"
+            >
+              <ArrowForwardIosIcon className="w-5 h-5 text-elegant-charcoal rotate-180" />
+            </button>
+            <Link className="text-lg md:text-3xl font-display-lg text-elegant-charcoal tracking-tight font-bold whitespace-nowrap px-2" href="/">
               Gugugaga World
             </Link>
             <div className="hidden md:flex gap-8 items-center">
@@ -25,21 +37,40 @@ export default function ProductNav() {
             </div>
           </div>
           <div className="flex items-center gap-2 md:gap-6 flex-shrink-0">
+            {/* Currency Switcher (Desktop) */}
+            <div className="hidden sm:block relative">
+              <select 
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                className="appearance-none bg-surface-container-low border-none rounded-full py-1 pl-3 pr-8 text-label-sm font-label-sm focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer text-elegant-charcoal hover:bg-surface-container-high transition-colors"
+              >
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CAD">CAD (C$)</option>
+                <option value="AUD">AUD (A$)</option>
+                <option value="INR">INR (₹)</option>
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-elegant-charcoal opacity-50">
+                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+              </div>
+            </div>
+
             <div className="relative hidden sm:block">
               <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-outline" />
               <input className="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-digital-lavender w-48 text-label-lg font-label-lg focus:outline-none" placeholder="Find comfort..." type="text" />
             </div>
-            <div className="flex items-center gap-3">
-              <button className="scale-105 transition-transform duration-200 hover:text-primary">
+            <div className="flex items-center gap-1">
+              <button className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-primary transition-colors">
                 <FavoriteIcon className="w-6 h-6 text-elegant-charcoal" />
               </button>
               <button 
                 onClick={openCart}
-                className="relative scale-105 transition-transform duration-200 hover:text-primary"
+                className="relative min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-primary transition-colors"
               >
                 <ShoppingBagIcon className="w-6 h-6 text-elegant-charcoal" />
                 {itemCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-digital-lavender text-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
+                  <span className="absolute top-1 right-1 bg-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
                     {itemCount}
                   </span>
                 )}
@@ -47,7 +78,8 @@ export default function ProductNav() {
               {/* Mobile Hamburger menu */}
               <button 
                 onClick={() => setMobileMenuOpen(true)}
-                className="md:hidden flex items-center justify-center p-1 hover:bg-surface-container-low rounded-full transition-colors"
+                className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] hover:bg-surface-container-low rounded-full transition-colors"
+                aria-label="Open menu"
               >
                 <MenuIcon className="w-7 h-7 text-elegant-charcoal" />
               </button>
@@ -146,6 +178,23 @@ export default function ProductNav() {
                 </div>
                 <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
               </Link>
+              <span className="text-xs font-bold uppercase tracking-widest text-outline px-4 mt-6 mb-2">Preferences</span>
+              
+              <div className="px-4 mb-4">
+                <select 
+                  value={currency}
+                  onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                  className="w-full appearance-none bg-surface-container border border-outline-variant/30 rounded-xl py-3 pl-4 pr-8 text-label-lg font-label-lg focus:outline-none focus:ring-2 focus:ring-primary text-elegant-charcoal"
+                >
+                  <option value="USD">🇺🇸 USD ($)</option>
+                  <option value="EUR">🇪🇺 EUR (€)</option>
+                  <option value="GBP">🇬🇧 GBP (£)</option>
+                  <option value="CAD">🇨🇦 CAD (C$)</option>
+                  <option value="AUD">🇦🇺 AUD (A$)</option>
+                  <option value="INR">🇮🇳 INR (₹)</option>
+                </select>
+              </div>
+
             </div>
           </div>
         </div>

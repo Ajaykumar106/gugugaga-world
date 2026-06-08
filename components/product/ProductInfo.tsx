@@ -3,23 +3,38 @@
 import React, { useState } from 'react';
 import { useCart } from '../CartContext';
 import { isShopifyEnabled, createCartAction } from '@/app/actions/cart';
+import { useCurrency } from '../CurrencyContext';
+import ProductAccordions from '../ProductAccordions';
+import StickyCartBar from '../StickyCartBar';
+import TrustBadges from '../TrustBadges';
 
 export default function ProductInfo({ product }: { product?: any }) {
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [cartState, setCartState] = useState<'idle' | 'adding' | 'added'>('idle');
+  const { formatPrice } = useCurrency();
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+
+  // Scarcity & Urgency random generators (mocked for demo)
+  const [viewingCount, setViewingCount] = useState(12);
+  const [stockLeft, setStockLeft] = useState(8);
+
+  React.useEffect(() => {
+    setViewingCount(Math.floor(Math.random() * 15) + 5);
+    setStockLeft(Math.floor(Math.random() * 12) + 3);
+  }, []);
 
   const title = product?.title || "The Pipsy Penguin Emotional Support Companion";
   const description = product?.description || "Designed as more than a toy—Pipsy is a tactile sanctuary. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and anchor your space in comfort.";
   
-  const price = product?.price ? `$${parseFloat(product.price.amount).toFixed(2)}` : "$89.00";
+  const rawPrice = product?.price ? parseFloat(product.price.amount) : 89.00;
   
   // Fallback to show comparison price
-  const compareAtPrice = product?.variants?.[0]?.compareAtPrice || product?.compareAtPrice;
-  const originalPrice = compareAtPrice ? `$${parseFloat(compareAtPrice.amount).toFixed(2)}` : "$115.00";
-  const savePercent = compareAtPrice && product?.price
-    ? Math.round(((parseFloat(compareAtPrice.amount) - parseFloat(product.price.amount)) / parseFloat(compareAtPrice.amount)) * 100)
+  const compareAtPriceAmount = product?.variants?.[0]?.compareAtPrice?.amount || product?.compareAtPrice?.amount;
+  const rawOriginalPrice = compareAtPriceAmount ? parseFloat(compareAtPriceAmount) : 115.00;
+  
+  const savePercent = rawOriginalPrice && rawPrice
+    ? Math.round(((rawOriginalPrice - rawPrice) / rawOriginalPrice) * 100)
     : 22;
 
   const variantId = product?.variants?.[0]?.id || "gid://shopify/ProductVariant/101";
@@ -62,27 +77,54 @@ export default function ProductInfo({ product }: { product?: any }) {
   };
 
   return (
-    <div className="space-y-10">
-      <div className="space-y-4">
+    <div className="flex flex-col gap-6">
+      {/* 1. Title and Price First */}
+      <div className="flex flex-col gap-2">
+        <h1 className="font-display-lg text-4xl md:text-5xl leading-tight text-elegant-charcoal font-bold" dangerouslySetInnerHTML={{ __html: title }}></h1>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 mt-2">
+          <span className="text-4xl md:text-5xl font-display-lg text-elegant-charcoal font-bold">{formatPrice(rawPrice)}</span>
+          {rawOriginalPrice > rawPrice && (
+            <span className="text-xl text-elegant-charcoal/40 line-through">{formatPrice(rawOriginalPrice)}</span>
+          )}
+        </div>
+      </div>
+
+      {/* 2. Review Stars & Description */}
+      <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 bg-soft-sage/20 text-soft-sage text-label-sm rounded-full font-label-sm">New Collection</span>
           <div className="flex items-center text-primary">
             <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
             <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
             <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
             <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
             <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-            <span className="ml-2 text-label-sm font-label-sm text-elegant-charcoal/60">4.9 (248 reviews)</span>
+            <span className="ml-2 text-label-sm font-label-sm text-elegant-charcoal/80 font-bold">4.9 (248 reviews)</span>
           </div>
         </div>
-        <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight text-elegant-charcoal" dangerouslySetInnerHTML={{ __html: title }}></h1>
-        <p className="font-body-md md:font-body-lg text-body-md md:text-body-lg text-primary/80 max-w-lg">{description}</p>
+        <p className="font-body-md md:font-body-lg text-lg text-elegant-charcoal/90">{description}</p>
       </div>
 
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-        <span className="text-headline-lg md:text-display-lg font-display-lg text-elegant-charcoal">{price}</span>
-        <span className="text-body-md text-elegant-charcoal/40 line-through">{originalPrice}</span>
-        <span className="px-2 py-0.5 bg-error-container text-on-error-container rounded text-label-sm font-bold">Save {savePercent}%</span>
+      {/* Urgency & Scarcity Banner */}
+      <div className="bg-orange-50 border border-orange-100 rounded-lg p-4 space-y-3">
+        <div className="flex items-center gap-2 text-orange-600 font-bold text-sm">
+          <svg className="w-5 h-5 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" /></svg>
+          <span>Selling Fast! Only {stockLeft} left in stock.</span>
+        </div>
+        <div className="flex items-center gap-2 text-elegant-charcoal/70 text-sm">
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+          <span><strong>{viewingCount} people</strong> are viewing this right now.</span>
+        </div>
+      </div>
+
+      {/* Delivery Estimate */}
+      <div className="flex items-start gap-3 p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-lg shadow-sm">
+        <div className="mt-1 text-primary">
+          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+        </div>
+        <div>
+          <p className="font-bold text-sm text-elegant-charcoal">Estimated Delivery</p>
+          <p className="text-sm text-on-surface-variant">Order now to receive by <strong>{new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</strong>.</p>
+        </div>
       </div>
 
       {/* Sensory UX: Softness Scale */}
@@ -107,44 +149,47 @@ export default function ProductInfo({ product }: { product?: any }) {
         </div>
       </div>
 
-      {/* Checkout Widget */}
-      <div className="space-y-4">
-        <div className="flex gap-4">
-          <div className="flex items-center border border-outline-variant rounded-full px-6 py-2 bg-warm-cream">
-            <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="text-xl font-bold hover:text-primary transition-colors">-</button>
-            <input 
-              className="w-12 text-center border-none focus:ring-0 bg-transparent font-bold" 
-              type="number" 
-              value={quantity} 
-              readOnly
-            />
-            <button onClick={() => setQuantity(quantity + 1)} className="text-xl font-bold hover:text-primary transition-colors">+</button>
-          </div>
-          <button 
-            onClick={handleAddToCart}
-            className={`flex-1 rounded-full py-4 font-label-lg text-label-lg transition-all shadow-lg shadow-primary/20 scale-100 active:scale-95 ${
-              cartState === 'added' ? 'bg-soft-sage text-white' : 'bg-primary text-warm-cream hover:bg-elegant-charcoal'
-            } ${cartState === 'adding' ? 'opacity-80' : ''}`}
-          >
-            {cartState === 'idle' && 'ADD TO SANCTUARY'}
-            {cartState === 'adding' && 'ADDING TO BAG...'}
-            {cartState === 'added' && 'ADDED TO SANCTUARY ✓'}
-          </button>
-        </div>
+      {/* 3. The Buy Box (Massive & High Contrast) */}
+      <div className="flex flex-col gap-4 bg-surface-container-lowest p-0 md:p-6 rounded-xl md:border md:border-outline-variant/30 mt-4">
         
+        {/* Quantity */}
+        <div className="flex items-center border-2 border-elegant-charcoal/20 rounded-xl px-4 py-2 w-full max-w-[140px] mb-2">
+          <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="text-2xl font-bold w-10 h-10 flex items-center justify-center hover:bg-surface-container-low rounded-lg transition-colors">-</button>
+          <input 
+            className="w-full text-center border-none focus:ring-0 bg-transparent font-bold text-xl p-0" 
+            type="number" 
+            value={quantity} 
+            readOnly
+          />
+          <button onClick={() => setQuantity(quantity + 1)} className="text-2xl font-bold w-10 h-10 flex items-center justify-center hover:bg-surface-container-low rounded-lg transition-colors">+</button>
+        </div>
+
+        {/* Massive Add to Cart */}
+        <button 
+          onClick={handleAddToCart}
+          className={`w-full rounded-xl py-5 text-xl font-bold transition-colors ${
+            cartState === 'added' ? 'bg-[#22c55e] text-white' : 'bg-elegant-charcoal text-white hover:bg-black'
+          }`}
+        >
+          {cartState === 'idle' && 'ADD TO CART'}
+          {cartState === 'adding' && 'ADDING...'}
+          {cartState === 'added' && 'ADDED TO CART ✓'}
+        </button>
+        
+        {/* Express Checkout */}
         <button 
           onClick={handleExpressCheckout}
           disabled={checkoutLoading}
-          className="w-full bg-[#5A31F4] text-white rounded-full py-4 font-bold flex items-center justify-center gap-2 shadow-md hover:opacity-90 transition-opacity disabled:opacity-80 active:scale-98 transition-transform"
+          className="w-full bg-[#5A31F4] text-white rounded-xl py-5 text-lg font-bold flex items-center justify-center gap-3 hover:opacity-90 disabled:opacity-80"
         >
           <span className="material-symbols-outlined">payments</span>
-          {checkoutLoading ? 'REDIRECTING TO SECURE CHECKOUT...' : 'EXPRESS CHECKOUT'}
+          {checkoutLoading ? 'REDIRECTING...' : 'BUY IT NOW'}
         </button>
-        
-        <div className="flex items-center justify-center gap-4 py-4 opacity-40">
-          <span className="material-symbols-outlined">shutter_speed</span>
-          <span className="text-label-sm">Free Express Shipping on Orders Over $150</span>
-        </div>
+      </div>
+
+      {/* High Visibility Trust Signals */}
+      <div className="py-2">
+        <TrustBadges />
       </div>
 
       {/* AR CTA */}
@@ -160,6 +205,17 @@ export default function ProductInfo({ product }: { product?: any }) {
         </div>
         <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
       </div>
+
+      {/* Trust & Policy Details */}
+      <ProductAccordions descriptionHtml={product?.descriptionHtml || null} />
+
+      {/* Sticky Cart on Mobile */}
+      <StickyCartBar 
+        title={title}
+        price={formatPrice(rawPrice)}
+        onAdd={handleAddToCart}
+        isAdding={cartState === 'adding'}
+      />
     </div>
   );
 }

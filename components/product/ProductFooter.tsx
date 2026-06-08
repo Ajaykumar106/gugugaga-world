@@ -31,6 +31,7 @@ export default function ProductFooter() {
         <div>
           <h4 className="font-label-lg text-label-lg text-elegant-charcoal mb-6">Support</h4>
           <ul className="space-y-4">
+            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/track-order">Track Order</Link></li>
             <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/policies/shipping">Shipping &amp; Returns</Link></li>
             <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Softness Guide</Link></li>
             <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Care Instructions</Link></li>

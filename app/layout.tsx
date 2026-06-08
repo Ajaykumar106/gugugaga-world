@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Quicksand } from "next/font/google";
 import { SoundProvider } from "@/components/SoundContext";
 import { CartProvider } from "@/components/CartContext";
+import { CurrencyProvider } from "@/components/CurrencyContext";
 import CartDrawer from "@/components/CartDrawer";
 import "./globals.css";
 
@@ -103,12 +104,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-        <CartProvider>
-          <SoundProvider>
-            {children}
-            <CartDrawer />
-          </SoundProvider>
-        </CartProvider>
+        <CurrencyProvider>
+          <CartProvider>
+            <SoundProvider>
+              {children}
+              <CartDrawer />
+            </SoundProvider>
+          </CartProvider>
+        </CurrencyProvider>
       </body>
     </html>
   );
