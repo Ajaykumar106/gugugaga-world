@@ -251,7 +251,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const goToCheckout = () => {
     if (checkoutUrl) {
       if (checkoutUrl === '#mock-checkout') {
-        alert('This is a demo checkout. Real checkout works when connected to Shopify in Vercel environment variables.');
+        window.location.href = '/checkout';
       } else {
         window.location.href = checkoutUrl;
       }

@@ -9,9 +9,29 @@ import { SearchIcon, FavoriteIcon, ShoppingBagIcon, MenuIcon, CloseIcon, ArrowFo
 
 export default function ProductNav() {
   const router = useRouter();
-  const { openCart, itemCount } = useCart();
   const { currency, setCurrency } = useCurrency();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [wishlistCount, setWishlistCount] = useState(0);
+
+  React.useEffect(() => {
+    const count = parseInt(localStorage.getItem('gugugaga_wishlist_count') || '0', 10);
+    setWishlistCount(count);
+  }, []);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/collections?q=${encodeURIComponent(searchQuery)}`);
+      setMobileMenuOpen(false);
+    }
+  };
+
+  const handleWishlistClick = () => {
+    const newCount = wishlistCount + 1;
+    setWishlistCount(newCount);
+    localStorage.setItem('gugugaga_wishlist_count', newCount.toString());
+  };
 
   return (
     <>
@@ -20,8 +40,8 @@ export default function ProductNav() {
           <div className="flex items-center gap-2 md:gap-12 flex-shrink-0">
             {/* Mobile Back Button */}
             <button 
-              onClick={() => router.back()}
-              className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] hover:bg-surface-container-low rounded-full transition-colors"
+              onClick={() => window.history.length > 2 ? router.back() : router.push('/')}
+              className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] hover:bg-surface-container-low rounded-full transition-colors bg-surface-container-low/50 ml-1"
               aria-label="Go back"
             >
               <ArrowForwardIosIcon className="w-5 h-5 text-elegant-charcoal rotate-180" />
@@ -32,7 +52,6 @@ export default function ProductNav() {
             <div className="hidden md:flex gap-8 items-center">
               <Link className="font-label-lg text-label-lg text-primary border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-300" href="/collections">Plushies</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/collections/apparel">Apparel</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/collections/accessories">Accessories</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/#vibe">Our Vibe</Link>
             </div>
           </div>
@@ -56,13 +75,24 @@ export default function ProductNav() {
               </div>
             </div>
 
-            <div className="relative hidden sm:block">
+            <form onSubmit={handleSearch} className="relative hidden sm:block">
               <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-outline" />
-              <input className="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-digital-lavender w-48 text-label-lg font-label-lg focus:outline-none" placeholder="Find comfort..." type="text" />
-            </div>
+              <input 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-digital-lavender w-48 text-label-lg font-label-lg focus:outline-none" 
+                placeholder="Find comfort..." 
+                type="text" 
+              />
+            </form>
             <div className="flex items-center gap-1">
-              <button className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-primary transition-colors">
-                <FavoriteIcon className="w-6 h-6 text-elegant-charcoal" />
+              <button onClick={handleWishlistClick} className="relative min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-primary transition-colors">
+                <FavoriteIcon className={`w-6 h-6 transition-colors ${wishlistCount > 0 ? 'text-primary' : 'text-elegant-charcoal'}`} />
+                {wishlistCount > 0 && (
+                  <span className="absolute top-1 right-1 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
+                    {wishlistCount}
+                  </span>
+                )}
               </button>
               <button 
                 onClick={openCart}
@@ -120,10 +150,16 @@ export default function ProductNav() {
             </div>
 
             {/* Mobile Search */}
-            <div className="relative px-6 py-4">
+            <form onSubmit={handleSearch} className="relative px-6 py-4">
               <SearchIcon className="absolute left-9 top-1/2 -translate-y-1/2 w-5 h-5 text-outline" />
-              <input className="w-full bg-surface-container-low border border-outline-variant/30 rounded-full py-3 pl-12 pr-4 focus:ring-2 focus:ring-digital-lavender text-label-lg font-label-lg focus:outline-none shadow-inner" placeholder="Search products..." type="text" />
-            </div>
+              <input 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-surface-container-low border border-outline-variant/30 rounded-full py-3 pl-12 pr-4 focus:ring-2 focus:ring-digital-lavender text-label-lg font-label-lg focus:outline-none shadow-inner" 
+                placeholder="Search products..." 
+                type="text" 
+              />
+            </form>
 
             {/* Mobile links */}
             <div className="flex flex-col px-4 pb-8 gap-1">
@@ -149,18 +185,6 @@ export default function ProductNav() {
                 <div className="flex items-center gap-3">
                   <span className="w-8 h-8 rounded-full bg-digital-lavender/40 flex items-center justify-center text-primary">👕</span>
                   <span>Apparel & Wearables</span>
-                </div>
-                <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <Link 
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between hover:bg-surface-container transition-colors py-4 px-4 rounded-xl font-label-lg text-lg text-elegant-charcoal group" 
-                href="/collections/accessories"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-primary">✨</span>
-                  <span>Accessories</span>
                 </div>
                 <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
               </Link>

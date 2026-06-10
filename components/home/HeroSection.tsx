@@ -7,13 +7,7 @@ export default function HeroSection() {
   return (
     <section className="relative min-h-[60vh] flex items-center bg-warm-cream">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <div className="absolute inset-0 w-full h-full">
-        <img 
-          className="w-full h-full object-cover opacity-90"
-          alt="Gugugaga Penguin Lifestyle" 
-          src="/images/lifestyle.png"
-        />
-      </div>
+      <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-digital-lavender/30 via-warm-cream to-primary-container/40"></div>
       <div className="relative z-20 px-4 md:px-margin-desktop w-full max-w-container-max-width mx-auto py-16 md:py-24">
         <div className="max-w-3xl bg-white/40 backdrop-blur-xl p-8 md:p-12 shadow-2xl border border-white/50 mx-auto rounded-3xl text-center">
           <h1 className="font-display-lg text-4xl md:text-6xl text-elegant-charcoal mb-6 leading-tight font-bold">

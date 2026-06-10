@@ -51,13 +51,9 @@ export default function SoftnessScale() {
 
         <div className="relative">
           <div className="absolute -top-20 -right-20 w-80 h-80 bg-digital-lavender/30 rounded-full blur-3xl -z-10"></div>
-          <div className="aspect-square bg-warm-cream rounded-[4rem] p-12 flex items-center justify-center relative overflow-hidden squish-effect">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              alt="Tactile Softness"
-              className="w-full h-full object-contain"
-              src="/images/texture.png"
-            />
+          <div className="aspect-square bg-warm-cream rounded-[4rem] p-12 flex flex-col items-center justify-center relative overflow-hidden shadow-xl border border-outline-variant/10">
+            <span className="material-symbols-outlined text-primary text-6xl mb-4">dry_cleaning</span>
+            <span className="text-primary font-display-lg text-2xl text-center">Cloud-Touch<br/>Velvet</span>
             <div className="absolute bottom-10 left-10 right-10 glass-card p-6 rounded-xl flex items-center justify-between">
               <div>
                 <h4 className="font-label-lg text-label-lg">Fabric: Mochi-Silk</h4>

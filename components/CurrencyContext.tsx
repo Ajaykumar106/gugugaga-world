@@ -27,22 +27,13 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
-    // Auto-detect currency based on timezone/locale (basic heuristic for demo)
     try {
       const stored = localStorage.getItem('gugugaga_currency') as CurrencyCode;
       if (stored && EXCHANGE_RATES[stored]) {
         setCurrencyState(stored);
-        return;
       }
-      
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (tz.includes('Europe/London')) setCurrencyState('GBP');
-      else if (tz.includes('Europe')) setCurrencyState('EUR');
-      else if (tz.includes('Asia/Calcutta') || tz.includes('Asia/Kolkata')) setCurrencyState('INR');
-      else if (tz.includes('Australia')) setCurrencyState('AUD');
-      else if (tz.includes('Canada')) setCurrencyState('CAD');
     } catch (e) {
-      console.warn('Currency auto-detect failed');
+      console.warn('Currency load failed');
     }
   }, []);
 

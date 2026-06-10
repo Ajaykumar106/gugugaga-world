@@ -14,6 +14,31 @@ export default function ProductInfo({ product }: { product?: any }) {
   const [cartState, setCartState] = useState<'idle' | 'adding' | 'added'>('idle');
   const { formatPrice } = useCurrency();
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
+
+  React.useEffect(() => {
+    if (product?.variants?.length) {
+      const firstAvailable = product.variants.find((v: any) => v.availableForSale) || product.variants[0];
+      const initialOptions: Record<string, string> = {};
+      if (firstAvailable?.selectedOptions) {
+        firstAvailable.selectedOptions.forEach((opt: any) => {
+          initialOptions[opt.name] = opt.value;
+        });
+      }
+      setSelectedOptions(initialOptions);
+    }
+  }, [product]);
+
+  const handleOptionChange = (name: string, value: string) => {
+    setSelectedOptions(prev => ({ ...prev, [name]: value }));
+  };
+
+  const currentVariant = React.useMemo(() => {
+    if (!product?.variants) return null;
+    return product.variants.find((variant: any) => {
+      return variant.selectedOptions?.every((opt: any) => selectedOptions[opt.name] === opt.value);
+    }) || product.variants[0];
+  }, [product, selectedOptions]);
 
   // Scarcity & Urgency random generators (mocked for demo)
   const [viewingCount, setViewingCount] = useState(12);
@@ -27,17 +52,17 @@ export default function ProductInfo({ product }: { product?: any }) {
   const title = product?.title || "The Pipsy Penguin Emotional Support Companion";
   const description = product?.description || "Meet Pipsy, your new favorite penguin plushie. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and bring joy.";
   
-  const rawPrice = product?.price ? parseFloat(product.price.amount) : 89.00;
+  const rawPrice = currentVariant?.price ? parseFloat(currentVariant.price.amount) : (product?.price ? parseFloat(product.price.amount) : 89.00);
   
   // Fallback to show comparison price
-  const compareAtPriceAmount = product?.variants?.[0]?.compareAtPrice?.amount || product?.compareAtPrice?.amount;
+  const compareAtPriceAmount = currentVariant?.compareAtPrice?.amount || product?.compareAtPrice?.amount;
   const rawOriginalPrice = compareAtPriceAmount ? parseFloat(compareAtPriceAmount) : 115.00;
   
   const savePercent = rawOriginalPrice && rawPrice
     ? Math.round(((rawOriginalPrice - rawPrice) / rawOriginalPrice) * 100)
     : 22;
 
-  const variantId = product?.variants?.[0]?.id || "gid://shopify/ProductVariant/101";
+  const variantId = currentVariant?.id || "gid://shopify/ProductVariant/101";
 
   const handleAddToCart = async () => {
     if (cartState !== 'idle') return;
@@ -148,6 +173,34 @@ export default function ProductInfo({ product }: { product?: any }) {
           </div>
         </div>
       </div>
+
+      {/* Variant Selection */}
+      {product?.options && product.options.some((opt: any) => opt.name !== 'Title' && opt.values.length > 1) && (
+        <div className="flex flex-col gap-4">
+          {product.options.map((option: any) => {
+            if (option.name === 'Title' || option.values.length <= 1) return null;
+            return (
+              <div key={option.name}>
+                <span className="font-bold text-label-sm uppercase tracking-wider text-elegant-charcoal/80 block mb-2">{option.name}</span>
+                <div className="flex flex-wrap gap-2">
+                  {option.values.map((val: string) => {
+                    const isSelected = selectedOptions[option.name] === val;
+                    return (
+                      <button
+                        key={val}
+                        onClick={() => handleOptionChange(option.name, val)}
+                        className={`px-4 py-2 rounded-lg font-bold border-2 transition-colors ${isSelected ? 'border-elegant-charcoal bg-elegant-charcoal text-white' : 'border-outline-variant/30 bg-surface-container-low hover:border-elegant-charcoal/50 text-elegant-charcoal'}`}
+                      >
+                        {val}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
 
       {/* 3. The Buy Box (Massive & High Contrast) */}
       <div className="flex flex-col gap-4 bg-surface-container-lowest p-0 md:p-6 rounded-xl md:border md:border-outline-variant/30 mt-4">

@@ -3,34 +3,26 @@
 import React, { useState } from 'react';
 
 export default function HeroGallery({ images: propImages }: { images?: Array<{ url: string; altText?: string }> | string[] }) {
-  const defaultImages = [
-    {
-      src: "/images/hero.png",
-      alt: "Gugugaga Penguin Plushie Hero"
-    },
-    {
-      src: "/images/texture.png",
-      alt: "Detail 1"
-    },
-    {
-      src: "/images/lifestyle.png",
-      alt: "Detail 2"
-    },
-    {
-      src: "/images/hero.png",
-      alt: "Detail 3"
-    }
-  ];
-
   const images = propImages && propImages.length > 0
     ? propImages.map((img) => typeof img === 'string' ? { src: img, alt: "Product Image" } : { src: img.url, alt: img.altText || "Product Image" })
-    : defaultImages;
+    : [];
 
-  const [mainImage, setMainImage] = useState(images[0]);
+  const [mainImage, setMainImage] = useState(images[0] || null);
 
   React.useEffect(() => {
-    setMainImage(images[0]);
+    if (images.length > 0) {
+      setMainImage(images[0]);
+    }
   }, [images[0]?.src]);
+
+  if (!mainImage) {
+    return (
+      <div className="rounded-[2rem] overflow-hidden glass-effect shadow-md aspect-square flex flex-col items-center justify-center bg-surface-container-low border border-outline-variant/30">
+        <span className="material-symbols-outlined text-4xl text-outline mb-2">image</span>
+        <span className="text-label-sm font-label-sm text-outline uppercase tracking-widest">No Image</span>
+      </div>
+    );
+  }
 
 
   return (

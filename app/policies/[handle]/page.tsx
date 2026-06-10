@@ -37,7 +37,7 @@ export default async function PolicyPage(props: PolicyProps) {
   const policies = await getShopPolicies();
 
   if (!policies) {
-    notFound();
+    policies = {};
   }
 
   const policyMap: Record<string, any> = {
@@ -48,10 +48,11 @@ export default async function PolicyPage(props: PolicyProps) {
     legal: policies.legalNotice,
   };
 
-  const policy = policyMap[handle];
+  let policy = policyMap[handle];
 
   if (!policy) {
-    notFound();
+    const formattedHandle = handle.charAt(0).toUpperCase() + handle.slice(1);
+    policy = { title: `${formattedHandle} Policy`, body: '<p>This policy is currently being updated for international compliance. Please check back later or contact support if you need immediate assistance regarding your order.</p>' };
   }
 
   return (
