@@ -9,6 +9,7 @@ import { SearchIcon, FavoriteIcon, ShoppingBagIcon, MenuIcon, CloseIcon, ArrowFo
 
 export default function ProductNav() {
   const router = useRouter();
+  const { openCart, itemCount } = useCart();
   const { currency, setCurrency } = useCurrency();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
