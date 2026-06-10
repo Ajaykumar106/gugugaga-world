@@ -251,7 +251,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const goToCheckout = () => {
     if (checkoutUrl) {
       if (checkoutUrl === '#mock-checkout') {
-        window.location.href = '/checkout';
+        console.warn('Checkout requires Shopify API keys.');
       } else {
         window.location.href = checkoutUrl;
       }

@@ -40,14 +40,7 @@ export default function ProductInfo({ product }: { product?: any }) {
     }) || product.variants[0];
   }, [product, selectedOptions]);
 
-  // Scarcity & Urgency random generators (mocked for demo)
-  const [viewingCount, setViewingCount] = useState(12);
-  const [stockLeft, setStockLeft] = useState(8);
 
-  React.useEffect(() => {
-    setViewingCount(Math.floor(Math.random() * 15) + 5);
-    setStockLeft(Math.floor(Math.random() * 12) + 3);
-  }, []);
 
   const title = product?.title || "The Pipsy Penguin Emotional Support Companion";
   const description = product?.description || "Meet Pipsy, your new favorite penguin plushie. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and bring joy.";
@@ -91,8 +84,8 @@ export default function ProductInfo({ product }: { product?: any }) {
           return;
         }
       }
-      // Mock / fallback checkout
-      alert('This is a demo checkout. Real checkout redirects directly to Shopify in Vercel production.');
+      // If we don't have a checkout URL, we just log it. Real site must have Shopify connected.
+      console.warn('Checkout requires Shopify API keys.');
     } catch (err) {
       console.error('Express Checkout failed, adding to cart as fallback:', err);
       await addItem(variantId, quantity);
@@ -129,50 +122,7 @@ export default function ProductInfo({ product }: { product?: any }) {
         <p className="font-body-md md:font-body-lg text-lg text-elegant-charcoal/90">{description}</p>
       </div>
 
-      {/* Urgency & Scarcity Banner */}
-      <div className="bg-orange-50 border border-orange-100 rounded-lg p-4 space-y-3">
-        <div className="flex items-center gap-2 text-orange-600 font-bold text-sm">
-          <svg className="w-5 h-5 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" /></svg>
-          <span>Selling Fast! Only {stockLeft} left in stock.</span>
-        </div>
-        <div className="flex items-center gap-2 text-elegant-charcoal/70 text-sm">
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-          <span><strong>{viewingCount} people</strong> are viewing this right now.</span>
-        </div>
-      </div>
 
-      {/* Delivery Estimate */}
-      <div className="flex items-start gap-3 p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-lg shadow-sm">
-        <div className="mt-1 text-primary">
-          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-        </div>
-        <div>
-          <p className="font-bold text-sm text-elegant-charcoal">Estimated Delivery</p>
-          <p className="text-sm text-on-surface-variant">Order now to receive by <strong>{new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</strong>.</p>
-        </div>
-      </div>
-
-      {/* Sensory UX: Softness Scale */}
-      <div className="bg-surface-container-low p-8 rounded-lg space-y-6">
-        <div className="flex justify-between items-center">
-          <h3 className="font-label-lg text-label-lg text-elegant-charcoal uppercase tracking-widest">Tactile Profile</h3>
-          <span className="text-primary font-bold">Cloud-Touch Velvet</span>
-        </div>
-        <div className="space-y-2">
-          <div className="flex justify-between text-label-sm text-elegant-charcoal/60">
-            <span>Softness Level</span>
-            <span>Ultra-Squish (5/5)</span>
-          </div>
-          <div className="flex gap-2 group">
-            {[1, 2, 3, 4, 5].map((level) => (
-              <div 
-                key={level} 
-                className={`h-4 flex-1 rounded-full bg-digital-lavender softness-meter-node hover:scale-y-150 transition-transform ${level === 5 ? 'ring-2 ring-primary ring-offset-2' : ''}`}
-              ></div>
-            ))}
-          </div>
-        </div>
-      </div>
 
       {/* Variant Selection */}
       {product?.options && product.options.some((opt: any) => opt.name !== 'Title' && opt.values.length > 1) && (
@@ -245,19 +195,7 @@ export default function ProductInfo({ product }: { product?: any }) {
         <TrustBadges />
       </div>
 
-      {/* AR CTA */}
-      <div className="p-6 border-2 border-dashed border-soft-sage/30 rounded-lg flex items-center justify-between group cursor-pointer hover:border-soft-sage transition-colors">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-soft-sage/10 flex items-center justify-center text-soft-sage">
-            <span className="material-symbols-outlined">view_in_ar</span>
-          </div>
-          <div>
-            <h4 className="font-bold text-body-md">View in your space</h4>
-            <p className="text-label-sm text-elegant-charcoal/60">Using Augmented Reality</p>
-          </div>
-        </div>
-        <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
-      </div>
+
 
       {/* Trust & Policy Details */}
       <ProductAccordions descriptionHtml={product?.descriptionHtml || null} />
