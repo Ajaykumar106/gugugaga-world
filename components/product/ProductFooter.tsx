@@ -17,14 +17,29 @@ export default function ProductFooter() {
             <a className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" href="mailto:support@gugugagaworld.com" aria-label="Email Us">
               <span className="material-symbols-outlined text-elegant-charcoal">mail</span>
             </a>
+            <button 
+              onClick={(e) => {
+                e.preventDefault();
+                if (navigator.share) {
+                  navigator.share({ title: 'Gugugaga World', url: window.location.origin });
+                } else {
+                  navigator.clipboard.writeText(window.location.origin);
+                  alert('Website link copied to clipboard!');
+                }
+              }}
+              className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" 
+              aria-label="Share Website"
+            >
+              <span className="material-symbols-outlined text-elegant-charcoal">share</span>
+            </button>
           </div>
         </div>
         <div>
           <h4 className="font-label-lg text-label-lg text-elegant-charcoal mb-6">Collections</h4>
           <ul className="space-y-4">
             <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">All Products</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections/plushies">Plushies</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections/apparel">Apparel</Link></li>
+            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections?category=Plushies">Plushies</Link></li>
+            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections?category=Apparel">Apparel</Link></li>
           </ul>
         </div>
         <div>

@@ -16,11 +16,11 @@ export async function generateMetadata(props: PolicyProps): Promise<Metadata> {
   if (!policies) return { title: 'Policy - Gugugaga World' };
 
   const policyMap: Record<string, any> = {
-    privacy: policies.privacyPolicy,
-    terms: policies.termsOfService,
-    refunds: policies.refundPolicy,
-    shipping: policies.shippingPolicy,
-    legal: policies.legalNotice,
+    privacy: policies?.privacyPolicy,
+    terms: policies?.termsOfService,
+    refunds: policies?.refundPolicy,
+    shipping: policies?.shippingPolicy,
+    legal: policies?.legalNotice,
   };
 
   const policy = policyMap[handle];
@@ -41,11 +41,11 @@ export default async function PolicyPage(props: PolicyProps) {
   }
 
   const policyMap: Record<string, any> = {
-    privacy: policies.privacyPolicy,
-    terms: policies.termsOfService,
-    refunds: policies.refundPolicy,
-    shipping: policies.shippingPolicy,
-    legal: policies.legalNotice,
+    privacy: policies?.privacyPolicy,
+    terms: policies?.termsOfService,
+    refunds: policies?.refundPolicy,
+    shipping: policies?.shippingPolicy,
+    legal: policies?.legalNotice,
   };
 
   const policy = policyMap[handle];

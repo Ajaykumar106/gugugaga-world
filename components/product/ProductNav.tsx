@@ -51,6 +51,7 @@ export default function ProductNav() {
               Gugugaga World
             </Link>
             <div className="hidden md:flex gap-8 items-center">
+              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/">Home</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections">All Products</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections?category=Plushies">Plushies</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections?category=Keychains">Keychains</Link>
@@ -59,25 +60,6 @@ export default function ProductNav() {
             </div>
           </div>
           <div className="flex items-center gap-2 md:gap-6 flex-shrink-0">
-            {/* Currency Switcher (Desktop) */}
-            <div className="hidden sm:block relative">
-              <select 
-                value={currency}
-                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                className="appearance-none bg-surface-container-low border-none rounded-full py-1 pl-3 pr-8 text-label-sm font-label-sm focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer text-elegant-charcoal hover:bg-surface-container-high transition-colors"
-              >
-                <option value="USD">USD ($)</option>
-                <option value="EUR">EUR (€)</option>
-                <option value="GBP">GBP (£)</option>
-                <option value="CAD">CAD (C$)</option>
-                <option value="AUD">AUD (A$)</option>
-                <option value="INR">INR (₹)</option>
-              </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-elegant-charcoal opacity-50">
-                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-              </div>
-            </div>
-
             <form onSubmit={handleSearch} className="relative hidden sm:block">
               <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-outline" />
               <input 
@@ -169,7 +151,7 @@ export default function ProductNav() {
                 <div className="flex items-center gap-3">
                   <span>All Products</span>
                 </div>
-                <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
+                <ArrowForwardIosIcon className="w-4 h-4 text-elegant-charcoal group-hover:translate-x-1 transition-transform" />
               </Link>
 
               <Link 
@@ -180,7 +162,7 @@ export default function ProductNav() {
                 <div className="flex items-center gap-3">
                   <span>Plushies</span>
                 </div>
-                <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
+                <ArrowForwardIosIcon className="w-4 h-4 text-elegant-charcoal group-hover:translate-x-1 transition-transform" />
               </Link>
               
               <Link 
@@ -191,7 +173,7 @@ export default function ProductNav() {
                 <div className="flex items-center gap-3">
                   <span>Keychains</span>
                 </div>
-                <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
+                <ArrowForwardIosIcon className="w-4 h-4 text-elegant-charcoal group-hover:translate-x-1 transition-transform" />
               </Link>
 
               <Link 
@@ -202,7 +184,7 @@ export default function ProductNav() {
                 <div className="flex items-center gap-3">
                   <span>Apparel</span>
                 </div>
-                <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
+                <ArrowForwardIosIcon className="w-4 h-4 text-elegant-charcoal group-hover:translate-x-1 transition-transform" />
               </Link>
 
               <span className="text-xs font-bold uppercase tracking-widest text-outline px-4 mt-6 mb-2">About Us</span>
@@ -215,8 +197,28 @@ export default function ProductNav() {
                 <div className="flex items-center gap-3">
                   <span>About Us</span>
                 </div>
-                <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
+                <ArrowForwardIosIcon className="w-4 h-4 text-elegant-charcoal group-hover:translate-x-1 transition-transform" />
               </Link>
+
+              <span className="text-xs font-bold uppercase tracking-widest text-outline px-4 mt-6 mb-2">Share</span>
+              
+              <button 
+                onClick={() => {
+                  if (navigator.share) {
+                    navigator.share({ title: 'Gugugaga World', url: window.location.origin });
+                  } else {
+                    navigator.clipboard.writeText(window.location.origin);
+                    alert('Website link copied to clipboard!');
+                  }
+                  setMobileMenuOpen(false);
+                }}
+                className="flex items-center justify-between hover:bg-surface-container transition-colors py-4 px-4 rounded-xl font-label-lg text-lg text-elegant-charcoal group w-full"
+              >
+                <div className="flex items-center gap-3">
+                  <span>Share Website</span>
+                </div>
+                <span className="material-symbols-outlined text-sm">share</span>
+              </button>
               <span className="text-xs font-bold uppercase tracking-widest text-outline px-4 mt-6 mb-2">Preferences</span>
               
               <div className="px-4 mb-4">

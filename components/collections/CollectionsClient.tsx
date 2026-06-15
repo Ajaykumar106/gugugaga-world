@@ -26,11 +26,14 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const getProductCategory = (title: string, type: string) => {
     const t = title.toLowerCase();
     const pType = type.toLowerCase();
-    if (t.includes('plush') || pType.includes('plush')) return 'Plushies';
-    if (t.includes('hoodie') || t.includes('shirt') || t.includes('scarf') || t.includes('apparel') || t.includes('cloth')) return 'Apparel';
-    if (t.includes('keychain') || pType.includes('keychain')) return 'Keychains';
-    if (t.includes('case') || t.includes('pen') || t.includes('accessory')) return 'Accessories';
-    return 'Other';
+    
+    // Check specific types first
+    if (t.includes('keychain') || pType.includes('keychain') || t.includes('ring')) return 'Keychains';
+    if (t.includes('plush') || pType.includes('plush') || t.includes('toy') || t.includes('doll') || t.includes('bear')) return 'Plushies';
+    if (t.includes('hoodie') || t.includes('shirt') || t.includes('scarf') || t.includes('apparel') || t.includes('cloth') || t.includes('wear') || t.includes('sweater') || t.includes('jacket')) return 'Apparel';
+    
+    // Fallback to Accessories
+    return 'Accessories';
   };
 
 
