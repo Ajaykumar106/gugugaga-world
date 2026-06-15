@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getProductByHandle } from '@/lib/shopify';
+import { getProductByHandle, getShopPolicies } from '@/lib/shopify';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 import HeroGallery from '@/components/product/HeroGallery';
@@ -32,7 +32,10 @@ export async function generateMetadata(props: { params: Promise<{ handle: string
 
 export default async function ProductPage(props: { params: Promise<{ handle: string }> }) {
   const { handle } = await props.params;
-  const product = await getProductByHandle(handle);
+  const [product, policies] = await Promise.all([
+    getProductByHandle(handle),
+    getShopPolicies()
+  ]);
 
   if (!product) {
     notFound();
@@ -65,7 +68,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           <div className="lg:sticky lg:top-24">
             <HeroGallery images={product.images} />
           </div>
-          <ProductInfo product={product} />
+          <ProductInfo product={product} policies={policies} />
         </div>
       </main>
       <ProductFooter />

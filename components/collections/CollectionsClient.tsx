@@ -23,53 +23,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [addingId, setAddingId] = useState<string | null>(null);
 
-  const staticProducts: Product[] = [
-    {
-      id: "gid://shopify/Product/2",
-      handle: "gugu-penguin-noir",
-      title: "Gugu Penguin Noir",
-      description: "Our flagship emotional companion. Crafted with high-density plush fiber for ultimate squishiness.",
-      price: "$85.00",
-      vibe: "Study Buddy",
-      image: "/images/hero.png",
-      isSignature: true,
-      softness: 5,
-      variantId: "gid://shopify/ProductVariant/201"
-    },
-    {
-      id: "gid://shopify/Product/3",
-      handle: "momo-cloud",
-      title: "Momo Cloud",
-      description: "A soft, peach-toned plushie character sitting gracefully.",
-      price: "$62.00",
-      vibe: "Sleepy",
-      image: "/images/lifestyle.png",
-      softness: 4,
-      variantId: "gid://shopify/ProductVariant/301"
-    },
-    {
-      id: "gid://shopify/Product/4",
-      handle: "key-bundle-xl",
-      title: "Key Bundle XL",
-      description: "A collection of miniature accessory plushies displayed beautifully.",
-      price: "$34.00",
-      vibe: "Energetic",
-      image: "/images/hero.png",
-      softness: 3,
-      variantId: "gid://shopify/ProductVariant/401"
-    },
-    {
-      id: "gid://shopify/Product/5",
-      handle: "sage-forest-friend",
-      title: "Sage Forest Friend",
-      description: "A lifestyle product companion. Comforting presence in soft sage.",
-      price: "$74.00",
-      vibe: "Comforting",
-      image: "/images/texture.png",
-      softness: 4,
-      variantId: "gid://shopify/ProductVariant/501"
-    }
-  ];
+
 
   const mapShopifyProducts = (items: any[]) => {
     return items.map((p, idx) => {
@@ -80,9 +34,6 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
 
       const isSignature = idx === 0;
       const softness = (idx % 3) + 3;
-      const priceText = p.price?.amount 
-        ? `$${parseFloat(p.price.amount).toFixed(2)}` 
-        : "$89.00";
       const variantId = p.variants?.[0]?.id || "";
 
       return {
@@ -90,9 +41,9 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
         handle: p.handle,
         title: p.title,
         description: p.description || "",
-        price: priceText,
+        price: p.price?.amount ? `$${parseFloat(p.price.amount).toFixed(2)}` : "Price Unavailable",
         vibe,
-        image: p.featuredImage?.url || "/images/hero.png",
+        image: p.image || p.featuredImage?.url || "",
         isSignature,
         softness,
         variantId,
@@ -102,7 +53,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
 
   const products = initialProducts && initialProducts.length > 0
     ? mapShopifyProducts(initialProducts)
-    : staticProducts;
+    : [];
 
   const handleAddToCart = async (e: React.MouseEvent, productId: string) => {
     e.preventDefault();
@@ -111,12 +62,7 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
     const product = products.find(p => p.id === productId);
     let variantId = product?.variantId || "";
     
-    if (!variantId) {
-      if (productId === "gid://shopify/Product/2") variantId = "gid://shopify/ProductVariant/201";
-      else if (productId === "gid://shopify/Product/3") variantId = "gid://shopify/ProductVariant/301";
-      else if (productId === "gid://shopify/Product/4") variantId = "gid://shopify/ProductVariant/401";
-      else if (productId === "gid://shopify/Product/5") variantId = "gid://shopify/ProductVariant/501";
-    }
+    if (!variantId) return;
     
     if (!variantId) return;
 
@@ -268,154 +214,104 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
             )}
 
             {/* Grid for other secondary products */}
-            <div className={`${filteredProducts.some(p => p.isSignature) && (activeMood === 'All Moods' || activeMood === 'Study Buddy') ? 'md:col-span-4 grid grid-cols-1' : 'md:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'} gap-gutter`}>
-              {filteredProducts.filter(p => !p.isSignature).map((product) => (
-                <div key={product.id} className="group bg-surface-container overflow-hidden rounded-lg plush-shadow hover:scale-[1.02] hover:-translate-y-1 transition-all duration-500">
-                  <Link href={`/products/${product.handle}`}>
-                    <div className="relative h-64 overflow-hidden">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img 
-                        alt={product.title} 
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                        src={product.image} 
-                      />
-                      <button 
-                        onClick={(e) => handleAddToCart(e, product.id)}
-                        className="absolute top-4 right-4 w-10 h-10 rounded-full glass-card flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:scale-115"
-                      >
-                        <span className="material-symbols-outlined text-primary">shopping_bag</span>
-                      </button>
-                    </div>
-                    <div className="p-6">
-                      <div className="flex justify-between items-start mb-2">
-                        <h4 className="font-headline-md text-headline-md text-base text-elegant-charcoal">{product.title}</h4>
-                        <span className="font-label-lg text-label-lg text-primary">{product.price}</span>
+            {filteredProducts.length === 0 ? (
+              <div className="md:col-span-12 py-20 text-center">
+                <p className="font-body-lg text-on-surface-variant text-xl">No products found. Please check your Shopify connection or add products.</p>
+              </div>
+            ) : (
+              <div className={`${filteredProducts.some(p => p.isSignature) && (activeMood === 'All Moods' || activeMood === 'Study Buddy') ? 'md:col-span-4 grid grid-cols-1' : 'md:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'} gap-gutter`}>
+                {filteredProducts.filter(p => !p.isSignature).map((product) => (
+                  <div key={product.id} className="group bg-surface-container overflow-hidden rounded-lg plush-shadow hover:scale-[1.02] hover:-translate-y-1 transition-all duration-500">
+                    <Link href={`/products/${product.handle}`}>
+                      <div className="relative h-64 overflow-hidden bg-surface-container-high">
+                        {product.image ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img 
+                            alt={product.title} 
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                            src={product.image} 
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-outline-variant/20">
+                            <span className="material-symbols-outlined text-4xl text-on-surface-variant">image</span>
+                          </div>
+                        )}
+                        <button 
+                          onClick={(e) => handleAddToCart(e, product.id)}
+                          className="absolute top-4 right-4 w-10 h-10 rounded-full glass-card flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:scale-115"
+                        >
+                          <span className="material-symbols-outlined text-primary">shopping_bag</span>
+                        </button>
                       </div>
-                      <span className={`px-3 py-1 rounded-full font-label-sm text-label-sm inline-block ${moodBadgeColors[product.vibe] || 'bg-soft-sage/10 text-soft-sage'}`}>
-                        {product.vibe}
-                      </span>
-                    </div>
-                  </Link>
-                </div>
-              ))}
-            </div>
-
-            {/* Row 2 lifestyle grid item - matches zip design */}
-            {activeMood === 'All Moods' && (
-              <>
-                <div className="md:col-span-4 group bg-surface-container overflow-hidden rounded-lg plush-shadow hover:scale-[1.02] hover:-translate-y-1 transition-all duration-500">
-                  <div className="relative h-96 overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
-                      alt="Lifestyle Friends" 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                      src="/images/lifestyle.png" 
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h4 className="font-headline-md text-headline-md text-base mb-1 text-elegant-charcoal">Sage Forest Friend</h4>
-                    <div className="flex justify-between items-center">
-                      <span className="font-label-lg text-label-lg text-primary">$74.00</span>
-                      <span className="px-3 py-1 rounded-full bg-tertiary-container text-tertiary font-label-sm text-label-sm">Comforting</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="md:col-span-8 group bg-surface-container overflow-hidden rounded-lg plush-shadow transition-all duration-500 relative">
-                  <div className="relative h-96 overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
-                      alt="Tactile Zoom texture" 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-                      src="/images/texture.png" 
-                    />
-                    <div className="absolute inset-0 bg-elegant-charcoal/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-sm">
-                      <div className="text-center text-warm-cream">
-                        <span className="material-symbols-outlined text-4xl mb-2">zoom_in</span>
-                        <p className="font-display-lg text-headline-lg">Tactile Texture</p>
-                        <p className="font-body-md">Zero-shed high-density plush</p>
+                      <div className="p-6">
+                        <div className="flex justify-between items-start mb-2">
+                          <h4 className="font-headline-md text-headline-md text-base text-elegant-charcoal">{product.title}</h4>
+                          <span className="font-label-lg text-label-lg text-primary">{product.price}</span>
+                        </div>
+                        <span className={`px-3 py-1 rounded-full font-label-sm text-label-sm inline-block ${moodBadgeColors[product.vibe] || 'bg-soft-sage/10 text-soft-sage'}`}>
+                          {product.vibe}
+                        </span>
                       </div>
-                    </div>
+                    </Link>
                   </div>
-                </div>
-              </>
+                ))}
+              </div>
             )}
           </div>
         ) : (
           /* List View */
           <div className="space-y-8">
-            {filteredProducts.map((product) => (
-              <div key={product.id} className="group bg-surface-container-low rounded-lg overflow-hidden plush-shadow hover:-translate-y-1 transition-all duration-300">
-                <Link href={`/products/${product.handle}`} className="flex flex-col md:flex-row items-center">
-                  <div className="w-full md:w-64 h-48 relative overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
-                      alt={product.title} 
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-                      src={product.image} 
-                    />
-                  </div>
-                  <div className="flex-1 p-8 flex flex-col md:flex-row justify-between items-start md:items-center w-full gap-4">
-                    <div>
-                      <div className="flex items-center gap-3 mb-2">
-                        <h3 className="font-headline-md text-headline-md text-lg text-elegant-charcoal">{product.title}</h3>
-                        <span className={`px-3 py-0.5 rounded-full font-label-sm text-label-sm ${moodBadgeColors[product.vibe] || 'bg-soft-sage/10 text-soft-sage'}`}>
-                          {product.vibe}
-                        </span>
-                      </div>
-                      <p className="text-on-surface-variant font-body-md text-sm max-w-xl">{product.description}</p>
-                    </div>
-                    <div className="flex items-center gap-6 self-end md:self-center">
-                      <span className="font-headline-md text-headline-md text-primary">{product.price}</span>
-                      <button 
-                        onClick={(e) => handleAddToCart(e, product.id)}
-                        className="px-6 py-3 rounded-full bg-elegant-charcoal text-warm-cream font-label-lg text-label-lg hover:scale-105 transition-all shadow-md"
-                      >
-                        {addingId === product.id ? 'Adding...' : 'Add to Cart'}
-                      </button>
-                    </div>
-                  </div>
-                </Link>
+            {filteredProducts.length === 0 ? (
+              <div className="py-20 text-center">
+                <p className="font-body-lg text-on-surface-variant text-xl">No products found. Please check your Shopify connection or add products.</p>
               </div>
-            ))}
+            ) : (
+              filteredProducts.map((product) => (
+                <div key={product.id} className="group bg-surface-container-low rounded-lg overflow-hidden plush-shadow hover:-translate-y-1 transition-all duration-300">
+                  <Link href={`/products/${product.handle}`} className="flex flex-col md:flex-row items-center">
+                    <div className="w-full md:w-64 h-48 relative overflow-hidden bg-surface-container-high">
+                      {product.image ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img 
+                          alt={product.title} 
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+                          src={product.image} 
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-outline-variant/20">
+                          <span className="material-symbols-outlined text-4xl text-on-surface-variant">image</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex-1 p-8 flex flex-col md:flex-row justify-between items-start md:items-center w-full gap-4">
+                      <div>
+                        <div className="flex items-center gap-3 mb-2">
+                          <h3 className="font-headline-md text-headline-md text-lg text-elegant-charcoal">{product.title}</h3>
+                          <span className={`px-3 py-0.5 rounded-full font-label-sm text-label-sm ${moodBadgeColors[product.vibe] || 'bg-soft-sage/10 text-soft-sage'}`}>
+                            {product.vibe}
+                          </span>
+                        </div>
+                        <p className="text-on-surface-variant font-body-md text-sm max-w-xl">{product.description}</p>
+                      </div>
+                      <div className="flex items-center gap-6 self-end md:self-center">
+                        <span className="font-headline-md text-headline-md text-primary">{product.price}</span>
+                        <button 
+                          onClick={(e) => handleAddToCart(e, product.id)}
+                          className="px-6 py-3 rounded-full bg-elegant-charcoal text-warm-cream font-label-lg text-label-lg hover:scale-105 transition-all shadow-md"
+                        >
+                          {addingId === product.id ? 'Adding...' : 'Add to Cart'}
+                        </button>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              ))
+            )}
           </div>
         )}
       </section>
 
-      {/* The Softness Scale Informational Section */}
-      <section className="bg-surface-container-low py-section-gap max-md:py-12">
-        <div className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-          <div className="order-2 md:order-1">
-            <h2 className="font-display-lg text-display-lg mb-6 max-md:text-display-lg-mobile">The Science of <br /><span className="className-primary text-primary">Softness</span></h2>
-            <p className="font-body-lg text-body-lg text-on-surface-variant mb-8">Every Gugugaga companion is graded on our proprietary Softness Scale. From &apos;Firm Support&apos; to &apos;Cloud Squish&apos;, find the exact density you need for the perfect cuddle.</p>
-            <div className="space-y-6">
-              <div className="flex items-center gap-6 p-6 rounded-lg glass-card border border-white/50">
-                <span className="w-12 h-12 rounded-full bg-soft-sage flex items-center justify-center text-warm-cream font-bold">1</span>
-                <div>
-                  <h4 className="font-headline-md text-base mb-1">Architectural Form</h4>
-                  <p className="font-body-md text-sm text-on-surface-variant">Sturdy and defined, perfect for shelf display and decorative presence.</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-6 p-6 rounded-lg glass-card border border-white/50">
-                <span className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-warm-cream font-bold">5</span>
-                <div>
-                  <h4 className="font-headline-md text-base mb-1">Zero-Gravity Squish</h4>
-                  <p className="font-body-md text-sm text-on-surface-variant">Our softest fill ever. Designed for maximum emotional decompression.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="order-1 md:order-2 relative">
-            <div className="aspect-square rounded-full bg-digital-lavender/30 absolute -top-12 -right-12 w-full h-full -z-10 animate-pulse"></div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
-              alt="Softness scales designer workbench" 
-              className="rounded-lg plush-shadow object-cover w-full h-full relative z-10" 
-              src="/images/lifestyle.png"
-            />
-          </div>
-        </div>
-      </section>
+
     </div>
   );
 }

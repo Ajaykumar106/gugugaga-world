@@ -103,20 +103,7 @@ export default function CartDrawer() {
 
         {lines.length > 0 && (
           <div className="cart-drawer__footer border-t border-outline-variant/20 bg-white p-6 pb-8 shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
-            {/* In-Cart Upsell */}
-            <div className="mb-6 border-b border-outline-variant/20 pb-4">
-              <p className="text-xs font-bold uppercase tracking-widest text-outline mb-3">You Might Also Like</p>
-              <div className="flex items-center justify-between gap-4">
-                <div className="w-12 h-12 bg-surface-container rounded-md overflow-hidden flex-shrink-0">
-                  <img src="/images/texture.png" alt="Keychain" className="w-full h-full object-cover" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-sm font-bold text-elegant-charcoal">Mini Pipsy Keychain</p>
-                  <p className="text-xs text-on-surface-variant">{globalFormatPrice(15)}</p>
-                </div>
-                <button className="px-3 py-1 bg-surface-container-high rounded-full text-xs font-bold hover:bg-elegant-charcoal hover:text-white transition-colors">ADD</button>
-              </div>
-            </div>
+
 
             <div className="flex justify-between items-center mb-4">
               <span className="font-bold text-on-surface-variant">Subtotal</span>

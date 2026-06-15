@@ -8,7 +8,7 @@ import ProductAccordions from '../ProductAccordions';
 import StickyCartBar from '../StickyCartBar';
 import TrustBadges from '../TrustBadges';
 
-export default function ProductInfo({ product }: { product?: any }) {
+export default function ProductInfo({ product, policies }: { product?: any, policies?: any }) {
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [cartState, setCartState] = useState<'idle' | 'adding' | 'added'>('idle');
@@ -188,7 +188,7 @@ export default function ProductInfo({ product }: { product?: any }) {
 
 
       {/* Trust & Policy Details */}
-      <ProductAccordions descriptionHtml={product?.descriptionHtml || null} />
+      <ProductAccordions descriptionHtml={product?.descriptionHtml || null} policies={policies} />
 
       {/* Sticky Cart on Mobile */}
       <StickyCartBar 
