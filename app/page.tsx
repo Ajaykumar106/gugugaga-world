@@ -1,8 +1,6 @@
 import { Metadata } from "next";
 import ProductNav from "@/components/product/ProductNav";
 import HeroSection from "@/components/home/HeroSection";
-import ShopTheRoom from "@/components/home/ShopTheRoom";
-import SoftnessScale from "@/components/home/SoftnessScale";
 import NewsletterSection from "@/components/home/NewsletterSection";
 import TrustBadges from "@/components/TrustBadges";
 import SocialProof from "@/components/home/SocialProof";
@@ -28,11 +26,7 @@ export default function Home() {
           <TrustBadges />
         </section>
 
-        {/* Shop the Room - Bento Grid */}
-        <ShopTheRoom />
 
-        {/* Interactive Softness Scale */}
-        <SoftnessScale />
 
         {/* UGC & Reviews */}
         <SocialProof />
