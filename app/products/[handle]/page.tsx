@@ -64,8 +64,10 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
       <ProductNav />
       <main className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop mt-8 min-h-screen">
         {/* Hero PDP Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          <HeroGallery images={product.images} />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start relative">
+          <div className="lg:sticky lg:top-24">
+            <HeroGallery images={product.images} />
+          </div>
           <ProductInfo product={product} />
         </div>
 
