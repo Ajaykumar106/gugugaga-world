@@ -11,10 +11,10 @@ export default function ProductFooter() {
           </Link>
           <p className="font-body-md text-on-surface-variant mb-6">Premium penguin plushies, collectibles, and gifts.</p>
           <div className="flex gap-4">
-            <a className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" href="#">
-              <span className="material-symbols-outlined text-elegant-charcoal">share</span>
+            <a className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <span className="material-symbols-outlined text-elegant-charcoal">photo_camera</span>
             </a>
-            <a className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" href="#">
+            <a className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" href="mailto:support@gugugagaworld.com" aria-label="Email Us">
               <span className="material-symbols-outlined text-elegant-charcoal">mail</span>
             </a>
           </div>
