@@ -74,7 +74,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           <ProductInfo product={product} policies={policies} />
         </div>
         
-        <RelatedProducts products={allProducts.filter(p => p.id !== product.id)} />
+        <RelatedProducts products={allProducts.filter((p: any) => p.id !== product.id)} />
       </main>
       <ProductFooter />
     </>

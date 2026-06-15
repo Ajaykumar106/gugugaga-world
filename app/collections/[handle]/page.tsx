@@ -1,9 +1,4 @@
-import React from 'react';
-import ProductNav from '@/components/product/ProductNav';
-import ProductFooter from '@/components/product/ProductFooter';
-import CollectionsClient from '@/components/collections/CollectionsClient';
-import { getCollectionProducts } from '@/lib/shopify';
-
+import { redirect } from 'next/navigation';
 import { Metadata } from 'next';
 
 export async function generateMetadata(props: { params: Promise<{ handle: string }> }): Promise<Metadata> {
@@ -17,18 +12,6 @@ export async function generateMetadata(props: { params: Promise<{ handle: string
 
 export default async function CollectionHandlePage(props: { params: Promise<{ handle: string }> }) {
   const { handle } = await props.params;
-  const products = await getCollectionProducts(handle, 50);
-
-  return (
-    <>
-      <ProductNav />
-      <main className="min-h-screen">
-        <CollectionsClient 
-          initialProducts={products} 
-          collectionTitle={handle.replace('-', ' ')}
-        />
-      </main>
-      <ProductFooter />
-    </>
-  );
+  const formattedHandle = handle.charAt(0).toUpperCase() + handle.slice(1).replace('-', ' ');
+  redirect(`/collections?category=${encodeURIComponent(formattedHandle)}`);
 }

@@ -52,8 +52,9 @@ export default function ProductNav() {
             </Link>
             <div className="hidden md:flex gap-8 items-center">
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections">All Products</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections/plushies">Plushies</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections/apparel">Apparel</Link>
+              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections?category=Plushies">Plushies</Link>
+              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections?category=Keychains">Keychains</Link>
+              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections?category=Apparel">Apparel</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/about">About</Link>
             </div>
           </div>
@@ -174,7 +175,7 @@ export default function ProductNav() {
               <Link 
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-between hover:bg-surface-container transition-colors py-4 px-4 rounded-xl font-label-lg text-lg text-elegant-charcoal group" 
-                href="/collections/plushies"
+                href="/collections?category=Plushies"
               >
                 <div className="flex items-center gap-3">
                   <span>Plushies</span>
@@ -185,7 +186,18 @@ export default function ProductNav() {
               <Link 
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-between hover:bg-surface-container transition-colors py-4 px-4 rounded-xl font-label-lg text-lg text-elegant-charcoal group" 
-                href="/collections/apparel"
+                href="/collections?category=Keychains"
+              >
+                <div className="flex items-center gap-3">
+                  <span>Keychains</span>
+                </div>
+                <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
+              </Link>
+
+              <Link 
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between hover:bg-surface-container transition-colors py-4 px-4 rounded-xl font-label-lg text-lg text-elegant-charcoal group" 
+                href="/collections?category=Apparel"
               >
                 <div className="flex items-center gap-3">
                   <span>Apparel</span>

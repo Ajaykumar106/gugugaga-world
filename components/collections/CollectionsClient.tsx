@@ -19,7 +19,19 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const { addItem } = useCart();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [addingId, setAddingId] = useState<string | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string>('All');
+  const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const initialCategory = searchParams?.get('category') || 'All';
+  const [activeCategory, setActiveCategory] = useState<string>(initialCategory);
+
+  const getProductCategory = (title: string, type: string) => {
+    const t = title.toLowerCase();
+    const pType = type.toLowerCase();
+    if (t.includes('plush') || pType.includes('plush')) return 'Plushies';
+    if (t.includes('hoodie') || t.includes('shirt') || t.includes('scarf') || t.includes('apparel') || t.includes('cloth')) return 'Apparel';
+    if (t.includes('keychain') || pType.includes('keychain')) return 'Keychains';
+    if (t.includes('case') || t.includes('pen') || t.includes('accessory')) return 'Accessories';
+    return 'Other';
+  };
 
 
 
@@ -36,6 +48,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         image: p.image || p.featuredImage?.url || "",
         variantId,
         productType: p.productType || "",
+        category: getProductCategory(p.title, p.productType || ""),
       };
     });
   };
@@ -44,11 +57,11 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
     ? mapShopifyProducts(initialProducts)
     : [];
 
-  const categories = ['All', ...Array.from(new Set(products.map(p => p.productType).filter(Boolean)))];
+  const categories = ['All', 'Plushies', 'Apparel', 'Keychains', 'Accessories'];
 
   const filteredProducts = activeCategory === 'All' 
     ? products 
-    : products.filter(p => p.productType === activeCategory);
+    : products.filter((p: any) => p.category === activeCategory);
 
   const handleAddToCart = async (e: React.MouseEvent, productId: string) => {
     e.preventDefault();
