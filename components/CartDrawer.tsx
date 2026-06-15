@@ -7,7 +7,7 @@ import './CartDrawer.css';
 const FREE_SHIPPING_THRESHOLD = 150;
 
 export default function CartDrawer() {
-  const { lines, totalAmount, isOpen, closeCart, loading, updateItem, removeItem, goToCheckout, itemCount } = useCart();
+  const { lines, totalAmount, isOpen, closeCart, loading, updateItem, removeItem, goToCheckout, itemCount, checkoutUrl } = useCart();
   const { formatPrice: globalFormatPrice } = useCurrency();
   
   const currentTotal = totalAmount?.amount ? parseFloat(totalAmount.amount) : 0;
@@ -112,21 +112,25 @@ export default function CartDrawer() {
             
             <p className="text-xs text-center text-on-surface-variant mb-4">Taxes and shipping calculated at checkout</p>
             
-            <button
-              className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-black transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4"
-              onClick={goToCheckout}
-              disabled={loading}
-            >
-              {loading ? 'Processing...' : 'SECURE CHECKOUT'}
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-            </button>
+            {checkoutUrl && checkoutUrl !== '#mock-checkout' ? (
+              <a
+                href={checkoutUrl}
+                className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-black transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4"
+              >
+                SECURE CHECKOUT
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+              </a>
+            ) : (
+              <button
+                className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-black transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4"
+                onClick={goToCheckout}
+                disabled={loading}
+              >
+                {loading ? 'Processing...' : 'SECURE CHECKOUT'}
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+              </button>
+            )}
 
-            {/* Trust Badges */}
-            <div className="flex justify-center items-center gap-4 text-outline opacity-60">
-              <svg className="w-8 h-6" viewBox="0 0 38 24" fill="currentColor"><path d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.3 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.3-3-3-3z" fill="#000"/><path d="M14.2 16.3l2.2-13.8h3.5L17.7 16.3h-3.5zM26.2 2.5c-2.7 0-4.6 1.5-4.7 3.5-.1 1.5 1.2 2.3 2.2 2.8 1.1.5 1.4.9 1.4 1.3 0 .7-.8 1-1.5 1-.9 0-1.5-.2-2.1-.5l-.3-.1-.5 3c.6.3 1.6.5 2.8.5 2.9 0 4.8-1.4 4.9-3.7 0-1.2-.7-2.1-2.1-2.8-1-.5-1.5-.8-1.5-1.3 0-.5.6-.9 1.4-.9.8 0 1.4.2 1.9.4l.2.1.4-2.8c-.5-.3-1.3-.6-2.5-.6zm6.8 0c-.6 0-1.2.4-1.4 1l-2.6 12.8h3.6l.7-2h4.5l.4 2h3.2L38 2.5h-3.2c-.3 0-.6.1-.8.4l-1 2zm1 3.5l1.1 3h-2.1l1-3zm-19.3-3.5L12 11.2l-1.3-8.7H7.1L10 16.3h3.7l4.5-13.8h-3.5z" fill="#fff"/></svg>
-              <svg className="w-8 h-6" viewBox="0 0 38 24" fill="currentColor"><path d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.3 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.3-3-3-3z" fill="#000"/><path d="M12.4 17.5h1.9l-2-12h-2c-.4 0-.8.2-1 .6l-4.2 11.4h2l.4-1.1h4.5l.4 1.1zM9.4 14.7l1.5-4.2 1.4 4.2H9.4zM24 11.8c-.1-1.3-1-2.3-2.3-2.6-.9-.2-2.8-.2-2.8-.2l.1-3h4.9l.1-1.8H17L16 17.5h2.2l.2-2.7h1.4c2.2 0 4.2-1.2 4.2-3zM18.4 13l.2-2.8s1.6 0 2.2.1c.6.1 1.1.7 1.1 1.4 0 .7-.5 1.2-1.1 1.3-.4 0-2.4 0-2.4 0zM35.6 15.6c0 1.1-1 2-2.1 2H27l1.1-12h2l-1 10.3h4.4c1.1 0 2.1-.9 2.1-2V15.6z" fill="#fff"/></svg>
-              <svg className="w-8 h-6" viewBox="0 0 38 24" fill="currentColor"><path d="M35 0H3C1.3 0 0 1.3 0 3v18c0 1.7 1.3 3 3 3h32c1.7 0 3-1.3 3-3V3c0-1.7-1.3-3-3-3z" fill="#000"/><path d="M17.1 14.5c0 1.9-1.5 3.4-3.4 3.4s-3.4-1.5-3.4-3.4 1.5-3.4 3.4-3.4 3.4 1.5 3.4 3.4zm10.7 0c0 1.9-1.5 3.4-3.4 3.4s-3.4-1.5-3.4-3.4 1.5-3.4 3.4-3.4 3.4 1.5 3.4 3.4zm-14.1 0c0-2.2 1.3-4.1 3.2-5.1-.3-.1-.7-.2-1.1-.2-2.9 0-5.3 2.4-5.3 5.3s2.4 5.3 5.3 5.3c.4 0 .8-.1 1.1-.2-1.9-1-3.2-2.9-3.2-5.1zm10.7 0c0-2.2 1.3-4.1 3.2-5.1-.3-.1-.7-.2-1.1-.2-2.9 0-5.3 2.4-5.3 5.3s2.4 5.3 5.3 5.3c.4 0 .8-.1 1.1-.2-1.9-1-3.2-2.9-3.2-5.1z" fill="#fff"/></svg>
-            </div>
           </div>
         )}
       </div>
