@@ -282,7 +282,7 @@ export function normalizeProduct(node: any) {
     description: node.description,
     descriptionHtml: node.descriptionHtml,
     featuredImage: node.featuredImage,
-    images: node.images.edges.map((e: any) => e.node),
+    images: node.images?.edges?.length > 0 ? node.images.edges.map((e: any) => e.node) : (node.featuredImage ? [node.featuredImage] : []),
     price: node.priceRange.minVariantPrice,
     variants: node.variants.edges.map((e: any) => e.node),
     options: node.options,

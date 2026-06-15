@@ -17,9 +17,9 @@ export default function HeroGallery({ images: propImages }: { images?: Array<{ u
 
   if (!mainImage) {
     return (
-      <div className="rounded-[2rem] overflow-hidden glass-effect shadow-md aspect-square flex flex-col items-center justify-center bg-surface-container-low border border-outline-variant/30">
-        <span className="material-symbols-outlined text-4xl text-outline mb-2">image</span>
-        <span className="text-label-sm font-label-sm text-outline uppercase tracking-widest">No Image</span>
+      <div className="rounded-[2rem] overflow-hidden shadow-md aspect-square flex flex-col items-center justify-center bg-surface-variant/30 border border-outline-variant">
+        <span className="material-symbols-outlined text-6xl text-outline-variant mb-4">image</span>
+        <span className="text-label-lg font-bold text-on-surface-variant uppercase tracking-widest">No Image Provided</span>
       </div>
     );
   }

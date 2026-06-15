@@ -37,7 +37,7 @@ export default async function PolicyPage(props: PolicyProps) {
   const policies = await getShopPolicies();
 
   if (!policies) {
-    notFound();
+    // We will render a fallback if no policies object at all
   }
 
   const policyMap: Record<string, any> = {
@@ -50,21 +50,20 @@ export default async function PolicyPage(props: PolicyProps) {
 
   const policy = policyMap[handle];
 
-  if (!policy) {
-    notFound();
-  }
+  const policyTitle = policy?.title || (handle.charAt(0).toUpperCase() + handle.slice(1) + ' Policy');
+  const policyBody = policy?.body || null;
 
   return (
     <>
       <ProductNav />
       <main className="policy-page">
         <div className="policy-page__inner">
-          <h1 className="policy-page__title">{policy.title}</h1>
+          <h1 className="policy-page__title">{policyTitle}</h1>
           
-          {policy.body ? (
+          {policyBody ? (
             <div 
               className="policy-page__content" 
-              dangerouslySetInnerHTML={{ __html: policy.body }} 
+              dangerouslySetInnerHTML={{ __html: policyBody }} 
             />
           ) : (
             <div className="policy-page__content">

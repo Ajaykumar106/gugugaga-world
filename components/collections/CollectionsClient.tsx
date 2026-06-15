@@ -12,12 +12,14 @@ interface Product {
   price: string;
   image: string;
   variantId?: string;
+  productType?: string;
 }
 
 export default function CollectionsClient({ initialProducts, collectionTitle, collectionDescription }: { initialProducts?: any[], collectionTitle?: string, collectionDescription?: string }) {
   const { addItem } = useCart();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [addingId, setAddingId] = useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = useState<string>('All');
 
 
 
@@ -33,6 +35,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         price: p.price?.amount ? `$${parseFloat(p.price.amount).toFixed(2)}` : "Price Unavailable",
         image: p.image || p.featuredImage?.url || "",
         variantId,
+        productType: p.productType || "",
       };
     });
   };
@@ -40,6 +43,12 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const products = initialProducts && initialProducts.length > 0
     ? mapShopifyProducts(initialProducts)
     : [];
+
+  const categories = ['All', ...Array.from(new Set(products.map(p => p.productType).filter(Boolean)))];
+
+  const filteredProducts = activeCategory === 'All' 
+    ? products 
+    : products.filter(p => p.productType === activeCategory);
 
   const handleAddToCart = async (e: React.MouseEvent, productId: string) => {
     e.preventDefault();
@@ -100,16 +109,37 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         </div>
       </section>
 
+      {/* Filter Row */}
+      {categories.length > 1 && (
+        <section className="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto mb-8">
+          <div className="flex items-center gap-4 overflow-x-auto pb-4 hide-scrollbar">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`whitespace-nowrap px-6 py-2 rounded-full font-label-lg text-sm tracking-wider uppercase transition-all duration-300 border-2 ${
+                  activeCategory === cat 
+                    ? 'border-elegant-charcoal bg-elegant-charcoal text-white shadow-md' 
+                    : 'border-outline-variant/50 bg-white text-elegant-charcoal hover:border-elegant-charcoal'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Product Grid / List view */}
-      <section className="py-12 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+      <section className="py-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
         {viewMode === 'grid' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
-            {products.length === 0 ? (
+            {filteredProducts.length === 0 ? (
               <div className="col-span-full py-20 text-center">
-                <p className="font-body-lg text-on-surface-variant text-xl">No products found. Please check your Shopify connection or add products.</p>
+                <p className="font-body-lg text-on-surface-variant text-xl">No products found for this category.</p>
               </div>
             ) : (
-              products.map((product) => (
+              filteredProducts.map((product) => (
                 <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
                   <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
                     <div className="relative aspect-square overflow-hidden bg-surface-container-low">
@@ -146,12 +176,12 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         ) : (
           /* List View */
           <div className="space-y-6">
-            {products.length === 0 ? (
+            {filteredProducts.length === 0 ? (
               <div className="py-20 text-center">
-                <p className="font-body-lg text-on-surface-variant text-xl">No products found. Please check your Shopify connection or add products.</p>
+                <p className="font-body-lg text-on-surface-variant text-xl">No products found for this category.</p>
               </div>
             ) : (
-              products.map((product) => (
+              filteredProducts.map((product) => (
                 <div key={product.id} className="group bg-white border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
                   <Link href={`/products/${product.handle}`} className="flex flex-col md:flex-row items-stretch">
                     <div className="w-full md:w-64 h-64 md:h-auto relative overflow-hidden bg-surface-container-low shrink-0">
