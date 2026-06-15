@@ -8,10 +8,10 @@ export default function ProductFooter() {
     <footer className="full-width rounded-t-lg bg-surface-container-low mt-section-gap">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-section-gap max-w-container-max-width mx-auto max-md:px-margin-mobile max-md:py-16">
         <div className="md:col-span-1">
-          <Link className="font-display-lg text-headline-md text-primary block mb-6" href="/">
+          <Link className="font-display-lg text-4xl text-primary block mb-6 font-bold" href="/">
             Gugugaga World
           </Link>
-          <p className="font-body-md text-on-surface-variant mb-6">Premium penguin plushies, collectibles, and gifts.</p>
+          <p className="font-body-lg text-lg text-on-surface-variant mb-8">Premium penguin plushies, collectibles, and gifts.</p>
           <div className="flex gap-4">
             <a className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" href="https://instagram.com/gugugagaworld" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <span className="material-symbols-outlined text-elegant-charcoal">photo_camera</span>

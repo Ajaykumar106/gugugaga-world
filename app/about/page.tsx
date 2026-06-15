@@ -15,8 +15,8 @@ export default function AboutPage() {
         {/* Hero */}
         <section className="bg-gradient-to-br from-digital-lavender/30 via-warm-cream to-primary-container/40 py-20 md:py-32">
           <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop text-center">
-            <h1 className="font-display-lg text-5xl md:text-6xl text-elegant-charcoal font-bold mb-6">About Gugugaga World</h1>
-            <p className="font-body-lg text-xl text-elegant-charcoal/80 max-w-2xl mx-auto">
+            <h1 className="font-display-lg text-6xl md:text-8xl text-elegant-charcoal font-bold mb-6">About Gugugaga World</h1>
+            <p className="font-body-lg text-2xl text-elegant-charcoal/80 max-w-3xl mx-auto leading-relaxed">
               We create premium penguin plushies and collectibles that bring comfort, joy, and a touch of magic to your everyday life.
             </p>
           </div>

@@ -54,7 +54,6 @@ export default function ProductNav() {
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/">Home</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections">All Products</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections?category=Plushies">Plushies</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections?category=Accessories">Accessories</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections?category=Apparel">Apparel</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/about">About</Link>
             </div>
@@ -165,16 +164,7 @@ export default function ProductNav() {
                 <ArrowForwardIosIcon className="w-4 h-4 text-elegant-charcoal group-hover:translate-x-1 transition-transform" />
               </Link>
               
-              <Link 
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between hover:bg-surface-container transition-colors py-4 px-4 rounded-xl font-label-lg text-lg text-elegant-charcoal group" 
-                href="/collections?category=Accessories"
-              >
-                <div className="flex items-center gap-3">
-                  <span>Accessories</span>
-                </div>
-                <ArrowForwardIosIcon className="w-4 h-4 text-elegant-charcoal group-hover:translate-x-1 transition-transform" />
-              </Link>
+
 
               <Link 
                 onClick={() => setMobileMenuOpen(false)}
