@@ -27,20 +27,20 @@
 /* ── Custom Properties ────────────────────────────────────── */
 :root {
   /* Brand Colors */
-  --mint-green: #c8ebd4;
-  --mint-green-light: #e6f7eb;
-  --pastel-yellow: #fde047;
-  --pastel-yellow-light: #fef3c7;
+  --mint-green: #e5e5e5;
+  --mint-green-light: #f5f5f5;
+  --pastel-yellow: #000000;
+  --pastel-yellow-light: #f5f5f5;
   --snow-white: #ffffff;
-  --charcoal: #111827;
-  --text-muted: #4b5563;
-  --text-primary: #111827;
-  --text-secondary: #374151;
+  --charcoal: #000000;
+  --text-muted: #737373;
+  --text-primary: #000000;
+  --text-secondary: #404040;
 
   /* UI Colors */
   --bg-primary: var(--snow-white);
-  --bg-secondary: var(--mint-green);
-  --card-bg: var(--pastel-yellow-light);
+  --bg-secondary: var(--snow-white);
+  --card-bg: var(--snow-white);
   --btn-primary: var(--pastel-yellow);
   
   /* Radii */
@@ -133,13 +133,13 @@ p {
 
 /* ── Selection ────────────────────────────────────────────── */
 ::selection {
-  background: var(--pastel-yellow);
-  color: var(--charcoal);
+  background: var(--charcoal);
+  color: var(--snow-white);
 }
 
 ::-moz-selection {
-  background: var(--pastel-yellow);
-  color: var(--charcoal);
+  background: var(--charcoal);
+  color: var(--snow-white);
 }
 
 /* ── Scrollbar ────────────────────────────────────────────── */
@@ -152,17 +152,17 @@ p {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--mint-green);
+  background: #cccccc;
   border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a7dcb8;
+  background: #999999;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--mint-green) var(--snow-white);
+  scrollbar-color: #cccccc var(--snow-white);
 }
 
 /* ============================================================
@@ -177,7 +177,7 @@ p {
   gap: 8px;
   padding: 12px 28px;
   background: var(--btn-primary);
-  color: var(--charcoal);
+  color: var(--snow-white);
   font-weight: 800;
   font-size: 0.95rem;
   border: none;
@@ -192,7 +192,7 @@ p {
 .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  background: #fce35e;
+  background: #333333;
 }
 
 .btn-primary:active {
