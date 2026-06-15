@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 
-export default function HeroGallery({ images: propImages }: { images?: Array<{ url: string; altText?: string }> | string[] }) {
+export default function HeroGallery({ images: propImages, activeImage }: { images?: Array<{ url: string; altText?: string }> | string[], activeImage?: string | null }) {
   const images = propImages && propImages.length > 0
     ? propImages.map((img) => typeof img === 'string' ? { src: img, alt: "Product Image" } : { src: img.url, alt: img.altText || "Product Image" })
     : [];
@@ -10,10 +10,18 @@ export default function HeroGallery({ images: propImages }: { images?: Array<{ u
   const [mainImage, setMainImage] = useState(images[0] || null);
 
   React.useEffect(() => {
-    if (images.length > 0) {
+    if (activeImage) {
+      const match = images.find(img => img.src === activeImage);
+      if (match) {
+        setMainImage(match);
+      } else {
+        // If the variant image isn't in the main gallery for some reason, we can still show it
+        setMainImage({ src: activeImage, alt: "Variant Image" });
+      }
+    } else if (images.length > 0 && !mainImage) {
       setMainImage(images[0]);
     }
-  }, [images[0]?.src]);
+  }, [activeImage, images, mainImage]);
 
   if (!mainImage) {
     return (

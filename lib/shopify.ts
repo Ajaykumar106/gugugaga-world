@@ -51,6 +51,7 @@ const PRODUCTS_QUERY = `
                 availableForSale
                 price { amount currencyCode }
                 selectedOptions { name value }
+                image { url altText }
               }
             }
           }
@@ -81,6 +82,7 @@ const PRODUCT_BY_HANDLE_QUERY = `
             availableForSale
             price { amount currencyCode }
             selectedOptions { name value }
+            image { url altText }
           }
         }
       }
@@ -114,6 +116,7 @@ const COLLECTION_BY_HANDLE_QUERY = `
                   availableForSale
                   price { amount currencyCode }
                   selectedOptions { name value }
+                  image { url altText }
                 }
               }
             }

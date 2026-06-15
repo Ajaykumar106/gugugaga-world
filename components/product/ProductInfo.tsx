@@ -8,7 +8,7 @@ import ProductAccordions from '../ProductAccordions';
 import StickyCartBar from '../StickyCartBar';
 import TrustBadges from '../TrustBadges';
 
-export default function ProductInfo({ product, policies }: { product?: any, policies?: any }) {
+export default function ProductInfo({ product, policies, onVariantChange }: { product?: any, policies?: any, onVariantChange?: (variant: any) => void }) {
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [cartState, setCartState] = useState<'idle' | 'adding' | 'added'>('idle');
@@ -39,6 +39,12 @@ export default function ProductInfo({ product, policies }: { product?: any, poli
       return variant.selectedOptions?.every((opt: any) => selectedOptions[opt.name] === opt.value);
     }) || product.variants[0];
   }, [product, selectedOptions]);
+
+  React.useEffect(() => {
+    if (onVariantChange && currentVariant) {
+      onVariantChange(currentVariant);
+    }
+  }, [currentVariant, onVariantChange]);
 
 
 
