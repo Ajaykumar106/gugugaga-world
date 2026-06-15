@@ -22,12 +22,12 @@ export default function CartDrawer() {
       <div className="cart-backdrop" onClick={closeCart} />
 
       {/* Drawer */}
-      <div className={`cart-drawer cart-drawer--open`}>
-        <div className="cart-drawer__header border-b border-outline-variant/20 pb-4">
+      <div className={`cart-drawer bg-white cart-drawer--open`}>
+        <div className="cart-drawer__header border-b border-outline-variant/30 pb-4">
           <h2 className="font-display-lg text-2xl text-elegant-charcoal flex items-center gap-2">
-            Your Cart {itemCount > 0 && <span className="bg-primary text-white text-sm w-6 h-6 rounded-full flex items-center justify-center font-bold">{itemCount}</span>}
+            Your Cart {itemCount > 0 && <span className="bg-elegant-charcoal text-white text-sm w-6 h-6 rounded-full flex items-center justify-center font-bold">{itemCount}</span>}
           </h2>
-          <button className="cart-drawer__close text-2xl hover:text-primary transition-colors" onClick={closeCart} aria-label="Close cart">✕</button>
+          <button className="cart-drawer__close text-2xl hover:text-elegant-charcoal transition-colors" onClick={closeCart} aria-label="Close cart">✕</button>
         </div>
 
         {/* Gamification: Free Shipping Bar */}
@@ -39,16 +39,16 @@ export default function CartDrawer() {
                 : <span className="text-soft-sage">🎉 You unlocked FREE Express Shipping!</span>
               }
             </p>
-            <div className="h-2 w-full bg-white rounded-full overflow-hidden shadow-inner">
+            <div className="h-2 w-full bg-outline-variant/30 rounded-full overflow-hidden shadow-inner">
               <div 
-                className="h-full bg-digital-lavender transition-all duration-500 ease-out"
-                style={{ width: `${progressPercent}%`, backgroundColor: progressPercent === 100 ? '#B2AC88' : '#E6E6FA' }}
+                className="h-full bg-elegant-charcoal transition-all duration-500 ease-out"
+                style={{ width: `${progressPercent}%` }}
               ></div>
             </div>
           </div>
         )}
 
-        <div className="cart-drawer__body flex-1 overflow-y-auto bg-warm-cream">
+        <div className="cart-drawer__body flex-1 overflow-y-auto bg-white">
           {lines.length === 0 ? (
             <div className="cart-drawer__empty">
               <div className="cart-drawer__empty-icon">🐧</div>
@@ -87,11 +87,11 @@ export default function CartDrawer() {
                           aria-label="Increase quantity"
                         >+</button>
                         <button
-                          className="cart-drawer__remove"
+                          className="cart-drawer__remove material-symbols-outlined"
                           onClick={() => removeItem(id)}
                           disabled={loading}
                           aria-label="Remove item"
-                        >🗑</button>
+                        >delete</button>
                       </div>
                     </div>
                   </li>

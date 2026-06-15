@@ -5,6 +5,8 @@ import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 import HeroGallery from '@/components/product/HeroGallery';
 import ProductInfo from '@/components/product/ProductInfo';
+import RelatedProducts from '@/components/product/RelatedProducts';
+import { getProducts } from '@/lib/shopify';
 
 export async function generateMetadata(props: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await props.params;
@@ -32,9 +34,10 @@ export async function generateMetadata(props: { params: Promise<{ handle: string
 
 export default async function ProductPage(props: { params: Promise<{ handle: string }> }) {
   const { handle } = await props.params;
-  const [product, policies] = await Promise.all([
+  const [product, policies, allProducts] = await Promise.all([
     getProductByHandle(handle),
-    getShopPolicies()
+    getShopPolicies(),
+    getProducts(10)
   ]);
 
   if (!product) {
@@ -70,6 +73,8 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           </div>
           <ProductInfo product={product} policies={policies} />
         </div>
+        
+        <RelatedProducts products={allProducts.filter(p => p.id !== product.id)} />
       </main>
       <ProductFooter />
     </>

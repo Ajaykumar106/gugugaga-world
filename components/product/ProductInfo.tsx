@@ -98,7 +98,24 @@ export default function ProductInfo({ product, policies }: { product?: any, poli
     <div className="flex flex-col gap-6">
       {/* 1. Title and Price First */}
       <div className="flex flex-col gap-2">
-        <h1 className="font-display-lg text-4xl md:text-5xl leading-tight text-elegant-charcoal font-bold" dangerouslySetInnerHTML={{ __html: title }}></h1>
+        <div className="flex justify-between items-start gap-4">
+          <h1 className="font-display-lg text-4xl md:text-5xl leading-tight text-elegant-charcoal font-bold" dangerouslySetInnerHTML={{ __html: title }}></h1>
+          <button 
+            onClick={() => {
+              if (navigator.share) {
+                navigator.share({ title, url: window.location.href }).catch(console.error);
+              } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Link copied to clipboard!');
+              }
+            }}
+            className="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center hover:bg-surface-container-high transition-colors shrink-0 border border-outline-variant/30 text-elegant-charcoal"
+            aria-label="Share product"
+            title="Share"
+          >
+            <span className="material-symbols-outlined text-[20px]">share</span>
+          </button>
+        </div>
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 mt-2">
           <span className="text-4xl md:text-5xl font-display-lg text-elegant-charcoal font-bold">{formatPrice(rawPrice)}</span>
           {rawOriginalPrice && rawOriginalPrice > rawPrice && (

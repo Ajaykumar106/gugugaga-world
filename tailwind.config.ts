@@ -70,10 +70,10 @@ const config: Config = {
       },
       spacing: {
         "container-max-width": "1280px",
-        "section-gap": "120px",
+        "section-gap": "80px",
         "gutter": "24px",
-        "margin-desktop": "64px",
-        "margin-mobile": "20px",
+        "margin-desktop": "48px",
+        "margin-mobile": "12px",
         "unit": "8px"
       },
       fontFamily: {
@@ -87,11 +87,11 @@ const config: Config = {
         "headline-lg": ["var(--font-playfair)", "Playfair Display", "serif"]
       },
       fontSize: {
-        "body-md": ["18px", { "lineHeight": "26px", "fontWeight": "400" }],
-        "label-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
-        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
-        "headline-md": ["26px", { "lineHeight": "34px", "fontWeight": "600" }],
+        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+        "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+        "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+        "headline-md": ["22px", { "lineHeight": "30px", "fontWeight": "600" }],
         "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "400" }],
         "label-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "600" }],
         "headline-lg": ["36px", { "lineHeight": "44px", "fontWeight": "600" }]

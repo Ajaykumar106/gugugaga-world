@@ -52,7 +52,10 @@ export default function NewsletterSection() {
             </button>
           </form>
           {status === 'success' && (
-            <p className="mt-6 text-sm text-[#22c55e] font-bold">🎉 Check your email for your 10% discount code!</p>
+            <div className="mt-6 p-4 bg-[#22c55e]/10 border border-[#22c55e]/20 rounded-xl">
+              <p className="text-sm text-[#22c55e] font-bold mb-1">🎉 Subscribed Successfully!</p>
+              <p className="text-elegant-charcoal font-medium text-lg">Use code <span className="font-bold bg-white px-2 py-1 rounded shadow-sm border border-outline-variant/30">WELCOME10</span> at checkout!</p>
+            </div>
           )}
           {status === 'error' && (
             <p className="mt-6 text-sm text-red-500 font-bold">Something went wrong. Please try again.</p>

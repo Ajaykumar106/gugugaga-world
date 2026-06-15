@@ -133,7 +133,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
       {/* Product Grid / List view */}
       <section className="py-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
         {viewMode === 'grid' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-gutter">
             {filteredProducts.length === 0 ? (
               <div className="col-span-full py-20 text-center">
                 <p className="font-body-lg text-on-surface-variant text-xl">No products found for this category.</p>
@@ -162,10 +162,10 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                         <span className="material-symbols-outlined">{addingId === product.id ? 'check' : 'shopping_bag'}</span>
                       </button>
                     </div>
-                    <div className="p-5 flex flex-col flex-1">
-                      <h4 className="font-headline-md text-base text-elegant-charcoal mb-2 line-clamp-2">{product.title}</h4>
-                      <div className="mt-auto pt-2">
-                        <span className="font-label-lg text-lg text-elegant-charcoal font-bold">{product.price}</span>
+                    <div className="p-3 md:p-5 flex flex-col flex-1">
+                      <h4 className="font-headline-md text-sm md:text-base text-elegant-charcoal mb-1 md:mb-2 line-clamp-2">{product.title}</h4>
+                      <div className="mt-auto pt-1 md:pt-2">
+                        <span className="font-label-lg text-base md:text-lg text-elegant-charcoal font-bold">{product.price}</span>
                       </div>
                     </div>
                   </Link>
