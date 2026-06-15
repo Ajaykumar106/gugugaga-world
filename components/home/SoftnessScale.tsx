@@ -37,15 +37,7 @@ export default function SoftnessScale() {
                 </div>
               </div>
             </div>
-            <div className="glass-card p-6 rounded-lg border border-primary/10">
-              <p className="font-body-md text-on-surface italic">
-                &quot;It feels like hugging a very sophisticated cloud. The texture is unparalleled.&quot;
-              </p>
-              <div className="mt-4 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-digital-lavender"></div>
-                <span className="font-label-sm text-label-sm">— Elena G., Collector</span>
-              </div>
-            </div>
+
           </div>
         </div>
 

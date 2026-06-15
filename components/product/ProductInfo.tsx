@@ -49,11 +49,11 @@ export default function ProductInfo({ product }: { product?: any }) {
   
   // Fallback to show comparison price
   const compareAtPriceAmount = currentVariant?.compareAtPrice?.amount || product?.compareAtPrice?.amount;
-  const rawOriginalPrice = compareAtPriceAmount ? parseFloat(compareAtPriceAmount) : 115.00;
+  const rawOriginalPrice = compareAtPriceAmount ? parseFloat(compareAtPriceAmount) : null;
   
   const savePercent = rawOriginalPrice && rawPrice
     ? Math.round(((rawOriginalPrice - rawPrice) / rawOriginalPrice) * 100)
-    : 22;
+    : 0;
 
   const variantId = currentVariant?.id || "gid://shopify/ProductVariant/101";
 
@@ -101,24 +101,14 @@ export default function ProductInfo({ product }: { product?: any }) {
         <h1 className="font-display-lg text-4xl md:text-5xl leading-tight text-elegant-charcoal font-bold" dangerouslySetInnerHTML={{ __html: title }}></h1>
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 mt-2">
           <span className="text-4xl md:text-5xl font-display-lg text-elegant-charcoal font-bold">{formatPrice(rawPrice)}</span>
-          {rawOriginalPrice > rawPrice && (
+          {rawOriginalPrice && rawOriginalPrice > rawPrice && (
             <span className="text-xl text-elegant-charcoal/40 line-through">{formatPrice(rawOriginalPrice)}</span>
           )}
         </div>
       </div>
 
-      {/* 2. Review Stars & Description */}
+      {/* 2. Description */}
       <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-2">
-          <div className="flex items-center text-primary">
-            <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-            <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-            <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-            <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-            <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-            <span className="ml-2 text-label-sm font-label-sm text-elegant-charcoal/80 font-bold">4.9 (248 reviews)</span>
-          </div>
-        </div>
         <p className="font-body-md md:font-body-lg text-lg text-elegant-charcoal/90">{description}</p>
       </div>
 

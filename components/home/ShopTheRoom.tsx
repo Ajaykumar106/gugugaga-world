@@ -17,7 +17,7 @@ export default function ShopTheRoom() {
             <span className="inline-block bg-soft-sage text-white px-3 py-1 rounded-full text-label-sm font-label-sm w-fit mb-4">Best Seller</span>
             <h3 className="font-headline-md text-headline-md text-white mb-2">The OG Penguin Hoodie</h3>
             <p className="text-white/80 mb-6 font-body-md">Architectural softness for your workspace.</p>
-            <Link href="/products/pipsy-penguin" className="bg-white text-elegant-charcoal w-fit px-6 py-2 rounded-full font-label-lg text-label-lg squish-effect inline-block text-center">Shop Now — $89</Link>
+            <Link href="/collections" className="bg-white text-elegant-charcoal w-fit px-6 py-2 rounded-full font-label-lg text-label-lg squish-effect inline-block text-center">Shop Now</Link>
           </div>
         </div>
 

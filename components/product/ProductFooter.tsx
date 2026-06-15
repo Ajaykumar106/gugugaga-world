@@ -11,7 +11,7 @@ export default function ProductFooter() {
           </Link>
           <p className="font-body-md text-on-surface-variant mb-6">Premium penguin plushies, collectibles, and gifts.</p>
           <div className="flex gap-4">
-            <a className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <a className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" href="https://instagram.com/gugugagaworld" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <span className="material-symbols-outlined text-elegant-charcoal">photo_camera</span>
             </a>
             <a className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" href="mailto:support@gugugagaworld.com" aria-label="Email Us">
@@ -22,10 +22,9 @@ export default function ProductFooter() {
         <div>
           <h4 className="font-label-lg text-label-lg text-elegant-charcoal mb-6">Collections</h4>
           <ul className="space-y-4">
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Signature Plushies</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Limited Drops</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Apparel &amp; Wearables</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Gift Cards</Link></li>
+            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">All Products</Link></li>
+            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections/plushies">Plushies</Link></li>
+            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections/apparel">Apparel</Link></li>
           </ul>
         </div>
         <div>
@@ -33,8 +32,7 @@ export default function ProductFooter() {
           <ul className="space-y-4">
             <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/track-order">Track Order</Link></li>
             <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/policies/shipping">Shipping &amp; Returns</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Softness Guide</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">Care Instructions</Link></li>
+            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/about">About Us</Link></li>
             <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/contact">Contact Us</Link></li>
           </ul>
         </div>

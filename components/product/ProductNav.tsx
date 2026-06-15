@@ -53,7 +53,7 @@ export default function ProductNav() {
             <div className="hidden md:flex gap-8 items-center">
               <Link className="font-label-lg text-label-lg text-primary border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-300" href="/collections">Plushies</Link>
               <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/collections/apparel">Apparel</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/#vibe">Our Vibe</Link>
+              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/about">About</Link>
             </div>
           </div>
           <div className="flex items-center gap-2 md:gap-6 flex-shrink-0">
@@ -195,11 +195,11 @@ export default function ProductNav() {
               <Link 
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-between hover:bg-surface-container transition-colors py-4 px-4 rounded-xl font-label-lg text-lg text-elegant-charcoal group" 
-                href="/#vibe"
+                href="/about"
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary">☁️</span>
-                  <span>Our Vibe & Quality</span>
+                  <span className="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary">📖</span>
+                  <span>About Us</span>
                 </div>
                 <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
               </Link>

@@ -21,11 +21,10 @@ const quicksand = Quicksand({
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gugugagaworld.vercel.app'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gugugagaworld.com'),
   title: "Gugugaga World — Cute Penguin Mascot Toys & Collectibles",
   description:
     "Welcome to Gugugaga World — a magical arctic universe of cute penguin mascot toys, plush companions, collectibles, apparel, and digital art. Premium quality, worldwide shipping. gugugaa~",
@@ -43,13 +42,13 @@ export const metadata: Metadata = {
     title: "Gugugaga World | Premium Penguin Mascot Collectibles",
     description:
       "A premium universe of adorable penguin mascot collectibles, plushies, and art. Bring Gugu home today.",
-    url: "https://gugugagaworld.vercel.app",
+    url: "https://gugugagaworld.com",
     type: "website",
     locale: "en_US",
     siteName: "Gugugaga World",
     images: [
       {
-        url: "https://gugugagaworld.vercel.app/og-image.jpg",
+        url: "https://gugugagaworld.com/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Gugugaga World Premium Collectibles",
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Gugugaga World | Collectibles",
     description: "Shop premium penguin mascot toys & collectibles from Gugugaga World.",
-    images: ["https://gugugagaworld.vercel.app/og-image.jpg"],
+    images: ["https://gugugagaworld.com/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -79,8 +78,8 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Gugugaga World",
-  "url": "https://gugugagaworld.vercel.app",
-  "logo": "https://gugugagaworld.vercel.app/logo.png",
+  "url": "https://gugugagaworld.com",
+  "logo": "https://gugugagaworld.com/logo.png",
   "description": "Premium penguin mascot collectibles and toys.",
   "sameAs": [
     "https://instagram.com/gugugagaworld",
