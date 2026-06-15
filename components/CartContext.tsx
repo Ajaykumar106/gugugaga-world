@@ -251,10 +251,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const goToCheckout = () => {
     if (checkoutUrl) {
       if (checkoutUrl === '#mock-checkout') {
+        alert('Checkout requires valid Shopify API keys (Storefront Token) to be configured in your environment variables.');
         console.warn('Checkout requires Shopify API keys.');
       } else {
         window.location.href = checkoutUrl;
       }
+    } else {
+      alert('Checkout URL is not available. Please try adding the item to cart again.');
     }
   };
 

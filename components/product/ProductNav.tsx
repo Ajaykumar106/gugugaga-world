@@ -39,13 +39,13 @@ export default function ProductNav() {
       <header className="docked full-width top-0 sticky z-50 bg-warm-cream/80 backdrop-blur-xl shadow-sm">
         <nav className="flex justify-between items-center w-full px-4 md:px-margin-desktop py-3 md:py-4 max-w-container-max-width mx-auto">
           <div className="flex items-center gap-2 md:gap-12 flex-shrink-0">
-            {/* Mobile Back Button */}
+            {/* Mobile Hamburger menu (Left Side) */}
             <button 
-              onClick={() => window.history.length > 2 ? router.back() : router.push('/')}
-              className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] hover:bg-surface-container-low rounded-full transition-colors bg-surface-container-low/50 ml-1"
-              aria-label="Go back"
+              onClick={() => setMobileMenuOpen(true)}
+              className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] hover:bg-surface-container-low rounded-full transition-colors"
+              aria-label="Open menu"
             >
-              <ArrowForwardIosIcon className="w-5 h-5 text-elegant-charcoal rotate-180" />
+              <MenuIcon className="w-7 h-7 text-elegant-charcoal" />
             </button>
             <Link className="text-lg md:text-3xl font-display-lg text-elegant-charcoal tracking-tight font-bold whitespace-nowrap px-2" href="/">
               Gugugaga World
@@ -107,14 +107,7 @@ export default function ProductNav() {
                   </span>
                 )}
               </button>
-              {/* Mobile Hamburger menu */}
-              <button 
-                onClick={() => setMobileMenuOpen(true)}
-                className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] hover:bg-surface-container-low rounded-full transition-colors"
-                aria-label="Open menu"
-              >
-                <MenuIcon className="w-7 h-7 text-elegant-charcoal" />
-              </button>
+
             </div>
           </div>
         </nav>

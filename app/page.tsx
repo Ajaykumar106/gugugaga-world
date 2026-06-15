@@ -12,7 +12,11 @@ export const metadata: Metadata = {
   keywords: ["Gugugaga", "Gugugaga World", "penguin plushie", "cute toys", "kawaii plushies", "collectibles", "penguin gifts"],
 };
 
-export default function Home() {
+import { getProducts } from "@/lib/shopify";
+
+export default async function Home() {
+  const products = await getProducts(10);
+
   return (
     <>
       <ProductNav />
@@ -28,8 +32,8 @@ export default function Home() {
 
 
 
-        {/* UGC & Reviews */}
-        <SocialProof />
+        {/* UGC & Reviews / Best Products */}
+        <SocialProof products={products} />
 
         {/* Newsletter CTA */}
         <NewsletterSection />

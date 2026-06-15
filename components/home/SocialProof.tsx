@@ -3,42 +3,48 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 
-export default function SocialProof() {
+export default function SocialProof({ products }: { products?: any[] }) {
+  if (!products || products.length === 0) return null;
+
   return (
     <section className="py-24 bg-white/50 border-y border-elegant-charcoal/5">
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop">
         <div className="text-center mb-12">
-          <h2 className="font-display-lg text-3xl md:text-4xl text-elegant-charcoal mb-4">Follow Our Journey</h2>
-          <p className="text-on-surface-variant max-w-2xl mx-auto">Stay connected with us on social media for the latest drops and behind-the-scenes content.</p>
+          <h2 className="font-display-lg text-3xl md:text-4xl text-elegant-charcoal mb-4">Our Best Penguin Products</h2>
+          <p className="text-on-surface-variant max-w-2xl mx-auto">Discover our most loved cute Gugugaga penguin items, curated just for you to shop!</p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {['🧸', '🐧', '❄️', '✨'].map((emoji, i) => (
-            <a 
-              key={i} 
-              href="https://instagram.com/gugugagaworld" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="aspect-square bg-surface-container-low rounded-xl overflow-hidden group relative flex items-center justify-center hover:bg-digital-lavender/20 transition-colors border border-outline-variant/20"
-            >
-              <span className="text-5xl group-hover:scale-110 transition-transform">{emoji}</span>
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors flex items-end justify-center pb-4">
-                <span className="text-xs font-bold text-elegant-charcoal/50 group-hover:text-elegant-charcoal/80 transition-colors">@gugugagaworld</span>
-              </div>
-            </a>
-          ))}
+          {products.slice(0, 4).map((p: any, i: number) => {
+            const image = p.image || p.featuredImage?.url;
+            return (
+              <Link 
+                key={i} 
+                href={`/products/${p.handle}`}
+                className="aspect-square bg-surface-container-low rounded-xl overflow-hidden group relative flex items-center justify-center hover:shadow-md transition-all border border-outline-variant/20"
+              >
+                {image ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img src={image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                ) : (
+                  <span className="text-5xl group-hover:scale-110 transition-transform">🐧</span>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4 px-2 text-center">
+                  <span className="text-sm font-bold text-white line-clamp-2">{p.title}</span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
 
-        <div className="text-center mt-8">
-          <a 
-            href="https://instagram.com/gugugagaworld" 
-            target="_blank" 
-            rel="noopener noreferrer"
+        <div className="text-center mt-12">
+          <Link 
+            href="/collections" 
             className="inline-flex items-center gap-2 text-primary font-bold hover:underline"
           >
-            Follow us on Instagram
+            Shop All Products
             <span className="material-symbols-outlined text-sm">arrow_forward</span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>
