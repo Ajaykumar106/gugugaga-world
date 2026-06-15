@@ -14,7 +14,7 @@ interface Product {
   variantId?: string;
 }
 
-export default function CollectionsClient({ initialProducts }: { initialProducts?: any[] }) {
+export default function CollectionsClient({ initialProducts, collectionTitle, collectionDescription }: { initialProducts?: any[], collectionTitle?: string, collectionDescription?: string }) {
   const { addItem } = useCart();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [addingId, setAddingId] = useState<string | null>(null);
@@ -76,12 +76,11 @@ export default function CollectionsClient({ initialProducts }: { initialProducts
             <span className="inline-block px-4 py-1 rounded-full bg-digital-lavender text-primary font-label-lg text-label-lg mb-4">
               New Arrivals
             </span>
-            <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight mb-4">
-              Premium Plushies <br />
-              <span className="text-soft-sage italic">&amp; Collectibles</span>
+            <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight mb-4 capitalize">
+              {collectionTitle || "Our Collection"}
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant">
-              Discover our exclusive collection of the softest, highest-quality penguin companions and gifts.
+              {collectionDescription || "Discover our exclusive products, crafted with quality and care."}
             </p>
           </div>
           <div className="flex gap-4 pb-2">

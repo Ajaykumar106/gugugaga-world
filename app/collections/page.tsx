@@ -16,7 +16,10 @@ export default async function CollectionsPage() {
     <>
       <ProductNav />
       <main className="min-h-screen">
-        <CollectionsClient initialProducts={products} />
+        <CollectionsClient 
+          initialProducts={products}
+          collectionTitle="All Products"
+        />
       </main>
       <ProductFooter />
     </>

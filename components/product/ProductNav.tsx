@@ -51,9 +51,10 @@ export default function ProductNav() {
               Gugugaga World
             </Link>
             <div className="hidden md:flex gap-8 items-center">
-              <Link className="font-label-lg text-label-lg text-primary border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-300" href="/collections">Plushies</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/collections/apparel">Apparel</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-primary transition-colors duration-300" href="/about">About</Link>
+              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections">All Products</Link>
+              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections/plushies">Plushies</Link>
+              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections/apparel">Apparel</Link>
+              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/about">About</Link>
             </div>
           </div>
           <div className="flex items-center gap-2 md:gap-6 flex-shrink-0">
@@ -144,9 +145,9 @@ export default function ProductNav() {
 
             {/* Value Proposition */}
             <div className="p-6 bg-gradient-to-b from-surface-container-low to-transparent border-b border-surface-container">
-              <h3 className="font-display-lg text-xl text-elegant-charcoal mb-2">Penguin Plushies &amp; Gifts</h3>
+              <h3 className="font-display-lg text-xl text-elegant-charcoal mb-2">Shop Our Collections</h3>
               <p className="text-sm text-on-surface-variant leading-relaxed">
-                Your destination for premium penguin collectibles, apparel, and extremely soft plushies.
+                Premium dropshipping products, carefully curated for you.
               </p>
             </div>
 
@@ -172,8 +173,18 @@ export default function ProductNav() {
                 href="/collections"
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-soft-sage/20 flex items-center justify-center text-soft-sage">🧸</span>
-                  <span>Signature Plushies</span>
+                  <span>All Products</span>
+                </div>
+                <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
+              </Link>
+
+              <Link 
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between hover:bg-surface-container transition-colors py-4 px-4 rounded-xl font-label-lg text-lg text-elegant-charcoal group" 
+                href="/collections/plushies"
+              >
+                <div className="flex items-center gap-3">
+                  <span>Plushies</span>
                 </div>
                 <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
               </Link>
@@ -184,8 +195,7 @@ export default function ProductNav() {
                 href="/collections/apparel"
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-digital-lavender/40 flex items-center justify-center text-primary">👕</span>
-                  <span>Apparel & Wearables</span>
+                  <span>Apparel</span>
                 </div>
                 <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />
               </Link>
@@ -198,7 +208,6 @@ export default function ProductNav() {
                 href="/about"
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary">📖</span>
                   <span>About Us</span>
                 </div>
                 <ArrowForwardIosIcon className="w-4 h-4 opacity-50 group-hover:translate-x-1 transition-transform" />

@@ -2,7 +2,7 @@ import React from 'react';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 import CollectionsClient from '@/components/collections/CollectionsClient';
-import { getProducts } from '@/lib/shopify';
+import { getCollectionProducts } from '@/lib/shopify';
 
 import { Metadata } from 'next';
 
@@ -17,16 +17,16 @@ export async function generateMetadata(props: { params: Promise<{ handle: string
 
 export default async function CollectionHandlePage(props: { params: Promise<{ handle: string }> }) {
   const { handle } = await props.params;
-  // If your Shopify lib supports fetching by collection, we would do it here.
-  // For now, get products and the client component will filter if needed, 
-  // or we fetch all to let them browse if Shopify isn't connected.
-  const products = await getProducts(50);
+  const products = await getCollectionProducts(handle, 50);
 
   return (
     <>
       <ProductNav />
       <main className="min-h-screen">
-        <CollectionsClient initialProducts={products} />
+        <CollectionsClient 
+          initialProducts={products} 
+          collectionTitle={handle.replace('-', ' ')}
+        />
       </main>
       <ProductFooter />
     </>

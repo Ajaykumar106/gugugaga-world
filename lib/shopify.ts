@@ -90,6 +90,42 @@ const PRODUCT_BY_HANDLE_QUERY = `
   }
 `;
 
+const COLLECTION_BY_HANDLE_QUERY = `
+  query GetCollection($handle: String!, $first: Int!) {
+    collectionByHandle(handle: $handle) {
+      id
+      title
+      products(first: $first) {
+        edges {
+          node {
+            id
+            handle
+            title
+            description
+            descriptionHtml
+            featuredImage { url altText }
+            images(first: 10) { edges { node { url altText } } }
+            priceRange { minVariantPrice { amount currencyCode } }
+            variants(first: 20) {
+              edges {
+                node {
+                  id
+                  title
+                  availableForSale
+                  price { amount currencyCode }
+                  selectedOptions { name value }
+                }
+              }
+            }
+            options { name values }
+            productType
+          }
+        }
+      }
+    }
+  }
+`;
+
 const CREATE_CART_MUTATION = `
   mutation CartCreate($lines: [CartLineInput!]!) {
     cartCreate(input: { lines: $lines }) {
@@ -283,6 +319,20 @@ export async function getProductByHandle(handle: string) {
   } catch (error) {
     console.error(`Failed to fetch product ${handle} from Shopify:`, error);
     return null;
+  }
+}
+
+export async function getCollectionProducts(handle: string, first = 50) {
+  try {
+    if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
+      return [];
+    }
+    const data = await shopifyFetch(COLLECTION_BY_HANDLE_QUERY, { handle, first });
+    if (!data?.collectionByHandle?.products?.edges) return [];
+    return data.collectionByHandle.products.edges.map((e: any) => normalizeProduct(e.node));
+  } catch (error) {
+    console.error(`Failed to fetch collection ${handle} from Shopify:`, error);
+    return [];
   }
 }
 
