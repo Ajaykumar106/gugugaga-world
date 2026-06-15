@@ -9,7 +9,9 @@ export const metadata = {
   description: "Browse our premium emotional support companions, custom styled for your sanctuary. Grade-A cloud softness.",
 };
 
-export default async function CollectionsPage() {
+export default async function CollectionsPage(props: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
+  const searchParams = await props.searchParams;
+  const category = (searchParams?.category as string) || 'All';
   const products = await getProducts(50);
 
   return (
@@ -17,6 +19,8 @@ export default async function CollectionsPage() {
       <ProductNav />
       <main className="min-h-screen">
         <CollectionsClient 
+          key={category}
+          initialCategory={category}
           initialProducts={products}
           collectionTitle="All Products"
         />

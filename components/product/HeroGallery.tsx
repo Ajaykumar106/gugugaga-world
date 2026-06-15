@@ -3,9 +3,11 @@
 import React, { useState } from 'react';
 
 export default function HeroGallery({ images: propImages, activeImage }: { images?: Array<{ url: string; altText?: string }> | string[], activeImage?: string | null }) {
-  const images = propImages && propImages.length > 0
-    ? propImages.map((img) => typeof img === 'string' ? { src: img, alt: "Product Image" } : { src: img.url, alt: img.altText || "Product Image" })
-    : [];
+  const images = React.useMemo(() => {
+    return propImages && propImages.length > 0
+      ? propImages.map((img) => typeof img === 'string' ? { src: img, alt: "Product Image" } : { src: img.url, alt: img.altText || "Product Image" })
+      : [];
+  }, [propImages]);
 
   const [mainImage, setMainImage] = useState(images[0] || null);
 
@@ -15,13 +17,16 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
       if (match) {
         setMainImage(match);
       } else {
-        // If the variant image isn't in the main gallery for some reason, we can still show it
         setMainImage({ src: activeImage, alt: "Variant Image" });
       }
-    } else if (images.length > 0 && !mainImage) {
+    }
+  }, [activeImage, images]);
+
+  React.useEffect(() => {
+    if (!mainImage && images.length > 0) {
       setMainImage(images[0]);
     }
-  }, [activeImage, images, mainImage]);
+  }, [images, mainImage]);
 
   if (!mainImage) {
     return (

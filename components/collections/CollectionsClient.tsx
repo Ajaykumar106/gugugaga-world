@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useCart } from '../CartContext';
+import { useCurrency } from '../CurrencyContext';
 
 interface Product {
   id: string;
@@ -15,12 +16,10 @@ interface Product {
   productType?: string;
 }
 
-export default function CollectionsClient({ initialProducts, collectionTitle, collectionDescription }: { initialProducts?: any[], collectionTitle?: string, collectionDescription?: string }) {
+export default function CollectionsClient({ initialProducts, collectionTitle, collectionDescription, initialCategory = 'All' }: { initialProducts?: any[], collectionTitle?: string, collectionDescription?: string, initialCategory?: string }) {
   const { addItem } = useCart();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [addingId, setAddingId] = useState<string | null>(null);
-  const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-  const initialCategory = searchParams?.get('category') || 'All';
   const [activeCategory, setActiveCategory] = useState<string>(initialCategory);
 
   const getProductCategory = (title: string, type: string) => {
@@ -38,6 +37,8 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
 
 
 
+  const { formatPrice } = useCurrency();
+
   const mapShopifyProducts = (items: any[]) => {
     return items.map((p) => {
       const variantId = p.variants?.[0]?.id || "";
@@ -47,7 +48,8 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         handle: p.handle,
         title: p.title,
         description: p.description || "",
-        price: p.price?.amount ? `$${parseFloat(p.price.amount).toFixed(2)}` : "Price Unavailable",
+        price: p.price?.amount ? formatPrice(p.price.amount, p.price.currencyCode || 'USD') : "Price Unavailable",
+        compareAtPrice: p.compareAtPrice?.amount ? formatPrice(p.compareAtPrice.amount, p.compareAtPrice.currencyCode || 'USD') : null,
         image: p.image || p.featuredImage?.url || "",
         variantId,
         productType: p.productType || "",
@@ -180,8 +182,11 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                     </div>
                     <div className="p-3 md:p-5 flex flex-col flex-1">
                       <h4 className="font-headline-md text-sm md:text-base text-elegant-charcoal mb-1 md:mb-2 line-clamp-2">{product.title}</h4>
-                      <div className="mt-auto pt-1 md:pt-2">
+                      <div className="mt-auto pt-1 md:pt-2 flex items-center gap-2">
                         <span className="font-label-lg text-base md:text-lg text-elegant-charcoal font-bold">{product.price}</span>
+                        {product.compareAtPrice && (
+                          <span className="text-sm text-on-surface-variant line-through">{product.compareAtPrice}</span>
+                        )}
                       </div>
                     </div>
                   </Link>
@@ -220,7 +225,12 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                         <p className="text-on-surface-variant font-body-md text-base line-clamp-3 mb-6">{product.description}</p>
                       </div>
                       <div className="flex items-center justify-between mt-auto">
-                        <span className="font-headline-md text-2xl text-elegant-charcoal font-bold">{product.price}</span>
+                        <div className="flex items-center gap-3">
+                          <span className="font-headline-md text-2xl text-elegant-charcoal font-bold">{product.price}</span>
+                          {product.compareAtPrice && (
+                            <span className="text-lg text-on-surface-variant line-through">{product.compareAtPrice}</span>
+                          )}
+                        </div>
                         <button 
                           onClick={(e) => handleAddToCart(e, product.id)}
                           className="px-8 py-3 rounded-full bg-elegant-charcoal text-white font-label-lg text-sm uppercase tracking-wider hover:bg-black transition-all shadow-md flex items-center gap-2"

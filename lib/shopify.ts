@@ -43,6 +43,7 @@ const PRODUCTS_QUERY = `
           featuredImage { url altText }
           images(first: 10) { edges { node { url altText } } }
           priceRange { minVariantPrice { amount currencyCode } }
+          compareAtPriceRange { maxVariantPrice { amount currencyCode } }
           variants(first: 20) {
             edges {
               node {
@@ -50,6 +51,7 @@ const PRODUCTS_QUERY = `
                 title
                 availableForSale
                 price { amount currencyCode }
+                compareAtPrice { amount currencyCode }
                 selectedOptions { name value }
                 image { url altText }
               }
@@ -74,6 +76,7 @@ const PRODUCT_BY_HANDLE_QUERY = `
       featuredImage { url altText }
       images(first: 10) { edges { node { url altText } } }
       priceRange { minVariantPrice { amount currencyCode } }
+      compareAtPriceRange { maxVariantPrice { amount currencyCode } }
       variants(first: 20) {
         edges {
           node {
@@ -81,6 +84,7 @@ const PRODUCT_BY_HANDLE_QUERY = `
             title
             availableForSale
             price { amount currencyCode }
+            compareAtPrice { amount currencyCode }
             selectedOptions { name value }
             image { url altText }
           }
@@ -108,6 +112,7 @@ const COLLECTION_BY_HANDLE_QUERY = `
             featuredImage { url altText }
             images(first: 10) { edges { node { url altText } } }
             priceRange { minVariantPrice { amount currencyCode } }
+            compareAtPriceRange { maxVariantPrice { amount currencyCode } }
             variants(first: 20) {
               edges {
                 node {
@@ -115,6 +120,7 @@ const COLLECTION_BY_HANDLE_QUERY = `
                   title
                   availableForSale
                   price { amount currencyCode }
+                  compareAtPrice { amount currencyCode }
                   selectedOptions { name value }
                   image { url altText }
                 }
@@ -287,6 +293,7 @@ export function normalizeProduct(node: any) {
     featuredImage: node.featuredImage,
     images: node.images?.edges?.length > 0 ? node.images.edges.map((e: any) => e.node) : (node.featuredImage ? [node.featuredImage] : []),
     price: node.priceRange.minVariantPrice,
+    compareAtPrice: node.compareAtPriceRange?.maxVariantPrice,
     variants: node.variants.edges.map((e: any) => e.node),
     options: node.options,
     productType: node.productType || '',
