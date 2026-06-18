@@ -1,10 +1,10 @@
 import { Metadata } from "next";
 import ProductNav from "@/components/product/ProductNav";
-import HeroSection from "@/components/home/HeroSection";
 import NewsletterSection from "@/components/home/NewsletterSection";
-import TrustBadges from "@/components/TrustBadges";
 import SocialProof from "@/components/home/SocialProof";
 import ProductFooter from "@/components/product/ProductFooter";
+import MarqueeBanner from "@/components/home/MarqueeBanner";
+import FeatureBadges from "@/components/home/FeatureBadges";
 
 export const metadata: Metadata = {
   title: "Gugugaga World | Premium Penguin Mascot Plushies & Home Decor",
@@ -22,17 +22,13 @@ export default async function Home() {
       <ProductNav />
 
       <main>
-        {/* Hero Banner */}
-        <HeroSection />
+        {/* Scrolling Marquee Banner */}
+        <MarqueeBanner />
 
-        {/* Global Trust Banner */}
-        <section className="bg-white border-y border-elegant-charcoal/5 py-4">
-          <TrustBadges />
-        </section>
+        {/* Feature Badges */}
+        <FeatureBadges />
 
-
-
-        {/* UGC & Reviews / Best Products */}
+        {/* All Products Grid */}
         <SocialProof products={products} />
 
         {/* Newsletter CTA */}
