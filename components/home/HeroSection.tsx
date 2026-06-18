@@ -83,40 +83,31 @@ export default function HeroSection() {
   const slide = slides[currentSlide];
 
   return (
-    <section className="relative w-full h-[65vh] md:h-[75vh] bg-warm-cream overflow-hidden flex items-center">
+    <section className="relative w-full min-h-[65vh] md:min-h-[75vh] bg-warm-cream overflow-hidden flex items-center justify-center">
       
-      {/* Background Image & Soft Gradient Overlays */}
-      <div className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out ${isTransitioning ? 'opacity-0 scale-105' : 'opacity-100 scale-100'}`}>
-        <img 
-          src={slide.image} 
-          alt={slide.title} 
-          className="absolute inset-0 w-full h-full object-cover object-[center_top] md:object-[center_center] z-0" 
-        />
-        {/* Soft fading gradient to make text readable without being dark */}
-        <div className="absolute inset-0 bg-white/40 md:bg-gradient-to-r md:from-white/90 md:via-white/50 md:to-transparent z-10"></div>
-      </div>
-
-      {/* Content */}
-      <div className="relative z-20 h-full flex flex-col justify-end md:justify-start pt-0 pb-16 md:pb-0 md:pt-[25vh] px-4 md:px-margin-desktop w-full max-w-container-max-width mx-auto">
+      {/* Content wrapper: 2-column grid */}
+      <div className="relative z-20 w-full max-w-container-max-width mx-auto px-4 md:px-margin-desktop py-12 md:py-0 flex flex-col-reverse md:flex-row items-center gap-8 md:gap-12">
+        
+        {/* Left Side: Text Content */}
         <div 
-          className={`w-full md:max-w-xl lg:max-w-2xl text-left transition-all duration-500 transform ${isTransitioning ? 'opacity-0 translate-y-4 md:translate-x-[-20px] md:translate-y-0' : 'opacity-100 translate-y-0 md:translate-x-0'} bg-white/80 md:bg-transparent p-6 md:p-0 rounded-3xl backdrop-blur-sm md:backdrop-blur-none`}
+          className={`flex-1 w-full text-center md:text-left transition-all duration-500 transform ${isTransitioning ? 'opacity-0 translate-y-4 md:translate-x-[-20px] md:translate-y-0' : 'opacity-100 translate-y-0 md:translate-x-0'} flex flex-col items-center md:items-start`}
         >
-          <h1 className="font-display-lg text-3xl md:text-6xl text-elegant-charcoal mb-2 leading-tight uppercase">
+          <h1 className="font-display-lg text-4xl md:text-6xl text-elegant-charcoal mb-4 leading-tight uppercase">
             {slide.title}
           </h1>
-          <h2 className="font-headline-md text-lg md:text-2xl text-digital-lavender mb-4 uppercase tracking-widest">
+          <h2 className="font-headline-md text-xl md:text-2xl text-digital-lavender mb-6 uppercase tracking-widest">
             {slide.subtitle}
           </h2>
           
-          <div className="flex items-center gap-2 mb-6 text-xs md:text-sm font-bold text-elegant-charcoal/70">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-6 text-xs md:text-sm font-bold text-elegant-charcoal/70">
             {slide.tags.map((tag, idx) => (
-              <React.Fragment key={idx}>
-                <span className="px-3 py-1 bg-white rounded-full shadow-sm">{tag}</span>
-              </React.Fragment>
+              <span key={idx} className="px-4 py-1.5 bg-white rounded-full shadow-sm border border-outline-variant/30 text-elegant-charcoal">
+                {tag}
+              </span>
             ))}
           </div>
 
-          <p className="font-body-md text-sm md:text-lg text-elegant-charcoal/80 mb-8 line-clamp-3 md:line-clamp-4 max-w-xl">
+          <p className="font-body-md text-base md:text-lg text-elegant-charcoal/80 mb-8 line-clamp-3 md:line-clamp-4 max-w-xl mx-auto md:mx-0">
             {slide.description}
           </p>
           
@@ -128,10 +119,20 @@ export default function HeroSection() {
             {slide.buttonText}
           </Link>
         </div>
+
+        {/* Right Side: Image (Full view) */}
+        <div className={`flex-1 w-full h-[40vh] md:h-[60vh] relative transition-opacity duration-700 ease-in-out ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
+          <img 
+            src={slide.image} 
+            alt={slide.title} 
+            className="absolute inset-0 w-full h-full object-contain object-center z-0 drop-shadow-2xl" 
+          />
+        </div>
+
       </div>
 
       {/* Pagination Dots */}
-      <div className="absolute bottom-6 left-4 md:left-margin-desktop z-30 flex gap-2">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 md:left-margin-desktop md:translate-x-0 z-30 flex gap-2">
         {slides.map((_, idx) => (
           <button
             key={idx}
