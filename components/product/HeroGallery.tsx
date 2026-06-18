@@ -11,24 +11,19 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
       : [];
   }, [propImages]);
 
-  const [mainImage, setMainImage] = useState(images[0] || null);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
+  // Sync with activeImage from variant change
   React.useEffect(() => {
     if (activeImage) {
-      const match = images.find(img => img.src === activeImage);
-      if (match) {
-        setMainImage(match);
-      } else {
-        setMainImage({ src: activeImage, alt: "Variant Image" });
+      const matchIdx = images.findIndex(img => img.src === activeImage);
+      if (matchIdx >= 0) {
+        setCurrentIndex(matchIdx);
       }
     }
   }, [activeImage, images]);
 
-  React.useEffect(() => {
-    if (!mainImage && images.length > 0) {
-      setMainImage(images[0]);
-    }
-  }, [images, mainImage]);
+  const mainImage = images[currentIndex] || null;
 
   if (!mainImage) {
     return (
@@ -39,15 +34,20 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
     );
   }
 
-  const handleThumbnailClick = (img: any) => {
-    setMainImage(img);
+  const goNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  };
+
+  const goPrev = () => {
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
   };
 
   return (
     <>
-      <div className="space-y-4 md:space-y-6">
+      <div className="relative">
+        {/* Main Image */}
         <div 
-          className="rounded-[1.5rem] md:rounded-[2rem] overflow-hidden glass-effect shadow-md squish-hover aspect-square transition-all duration-300 cursor-pointer relative group"
+          className="rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-md aspect-square transition-all duration-300 cursor-pointer relative group bg-surface-container-low"
           onClick={() => setIsLightboxOpen(true)}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -63,18 +63,36 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
           </div>
         </div>
         
-        {/* Thumbnails */}
+        {/* Navigation Arrows */}
         {images.length > 1 && (
-          <div className="grid grid-cols-4 md:grid-cols-5 gap-3 md:gap-4">
-            {images.map((img, idx) => (
-              <div 
+          <>
+            <button 
+              onClick={(e) => { e.stopPropagation(); goPrev(); }}
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
+              aria-label="Previous image"
+            >
+              <span className="material-symbols-outlined text-elegant-charcoal">chevron_left</span>
+            </button>
+            <button 
+              onClick={(e) => { e.stopPropagation(); goNext(); }}
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
+              aria-label="Next image"
+            >
+              <span className="material-symbols-outlined text-elegant-charcoal">chevron_right</span>
+            </button>
+          </>
+        )}
+
+        {/* Dot indicators */}
+        {images.length > 1 && (
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+            {images.map((_, idx) => (
+              <button
                 key={idx}
-                className={`aspect-square rounded-[1rem] overflow-hidden glass-effect cursor-pointer transition-all duration-300 ${mainImage.src === img.src ? 'border-[3px] border-elegant-charcoal opacity-100 scale-105 shadow-sm' : 'border border-outline-variant/30 opacity-60 hover:opacity-100 hover:scale-105'}`}
-                onClick={() => handleThumbnailClick(img)}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img alt={img.alt} className="w-full h-full object-cover" src={img.src} />
-              </div>
+                onClick={(e) => { e.stopPropagation(); setCurrentIndex(idx); }}
+                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${currentIndex === idx ? 'bg-digital-lavender w-6' : 'bg-white/60 hover:bg-white/90'}`}
+                aria-label={`Go to image ${idx + 1}`}
+              />
             ))}
           </div>
         )}
@@ -91,6 +109,24 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
             <span className="material-symbols-outlined text-3xl">close</span>
           </button>
 
+          {/* Prev / Next in lightbox */}
+          {images.length > 1 && (
+            <>
+              <button 
+                onClick={goPrev}
+                className="absolute left-4 md:left-10 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-50"
+              >
+                <span className="material-symbols-outlined text-white text-3xl">chevron_left</span>
+              </button>
+              <button 
+                onClick={goNext}
+                className="absolute right-4 md:right-10 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-50"
+              >
+                <span className="material-symbols-outlined text-white text-3xl">chevron_right</span>
+              </button>
+            </>
+          )}
+
           {/* Main Lightbox Image */}
           <div className="w-full max-w-[90vw] h-[75vh] flex items-center justify-center relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -101,17 +137,15 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
             />
           </div>
 
-          {/* Lightbox Thumbnails */}
-          <div className="absolute bottom-6 md:bottom-10 w-full flex justify-center gap-3 px-4 overflow-x-auto">
-            {images.map((img, idx) => (
-              <div 
+          {/* Lightbox dots */}
+          <div className="absolute bottom-6 md:bottom-10 w-full flex justify-center gap-3">
+            {images.map((_, idx) => (
+              <button
                 key={idx}
-                onClick={() => handleThumbnailClick(img)}
-                className={`w-16 h-16 md:w-20 md:h-20 shrink-0 rounded-xl overflow-hidden cursor-pointer transition-all ${mainImage.src === img.src ? 'border-2 border-white scale-110 shadow-lg' : 'opacity-40 hover:opacity-80 border border-white/20'}`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img.src} alt={img.alt} className="w-full h-full object-cover" />
-              </div>
+                onClick={() => setCurrentIndex(idx)}
+                className={`w-3 h-3 rounded-full transition-all ${currentIndex === idx ? 'bg-white scale-125' : 'bg-white/30 hover:bg-white/60'}`}
+                aria-label={`Go to image ${idx + 1}`}
+              />
             ))}
           </div>
         </div>

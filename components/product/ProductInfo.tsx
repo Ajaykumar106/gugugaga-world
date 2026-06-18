@@ -127,6 +127,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
           {rawOriginalPrice && rawOriginalPrice > rawPrice && (
             <span className="text-xl text-elegant-charcoal/40 line-through">{formatPrice(rawOriginalPrice)}</span>
           )}
+          <span className="text-sm text-elegant-charcoal/50 font-medium">* Inclusive Of All Taxes</span>
         </div>
       </div>
 
@@ -172,38 +173,61 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
         </div>
       )}
 
-      {/* 3. The Buy Box (Massive & High Contrast) */}
-      <div className="flex flex-col gap-4 bg-surface-container-lowest p-0 md:p-6 rounded-xl md:border md:border-outline-variant/30 mt-4">
+      {/* 3. The Buy Box — Uniseoul Style */}
+      <div className="flex flex-col gap-5 mt-4">
         
-        {/* Quantity */}
-        <div className="flex items-center border-2 border-elegant-charcoal/20 rounded-xl px-4 py-2 w-full max-w-[140px] mb-2">
-          <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="text-2xl font-bold w-10 h-10 flex items-center justify-center hover:bg-surface-container-low rounded-lg transition-colors">-</button>
-          <input 
-            className="w-full text-center border-none focus:ring-0 bg-transparent font-bold text-xl p-0" 
-            type="number" 
-            value={quantity} 
-            readOnly
-          />
-          <button onClick={() => setQuantity(quantity + 1)} className="text-2xl font-bold w-10 h-10 flex items-center justify-center hover:bg-surface-container-low rounded-lg transition-colors">+</button>
+        {/* Quantity + Add to Cart row */}
+        <div className="flex items-center gap-4">
+          {/* Quantity Selector with teal buttons */}
+          <div className="flex items-center gap-0">
+            <button 
+              onClick={() => setQuantity(Math.max(1, quantity - 1))} 
+              className="w-12 h-12 bg-digital-lavender text-white rounded-full flex items-center justify-center text-2xl font-bold hover:opacity-90 transition-all"
+            >
+              −
+            </button>
+            <input 
+              className="w-12 text-center border-none focus:ring-0 bg-transparent font-bold text-xl p-0" 
+              type="number" 
+              value={quantity} 
+              readOnly
+            />
+            <button 
+              onClick={() => setQuantity(quantity + 1)} 
+              className="w-12 h-12 bg-digital-lavender text-white rounded-full flex items-center justify-center text-2xl font-bold hover:opacity-90 transition-all"
+            >
+              +
+            </button>
+          </div>
+
+          {/* Add to Cart */}
+          <button 
+            onClick={handleAddToCart}
+            className={`flex-1 rounded-xl py-4 text-lg font-bold uppercase tracking-wider transition-colors ${
+              cartState === 'added' ? 'bg-[#22c55e] text-white' : 'bg-elegant-charcoal text-white hover:bg-black'
+            }`}
+          >
+            {cartState === 'idle' && 'ADD TO CART'}
+            {cartState === 'adding' && 'ADDING...'}
+            {cartState === 'added' && 'ADDED TO CART ✓'}
+          </button>
         </div>
 
-        {/* Massive Add to Cart */}
-        <button 
-          onClick={handleAddToCart}
-          className={`w-full rounded-xl py-5 text-xl font-bold transition-colors ${
-            cartState === 'added' ? 'bg-[#22c55e] text-white' : 'bg-elegant-charcoal text-white hover:bg-black'
-          }`}
-        >
-          {cartState === 'idle' && 'ADD TO CART'}
-          {cartState === 'adding' && 'ADDING...'}
-          {cartState === 'added' && 'ADDED TO CART ✓'}
-        </button>
+        {/* Trust signals under cart */}
+        <div className="flex items-center justify-center gap-6 text-sm text-elegant-charcoal/70">
+          <span className="flex items-center gap-1.5">
+            <span className="text-[#22c55e]">✓</span> Superfast Delivery
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="text-[#22c55e]">✓</span> Secure Payments
+          </span>
+        </div>
         
         {/* Express Checkout */}
         <button 
           onClick={handleExpressCheckout}
           disabled={checkoutLoading}
-          className="w-full bg-[#5A31F4] text-white rounded-xl py-5 text-lg font-bold flex items-center justify-center gap-3 hover:opacity-90 disabled:opacity-80"
+          className="w-full bg-[#5A31F4] text-white rounded-xl py-4 text-lg font-bold flex items-center justify-center gap-3 hover:opacity-90 disabled:opacity-80"
         >
           <span className="material-symbols-outlined">payments</span>
           {checkoutLoading ? 'REDIRECTING...' : 'BUY IT NOW'}
