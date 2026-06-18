@@ -19,16 +19,16 @@ export default function NewsletterSection() {
 
   return (
     <section className="py-section-gap px-margin-desktop max-md:px-margin-mobile">
-      <div className="bg-surface-container-high rounded-xl overflow-hidden relative p-16 text-center text-elegant-charcoal max-md:p-8">
+      <div className="bg-warm-cream rounded-3xl overflow-hidden relative p-16 text-center text-elegant-charcoal max-md:p-8">
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <div className="w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
         </div>
         <div className="relative z-10 max-w-xl mx-auto">
-          <div className="inline-block bg-elegant-charcoal text-white px-6 py-2 rounded-full text-sm font-bold mb-6 tracking-wide">
+          <div className="inline-block bg-digital-lavender text-white px-6 py-2 rounded-full text-sm font-bold mb-6 tracking-wide">
             🎉 GET 10% OFF YOUR FIRST ORDER
           </div>
-          <h2 className="font-display-lg text-4xl md:text-5xl font-bold mb-6">Join the Penguin Waddle.</h2>
-          <p className="font-body-lg text-lg text-on-surface-variant mb-10 font-medium">
+          <h2 className="font-display-lg text-4xl md:text-5xl font-bold mb-6 text-elegant-charcoal">Join the Penguin Waddle.</h2>
+          <p className="font-body-lg text-lg text-elegant-charcoal/80 mb-10 font-medium">
             Subscribe for <strong>10% off</strong> your first order, early access to new drops, and exclusive collectibles.
           </p>
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4">
@@ -41,7 +41,7 @@ export default function NewsletterSection() {
               required
             />
             <button 
-              className="bg-elegant-charcoal text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-black transition-colors whitespace-nowrap disabled:opacity-50" 
+              className="bg-digital-lavender text-white px-10 py-4 rounded-full font-headline-md text-lg hover:opacity-90 transition-all whitespace-nowrap disabled:opacity-50 shadow-md" 
               type="submit"
               disabled={status === 'loading'}
             >
