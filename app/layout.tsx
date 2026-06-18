@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Quicksand } from "next/font/google";
+import { Fredoka, Poppins } from "next/font/google";
 import { SoundProvider } from "@/components/SoundContext";
 import { CartProvider } from "@/components/CartContext";
 import { CurrencyProvider } from "@/components/CurrencyContext";
 import CartDrawer from "@/components/CartDrawer";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const fredoka = Fredoka({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-fredoka",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
-const quicksand = Quicksand({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-quicksand",
+  variable: "--font-poppins",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const viewport = {
@@ -94,7 +96,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${quicksand.variable} light`}>
+    <html lang="en" className={`${fredoka.variable} ${poppins.variable} light`}>
       <head>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
       </head>

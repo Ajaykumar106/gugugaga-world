@@ -139,10 +139,10 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`whitespace-nowrap px-6 py-2 rounded-full font-label-lg text-sm tracking-wider uppercase transition-all duration-300 border-2 ${
+                className={`whitespace-nowrap px-6 py-2 rounded-full font-headline-md text-base transition-all duration-300 border-2 ${
                   activeCategory === cat 
-                    ? 'border-elegant-charcoal bg-elegant-charcoal text-white shadow-md' 
-                    : 'border-outline-variant/50 bg-white text-elegant-charcoal hover:border-elegant-charcoal'
+                    ? 'border-digital-lavender bg-digital-lavender text-white shadow-md' 
+                    : 'border-outline-variant/50 bg-white text-elegant-charcoal hover:border-digital-lavender hover:text-digital-lavender'
                 }`}
               >
                 {cat}
@@ -162,7 +162,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
               </div>
             ) : (
               filteredProducts.map((product) => (
-                <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+                <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
                   <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
                     <div className="relative aspect-square overflow-hidden bg-surface-container-low">
                       {product.image ? (
@@ -179,7 +179,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                       )}
                       <button 
                         onClick={(e) => handleAddToCart(e, product.id)}
-                        className="absolute bottom-4 right-4 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:scale-110 text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white"
+                        className="absolute bottom-4 right-4 w-12 h-12 bg-digital-lavender text-white rounded-full shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:scale-110"
                       >
                         <span className="material-symbols-outlined">{addingId === product.id ? 'check' : 'shopping_bag'}</span>
                       </button>
@@ -187,7 +187,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                     <div className="p-3 md:p-5 flex flex-col flex-1">
                       <h4 className="font-headline-md text-sm md:text-base text-elegant-charcoal mb-1 md:mb-2 line-clamp-2">{product.title}</h4>
                       <div className="mt-auto pt-1 md:pt-2 flex items-center gap-2">
-                        <span className="font-label-lg text-base md:text-lg text-elegant-charcoal font-bold">{product.price}</span>
+                        <span className="font-headline-md text-base md:text-lg text-elegant-charcoal font-bold">{product.price}</span>
                         {product.compareAtPrice && (
                           <span className="text-sm text-on-surface-variant line-through">{product.compareAtPrice}</span>
                         )}
@@ -207,7 +207,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
               </div>
             ) : (
               filteredProducts.map((product) => (
-                <div key={product.id} className="group bg-white border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+                <div key={product.id} className="group bg-white border border-outline-variant/30 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
                   <Link href={`/products/${product.handle}`} className="flex flex-col md:flex-row items-stretch">
                     <div className="w-full md:w-64 h-64 md:h-auto relative overflow-hidden bg-surface-container-low shrink-0">
                       {product.image ? (
@@ -237,7 +237,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                         </div>
                         <button 
                           onClick={(e) => handleAddToCart(e, product.id)}
-                          className="px-8 py-3 rounded-full bg-elegant-charcoal text-white font-label-lg text-sm uppercase tracking-wider hover:bg-black transition-all shadow-md flex items-center gap-2"
+                          className="px-8 py-3 rounded-full bg-digital-lavender text-white font-headline-md text-sm tracking-wider hover:opacity-90 transition-all shadow-md flex items-center gap-2"
                         >
                           <span className="material-symbols-outlined text-sm">{addingId === product.id ? 'check' : 'shopping_bag'}</span>
                           {addingId === product.id ? 'Added' : 'Add to Cart'}

@@ -36,7 +36,7 @@ export default function ProductNav() {
 
   return (
     <>
-      <header className="docked full-width top-0 sticky z-50 bg-warm-cream/80 backdrop-blur-xl shadow-sm">
+      <header className="docked full-width top-0 sticky z-50 bg-white border-b border-elegant-charcoal/10 shadow-sm">
         <nav className="flex justify-between items-center w-full px-4 md:px-margin-desktop py-3 md:py-4 max-w-container-max-width mx-auto">
           <div className="flex items-center gap-2 md:gap-12 flex-shrink-0">
             {/* Mobile Hamburger menu (Left Side) */}
@@ -51,11 +51,11 @@ export default function ProductNav() {
               Gugugaga World
             </Link>
             <div className="hidden md:flex gap-8 items-center">
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/">Home</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections">All Products</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections?category=Plushies">Plushies</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/collections?category=Apparel">Apparel</Link>
-              <Link className="font-label-lg text-label-lg text-elegant-charcoal hover:text-black transition-colors duration-300" href="/about">About</Link>
+              <Link className="font-headline-md text-base text-elegant-charcoal hover:text-digital-lavender transition-colors duration-300" href="/">Home</Link>
+              <Link className="font-headline-md text-base text-elegant-charcoal hover:text-digital-lavender transition-colors duration-300" href="/collections">All Products</Link>
+              <Link className="font-headline-md text-base text-elegant-charcoal hover:text-digital-lavender transition-colors duration-300" href="/collections?category=Plushies">Plushies</Link>
+              <Link className="font-headline-md text-base text-elegant-charcoal hover:text-digital-lavender transition-colors duration-300" href="/collections?category=Apparel">Apparel</Link>
+              <Link className="font-headline-md text-base text-elegant-charcoal hover:text-digital-lavender transition-colors duration-300" href="/about">About</Link>
             </div>
           </div>
           <div className="flex items-center gap-2 md:gap-6 flex-shrink-0">
@@ -64,7 +64,7 @@ export default function ProductNav() {
               <input 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-digital-lavender w-48 text-label-lg font-label-lg focus:outline-none" 
+                className="bg-surface-container-low border border-elegant-charcoal/20 rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-digital-lavender w-48 text-body-md font-body-md focus:outline-none" 
                 placeholder="Find comfort..." 
                 type="text" 
               />
