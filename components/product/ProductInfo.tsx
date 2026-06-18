@@ -132,7 +132,14 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
 
       {/* 2. Description */}
       <div className="flex flex-col gap-4">
-        <p className="font-body-md md:font-body-lg text-lg text-elegant-charcoal/90">{description}</p>
+        {product?.descriptionHtml ? (
+          <div 
+            className="font-body-md md:font-body-lg text-lg text-elegant-charcoal/90 prose prose-p:mb-2 prose-ul:list-disc prose-ul:ml-4" 
+            dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} 
+          />
+        ) : (
+          <p className="font-body-md md:font-body-lg text-lg text-elegant-charcoal/90">{description}</p>
+        )}
       </div>
 
 

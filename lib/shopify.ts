@@ -21,6 +21,7 @@ async function shopifyFetch(query: string, variables = {}) {
       'X-Shopify-Storefront-Access-Token': SHOPIFY_TOKEN || '',
     },
     body: JSON.stringify({ query, variables }),
+    cache: 'no-store',
   });
   if (!res.ok) throw new Error(`Shopify fetch failed: ${res.status}`);
   const json = await res.json();

@@ -12,6 +12,7 @@ export const metadata = {
 export default async function CollectionsPage(props: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   const searchParams = await props.searchParams;
   const category = (searchParams?.category as string) || 'All';
+  const searchQuery = (searchParams?.q as string) || '';
   const products = await getProducts(50);
 
   return (
@@ -19,10 +20,11 @@ export default async function CollectionsPage(props: { searchParams: Promise<{ [
       <ProductNav />
       <main className="min-h-screen">
         <CollectionsClient 
-          key={category}
+          key={`${category}-${searchQuery}`}
           initialCategory={category}
+          initialSearchQuery={searchQuery}
           initialProducts={products}
-          collectionTitle="All Products"
+          collectionTitle={searchQuery ? `Search Results for "${searchQuery}"` : "All Products"}
         />
       </main>
       <ProductFooter />

@@ -16,7 +16,7 @@ interface Product {
   productType?: string;
 }
 
-export default function CollectionsClient({ initialProducts, collectionTitle, collectionDescription, initialCategory = 'All' }: { initialProducts?: any[], collectionTitle?: string, collectionDescription?: string, initialCategory?: string }) {
+export default function CollectionsClient({ initialProducts, collectionTitle, collectionDescription, initialCategory = 'All', initialSearchQuery = '' }: { initialProducts?: any[], collectionTitle?: string, collectionDescription?: string, initialCategory?: string, initialSearchQuery?: string }) {
   const { addItem } = useCart();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [addingId, setAddingId] = useState<string | null>(null);
@@ -64,9 +64,13 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
 
   const categories = ['All', 'Plushies', 'Apparel', 'Keychains', 'Accessories'];
 
-  const filteredProducts = activeCategory === 'All' 
-    ? products 
-    : products.filter((p: any) => p.category === activeCategory);
+  const filteredProducts = products.filter((p: any) => {
+    const matchesCategory = activeCategory === 'All' || p.category === activeCategory;
+    const matchesSearch = !initialSearchQuery || 
+      p.title.toLowerCase().includes(initialSearchQuery.toLowerCase()) || 
+      p.description.toLowerCase().includes(initialSearchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
 
   const handleAddToCart = async (e: React.MouseEvent, productId: string) => {
     e.preventDefault();
