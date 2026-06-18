@@ -99,14 +99,14 @@ export default function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-20 h-full flex flex-col justify-end md:justify-center px-4 pb-16 md:pb-0 md:px-margin-desktop w-full max-w-container-max-width mx-auto">
+      <div className="relative z-20 h-full flex flex-col justify-end md:justify-start pt-0 pb-16 md:pb-0 md:pt-[25vh] px-4 md:px-margin-desktop w-full max-w-container-max-width mx-auto">
         <div 
           className={`w-full md:max-w-xl lg:max-w-2xl text-left transition-all duration-500 transform ${isTransitioning ? 'opacity-0 translate-y-4 md:translate-x-[-20px] md:translate-y-0' : 'opacity-100 translate-y-0 md:translate-x-0'}`}
         >
-          <h1 className="font-display-lg text-4xl md:text-6xl text-white mb-2 leading-tight font-bold tracking-wide uppercase">
+          <h1 className="text-3xl md:text-5xl text-white mb-2 leading-tight font-bold tracking-wider uppercase">
             {slide.title}
           </h1>
-          <h2 className="text-xl md:text-2xl text-white/80 font-bold mb-4 uppercase tracking-wider">
+          <h2 className="text-lg md:text-xl text-white/80 font-bold mb-4 uppercase tracking-widest">
             {slide.subtitle}
           </h2>
           
@@ -119,7 +119,7 @@ export default function HeroSection() {
             ))}
           </div>
 
-          <p className="font-body-lg text-base md:text-lg text-white/80 mb-8 line-clamp-3 md:line-clamp-4 max-w-xl">
+          <p className="font-body-md text-sm md:text-base text-white/80 mb-8 line-clamp-3 md:line-clamp-4 max-w-xl">
             {slide.description}
           </p>
           
