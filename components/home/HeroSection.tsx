@@ -85,26 +85,17 @@ export default function HeroSection() {
   return (
     <section className="relative w-full h-[65vh] md:h-[75vh] bg-[#070b12] overflow-hidden flex items-center">
       
-      {/* Desktop Layout: Split View. Mobile Layout: Stacked/Absolute overlay */}
-      <div className="absolute inset-0 w-full h-full flex">
-        {/* Left Side (Dark background for text) */}
-        <div className="w-full md:w-[45%] h-full bg-[#070b12] z-10 relative">
-          {/* Gradient to seamlessly blend into the image on desktop */}
-          <div className="hidden md:block absolute top-0 -right-32 bottom-0 w-32 bg-gradient-to-r from-[#070b12] to-transparent z-10"></div>
-        </div>
-        
-        {/* Right Side (Image Container) */}
-        <div className="absolute inset-0 md:relative md:w-[55%] h-full z-0 overflow-hidden">
-          <div className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out ${isTransitioning ? 'opacity-0 scale-105' : 'opacity-100 scale-100'}`}>
-            {/* Mobile gradient overlay for text readability */}
-            <div className="md:hidden absolute inset-0 bg-gradient-to-t from-[#070b12] via-[#070b12]/80 to-transparent z-10"></div>
-            <img 
-              src={slide.image} 
-              alt={slide.title} 
-              className="absolute inset-0 w-full h-full object-cover object-center md:object-[center_center] z-0" 
-            />
-          </div>
-        </div>
+      {/* Background Image & Gradient Overlays */}
+      <div className={`absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out ${isTransitioning ? 'opacity-0 scale-105' : 'opacity-100 scale-100'}`}>
+        <img 
+          src={slide.image} 
+          alt={slide.title} 
+          className="absolute inset-0 w-full h-full object-cover object-center md:object-[center_center] z-0" 
+        />
+        {/* Mobile Gradient (Bottom to Top) */}
+        <div className="md:hidden absolute inset-0 bg-gradient-to-t from-[#070b12] via-[#070b12]/80 to-transparent z-10"></div>
+        {/* Desktop Cinematic Gradient (Left to Right) - darker on the far left, smoothly fading out */}
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#070b12] via-[#070b12]/70 to-transparent z-10 w-[75%]"></div>
       </div>
 
       {/* Content */}
