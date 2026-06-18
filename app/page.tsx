@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 import { getProducts } from "@/lib/shopify";
 
 export default async function Home() {
-  const products = await getProducts(10);
+  const products = await getProducts(100);
 
   return (
     <>
