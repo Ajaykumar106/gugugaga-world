@@ -13,13 +13,37 @@ export default function ProductClientLayout({ product, policies }: { product: an
     }
   };
 
+  // Extract images from descriptionHtml and remove them from the HTML
+  const extractedImages: Array<{url: string, altText?: string}> = [];
+  let cleanDescriptionHtml = product.descriptionHtml || "";
+
+  if (cleanDescriptionHtml) {
+    // Regex to match img tags and extract their src
+    const imgRegex = /<img[^>]+src="([^">]+)"[^>]*>/gi;
+    let match;
+    while ((match = imgRegex.exec(cleanDescriptionHtml)) !== null) {
+      extractedImages.push({ url: match[1], altText: 'Description Image' });
+    }
+    // Remove all img tags from the description
+    cleanDescriptionHtml = cleanDescriptionHtml.replace(/<img[^>]*>/gi, "");
+  }
+
+  // Combine product.images with extracted images
+  const allImages = [...(product.images || []), ...extractedImages];
+
+  // Update product object with cleaned description
+  const cleanProduct = {
+    ...product,
+    descriptionHtml: cleanDescriptionHtml
+  };
+
   return (
     <div className="flex flex-col lg:flex-row gap-10 md:gap-16 items-start relative">
       <div className="w-full lg:w-3/5">
-        <HeroGallery images={product.images} activeImage={activeImage} />
+        <HeroGallery images={allImages} activeImage={activeImage} />
       </div>
       <div className="w-full lg:w-2/5 lg:sticky lg:top-24">
-        <ProductInfo product={product} policies={policies} onVariantChange={handleVariantChange} />
+        <ProductInfo product={cleanProduct} policies={policies} onVariantChange={handleVariantChange} />
       </div>
     </div>
   );
