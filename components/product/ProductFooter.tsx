@@ -1,78 +1,194 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 
+const SHOP_LINKS = [
+  { label: 'Shop All', href: '/collections/all' },
+  { label: 'New In!', href: '/collections/all' },
+];
+
+const MORE_LINKS = [
+  { label: 'About', href: '/about' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const SUPPORT_LINKS = [
+  { label: 'Shipping Policy', href: '/policies/shipping' },
+  { label: 'Terms of Service', href: '/policies/terms' },
+  { label: 'Privacy Policy', href: '/policies/privacy' },
+  { label: 'Return & Refund', href: '/policies/refunds' },
+];
+
 export default function ProductFooter() {
+  const [email, setEmail] = useState('');
+
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      alert(`Thank you for subscribing with ${email}!`);
+      setEmail('');
+    }
+  };
+
   return (
-    <footer className="full-width rounded-t-3xl bg-warm-cream mt-section-gap">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-section-gap max-w-container-max-width mx-auto max-md:px-margin-mobile max-md:py-16">
-        <div className="md:col-span-1">
-          <Link className="font-display-lg text-4xl text-primary block mb-6 font-bold" href="/">
-            Gugugaga World
-          </Link>
-          <p className="font-body-lg text-lg text-on-surface-variant mb-8">Premium penguin plushies, collectibles, and gifts.</p>
-          <div className="flex gap-4">
-            <a className="w-10 h-10 rounded-full bg-white flex items-center justify-center hover:bg-digital-lavender transition-all" href="https://instagram.com/gugugagaworld" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <span className="material-symbols-outlined text-elegant-charcoal hover:text-white">photo_camera</span>
-            </a>
-            <a className="w-10 h-10 rounded-full bg-white flex items-center justify-center hover:bg-digital-lavender transition-all" href="mailto:support@gugugagaworld.com" aria-label="Email Us">
-              <span className="material-symbols-outlined text-elegant-charcoal hover:text-white">mail</span>
-            </a>
-            <button 
-              onClick={(e) => {
-                e.preventDefault();
-                if (navigator.share) {
-                  navigator.share({ title: 'Gugugaga World', url: window.location.origin });
-                } else {
-                  navigator.clipboard.writeText(window.location.origin);
-                  alert('Website link copied to clipboard!');
-                }
-              }}
-              className="w-10 h-10 rounded-full bg-warm-cream flex items-center justify-center hover:bg-digital-lavender transition-all" 
-              aria-label="Share Website"
-            >
-              <span className="material-symbols-outlined text-elegant-charcoal">share</span>
-            </button>
+    <>
+      <footer className="bg-[#FFF8E9] mt-16">
+        {/* Main Footer Grid */}
+        <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop py-12 md:py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
+            {/* Column 1: Logo & Social */}
+            <div className="lg:col-span-1">
+              <Link
+                href="/"
+                className="text-2xl md:text-3xl font-bold text-elegant-charcoal block mb-3"
+                style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif' }}
+              >
+                Gugugaga World
+              </Link>
+              <p className="font-body-md text-sm text-elegant-charcoal/70 mb-6 leading-relaxed">
+                Premium kawaii plushies, collectibles &amp; gifts. Bringing joy one cuddle at a time.
+              </p>
+              <div className="flex items-center gap-3">
+                {/* Instagram */}
+                <a
+                  href="https://instagram.com/gugugagaworld"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:bg-digital-lavender group transition-all shadow-sm"
+                  aria-label="Instagram"
+                >
+                  <svg className="w-4 h-4 text-elegant-charcoal group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                  </svg>
+                </a>
+                {/* WhatsApp */}
+                <a
+                  href="https://wa.me/your-number"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:bg-[#25D366] group transition-all shadow-sm"
+                  aria-label="WhatsApp"
+                >
+                  <svg className="w-4 h-4 text-elegant-charcoal group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            {/* Column 2: SHOP */}
+            <div>
+              <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider mb-5">
+                Shop
+              </h4>
+              <ul className="space-y-3">
+                {SHOP_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="font-body-md text-sm text-elegant-charcoal/70 hover:text-digital-lavender transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 3: MORE */}
+            <div>
+              <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider mb-5">
+                More
+              </h4>
+              <ul className="space-y-3">
+                {MORE_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="font-body-md text-sm text-elegant-charcoal/70 hover:text-digital-lavender transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 4: SUPPORT */}
+            <div>
+              <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider mb-5">
+                Support
+              </h4>
+              <ul className="space-y-3">
+                {SUPPORT_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="font-body-md text-sm text-elegant-charcoal/70 hover:text-digital-lavender transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 5: Newsletter */}
+            <div>
+              <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider mb-5">
+                Sign Up to Our Newsletter
+              </h4>
+              <p className="font-body-md text-sm text-elegant-charcoal/70 mb-4 leading-relaxed">
+                Get exclusive offers, new arrivals &amp; kawaii updates straight to your inbox.
+              </p>
+              <form onSubmit={handleNewsletterSubmit} className="flex">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Your email"
+                  required
+                  className="flex-1 bg-white border border-elegant-charcoal/15 rounded-l-full px-4 py-2.5 text-sm font-body-md text-elegant-charcoal placeholder:text-elegant-charcoal/40 outline-none focus:border-digital-lavender transition-colors"
+                />
+                <button
+                  type="submit"
+                  className="bg-elegant-charcoal text-white px-4 py-2.5 rounded-r-full hover:bg-digital-lavender transition-colors flex items-center justify-center"
+                  aria-label="Subscribe"
+                >
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+              </form>
+            </div>
           </div>
         </div>
-        <div>
-          <h4 className="font-headline-md text-lg text-elegant-charcoal mb-6">Collections</h4>
-          <ul className="space-y-4">
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections">All Products</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections?category=Plushies">Plushies</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/collections?category=Apparel">Apparel</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-headline-md text-lg text-elegant-charcoal mb-6">Support</h4>
-          <ul className="space-y-4">
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/track-order">Track Order</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/policies/shipping">Shipping &amp; Returns</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/about">About Us</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/contact">Contact Us</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-headline-md text-lg text-elegant-charcoal mb-6">Policies</h4>
-          <ul className="space-y-4">
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/policies/privacy">Privacy Policy</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/policies/terms">Terms of Service</Link></li>
-            <li><Link className="font-label-sm text-label-sm text-on-surface-variant hover:text-digital-lavender transition-all" href="/policies/refunds">Refund Policy</Link></li>
-          </ul>
-          <div className="mt-8 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-soft-sage"></span>
-            <span className="font-label-sm text-label-sm text-on-surface-variant">Systems Operational</span>
+
+        {/* Bottom Copyright Bar */}
+        <div className="border-t border-elegant-charcoal/10">
+          <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop py-6 flex flex-col md:flex-row justify-between items-center gap-3">
+            <span className="font-body-md text-xs text-elegant-charcoal/60">
+              © {new Date().getFullYear()} Gugugaga World. All rights reserved.
+            </span>
           </div>
         </div>
-      </div>
-      <div className="px-margin-desktop py-8 border-t border-elegant-charcoal/5 max-w-container-max-width mx-auto flex flex-col md:flex-row justify-between items-center gap-4 max-md:px-margin-mobile">
-        <span className="font-label-sm text-label-sm text-on-surface-variant opacity-80">© 2026 Gugugaga World. Crafted for Comfort.</span>
-        <div className="flex gap-6">
-          <span className="font-label-sm text-label-sm text-on-surface-variant">Global Shipping</span>
-          <span className="font-label-sm text-label-sm text-on-surface-variant">Ethically Sourced</span>
-        </div>
-      </div>
-    </footer>
+      </footer>
+
+      {/* WhatsApp Floating Button */}
+      <a
+        href="https://wa.me/your-number"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all"
+        aria-label="Chat on WhatsApp"
+      >
+        <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+      </a>
+    </>
   );
 }

@@ -1,14 +1,53 @@
 "use client";
 
-import React from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 
 interface ProductSliderProps {
   title: string;
   products: any[];
 }
 
+function formatINR(amount: string | number): string {
+  const num = typeof amount === 'string' ? parseFloat(amount) : amount;
+  if (isNaN(num)) return 'Rs. 0';
+  return `Rs. ${Math.round(num).toLocaleString('en-IN')}`;
+}
+
+function StarRating() {
+  return (
+    <div className="flex items-center gap-0.5">
+      {[...Array(5)].map((_, i) => (
+        <svg key={i} className="w-3.5 h-3.5 text-amber-400 fill-current" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 export default function ProductSlider({ title, products }: ProductSliderProps) {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
   if (!products || products.length === 0) return null;
+
+  const checkScroll = () => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 0);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 1);
+  };
+
+  const scrollBy = (direction: 'left' | 'right') => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const scrollAmount = 320;
+    el.scrollBy({
+      left: direction === 'left' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth'
+    });
+  };
 
   return (
     <section className="py-12 md:py-16 bg-white overflow-hidden">
@@ -23,51 +62,86 @@ export default function ProductSlider({ title, products }: ProductSliderProps) {
         </div>
       </div>
 
-      <div className="flex gap-4 md:gap-6 overflow-x-auto px-4 md:px-margin-desktop pb-8 hide-scrollbar snap-x">
-        {products.map((product) => {
-          const firstImage = product.images?.[0]?.url;
-          return (
-            <a 
-              key={product.id} 
-              href={`/products/${product.handle}`}
-              className="flex flex-col min-w-[200px] md:min-w-[280px] w-[200px] md:w-[280px] snap-start group"
-            >
-              <div className="aspect-[4/5] bg-surface-container-low rounded-2xl overflow-hidden mb-4 relative">
-                {firstImage ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img 
-                    src={firstImage} 
-                    alt={product.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-elegant-charcoal/30">
-                    <span className="material-symbols-outlined text-4xl">image</span>
+      <div className="relative max-w-container-max-width mx-auto">
+        {/* Left Arrow - desktop only */}
+        <button
+          onClick={() => scrollBy('left')}
+          className={`hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
+            !canScrollLeft ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+          aria-label="Scroll left"
+        >
+          <span className="material-symbols-outlined text-2xl">chevron_left</span>
+        </button>
+
+        {/* Right Arrow - desktop only */}
+        <button
+          onClick={() => scrollBy('right')}
+          className={`hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
+            !canScrollRight ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+          aria-label="Scroll right"
+        >
+          <span className="material-symbols-outlined text-2xl">chevron_right</span>
+        </button>
+
+        <div
+          ref={scrollContainerRef}
+          onScroll={checkScroll}
+          className="flex gap-4 md:gap-6 overflow-x-auto px-4 md:px-margin-desktop pb-8 hide-scrollbar snap-x"
+        >
+          {products.map((product) => {
+            const firstImage = product.images?.[0]?.url;
+            const priceAmount = product.price?.amount;
+            const compareAtAmount = product.compareAtPrice?.amount;
+            const hasCompareAt = compareAtAmount && parseFloat(compareAtAmount) > parseFloat(priceAmount || '0');
+
+            return (
+              <a
+                key={product.id}
+                href={`/products/${product.handle}`}
+                className="flex flex-col min-w-[200px] md:min-w-[280px] w-[200px] md:w-[280px] snap-start group"
+              >
+                <div className="aspect-[4/5] bg-surface-container-low rounded-2xl overflow-hidden mb-4 relative">
+                  {firstImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={firstImage}
+                      alt={product.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-elegant-charcoal/30">
+                      <span className="material-symbols-outlined text-4xl">image</span>
+                    </div>
+                  )}
+                  {/* NEW Badge */}
+                  <div className="absolute top-3 left-3 bg-teal-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                    NEW
                   </div>
-                )}
-                {/* Sale Badge (Mock) */}
-                <div className="absolute top-3 left-3 bg-[#F83A3A] text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">
-                  SALE
                 </div>
-              </div>
-              
-              <div className="flex flex-col gap-1">
-                <h3 className="font-bold text-sm md:text-base text-elegant-charcoal truncate">
-                  {product.title}
-                </h3>
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-base md:text-lg text-elegant-charcoal">
-                    {product.priceRange?.minVariantPrice?.currencyCode} {product.priceRange?.minVariantPrice?.amount}
-                  </span>
-                  {/* Mock old price */}
-                  <span className="text-xs md:text-sm text-elegant-charcoal/50 line-through">
-                    {product.priceRange?.minVariantPrice?.currencyCode} {(parseFloat(product.priceRange?.minVariantPrice?.amount || "0") * 1.5).toFixed(2)}
-                  </span>
+
+                <div className="flex flex-col gap-1.5">
+                  {/* Star Rating */}
+                  <StarRating />
+                  <h3 className="font-bold text-sm md:text-base text-elegant-charcoal truncate">
+                    {product.title}
+                  </h3>
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-base md:text-lg text-elegant-charcoal">
+                      {priceAmount ? formatINR(priceAmount) : 'Price Unavailable'}
+                    </span>
+                    {hasCompareAt && (
+                      <span className="text-xs md:text-sm text-elegant-charcoal/50 line-through">
+                        {formatINR(compareAtAmount)}
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </a>
-          );
-        })}
+              </a>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

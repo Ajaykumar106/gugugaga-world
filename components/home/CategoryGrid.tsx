@@ -1,41 +1,44 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 
 const CATEGORIES = [
-  { id: 1, name: "PLUSHIES", image: "/images/hero.png", href: "/collections/plushies" },
-  { id: 2, name: "STATIONERY", image: "/images/lifestyle.png", href: "/collections/stationery" },
-  { id: 3, name: "LAMPS", image: "/images/texture.png", href: "/collections/lamps" },
-  { id: 4, name: "BAGS", image: "/images/hero.png", href: "/collections/bags" },
-  { id: 5, name: "KEYCHAINS", image: "/images/lifestyle.png", href: "/collections/keychains" },
-  { id: 6, name: "APPAREL", image: "/images/texture.png", href: "/collections/apparel" }
+  { id: 1, name: "Plushies", image: "/images/penguin_premium_plush_hero.png" },
+  { id: 2, name: "Stationery", image: "/images/hero.png" },
+  { id: 3, name: "Lamps", image: "/images/lifestyle.png" },
+  { id: 4, name: "Bags", image: "/images/texture.png" },
+  { id: 5, name: "Keychains", image: "/images/penguin_keychain_hero.png" },
+  { id: 6, name: "Gifts", image: "/images/penguin_gifts_hero.png" },
 ];
 
 export default function CategoryGrid() {
   return (
-    <section className="py-8 md:py-12 bg-white">
+    <section className="py-8 md:py-14 bg-white">
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop">
         <h2 className="sr-only">Shop by Category</h2>
-        
-        <div className="flex gap-4 md:gap-8 overflow-x-auto hide-scrollbar pb-4 snap-x">
+
+        <div className="flex gap-5 md:gap-8 lg:gap-10 overflow-x-auto hide-scrollbar pb-4 snap-x snap-mandatory md:justify-center">
           {CATEGORIES.map((category) => (
-            <a 
-              key={category.id} 
-              href={category.href}
-              className="flex flex-col items-center gap-3 min-w-[100px] md:min-w-[140px] snap-start group"
+            <Link
+              key={category.id}
+              href={`/collections?category=${encodeURIComponent(category.name)}`}
+              className="flex flex-col items-center gap-3 min-w-[90px] md:min-w-[120px] snap-start group flex-shrink-0"
             >
-              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden bg-surface-container-low border-2 border-transparent group-hover:border-digital-lavender transition-all duration-300 shadow-sm group-hover:shadow-md">
+              {/* Circular Image Bubble */}
+              <div className="w-20 h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border-2 border-gray-200 group-hover:border-digital-lavender transition-all duration-300 shadow-sm group-hover:shadow-lg bg-gray-50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img 
-                  src={category.image} 
+                <img
+                  src={category.image}
                   alt={category.name}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
               </div>
-              <span className="text-xs md:text-sm font-bold text-elegant-charcoal tracking-widest uppercase group-hover:text-digital-lavender transition-colors">
+              {/* Category Name */}
+              <span className="text-[11px] md:text-xs font-bold text-elegant-charcoal tracking-[0.15em] uppercase group-hover:text-digital-lavender transition-colors duration-200">
                 {category.name}
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </div>

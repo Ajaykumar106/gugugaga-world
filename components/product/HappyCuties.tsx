@@ -2,68 +2,84 @@
 
 import React from 'react';
 
-export default function HappyCuties() {
-  const reviews = [
-    {
-      id: 1,
-      image: "/images/hero.png",
-      name: "MARIA MIZE",
-      stars: 5,
-      text: `"SUCH A DREAMY STORE! EVERY CORNER IS INSTAGRAM-WORTHY AND THE COLLECTION IS BEYOND ADORABLE. GUGUGAGA TRULY BRINGS KAWAII VIBES TO INDIA!"`
-    },
-    {
-      id: 2,
-      image: "/images/lifestyle.png",
-      name: "SNIGDA",
-      stars: 5,
-      text: `"I HAD THE BEST SHOPPING EXPERIENCE HERE. CUTE PRODUCTS, FRIENDLY STAFF AND THE PHOTOBOOTH WAS THE CHERRY ON TOP. MUST VISIT!"`
-    },
-    {
-      id: 3,
-      image: "/images/texture.png",
-      name: "ANANYA",
-      stars: 5,
-      text: `"THE PLUSHIES ARE SO SOFT AND HUGGABLE. PERFECT GIFT FOR MY LITTLE SISTER AND HONESTLY I KEPT ONE FOR MYSELF TOO!"`
-    }
-  ];
+const REVIEWS = [
+  {
+    id: 1,
+    image: "/images/cute_penguin_hero.png",
+    name: "MARIA MIZE",
+    stars: 5,
+    text: "SUCH A DREAMY STORE! EVERY CORNER IS INSTAGRAM-WORTHY AND THE COLLECTION IS BEYOND ADORABLE. GUGUGAGA TRULY BRINGS KAWAII VIBES!",
+  },
+  {
+    id: 2,
+    image: "/images/penguin_lifestyle_hero.png",
+    name: "SNIGDA",
+    stars: 5,
+    text: "I HAD THE BEST SHOPPING EXPERIENCE HERE. CUTE PRODUCTS, FAST DELIVERY AND THE PACKAGING WAS THE CHERRY ON TOP. MUST BUY!",
+  },
+  {
+    id: 3,
+    image: "/images/penguin_premium_plush_hero.png",
+    name: "ANANYA",
+    stars: 5,
+    text: "THE PLUSHIES ARE SO SOFT AND HUGGABLE. PERFECT GIFT FOR MY LITTLE SISTER AND HONESTLY I KEPT ONE FOR MYSELF TOO!",
+  },
+];
 
+const StarRating = ({ count }: { count: number }) => (
+  <div className="flex gap-0.5">
+    {Array.from({ length: count }).map((_, i) => (
+      <svg
+        key={i}
+        className="w-4 h-4 md:w-5 md:h-5 text-amber-400"
+        fill="currentColor"
+        viewBox="0 0 20 20"
+      >
+        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+      </svg>
+    ))}
+  </div>
+);
+
+export default function HappyCuties() {
   return (
-    <section className="py-12 md:py-16 bg-white overflow-hidden border-t border-outline-variant/30">
-      <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8">
-        <div className="flex flex-col gap-2">
-          <p className="text-sm font-bold text-elegant-charcoal/60 uppercase tracking-wider">4.9 STARS | 20K+ CUSTOMERS</p>
-          <div className="flex justify-between items-end">
-            <h2 className="font-headline-md text-3xl md:text-5xl text-elegant-charcoal font-bold uppercase tracking-wider">
-              300 + HAPPY CUTIES
-            </h2>
-            {/* Cute cloud icon decoration (similar to Uniseoul) */}
-            <div className="hidden md:block w-20 h-16 bg-warm-cream rounded-full relative shadow-sm flex items-center justify-center">
-              <span className="text-2xl">☁️</span>
-              <span className="absolute -bottom-2 text-xl">✨</span>
-            </div>
-          </div>
-        </div>
+    <section className="py-12 md:py-20 bg-white overflow-hidden">
+      {/* Title Section */}
+      <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8 md:mb-12">
+        <p className="text-xs md:text-sm font-semibold text-gray-400 uppercase tracking-[0.2em] mb-2">
+          4.9 STARS | 20K+ CUSTOMERS
+        </p>
+        <h2 className="font-display-lg text-3xl md:text-5xl lg:text-6xl text-elegant-charcoal font-bold uppercase tracking-wide">
+          300 + HAPPY CUTIES
+        </h2>
       </div>
 
-      <div className="flex gap-4 md:gap-6 overflow-x-auto px-4 md:px-margin-desktop pb-8 hide-scrollbar snap-x">
-        {reviews.map((review) => (
-          <div key={review.id} className="min-w-[300px] md:min-w-[450px] bg-white rounded-3xl border border-outline-variant/50 p-3 md:p-4 flex flex-col md:flex-row gap-4 md:gap-6 snap-start shadow-sm hover:shadow-md transition-shadow">
-            {/* Image side */}
-            <div className="w-full md:w-2/5 aspect-square rounded-2xl overflow-hidden bg-surface-container-low shrink-0">
+      {/* Review Cards — Horizontal Scroll */}
+      <div className="flex gap-4 md:gap-6 overflow-x-auto px-4 md:px-margin-desktop pb-6 hide-scrollbar snap-x snap-mandatory">
+        {REVIEWS.map((review) => (
+          <div
+            key={review.id}
+            className="min-w-[320px] md:min-w-[500px] lg:min-w-[560px] bg-white rounded-3xl border border-gray-200 overflow-hidden flex flex-col md:flex-row snap-start hover:shadow-xl transition-shadow duration-300 group"
+          >
+            {/* Left — Image */}
+            <div className="w-full md:w-2/5 aspect-square md:aspect-auto relative overflow-hidden bg-gray-50 flex-shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={review.image} alt={review.name} className="w-full h-full object-cover" />
+              <img
+                src={review.image}
+                alt={review.name}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
             </div>
-            {/* Content side */}
-            <div className="w-full md:w-3/5 flex flex-col justify-center py-2 md:py-4 pr-2">
-              <div className="flex text-[#F59E0B] text-xl mb-3">
-                {Array.from({ length: review.stars }).map((_, i) => (
-                  <span key={i}>★</span>
-                ))}
-              </div>
-              <p className="font-body-md text-sm md:text-base text-elegant-charcoal/90 uppercase tracking-wider mb-6 font-bold leading-relaxed">
-                {review.text}
+
+            {/* Right — Content */}
+            <div className="w-full md:w-3/5 flex flex-col justify-center p-5 md:p-7 lg:p-8">
+              <StarRating count={review.stars} />
+
+              <p className="mt-4 text-sm md:text-[15px] font-bold text-elegant-charcoal/85 uppercase tracking-wider leading-relaxed">
+                &ldquo;{review.text}&rdquo;
               </p>
-              <p className="font-headline-md text-digital-lavender font-bold mt-auto uppercase tracking-wider">
+
+              <p className="mt-5 md:mt-6 text-sm font-bold text-digital-lavender uppercase tracking-[0.15em]">
                 {review.name}
               </p>
             </div>
