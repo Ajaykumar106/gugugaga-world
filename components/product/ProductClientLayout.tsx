@@ -45,10 +45,10 @@ export default function ProductClientLayout({ product, policies }: { product: an
 
   return (
     <div className="flex flex-col lg:flex-row gap-10 md:gap-16 items-start relative">
-      <div className="w-full lg:w-3/5">
+      <div className="w-full lg:w-3/5 lg:sticky lg:top-24">
         <HeroGallery images={allImages} activeImage={activeImage} />
       </div>
-      <div className="w-full lg:w-2/5 lg:sticky lg:top-24">
+      <div className="w-full lg:w-2/5">
         <ProductInfo product={cleanProduct} policies={policies} onVariantChange={handleVariantChange} />
       </div>
     </div>
