@@ -1,10 +1,14 @@
 import { Metadata } from "next";
 import ProductNav from "@/components/product/ProductNav";
-import NewsletterSection from "@/components/home/NewsletterSection";
-import SocialProof from "@/components/home/SocialProof";
 import ProductFooter from "@/components/product/ProductFooter";
+import HomeHeroCarousel from "@/components/home/HomeHeroCarousel";
+import CategoryGrid from "@/components/home/CategoryGrid";
+import ProductSlider from "@/components/home/ProductSlider";
+import HappyCuties from "@/components/product/HappyCuties";
+import ReviewReels from "@/components/product/ReviewReels";
+import NewsletterSection from "@/components/home/NewsletterSection";
 import MarqueeBanner from "@/components/home/MarqueeBanner";
-import FeatureBadges from "@/components/home/FeatureBadges";
+import { getProducts } from "@/lib/shopify";
 
 export const metadata: Metadata = {
   title: "Gugugaga World | Premium Penguin Mascot Plushies & Home Decor",
@@ -12,26 +16,41 @@ export const metadata: Metadata = {
   keywords: ["Gugugaga", "Gugugaga World", "penguin plushie", "cute toys", "kawaii plushies", "collectibles", "penguin gifts"],
 };
 
-import { getProducts } from "@/lib/shopify";
-
 export default async function Home() {
-  const products = await getProducts(100);
+  const products = await getProducts(10); // Fetch top 10 products for sliders
+
+  // Simulate multiple categories/sliders using the same products for demo
+  const trendingProducts = products.slice(0, 5);
+  const newArrivals = products.slice(5, 10).length > 0 ? products.slice(5, 10) : products;
 
   return (
     <>
+      {/* 1. Header Navigation */}
       <ProductNav />
 
       <main>
-        {/* Scrolling Marquee Banner */}
+        {/* 2. Full-Width Hero Carousel */}
+        <HomeHeroCarousel />
+
+        {/* 3. Scrolling Marquee Announcement */}
         <MarqueeBanner />
 
-        {/* Feature Badges */}
-        <FeatureBadges />
+        {/* 4. Circular Category Grid */}
+        <CategoryGrid />
 
-        {/* All Products Grid */}
-        <SocialProof products={products} />
+        {/* 5. Trending Product Slider */}
+        <ProductSlider title="TRENDING NOW" products={trendingProducts} />
 
-        {/* Newsletter CTA */}
+        {/* 6. New Arrivals Slider */}
+        <ProductSlider title="NEW IN" products={newArrivals} />
+
+        {/* 7. Uniseoul Review Cards */}
+        <HappyCuties />
+
+        {/* 8. Uniseoul Reels */}
+        <ReviewReels />
+
+        {/* 9. Newsletter & Footer */}
         <NewsletterSection />
       </main>
 
