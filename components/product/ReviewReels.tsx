@@ -6,57 +6,55 @@ export default function ReviewReels() {
       id: 1,
       image: "/images/lifestyle.png",
       username: "@penguin_stays",
-      text: '"Literally the softest thing I\'ve ever touched. My anxiety level = zero."'
+      text: '"Literally the softest thing I\'ve ever touched."'
     },
     {
       id: 2,
       image: "/images/texture.png",
       username: "@minimalist_vibes",
-      text: '"Pairs perfectly with my home decor. It\'s an adult plushie for sure."'
+      text: '"Pairs perfectly with my home decor."'
     },
     {
       id: 3,
       image: "/images/hero.png",
       username: "@dreamy_interiors",
-      text: '"I bought one for me and my sister. We are obsessed with the texture."'
+      text: '"We are obsessed with the texture."'
     },
     {
       id: 4,
       image: "/images/lifestyle.png",
       username: "@aesthetic_collector",
-      text: '"The packaging alone is worth it. 10/10 gift idea."'
+      text: '"10/10 gift idea."'
     }
   ];
 
   return (
-    <section className="mt-section-gap space-y-8">
-      <div className="flex justify-between items-end">
-        <div>
-          <h2 className="font-display-lg text-headline-lg">Shared Community Moments</h2>
-          <p className="text-body-md text-primary/60">See how Pipsy lives in our community.</p>
-        </div>
-        <button className="text-label-lg font-bold text-primary flex items-center gap-2 group">
-          View All Stories <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
-        </button>
+    <section className="py-12 md:py-16 bg-white overflow-hidden">
+      <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8">
+        <h2 className="font-headline-md text-3xl md:text-5xl text-elegant-charcoal font-bold uppercase tracking-wider text-center md:text-left">
+          GUGUGAGA IN ACTION
+        </h2>
       </div>
 
-      <div className="flex gap-6 overflow-x-auto pb-8 hide-scrollbar snap-x">
+      <div className="flex gap-4 md:gap-6 overflow-x-auto px-4 md:px-margin-desktop pb-8 hide-scrollbar snap-x">
         {reviews.map((review) => (
-          <div key={review.id} className="min-w-[280px] md:min-w-[320px] aspect-[9/16] bg-elegant-charcoal rounded-xl relative overflow-hidden snap-start shadow-xl cursor-pointer group">
+          <div key={review.id} className="min-w-[240px] md:min-w-[300px] aspect-[4/5] md:aspect-[9/16] bg-surface-container-low rounded-[2rem] relative overflow-hidden snap-start cursor-pointer group">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img 
               alt={`Review by ${review.username}`} 
-              className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" 
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
               src={review.image} 
             />
-            <div className="absolute inset-0 flex flex-col justify-between p-6 bg-gradient-to-t from-black/80 via-transparent to-transparent">
-              <div className="flex justify-end">
-                <span className="material-symbols-outlined text-warm-cream">play_circle</span>
-              </div>
-              <div className="text-warm-cream space-y-2">
-                <p className="font-bold text-label-lg">{review.username}</p>
-                <p className="text-label-sm line-clamp-2">{review.text}</p>
-              </div>
+            {/* Play Button Overlay */}
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/10">
+               <div className="w-16 h-16 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center">
+                 <span className="material-symbols-outlined text-white text-3xl">play_arrow</span>
+               </div>
+            </div>
+            {/* Tag/Username */}
+            <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-digital-lavender flex items-center justify-center text-white text-[10px] font-bold">G</span>
+              <span className="text-xs font-bold text-elegant-charcoal">Gugugaga</span>
             </div>
           </div>
         ))}

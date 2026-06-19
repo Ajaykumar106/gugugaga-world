@@ -22,14 +22,20 @@ export default function ProductClientLayout({ product, policies }: { product: an
     const imgRegex = /<img[^>]+src="([^">]+)"[^>]*>/gi;
     let match;
     while ((match = imgRegex.exec(cleanDescriptionHtml)) !== null) {
-      extractedImages.push({ url: match[1], altText: 'Description Image' });
+      // Ensure we don't add empty srcs or base64 tiny placeholders
+      if (match[1] && !match[1].startsWith('data:')) {
+        extractedImages.push({ url: match[1], altText: 'Description Image' });
+      }
     }
     // Remove all img tags from the description
     cleanDescriptionHtml = cleanDescriptionHtml.replace(/<img[^>]*>/gi, "");
   }
 
+  const existingUrls = new Set((product.images || []).map((img: any) => img?.url || img?.src));
+  const uniqueExtracted = extractedImages.filter(img => !existingUrls.has(img.url));
+
   // Combine product.images with extracted images
-  const allImages = [...(product.images || []), ...extractedImages];
+  const allImages = [...(product.images || []), ...uniqueExtracted];
 
   // Update product object with cleaned description
   const cleanProduct = {
