@@ -14,11 +14,13 @@ export default function ProductClientLayout({ product, policies }: { product: an
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start relative">
-      <div className="lg:sticky lg:top-24">
+    <div className="flex flex-col lg:flex-row gap-10 md:gap-16 items-start relative">
+      <div className="w-full lg:w-3/5">
         <HeroGallery images={product.images} activeImage={activeImage} />
       </div>
-      <ProductInfo product={product} policies={policies} onVariantChange={handleVariantChange} />
+      <div className="w-full lg:w-2/5 lg:sticky lg:top-24">
+        <ProductInfo product={product} policies={policies} onVariantChange={handleVariantChange} />
+      </div>
     </div>
   );
 }

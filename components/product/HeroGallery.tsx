@@ -3,8 +3,6 @@
 import React, { useState } from 'react';
 
 export default function HeroGallery({ images: propImages, activeImage }: { images?: Array<{ url: string; altText?: string }> | string[], activeImage?: string | null }) {
-  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-
   const images = React.useMemo(() => {
     return propImages && propImages.length > 0
       ? propImages.map((img) => typeof img === 'string' ? { src: img, alt: "Product Image" } : { src: img.url, alt: img.altText || "Product Image" })
@@ -13,19 +11,19 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Sync with activeImage from variant change
   React.useEffect(() => {
     if (activeImage) {
       const matchIdx = images.findIndex(img => img.src === activeImage);
       if (matchIdx >= 0) {
         setCurrentIndex(matchIdx);
+        // Scroll to the active image on desktop
+        const el = document.getElementById(`gallery-img-${matchIdx}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
   }, [activeImage, images]);
 
-  const mainImage = images[currentIndex] || null;
-
-  if (!mainImage) {
+  if (!images || images.length === 0) {
     return (
       <div className="rounded-[2rem] overflow-hidden shadow-md aspect-square flex flex-col items-center justify-center bg-surface-variant/30 border border-outline-variant">
         <span className="material-symbols-outlined text-6xl text-outline-variant mb-4">image</span>
@@ -34,122 +32,68 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
     );
   }
 
-  const goNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % images.length);
-  };
-
-  const goPrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
-  };
+  const goNext = () => setCurrentIndex((prev) => (prev + 1) % images.length);
+  const goPrev = () => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
 
   return (
     <>
-      <div className="relative">
-        {/* Main Image */}
-        <div 
-          className="rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-md aspect-square transition-all duration-300 cursor-pointer relative group bg-surface-container-low"
-          onClick={() => setIsLightboxOpen(true)}
-        >
+      {/* Desktop View: Stacked vertically like Uniseoul */}
+      <div className="hidden lg:flex flex-col gap-6">
+        {images.map((img, idx) => (
+          <div 
+            key={idx}
+            id={`gallery-img-${idx}`}
+            className="w-full rounded-[2rem] overflow-hidden bg-surface-container-low relative"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img 
+              alt={img.alt} 
+              className="w-full h-auto object-cover" 
+              src={img.src} 
+              loading={idx === 0 ? "eager" : "lazy"}
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Mobile View: Slider */}
+      <div className="lg:hidden relative">
+        <div className="rounded-[1.5rem] overflow-hidden shadow-sm aspect-square bg-surface-container-low relative">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img 
-            alt={mainImage.alt} 
+            alt={images[currentIndex]?.alt} 
             className="w-full h-full object-cover" 
-            src={mainImage.src} 
+            src={images[currentIndex]?.src} 
           />
-          <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-            <div className="bg-white/80 p-3 rounded-full backdrop-blur-sm">
-              <span className="material-symbols-outlined text-elegant-charcoal">zoom_in</span>
-            </div>
-          </div>
         </div>
         
-        {/* Navigation Arrows */}
         {images.length > 1 && (
           <>
             <button 
-              onClick={(e) => { e.stopPropagation(); goPrev(); }}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
-              aria-label="Previous image"
+              onClick={goPrev}
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
             >
               <span className="material-symbols-outlined text-elegant-charcoal">chevron_left</span>
             </button>
             <button 
-              onClick={(e) => { e.stopPropagation(); goNext(); }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
-              aria-label="Next image"
+              onClick={goNext}
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
             >
               <span className="material-symbols-outlined text-elegant-charcoal">chevron_right</span>
             </button>
+            
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+              {images.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentIndex(idx)}
+                  className={`w-2 h-2 rounded-full transition-all duration-300 ${currentIndex === idx ? 'bg-digital-lavender w-5' : 'bg-white/60 hover:bg-white/90'}`}
+                />
+              ))}
+            </div>
           </>
         )}
-
-        {/* Dot indicators */}
-        {images.length > 1 && (
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-            {images.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={(e) => { e.stopPropagation(); setCurrentIndex(idx); }}
-                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${currentIndex === idx ? 'bg-digital-lavender w-6' : 'bg-white/60 hover:bg-white/90'}`}
-                aria-label={`Go to image ${idx + 1}`}
-              />
-            ))}
-          </div>
-        )}
       </div>
-
-      {/* Fullscreen Lightbox Modal */}
-      {isLightboxOpen && (
-        <div className="fixed inset-0 z-[100] bg-black/95 flex flex-col items-center justify-center backdrop-blur-md">
-          {/* Close button */}
-          <button 
-            onClick={() => setIsLightboxOpen(false)}
-            className="absolute top-6 right-6 md:top-10 md:right-10 text-white/70 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-50"
-          >
-            <span className="material-symbols-outlined text-3xl">close</span>
-          </button>
-
-          {/* Prev / Next in lightbox */}
-          {images.length > 1 && (
-            <>
-              <button 
-                onClick={goPrev}
-                className="absolute left-4 md:left-10 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-50"
-              >
-                <span className="material-symbols-outlined text-white text-3xl">chevron_left</span>
-              </button>
-              <button 
-                onClick={goNext}
-                className="absolute right-4 md:right-10 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-50"
-              >
-                <span className="material-symbols-outlined text-white text-3xl">chevron_right</span>
-              </button>
-            </>
-          )}
-
-          {/* Main Lightbox Image */}
-          <div className="w-full max-w-[90vw] h-[75vh] flex items-center justify-center relative">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
-              src={mainImage.src} 
-              alt={mainImage.alt}
-              className="max-w-full max-h-full object-contain drop-shadow-2xl"
-            />
-          </div>
-
-          {/* Lightbox dots */}
-          <div className="absolute bottom-6 md:bottom-10 w-full flex justify-center gap-3">
-            {images.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentIndex(idx)}
-                className={`w-3 h-3 rounded-full transition-all ${currentIndex === idx ? 'bg-white scale-125' : 'bg-white/30 hover:bg-white/60'}`}
-                aria-label={`Go to image ${idx + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-      )}
     </>
   );
 }
