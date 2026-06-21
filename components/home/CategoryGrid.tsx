@@ -26,7 +26,7 @@ export default function CategoryGrid() {
               className="flex flex-col items-center gap-3 min-w-[90px] md:min-w-[120px] snap-start group flex-shrink-0"
             >
               {/* Circular Image Bubble */}
-              <div className="w-20 h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border-2 border-gray-200 group-hover:border-digital-lavender transition-all duration-300 shadow-sm group-hover:shadow-lg bg-gray-50">
+              <div className="w-20 h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-3xl overflow-hidden border-2 border-gray-200 group-hover:border-digital-lavender transition-all duration-300 shadow-sm group-hover:shadow-lg bg-gray-50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={category.image}

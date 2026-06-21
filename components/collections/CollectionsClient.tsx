@@ -101,56 +101,48 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   return (
     <div className="min-h-screen bg-background font-body-md text-elegant-charcoal">
       {/* Hero Context */}
-      <section className="relative pt-12 pb-8 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <span className="inline-block px-4 py-1 rounded-full bg-digital-lavender text-primary font-label-lg text-label-lg mb-4">
-              New Arrivals
-            </span>
-            <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight mb-4 capitalize">
-              {collectionTitle || "Our Collection"}
-            </h1>
-            <p className="font-body-lg text-body-lg text-on-surface-variant">
-              {collectionDescription || "Discover our exclusive products, crafted with quality and care."}
-            </p>
-          </div>
-          <div className="flex gap-4 pb-2">
-            <button 
-              onClick={() => setViewMode('grid')}
-              className={`w-12 h-12 rounded-full border flex items-center justify-center transition-colors ${viewMode === 'grid' ? 'bg-elegant-charcoal text-warm-cream border-elegant-charcoal' : 'border-outline-variant hover:bg-surface-container-highest'}`}
-            >
-              <span className="material-symbols-outlined">grid_view</span>
+      <section className="relative pt-12 pb-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto text-center">
+        <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight mb-2 uppercase">
+          {activeCategory === 'All' ? (collectionTitle || 'ALL PRODUCTS') : activeCategory}
+        </h1>
+        <p className="font-body-md text-on-surface-variant max-w-2xl mx-auto">
+          {collectionDescription || "Explore our selection of items curated just for you."}
+        </p>
+      </section>
+
+      {/* Controls Row */}
+      <section className="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto mb-8">
+        <div className="flex justify-between items-center py-4 border-b border-outline-variant/30">
+          <button className="flex items-center gap-2 font-headline-md text-elegant-charcoal hover:text-digital-lavender transition-colors">
+            <span className="material-symbols-outlined">tune</span>
+            <span>Filter</span>
+          </button>
+          
+          <div className="flex items-center gap-4">
+            <button className="flex items-center gap-2 font-headline-md text-elegant-charcoal hover:text-digital-lavender transition-colors">
+              <span>Sort by</span>
+              <span className="material-symbols-outlined">expand_more</span>
             </button>
-            <button 
-              onClick={() => setViewMode('list')}
-              className={`w-12 h-12 rounded-full border flex items-center justify-center transition-colors ${viewMode === 'list' ? 'bg-elegant-charcoal text-warm-cream border-elegant-charcoal' : 'border-outline-variant hover:bg-surface-container-highest'}`}
-            >
-              <span className="material-symbols-outlined">filter_list</span>
-            </button>
+            
+            <div className="flex gap-2 border-l border-outline-variant/30 pl-4 ml-2">
+              <button 
+                onClick={() => setViewMode('grid')}
+                className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${viewMode === 'grid' ? 'bg-surface-container-low text-elegant-charcoal' : 'text-on-surface-variant hover:bg-surface-container-lowest'}`}
+                title="Grid view"
+              >
+                <span className="material-symbols-outlined">grid_view</span>
+              </button>
+              <button 
+                onClick={() => setViewMode('list')}
+                className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${viewMode === 'list' ? 'bg-surface-container-low text-elegant-charcoal' : 'text-on-surface-variant hover:bg-surface-container-lowest'}`}
+                title="List view"
+              >
+                <span className="material-symbols-outlined">view_list</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
-
-      {/* Filter Row */}
-      {categories.length > 1 && (
-        <section className="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto mb-8">
-          <div className="flex items-center gap-4 overflow-x-auto pb-4 hide-scrollbar">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`whitespace-nowrap px-6 py-2 rounded-full font-headline-md text-base transition-all duration-300 border-2 ${
-                  activeCategory === cat 
-                    ? 'border-digital-lavender bg-digital-lavender text-white shadow-md' 
-                    : 'border-outline-variant/50 bg-white text-elegant-charcoal hover:border-digital-lavender hover:text-digital-lavender'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Product Grid / List view */}
       <section className="py-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">

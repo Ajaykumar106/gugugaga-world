@@ -43,19 +43,19 @@ const StarRating = ({ count }: { count: number }) => (
 
 export default function HappyCuties() {
   return (
-    <section className="py-12 md:py-20 bg-white overflow-hidden">
+    <section className="pt-6 pb-12 md:pt-10 md:pb-20 bg-white overflow-hidden">
       {/* Title Section */}
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8 md:mb-12">
-        <p className="text-xs md:text-sm font-semibold text-gray-400 uppercase tracking-[0.2em] mb-2">
+        <p className="text-sm md:text-base font-bold text-gray-500 uppercase tracking-[0.15em] mb-2">
           4.9 STARS | 20K+ CUSTOMERS
         </p>
-        <h2 className="font-display-lg text-3xl md:text-5xl lg:text-6xl text-elegant-charcoal font-bold uppercase tracking-wide">
+        <h2 className="font-display-lg text-2xl md:text-4xl lg:text-5xl text-elegant-charcoal font-normal uppercase tracking-wide">
           300 + HAPPY CUTIES
         </h2>
       </div>
 
       {/* Review Cards — Horizontal Scroll */}
-      <div className="flex gap-4 md:gap-6 overflow-x-auto px-4 md:px-margin-desktop pb-6 hide-scrollbar snap-x snap-mandatory">
+      <div className="flex gap-4 md:gap-6 overflow-x-auto pl-6 pr-4 md:pl-12 md:pr-margin-desktop pb-6 hide-scrollbar snap-x snap-mandatory scroll-pl-6 md:scroll-pl-12">
         {REVIEWS.map((review) => (
           <div
             key={review.id}
@@ -75,7 +75,7 @@ export default function HappyCuties() {
             <div className="w-full md:w-3/5 flex flex-col justify-center p-5 md:p-7 lg:p-8">
               <StarRating count={review.stars} />
 
-              <p className="mt-4 text-sm md:text-[15px] font-bold text-elegant-charcoal/85 uppercase tracking-wider leading-relaxed">
+              <p className="mt-4 text-sm md:text-[15px] font-normal text-elegant-charcoal/85 uppercase tracking-wider leading-relaxed">
                 &ldquo;{review.text}&rdquo;
               </p>
 

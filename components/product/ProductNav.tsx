@@ -87,13 +87,13 @@ export default function ProductNav() {
             </button>
 
             {/* User / Account */}
-            <Link
+            <a
               href="/account"
               className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
               aria-label="Account"
             >
               <UserIcon className="w-5 h-5 text-elegant-charcoal" />
-            </Link>
+            </a>
 
             {/* Cart */}
             <button
@@ -230,7 +230,7 @@ export default function ProductNav() {
 
             {/* Extra Links */}
             <div className="flex flex-col px-3 py-4">
-              <Link
+              <a
                 onClick={() => setMobileMenuOpen(false)}
                 href="/account"
                 className="flex items-center justify-between py-3.5 px-3 rounded-xl text-elegant-charcoal hover:bg-gray-50 transition-colors group"
@@ -240,7 +240,7 @@ export default function ProductNav() {
                   <span className="text-[15px] font-semibold tracking-wide">Account</span>
                 </div>
                 <ArrowForwardIosIcon className="w-4 h-4 text-gray-300 group-hover:text-digital-lavender group-hover:translate-x-0.5 transition-all" />
-              </Link>
+              </a>
 
               <button
                 onClick={() => {

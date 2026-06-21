@@ -5,7 +5,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 const BANNERS = [
   {
     id: 1,
-    image: "/images/hero_banner_1.png",
+    image: "/images/kawaii_penguin_lifestyle.png",
     alt: "Gugugaga World Kawaii Plushies",
     title: "KAWAII VIBES ONLY",
     subtitle: "New Premium Collection Drop",
@@ -14,7 +14,7 @@ const BANNERS = [
   },
   {
     id: 2,
-    image: "/images/hero_banner_2.png",
+    image: "/images/kawaii_penguin_room.png",
     alt: "Gugugaga World Aesthetic Room",
     title: "AESTHETIC LIVING",
     subtitle: "Transform your space with our plushies",
@@ -134,8 +134,8 @@ export default function HomeHeroCarousel() {
           {/* Content */}
           <div className="absolute inset-0 flex flex-col justify-end pb-16 md:pb-32 px-6 md:px-16 lg:px-24 max-w-container-max-width mx-auto">
             <h2
-              className="font-display-lg text-4xl md:text-6xl lg:text-8xl text-white font-bold tracking-tight mb-4 drop-shadow-lg"
-              style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif' }}
+              className="font-display-lg text-4xl md:text-6xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400 font-bold tracking-tight mb-4 drop-shadow-lg"
+              style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif', WebkitTextStroke: '1px black' }}
             >
               {banner.title}
             </h2>
@@ -155,17 +155,17 @@ export default function HomeHeroCarousel() {
       {/* Navigation Arrows */}
       <button
         onClick={goPrev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-sm flex items-center justify-center text-white transition-all z-20"
+        className="absolute left-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-12 md:h-12 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-sm flex items-center justify-center text-white transition-all z-20"
         aria-label="Previous slide"
       >
-        <span className="material-symbols-outlined text-3xl">chevron_left</span>
+        <span className="material-symbols-outlined text-xl md:text-3xl">chevron_left</span>
       </button>
       <button
         onClick={goNext}
-        className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-sm flex items-center justify-center text-white transition-all z-20"
+        className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-12 md:h-12 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-sm flex items-center justify-center text-white transition-all z-20"
         aria-label="Next slide"
       >
-        <span className="material-symbols-outlined text-3xl">chevron_right</span>
+        <span className="material-symbols-outlined text-xl md:text-3xl">chevron_right</span>
       </button>
 
       {/* Dot Indicators */}

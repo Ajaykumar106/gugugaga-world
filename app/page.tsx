@@ -39,10 +39,10 @@ export default async function Home() {
         <CategoryGrid />
 
         {/* 5. Trending Product Slider */}
-        <ProductSlider title="TRENDING NOW" products={trendingProducts} />
+        <ProductSlider title="TRENDING NOW" products={trendingProducts} badgeText="TRENDING" linkUrl="/collections?category=Trending" />
 
         {/* 6. New Arrivals Slider */}
-        <ProductSlider title="NEW IN" products={newArrivals} />
+        <ProductSlider title="NEW IN" products={newArrivals} badgeText="NEW" />
 
         {/* 7. Uniseoul Review Cards */}
         <HappyCuties />

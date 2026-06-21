@@ -5,6 +5,8 @@ import React, { useRef, useState, useEffect } from 'react';
 interface ProductSliderProps {
   title: string;
   products: any[];
+  badgeText?: string;
+  linkUrl?: string;
 }
 
 function formatINR(amount: string | number): string {
@@ -25,7 +27,7 @@ function StarRating() {
   );
 }
 
-export default function ProductSlider({ title, products }: ProductSliderProps) {
+export default function ProductSlider({ title, products, badgeText, linkUrl }: ProductSliderProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -56,17 +58,17 @@ export default function ProductSlider({ title, products }: ProductSliderProps) {
           <h2 className="font-headline-md text-2xl md:text-4xl text-elegant-charcoal font-bold tracking-tight uppercase">
             {title}
           </h2>
-          <a href="/collections/all" className="text-sm font-bold text-digital-lavender hover:text-elegant-charcoal uppercase tracking-widest transition-colors flex items-center gap-1">
+          <a href={linkUrl || "/collections/all"} className="text-sm font-bold text-digital-lavender hover:text-elegant-charcoal uppercase tracking-widest transition-colors flex items-center gap-1">
             VIEW ALL <span className="material-symbols-outlined text-sm">arrow_forward_ios</span>
           </a>
         </div>
       </div>
 
-      <div className="relative max-w-container-max-width mx-auto">
+      <div className="relative w-full group">
         {/* Left Arrow - desktop only */}
         <button
           onClick={() => scrollBy('left')}
-          className={`hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
+          className={`hidden md:flex absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
             !canScrollLeft ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
           aria-label="Scroll left"
@@ -77,7 +79,7 @@ export default function ProductSlider({ title, products }: ProductSliderProps) {
         {/* Right Arrow - desktop only */}
         <button
           onClick={() => scrollBy('right')}
-          className={`hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
+          className={`hidden md:flex absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
             !canScrollRight ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
           aria-label="Scroll right"
@@ -88,7 +90,7 @@ export default function ProductSlider({ title, products }: ProductSliderProps) {
         <div
           ref={scrollContainerRef}
           onScroll={checkScroll}
-          className="flex gap-4 md:gap-6 overflow-x-auto px-4 md:px-margin-desktop pb-8 hide-scrollbar snap-x"
+          className="flex gap-4 md:gap-6 overflow-x-auto px-4 md:px-margin-desktop pb-8 hide-scrollbar snap-x scroll-pl-4 md:scroll-pl-margin-desktop"
         >
           {products.map((product) => {
             const firstImage = product.images?.[0]?.url;
@@ -117,7 +119,7 @@ export default function ProductSlider({ title, products }: ProductSliderProps) {
                   )}
                   {/* NEW Badge */}
                   <div className="absolute top-3 left-3 bg-teal-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
-                    NEW
+                    {badgeText || 'NEW'}
                   </div>
                 </div>
 

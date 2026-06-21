@@ -34,11 +34,11 @@ export default function ReviewReels() {
       </div>
 
       {/* Reel Cards — Horizontal Scroll */}
-      <div className="flex gap-4 md:gap-5 overflow-x-auto px-4 md:px-margin-desktop pb-6 hide-scrollbar snap-x snap-mandatory">
+      <div className="flex gap-4 md:gap-5 overflow-x-auto pl-6 pr-4 md:pl-12 md:pr-margin-desktop pb-6 hide-scrollbar snap-x snap-mandatory scroll-pl-6 md:scroll-pl-12">
         {REELS.map((reel) => (
           <div
             key={reel.id}
-            className="relative min-w-[140px] md:min-w-[220px] lg:min-w-[260px] aspect-[3/4] md:aspect-[9/16] rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group flex-shrink-0 bg-gray-100"
+            className="relative min-w-[120px] md:min-w-[180px] lg:min-w-[220px] aspect-[3/4] md:aspect-[9/16] rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group flex-shrink-0 bg-gray-100"
           >
             {/* Image */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
