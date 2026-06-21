@@ -22,6 +22,8 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const [addingId, setAddingId] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>(initialCategory);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [sortOption, setSortOption] = useState('Featured');
+  const [isSortOpen, setIsSortOpen] = useState(false);
 
   const getProductCategory = (title: string, type: string) => {
     const t = title.toLowerCase();
@@ -44,17 +46,23 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
     return items.map((p) => {
       const variantId = p.variants?.[0]?.id || "";
 
+      const priceNum = parseFloat(p.price?.amount || '0');
+      const compareNum = parseFloat(p.compareAtPrice?.amount || '0');
+      const hasDiscount = compareNum > priceNum;
+
       return {
         id: p.id,
         handle: p.handle,
         title: p.title,
         description: p.description || "",
-        price: p.price?.amount ? formatPrice(parseFloat(p.price.amount)) : "Price Unavailable",
-        compareAtPrice: p.compareAtPrice?.amount ? formatPrice(parseFloat(p.compareAtPrice.amount)) : null,
+        price: p.price?.amount ? formatPrice(priceNum) : "Price Unavailable",
+        rawPrice: priceNum,
+        compareAtPrice: hasDiscount ? formatPrice(compareNum) : null,
         image: p.image || p.featuredImage?.url || "",
         variantId,
         productType: p.productType || "",
         category: getProductCategory(p.title, p.productType || ""),
+        createdAt: p.createdAt || '',
       };
     });
   };
@@ -71,6 +79,14 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
       p.title.toLowerCase().includes(initialSearchQuery.toLowerCase()) || 
       p.description.toLowerCase().includes(initialSearchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
+  }).sort((a: any, b: any) => {
+    switch (sortOption) {
+      case 'Price: Low to High': return a.rawPrice - b.rawPrice;
+      case 'Price: High to Low': return b.rawPrice - a.rawPrice;
+      case 'Alphabetical A-Z': return a.title.localeCompare(b.title);
+      case 'Newest': return (b.createdAt || '').localeCompare(a.createdAt || '');
+      default: return 0;
+    }
   });
 
   const handleAddToCart = async (e: React.MouseEvent, productId: string) => {
@@ -140,10 +156,28 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
           </div>
           
           <div className="flex items-center gap-4">
-            <button className="flex items-center gap-2 font-headline-md text-elegant-charcoal hover:text-digital-lavender transition-colors">
-              <span>Sort by</span>
-              <span className="material-symbols-outlined">expand_more</span>
-            </button>
+              <div className="relative">
+                <button 
+                  onClick={() => setIsSortOpen(!isSortOpen)}
+                  className="flex items-center gap-2 font-headline-md text-elegant-charcoal hover:text-digital-lavender transition-colors"
+                >
+                  <span>Sort by</span>
+                  <span className="material-symbols-outlined">expand_more</span>
+                </button>
+                {isSortOpen && (
+                  <div className="absolute top-full right-0 mt-2 w-52 bg-white border border-outline-variant/30 rounded-xl shadow-lg z-10 py-2">
+                    {['Featured', 'Price: Low to High', 'Price: High to Low', 'Alphabetical A-Z', 'Newest'].map(opt => (
+                      <button
+                        key={opt}
+                        onClick={() => { setSortOption(opt); setIsSortOpen(false); }}
+                        className={`block w-full text-left px-4 py-2 text-sm hover:bg-surface-container-lowest hover:text-digital-lavender ${sortOption === opt ? 'text-digital-lavender font-bold' : 'text-elegant-charcoal'}`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             
             <div className="flex gap-2 border-l border-outline-variant/30 pl-4 ml-2">
               <button 
@@ -168,7 +202,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
       {/* Product Grid / List view */}
       <section className="py-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
         {viewMode === 'grid' ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-gutter">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4">
             {filteredProducts.length === 0 ? (
               <div className="col-span-full py-20 text-center">
                 <p className="font-body-lg text-on-surface-variant text-xl">No products found for this category.</p>
@@ -197,10 +231,10 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                         <span className="material-symbols-outlined">{addingId === product.id ? 'check' : 'shopping_bag'}</span>
                       </button>
                     </div>
-                    <div className="p-3 md:p-5 flex flex-col flex-1">
-                      <h4 className="font-headline-md text-sm md:text-base text-elegant-charcoal mb-1 md:mb-2 line-clamp-2">{product.title}</h4>
+                    <div className="p-2 md:p-4 flex flex-col flex-1">
+                      <h4 className="font-headline-md text-xs md:text-sm text-elegant-charcoal mb-1 md:mb-2 line-clamp-2">{product.title}</h4>
                       <div className="mt-auto pt-1 md:pt-2 flex items-center gap-2">
-                        <span className="font-headline-md text-base md:text-lg text-elegant-charcoal font-bold">{product.price}</span>
+                        <span className="font-headline-md text-sm md:text-base text-elegant-charcoal font-bold">{product.price}</span>
                         {product.compareAtPrice && (
                           <span className="text-sm text-on-surface-variant line-through">{product.compareAtPrice}</span>
                         )}

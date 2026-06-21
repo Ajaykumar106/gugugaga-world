@@ -127,6 +127,9 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
           {rawOriginalPrice && rawOriginalPrice > rawPrice && (
             <span className="text-xl text-elegant-charcoal/40 line-through">{formatPrice(rawOriginalPrice)}</span>
           )}
+          {savePercent > 0 && (
+            <span className="text-sm font-bold text-[#22c55e]">Save {savePercent}%</span>
+          )}
           <span className="text-sm text-elegant-charcoal/50 font-medium">* Inclusive Of All Taxes</span>
         </div>
       </div>
@@ -136,7 +139,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
 
 
       {/* Variant Selection */}
-      {product?.options && product.options.some((opt: any) => opt.name !== 'Title' && opt.values.length > 1) && (
+      {product?.options && product.options.length > 0 && (
         <div className="flex flex-col gap-4">
           {product.options.map((option: any) => {
             if (option.name === 'Title' || option.values.length <= 1) return null;

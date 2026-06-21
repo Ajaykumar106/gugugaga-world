@@ -96,13 +96,14 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
             const firstImage = product.images?.[0]?.url;
             const priceAmount = product.price?.amount;
             const compareAtAmount = product.compareAtPrice?.amount;
-            const hasCompareAt = compareAtAmount && parseFloat(compareAtAmount) > parseFloat(priceAmount || '0');
+            const compareAtNum = parseFloat(compareAtAmount || '0');
+            const hasCompareAt = compareAtAmount && compareAtNum > 0 && compareAtNum > parseFloat(priceAmount || '0');
 
             return (
               <a
                 key={product.id}
                 href={`/products/${product.handle}`}
-                className="flex flex-col min-w-[200px] md:min-w-[280px] w-[200px] md:w-[280px] snap-start group"
+                className="flex flex-col min-w-[160px] md:min-w-[260px] w-[160px] md:w-[260px] snap-start group"
               >
                 <div className="aspect-[4/5] bg-surface-container-low rounded-2xl overflow-hidden mb-4 relative">
                   {firstImage ? (
