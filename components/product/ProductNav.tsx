@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCart } from '../CartContext';
 import { useCurrency, CurrencyCode } from '../CurrencyContext';
@@ -45,9 +46,20 @@ export default function ProductNav() {
           {/* Left — Logo */}
           <Link
             href="/"
-            className="font-display-lg text-2xl lg:text-3xl font-bold text-elegant-charcoal tracking-tight whitespace-nowrap"
+            className="flex items-center gap-3 group"
           >
-            Gugugaga World
+            <div className="relative w-12 h-12 overflow-hidden rounded-full border-2 border-transparent group-hover:border-digital-lavender transition-all shadow-sm">
+              <Image 
+                src="/images/gugugaga-logo.png" 
+                alt="Gugugaga Logo" 
+                fill 
+                className="object-cover"
+                sizes="48px"
+              />
+            </div>
+            <span className="font-display-lg text-2xl lg:text-3xl font-bold text-elegant-charcoal tracking-tight whitespace-nowrap group-hover:text-digital-lavender transition-colors">
+              Gugugaga World
+            </span>
           </Link>
 
           {/* Center — Nav Links */}

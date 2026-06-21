@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const SHOP_LINKS = [
   { label: 'Shop All', href: '/collections/all' },
@@ -43,10 +44,20 @@ export default function ProductFooter() {
             <div className="lg:col-span-1">
               <Link
                 href="/"
-                className="text-2xl md:text-3xl font-bold text-elegant-charcoal block mb-3"
-                style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif' }}
+                className="flex items-center gap-3 group mb-4"
               >
-                Gugugaga World
+                <div className="relative w-10 h-10 overflow-hidden rounded-full shadow-sm">
+                  <Image 
+                    src="/images/gugugaga-logo.png" 
+                    alt="Gugugaga Logo" 
+                    fill 
+                    className="object-cover"
+                    sizes="40px"
+                  />
+                </div>
+                <span className="text-2xl md:text-3xl font-bold text-elegant-charcoal group-hover:text-digital-lavender transition-colors" style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif' }}>
+                  Gugugaga World
+                </span>
               </Link>
               <p className="font-body-md text-sm text-elegant-charcoal/70 mb-6 leading-relaxed">
                 Premium kawaii plushies, collectibles &amp; gifts. Bringing joy one cuddle at a time.
