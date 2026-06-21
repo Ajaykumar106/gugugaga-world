@@ -32,8 +32,8 @@ async function shopifyFetch(query: string, variables = {}) {
 // ─── Queries ───────────────────────────────────────────────────────────────
 
 const PRODUCTS_QUERY = `
-  query GetProducts($first: Int!) {
-    products(first: $first) {
+  query GetProducts($first: Int!, $query: String) {
+    products(first: $first, query: $query) {
       edges {
         node {
           id
@@ -302,13 +302,17 @@ export function normalizeProduct(node: any) {
 }
 
 
-export async function getProducts(first = 50) {
+export async function getProducts(first = 50, query?: string) {
   try {
     if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
       console.warn('Shopify credentials missing. Returning empty products array.');
       return [];
     }
-    const data = await shopifyFetch(PRODUCTS_QUERY, { first });
+    const variables: any = { first };
+    if (query) {
+      variables.query = query;
+    }
+    const data = await shopifyFetch(PRODUCTS_QUERY, variables);
     const normalized = data.products.edges.map((e: any) => normalizeProduct(e.node));
     return normalized || [];
   } catch (error) {
