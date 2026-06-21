@@ -11,9 +11,9 @@ import MarqueeBanner from "@/components/home/MarqueeBanner";
 import { getProducts } from "@/lib/shopify";
 
 export const metadata: Metadata = {
-  title: "Gugugaga World | Premium Penguin Mascot Plushies & Home Decor",
-  description: "Welcome to Gugugaga World. Shop our premium penguin plushies, exclusive collectibles, apparel, and cute gifts.",
-  keywords: ["Gugugaga", "Gugugaga World", "penguin plushie", "cute toys", "kawaii plushies", "collectibles", "penguin gifts"],
+  title: "Gugu Gaga World | Premium Penguin Mascot Plushies & Home Decor",
+  description: "Welcome to Gugu Gaga World. Shop our premium penguin plushies, exclusive collectibles, apparel, and cute gifts.",
+  keywords: ["Gugu Gaga", "Gugu Gaga World", "penguin plushie", "cute toys", "kawaii plushies", "collectibles", "penguin gifts"],
 };
 
 export default async function Home() {

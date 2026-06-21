@@ -55,7 +55,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
     <section className="py-12 md:py-16 bg-white overflow-hidden">
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8">
         <div className="flex justify-between items-end border-b border-elegant-charcoal/10 pb-4">
-          <h2 className="font-headline-md text-2xl md:text-4xl text-elegant-charcoal font-bold tracking-tight uppercase">
+          <h2 className="font-headline-md text-2xl md:text-4xl text-elegant-charcoal font-bold tracking-tight uppercase text-left">
             {title}
           </h2>
           <a href={linkUrl || "/collections/all"} className="text-sm font-bold text-digital-lavender hover:text-elegant-charcoal uppercase tracking-widest transition-colors flex items-center gap-1">

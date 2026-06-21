@@ -5,8 +5,8 @@ export async function generateMetadata(props: { params: Promise<{ handle: string
   const { handle } = await props.params;
   const formattedHandle = handle.charAt(0).toUpperCase() + handle.slice(1).replace('-', ' ');
   return {
-    title: `${formattedHandle} Collection - Gugugaga World`,
-    description: `Shop the best ${formattedHandle} at Gugugaga World. Premium quality, expertly crafted.`,
+    title: `${formattedHandle} Collection - Gugu Gaga World`,
+    description: `Shop the best ${formattedHandle} at Gugu Gaga World. Premium quality, expertly crafted.`,
   };
 }
 

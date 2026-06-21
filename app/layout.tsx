@@ -27,11 +27,11 @@ export const viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gugugagaworld.com'),
-  title: "Gugugaga World — Cute Penguin Mascot Toys & Collectibles",
+  title: "Gugu Gaga World — Cute Penguin Mascot Toys & Collectibles",
   description:
-    "Welcome to Gugugaga World — a magical arctic universe of cute penguin mascot toys, plush companions, collectibles, apparel, and digital art. Premium quality, worldwide shipping. gugugaa~",
+    "Welcome to Gugu Gaga World — a magical arctic universe of cute penguin mascot toys, plush companions, collectibles, apparel, and digital art. Premium quality, worldwide shipping. gugugaa~",
   keywords: [
-    "Gugugaga",
+    "Gugu Gaga",
     "penguin mascot",
     "cute toys",
     "plush toys",
@@ -41,26 +41,26 @@ export const metadata: Metadata = {
     "arctic toys",
   ],
   openGraph: {
-    title: "Gugugaga World | Premium Penguin Mascot Collectibles",
+    title: "Gugu Gaga World | Premium Penguin Mascot Collectibles",
     description:
       "A premium universe of adorable penguin mascot collectibles, plushies, and art. Bring Gugu home today.",
     url: "https://gugugagaworld.com",
     type: "website",
     locale: "en_US",
-    siteName: "Gugugaga World",
+    siteName: "Gugu Gaga World",
     images: [
       {
         url: "https://gugugagaworld.com/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Gugugaga World Premium Collectibles",
+        alt: "Gugu Gaga World Premium Collectibles",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gugugaga World | Collectibles",
-    description: "Shop premium penguin mascot toys & collectibles from Gugugaga World.",
+    title: "Gugu Gaga World | Collectibles",
+    description: "Shop premium penguin mascot toys & collectibles from Gugu Gaga World.",
     images: ["https://gugugagaworld.com/og-image.jpg"],
   },
   robots: {
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "Gugugaga World",
+  "name": "Gugu Gaga World",
   "url": "https://gugugagaworld.com",
   "logo": "https://gugugagaworld.com/logo.png",
   "description": "Premium penguin mascot collectibles and toys.",

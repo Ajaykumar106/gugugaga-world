@@ -17,7 +17,7 @@ export default function ContactPage() {
       <ProductNav />
       <main className="policy-page" style={{ paddingTop: '120px', paddingBottom: '80px', minHeight: '80vh', maxWidth: '800px', margin: '0 auto', paddingLeft: '1.5rem', paddingRight: '1.5rem' }}>
         <h1 style={{ fontSize: '3rem', marginBottom: '1rem', background: 'var(--gradient-aurora)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', textAlign: 'center' }}>Contact Us</h1>
-        <p style={{ textAlign: 'center', color: 'var(--text-muted)', marginBottom: '3rem' }}>We'd love to hear from you! Reach out to the Gugugaga team.</p>
+        <p style={{ textAlign: 'center', color: 'var(--text-muted)', marginBottom: '3rem' }}>We'd love to hear from you! Reach out to the Gugu Gaga team.</p>
         
         <div style={{ display: 'grid', gap: '3rem', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
           {/* Contact Info */}

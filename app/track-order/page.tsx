@@ -3,8 +3,8 @@ import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 
 export const metadata: Metadata = {
-  title: 'Track Your Order - Gugugaga World',
-  description: 'Track the status of your Gugugaga World international order.',
+  title: 'Track Your Order - Gugu Gaga World',
+  description: 'Track the status of your Gugu Gaga World international order.',
 };
 
 export default function TrackOrderPage() {

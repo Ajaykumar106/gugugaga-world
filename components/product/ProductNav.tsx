@@ -51,14 +51,14 @@ export default function ProductNav() {
             <div className="relative w-12 h-12 overflow-hidden rounded-full border-2 border-transparent group-hover:border-digital-lavender transition-all shadow-sm">
               <Image 
                 src="/images/gugugaga-logo.png" 
-                alt="Gugugaga Logo" 
+                alt="Gugu Gaga Logo" 
                 fill 
                 className="object-cover"
                 sizes="48px"
               />
             </div>
             <span className="font-display-lg text-2xl lg:text-3xl font-bold text-elegant-charcoal tracking-tight whitespace-nowrap group-hover:text-digital-lavender transition-colors">
-              Gugugaga World
+              Gugu Gaga World
             </span>
           </Link>
 
@@ -146,7 +146,7 @@ export default function ProductNav() {
             href="/"
             className="font-display-lg text-xl font-bold text-elegant-charcoal tracking-tight absolute left-1/2 -translate-x-1/2"
           >
-            Gugugaga World
+            Gugu Gaga World
           </Link>
 
           {/* Right — Cart */}
@@ -183,7 +183,7 @@ export default function ProductNav() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="font-display-lg text-xl font-bold text-elegant-charcoal"
               >
-                Gugugaga World
+                Gugu Gaga World
               </Link>
               <button
                 onClick={() => setMobileMenuOpen(false)}
@@ -245,7 +245,7 @@ export default function ProductNav() {
               <button
                 onClick={() => {
                   if (navigator.share) {
-                    navigator.share({ title: 'Gugugaga World', url: window.location.origin });
+                    navigator.share({ title: 'Gugu Gaga World', url: window.location.origin });
                   } else {
                     navigator.clipboard.writeText(window.location.origin);
                     alert('Link copied!');

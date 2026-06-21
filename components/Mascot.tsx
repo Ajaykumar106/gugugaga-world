@@ -401,7 +401,7 @@ export default function Mascot() {
       style={{ left: `${position.x}px` }}
       onClick={handleClick}
       role="button"
-      aria-label="Gugugaga mascot penguin – click to interact!"
+      aria-label="Gugu Gaga mascot penguin – click to interact!"
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') handleClick();
@@ -423,7 +423,7 @@ export default function Mascot() {
         <div className="mascot__image-wrapper">
           <Image
             src={STATE_IMAGES[mascotState]}
-            alt={`Gugugaga penguin mascot – ${mascotState}`}
+            alt={`Gugu Gaga penguin mascot – ${mascotState}`}
             width={200}
             height={200}
             priority

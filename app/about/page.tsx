@@ -3,8 +3,8 @@ import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 
 export const metadata: Metadata = {
-  title: 'About Us - Gugugaga World',
-  description: 'Learn about Gugugaga World — a premium penguin mascot brand crafting the softest plushies, collectibles, and gifts. Our mission, story, and values.',
+  title: 'About Us - Gugu Gaga World',
+  description: 'Learn about Gugu Gaga World — a premium penguin mascot brand crafting the softest plushies, collectibles, and gifts. Our mission, story, and values.',
 };
 
 export default function AboutPage() {
@@ -15,7 +15,7 @@ export default function AboutPage() {
         {/* Hero */}
         <section className="bg-gradient-to-br from-digital-lavender/30 via-warm-cream to-primary-container/40 py-20 md:py-32">
           <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop text-center">
-            <h1 className="font-display-lg text-6xl md:text-8xl text-elegant-charcoal font-bold mb-6">About Gugugaga World</h1>
+            <h1 className="font-display-lg text-6xl md:text-8xl text-elegant-charcoal font-bold mb-6">About Gugu Gaga World</h1>
             <p className="font-body-lg text-2xl text-elegant-charcoal/80 max-w-3xl mx-auto leading-relaxed">
               We create premium penguin plushies and collectibles that bring comfort, joy, and a touch of magic to your everyday life.
             </p>
@@ -29,7 +29,7 @@ export default function AboutPage() {
               <span className="text-primary font-bold uppercase tracking-widest text-sm mb-4 block">Our Story</span>
               <h2 className="font-display-lg text-4xl text-elegant-charcoal mb-6">Born from a Love for Penguins</h2>
               <p className="text-lg text-elegant-charcoal/80 mb-6 leading-relaxed">
-                Gugugaga World started with a simple idea: everyone deserves a soft, comforting companion. 
+                Gugu Gaga World started with a simple idea: everyone deserves a soft, comforting companion. 
                 Our founder&apos;s fascination with penguins — their resilience, their community, their adorable waddle — 
                 inspired a brand dedicated to crafting the highest quality plush companions.
               </p>
@@ -69,7 +69,7 @@ export default function AboutPage() {
                   <span className="material-symbols-outlined text-primary text-3xl">public</span>
                 </div>
                 <h3 className="font-bold text-xl text-elegant-charcoal mb-3">Worldwide Shipping</h3>
-                <p className="text-elegant-charcoal/70">We ship globally so everyone can experience the Gugugaga comfort, no matter where they are.</p>
+                <p className="text-elegant-charcoal/70">We ship globally so everyone can experience the Gugu Gaga comfort, no matter where they are.</p>
               </div>
             </div>
           </div>

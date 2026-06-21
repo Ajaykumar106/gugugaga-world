@@ -69,7 +69,7 @@ export default function CartDrawer() {
                       <img src={imgUrl} alt={product?.title || variantTitle} />
                     </div>
                     <div className="cart-drawer__item-info">
-                      <h4>{product?.title || 'Gugugaga Product'}</h4>
+                      <h4>{product?.title || 'Gugu Gaga Product'}</h4>
                       {variantTitle && variantTitle !== 'Default Title' && (
                         <p className="cart-drawer__variant">{variantTitle}</p>
                       )}

@@ -5,8 +5,8 @@ import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 
 export const metadata = {
-  title: "The Kawaii Journal | Gugugaga World Blog",
-  description: "Read about the latest trends in kawaii aesthetic, lifestyle tips, and behind-the-scenes at Gugugaga World.",
+  title: "The Kawaii Journal | Gugu Gaga World Blog",
+  description: "Read about the latest trends in kawaii aesthetic, lifestyle tips, and behind-the-scenes at Gugu Gaga World.",
 };
 
 const BLOG_POSTS = [
@@ -50,7 +50,7 @@ export default function BlogPage() {
             Stories & Inspiration
           </h1>
           <p className="text-stone-500 max-w-2xl mx-auto text-lg">
-            Dive into our world of soft aesthetics, lifestyle guides, and the latest updates from the Gugugaga family.
+            Dive into our world of soft aesthetics, lifestyle guides, and the latest updates from the Gugu Gaga family.
           </p>
         </div>
 

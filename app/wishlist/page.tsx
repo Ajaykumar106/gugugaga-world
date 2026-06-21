@@ -66,7 +66,7 @@ export default function WishlistPage() {
             <div className="text-6xl mb-6">🐧</div>
             <h2 className="text-2xl font-serif mb-4">Your wishlist is feeling a bit lonely...</h2>
             <p className="text-stone-500 mb-8 max-w-md">
-              Start exploring our collections and save your favorite Gugugaga items for later!
+              Start exploring our collections and save your favorite Gugu Gaga items for later!
             </p>
             <Link
               href="/collections"

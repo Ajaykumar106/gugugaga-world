@@ -5,7 +5,7 @@ import CollectionsClient from '@/components/collections/CollectionsClient';
 import { getProducts } from '@/lib/shopify';
 
 export const metadata = {
-  title: "Premium Plushie Sanctuary | Collections - Gugugaga World",
+  title: "Premium Plushie Sanctuary | Collections - Gugu Gaga World",
   description: "Browse our premium emotional support companions, custom styled for your sanctuary. Grade-A cloud softness.",
 };
 

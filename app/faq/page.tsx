@@ -3,7 +3,7 @@ import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 
 export const metadata = {
-  title: "Frequently Asked Questions | Gugugaga World",
+  title: "Frequently Asked Questions | Gugu Gaga World",
   description: "Got questions? We have answers. Learn more about shipping, returns, and our premium plushies.",
 };
 
@@ -41,7 +41,7 @@ export default function FAQPage() {
             Frequently Asked Questions
           </h1>
           <p className="text-stone-500 max-w-2xl mx-auto">
-            Everything you need to know about Gugugaga World, our products, and how we bring joy to your doorstep.
+            Everything you need to know about Gugu Gaga World, our products, and how we bring joy to your doorstep.
           </p>
         </div>
 

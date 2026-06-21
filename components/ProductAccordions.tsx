@@ -35,7 +35,7 @@ export default function ProductAccordions({ descriptionHtml, policies }: Product
                 dangerouslySetInnerHTML={{ __html: descriptionHtml }} 
               />
             ) : (
-              <p>Cute and premium quality companion from Gugugaga World.</p>
+              <p>Cute and premium quality companion from Gugu Gaga World.</p>
             )}
           </div>
         </div>

@@ -36,7 +36,7 @@ export default function SplineAssistant() {
     if (!isVisible || !isLoaded) return;
 
     autoGreetRef.current = setTimeout(() => {
-      showSpeechBubble('Hey! Welcome to Gugugaga World! 🐧✨');
+      showSpeechBubble('Hey! Welcome to Gugu Gaga World! 🐧✨');
     }, 4000);
 
     return () => {
@@ -109,7 +109,7 @@ export default function SplineAssistant() {
       className={`spline-assistant ${isVisible ? 'spline-assistant--visible' : ''} ${isLoaded ? 'spline-assistant--loaded' : ''}`}
       role="button"
       tabIndex={0}
-      aria-label="Gugugaga mascot assistant - click to interact"
+      aria-label="Gugu Gaga mascot assistant - click to interact"
     >
       {/* Glow Background */}
       <div className="spline-glow" />
@@ -140,7 +140,7 @@ export default function SplineAssistant() {
           height="100%"
           className="spline-iframe"
           onLoad={handleIframeLoad}
-          title="Gugugaga 3D Mascot"
+          title="Gugu Gaga 3D Mascot"
           allow="autoplay"
           loading="lazy"
         />
@@ -150,7 +150,7 @@ export default function SplineAssistant() {
       <button
         className="spline-click-zone"
         onClick={handleClick}
-        aria-label="Talk to Gugugaga"
+        aria-label="Talk to Gugu Gaga"
       />
 
       {/* Speech Bubble */}

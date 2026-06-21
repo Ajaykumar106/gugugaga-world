@@ -52,7 +52,7 @@ export default function SocialProof({ products }: { products?: any[] }) {
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop">
         <div className="text-center mb-12">
           <h2 className="font-display-lg text-3xl md:text-4xl text-elegant-charcoal mb-4">Shop The Collection</h2>
-          <p className="font-body-lg text-elegant-charcoal/80 max-w-2xl mx-auto">Discover our most loved cute Gugugaga penguin items, curated just for you to shop!</p>
+          <p className="font-body-lg text-elegant-charcoal/80 max-w-2xl mx-auto">Discover our most loved cute Gugu Gaga penguin items, curated just for you to shop!</p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-gutter">

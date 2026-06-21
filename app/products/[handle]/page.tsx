@@ -12,12 +12,12 @@ export async function generateMetadata(props: { params: Promise<{ handle: string
   const product = await getProductByHandle(handle);
   
   if (!product) {
-    return { title: 'Product Not Found - Gugugaga World' };
+    return { title: 'Product Not Found - Gugu Gaga World' };
   }
 
   return {
-    title: `${product.title} - Gugugaga World`,
-    description: product.description || `Buy ${product.title} at Gugugaga World`,
+    title: `${product.title} - Gugu Gaga World`,
+    description: product.description || `Buy ${product.title} at Gugu Gaga World`,
     openGraph: {
       images: [
         {
@@ -52,7 +52,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
     '@type': 'Product',
     name: product.title,
     image: product.images.map((img: any) => img.url),
-    description: product.description || `Buy ${product.title} at Gugugaga World`,
+    description: product.description || `Buy ${product.title} at Gugu Gaga World`,
     offers: {
       '@type': 'Offer',
       priceCurrency: product.price.currencyCode,

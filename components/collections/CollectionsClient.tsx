@@ -21,6 +21,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [addingId, setAddingId] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>(initialCategory);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const getProductCategory = (title: string, type: string) => {
     const t = title.toLowerCase();
@@ -113,10 +114,30 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
       {/* Controls Row */}
       <section className="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto mb-8">
         <div className="flex justify-between items-center py-4 border-b border-outline-variant/30">
-          <button className="flex items-center gap-2 font-headline-md text-elegant-charcoal hover:text-digital-lavender transition-colors">
-            <span className="material-symbols-outlined">tune</span>
-            <span>Filter</span>
-          </button>
+          <div className="relative">
+            <button 
+              onClick={() => setIsFilterOpen(!isFilterOpen)}
+              className="flex items-center gap-2 font-headline-md text-elegant-charcoal hover:text-digital-lavender transition-colors"
+            >
+              <span className="material-symbols-outlined">tune</span>
+              <span>Filter</span>
+            </button>
+            
+            {isFilterOpen && (
+              <div className="absolute top-full left-0 mt-2 w-48 bg-white border border-outline-variant/30 rounded-xl shadow-lg z-10 py-2">
+                {['All', 'Plushies', 'Stationery', 'Lamps', 'Bags', 'Keychains', 'Gifts'].map(cat => (
+                  <Link 
+                    key={cat}
+                    href={`?category=${encodeURIComponent(cat)}`}
+                    onClick={() => setIsFilterOpen(false)}
+                    className="block px-4 py-2 text-sm text-elegant-charcoal hover:bg-surface-container-lowest hover:text-digital-lavender"
+                  >
+                    {cat}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
           
           <div className="flex items-center gap-4">
             <button className="flex items-center gap-2 font-headline-md text-elegant-charcoal hover:text-digital-lavender transition-colors">

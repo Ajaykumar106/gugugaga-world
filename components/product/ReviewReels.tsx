@@ -29,7 +29,7 @@ export default function ReviewReels() {
       {/* Title */}
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8 md:mb-12">
         <h2 className="font-display-lg text-3xl md:text-5xl lg:text-6xl text-elegant-charcoal font-bold uppercase tracking-wide text-center md:text-left">
-          GUGUGAGA IN ACTION
+          GUGU GAGA IN ACTION
         </h2>
       </div>
 
@@ -38,7 +38,7 @@ export default function ReviewReels() {
         {REELS.map((reel) => (
           <div
             key={reel.id}
-            className="relative min-w-[120px] md:min-w-[180px] lg:min-w-[220px] aspect-[3/4] md:aspect-[9/16] rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group flex-shrink-0 bg-gray-100"
+            className="relative min-w-[100px] md:min-w-[150px] lg:min-w-[180px] aspect-[3/4] md:aspect-[9/16] rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group flex-shrink-0 bg-gray-100"
           >
             {/* Image */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -63,7 +63,7 @@ export default function ReviewReels() {
                 G
               </span>
               <span className="text-xs font-bold text-elegant-charcoal tracking-wide">
-                Gugugaga
+                Gugu Gaga
               </span>
             </div>
           </div>

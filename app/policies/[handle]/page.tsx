@@ -49,7 +49,7 @@ export default async function PolicyPage({ params }: PolicyPageProps) {
               Policy Updating
             </h1>
             <p className="text-lg text-stone-500 mb-8 leading-relaxed">
-              We are currently updating our {displayHandle} Policy. Please check back later or contact support if you have any immediate questions.
+              Our legal team is currently finalizing our {displayHandle} Policy to ensure the highest standards of transparency and trust. It will be published here shortly.
             </p>
             <Link 
               href="/contact" 
@@ -76,7 +76,7 @@ export default async function PolicyPage({ params }: PolicyPageProps) {
               {policy.title}
             </h1>
             <p className="text-stone-500 uppercase tracking-widest text-sm">
-              Gugugaga World Policies
+              Gugu Gaga World Policies
             </p>
           </header>
 
