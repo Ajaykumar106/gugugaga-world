@@ -10,7 +10,9 @@ const BANNERS = [
     title: "KAWAII VIBES ONLY",
     subtitle: "New Premium Collection Drop",
     cta: "SHOP NOW",
-    href: "/collections/all"
+    href: "/collections/all",
+    gradient: "from-white via-pink-200 to-white",
+    stroke: "2px #ff69b4"
   },
   {
     id: 2,
@@ -19,25 +21,31 @@ const BANNERS = [
     title: "AESTHETIC LIVING",
     subtitle: "Transform your space with our plushies",
     cta: "DISCOVER",
-    href: "/collections/all"
+    href: "/collections/all",
+    gradient: "from-white via-amber-100 to-white",
+    stroke: "2px #d97706"
   },
   {
     id: 3,
-    image: "/images/hero_banner_3.png",
+    image: "/images/hero_banner_3_new.png",
     alt: "Gugu Gaga World Cuddle Season",
     title: "CUDDLE SEASON IS HERE",
     subtitle: "The softest companions for every moment",
     cta: "SHOP PLUSHIES",
-    href: "/collections/all"
+    href: "/collections/all",
+    gradient: "from-white via-blue-200 to-white",
+    stroke: "2px #3b82f6"
   },
   {
     id: 4,
-    image: "/images/hero_banner_4.png",
+    image: "/images/hero_banner_4_new.png",
     alt: "Gugu Gaga World Gifts",
     title: "GIFT SOMETHING CUTE",
     subtitle: "Perfect presents for every occasion",
     cta: "EXPLORE GIFTS",
-    href: "/collections/all"
+    href: "/collections/all",
+    gradient: "from-white via-purple-200 to-white",
+    stroke: "2px #9333ea"
   }
 ];
 
@@ -135,8 +143,8 @@ export default function HomeHeroCarousel() {
             {/* Content */}
             <div className="absolute inset-0 flex flex-col justify-end pb-16 md:pb-32 px-6 md:px-16 lg:px-24 max-w-container-max-width mx-auto">
               <h2
-                className="font-display-lg text-4xl md:text-6xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-white via-pink-100 to-white font-bold tracking-tight mb-4 drop-shadow-2xl"
-                style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif', WebkitTextStroke: '2px #ff69b4' }}
+                className={`font-display-lg text-4xl md:text-6xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-r ${banner.gradient} font-bold tracking-tight mb-4 drop-shadow-2xl`}
+                style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif', WebkitTextStroke: banner.stroke }}
               >
                 {banner.title}
               </h2>
