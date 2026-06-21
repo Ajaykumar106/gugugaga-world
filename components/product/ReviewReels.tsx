@@ -38,7 +38,7 @@ export default function ReviewReels() {
         {REELS.map((reel) => (
           <div
             key={reel.id}
-            className="relative min-w-[220px] md:min-w-[280px] lg:min-w-[300px] aspect-[4/5] md:aspect-[9/16] rounded-[2rem] overflow-hidden snap-start cursor-pointer group flex-shrink-0 bg-gray-100"
+            className="relative min-w-[140px] md:min-w-[220px] lg:min-w-[260px] aspect-[3/4] md:aspect-[9/16] rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group flex-shrink-0 bg-gray-100"
           >
             {/* Image */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
