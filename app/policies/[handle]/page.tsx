@@ -17,11 +17,11 @@ interface PolicyPageProps {
   }>;
 }
 
-export default async function PolicyPage(props: PolicyPageProps) {
-  const params = await props.params;
-  
+export default async function PolicyPage({ params }: PolicyPageProps) {
+  const { handle } = await params;
+
   // Ensure the handle is one of the supported ones
-  if (!policyMap[params.handle]) {
+  if (!policyMap[handle]) {
     notFound();
   }
 
@@ -30,7 +30,7 @@ export default async function PolicyPage(props: PolicyPageProps) {
     notFound();
   }
 
-  const policyKey = policyMap[params.handle];
+  const policyKey = policyMap[handle];
   const policy = (policies as any)[policyKey];
 
   if (!policy) {
