@@ -5,11 +5,11 @@ import Link from 'next/link';
 
 const CATEGORIES = [
   { id: 1, name: "Plushies", image: "/images/penguin_premium_plush_hero.png" },
-  { id: 2, name: "Stationery", image: "/images/hero.png" },
-  { id: 3, name: "Lamps", image: "/images/lifestyle.png" },
-  { id: 4, name: "Bags", image: "/images/texture.png" },
-  { id: 5, name: "Keychains", image: "/images/penguin_keychain_hero.png" },
-  { id: 6, name: "Gifts", image: "/images/penguin_gifts_hero.png" },
+  { id: 2, name: "Stationery", image: "/images/hero_banner_1_new.png" },
+  { id: 3, name: "Lamps", image: "/images/hero_banner_2_new.png" },
+  { id: 4, name: "Bags", image: "/images/hero_banner_3_new.png" },
+  { id: 5, name: "Keychains", image: "/images/penguin_lifestyle_hero.png" },
+  { id: 6, name: "Gifts", image: "/images/penguin_premium_plush_hero.png" },
 ];
 
 export default function CategoryGrid() {
@@ -26,7 +26,7 @@ export default function CategoryGrid() {
               className="flex flex-col items-center gap-3 min-w-[90px] md:min-w-[120px] snap-start group flex-shrink-0"
             >
               {/* Circular Image Bubble */}
-              <div className="w-20 h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-3xl overflow-hidden border-2 border-gray-200 group-hover:border-digital-lavender transition-all duration-300 shadow-sm group-hover:shadow-lg bg-gray-50">
+              <div className="w-20 h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border border-gray-100 group-hover:border-digital-lavender transition-all duration-300 shadow-sm group-hover:shadow-md bg-gray-50 group-hover:-translate-y-1">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={category.image}

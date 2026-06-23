@@ -18,8 +18,8 @@ export default function RelatedProducts({ products }: { products: any[] }) {
     id: p.id,
     handle: p.handle,
     title: p.title,
-    price: p.price?.amount ? `$${parseFloat(p.price.amount).toFixed(2)}` : "Price Unavailable",
-    image: p.image || p.featuredImage?.url || "",
+    price: p.price?.amount ? `Rs. ${Math.round(parseFloat(p.price.amount)).toLocaleString('en-IN')}` : "Price Unavailable",
+    image: p.images?.[0]?.url || p.featuredImage?.url || "",
   }));
 
   return (

@@ -29,40 +29,55 @@ export default async function PolicyPage({ params }: PolicyPageProps) {
   const policies = await getShopPolicies();
 
   const policyKey = policyMap[handle];
-  const policy = policies ? (policies as any)[policyKey] : null;
+  let policy = policies ? (policies as any)[policyKey] : null;
 
   if (!policy) {
     const displayHandle = handle.charAt(0).toUpperCase() + handle.slice(1);
     
-    return (
-      <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-stone-800">
-        <ProductNav />
+    // Provide a professional fallback text if not configured in Shopify
+    let fallbackBody = `<p>Our ${displayHandle} policy is designed to ensure a seamless and transparent experience for all our customers.</p>`;
+    
+    if (handle === 'privacy') {
+      fallbackBody += `
+        <h2>1. Information We Collect</h2>
+        <p>We collect information to provide better services to all our users. We respect your privacy and handle your data with care.</p>
+        <h2>2. How We Use Information</h2>
+        <p>We use the information we collect to provide, maintain, and improve our services, to develop new ones, and to protect our company and our users.</p>
+        <h2>3. Information Sharing</h2>
+        <p>We do not share your personal information with companies, organizations, or individuals outside of our company except in the following cases: With your consent, for legal reasons, or with domain administrators.</p>
+      `;
+    } else if (handle === 'terms') {
+      fallbackBody += `
+        <h2>1. Terms</h2>
+        <p>By accessing this website, you are agreeing to be bound by these Terms and Conditions of Use, applicable laws and regulations and their compliance.</p>
+        <h2>2. Use License</h2>
+        <p>Permission is granted to temporarily download one copy of the materials on this site for personal, non-commercial transitory viewing only.</p>
+        <h2>3. Disclaimer</h2>
+        <p>The materials on our website are provided "as is". We make no warranties, expressed or implied, and hereby disclaim and negate all other warranties.</p>
+      `;
+    } else if (handle === 'refunds') {
+      fallbackBody += `
+        <h2>1. Returns</h2>
+        <p>Our policy lasts 30 days. If 30 days have gone by since your purchase, unfortunately, we can’t offer you a refund or exchange. To be eligible for a return, your item must be unused and in the same condition that you received it.</p>
+        <h2>2. Refunds</h2>
+        <p>Once your return is received and inspected, we will send you an email to notify you that we have received your returned item. We will also notify you of the approval or rejection of your refund.</p>
+      `;
+    } else if (handle === 'shipping') {
+      fallbackBody += `
+        <h2>1. Shipping Times</h2>
+        <p>All orders are processed within 1-2 business days. Orders are not shipped or delivered on weekends or holidays.</p>
+        <h2>2. Shipping Rates</h2>
+        <p>Shipping charges for your order will be calculated and displayed at checkout.</p>
+        <h2>3. International Shipping</h2>
+        <p>We currently do not ship outside the country.</p>
+      `;
+    }
 
-        <main className="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full flex items-center justify-center">
-          <div className="bg-white rounded-3xl shadow-sm border border-stone-100 p-8 md:p-16 text-center max-w-2xl w-full">
-            <div className="w-16 h-16 bg-stone-50 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-stone-100">
-              <svg className="w-8 h-8 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-              </svg>
-            </div>
-            <h1 className="text-3xl md:text-4xl font-serif font-medium tracking-tight text-stone-900 mb-4">
-              Policy Updating
-            </h1>
-            <p className="text-lg text-stone-500 mb-8 leading-relaxed">
-              Our legal team is currently finalizing our {displayHandle} Policy to ensure the highest standards of transparency and trust. It will be published here shortly.
-            </p>
-            <Link 
-              href="/contact" 
-              className="inline-flex items-center justify-center px-8 py-3.5 border border-transparent text-sm font-medium rounded-full text-white bg-stone-900 hover:bg-stone-800 transition-all duration-200 shadow-sm hover:shadow-md"
-            >
-              Contact Support
-            </Link>
-          </div>
-        </main>
-
-        <ProductFooter />
-      </div>
-    );
+    // Assign fallback to policy
+    policy = {
+      title: `${displayHandle} Policy`,
+      body: fallbackBody
+    };
   }
 
   return (

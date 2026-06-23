@@ -42,6 +42,27 @@ const StarRating = ({ count }: { count: number }) => (
 );
 
 export default function HappyCuties() {
+  const scrollContainerRef = React.useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = React.useState(false);
+  const [canScrollRight, setCanScrollRight] = React.useState(true);
+
+  const checkScroll = () => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 0);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 1);
+  };
+
+  const scrollBy = (direction: 'left' | 'right') => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const scrollAmount = 400; // Roughly one review card width
+    el.scrollBy({
+      left: direction === 'left' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth'
+    });
+  };
+
   return (
     <section className="pt-6 pb-12 md:pt-10 md:pb-20 bg-white overflow-hidden">
       {/* Title Section */}
@@ -55,36 +76,64 @@ export default function HappyCuties() {
       </div>
 
       {/* Review Cards — Horizontal Scroll */}
-      <div className="flex gap-4 md:gap-6 overflow-x-auto pl-6 pr-4 md:pl-12 md:pr-margin-desktop pb-6 hide-scrollbar snap-x snap-mandatory scroll-pl-6 md:scroll-pl-12">
-        {REVIEWS.map((review) => (
-          <div
-            key={review.id}
-            className="min-w-[320px] md:min-w-[500px] lg:min-w-[560px] bg-white rounded-3xl border border-gray-200 overflow-hidden flex flex-col md:flex-row snap-start hover:shadow-xl transition-shadow duration-300 group"
-          >
-            {/* Left — Image */}
-            <div className="w-full md:w-2/5 aspect-square md:aspect-auto relative overflow-hidden bg-gray-50 flex-shrink-0">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={review.image}
-                alt={review.name}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
+      <div className="relative group max-w-container-max-width mx-auto">
+        {/* Left Arrow */}
+        <button
+          onClick={() => scrollBy('left')}
+          className={`hidden md:flex absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white border border-gray-200 shadow-lg items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
+            !canScrollLeft ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+          aria-label="Scroll left"
+        >
+          <span className="material-symbols-outlined text-2xl">chevron_left</span>
+        </button>
+
+        {/* Right Arrow */}
+        <button
+          onClick={() => scrollBy('right')}
+          className={`hidden md:flex absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white border border-gray-200 shadow-lg items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
+            !canScrollRight ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+          aria-label="Scroll right"
+        >
+          <span className="material-symbols-outlined text-2xl">chevron_right</span>
+        </button>
+
+        <div 
+          ref={scrollContainerRef}
+          onScroll={checkScroll}
+          className="flex gap-4 md:gap-6 overflow-x-auto pl-6 pr-4 md:px-margin-desktop pb-6 hide-scrollbar snap-x snap-mandatory scroll-pl-6 md:scroll-pl-margin-desktop"
+        >
+          {REVIEWS.map((review) => (
+            <div
+              key={review.id}
+              className="min-w-[320px] md:min-w-[500px] lg:min-w-[560px] flex-none bg-white rounded-3xl border border-gray-100 overflow-hidden flex flex-col md:flex-row snap-start hover:shadow-md transition-shadow duration-300 group"
+            >
+              {/* Left — Image */}
+              <div className="w-full md:w-2/5 aspect-square md:aspect-auto relative overflow-hidden bg-gray-50 flex-shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={review.image}
+                  alt={review.name}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+
+              {/* Right — Content */}
+              <div className="w-full md:w-3/5 flex flex-col justify-center p-5 md:p-7 lg:p-8">
+                <StarRating count={review.stars} />
+
+                <p className="mt-4 text-sm md:text-[15px] font-normal text-elegant-charcoal/85 uppercase tracking-wider leading-relaxed">
+                  &ldquo;{review.text}&rdquo;
+                </p>
+
+                <p className="mt-5 md:mt-6 text-sm font-bold text-digital-lavender uppercase tracking-[0.15em]">
+                  {review.name}
+                </p>
+              </div>
             </div>
-
-            {/* Right — Content */}
-            <div className="w-full md:w-3/5 flex flex-col justify-center p-5 md:p-7 lg:p-8">
-              <StarRating count={review.stars} />
-
-              <p className="mt-4 text-sm md:text-[15px] font-normal text-elegant-charcoal/85 uppercase tracking-wider leading-relaxed">
-                &ldquo;{review.text}&rdquo;
-              </p>
-
-              <p className="mt-5 md:mt-6 text-sm font-bold text-digital-lavender uppercase tracking-[0.15em]">
-                {review.name}
-              </p>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -80,7 +80,7 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
 
         {/* Dot indicators */}
         {images.length > 1 && (
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10 flex-wrap justify-center w-[90%]">
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10 flex-wrap justify-center w-[90%] md:hidden">
             {images.map((_, idx) => (
               <button
                 key={idx}
@@ -92,6 +92,28 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
           </div>
         )}
       </div>
+
+      {/* Thumbnails Grid (Desktop & Mobile Below) */}
+      {images.length > 1 && (
+        <div className="mt-4 flex gap-3 overflow-x-auto hide-scrollbar pb-2">
+          {images.map((img, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrentIndex(idx)}
+              className={`relative w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all ${
+                currentIndex === idx ? 'border-digital-lavender' : 'border-transparent hover:border-outline-variant/30 opacity-70 hover:opacity-100'
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Fullscreen Lightbox Modal */}
       {isLightboxOpen && (

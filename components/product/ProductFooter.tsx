@@ -154,12 +154,10 @@ export default function ProductFooter() {
                 />
                 <button
                   type="submit"
-                  className="bg-elegant-charcoal text-white px-4 py-2.5 rounded-r-full hover:bg-digital-lavender transition-colors flex items-center justify-center"
+                  className="bg-elegant-charcoal text-white px-6 py-2.5 rounded-r-full hover:bg-digital-lavender transition-colors flex items-center justify-center font-bold text-xs tracking-widest uppercase"
                   aria-label="Subscribe"
                 >
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
+                  Subscribe
                 </button>
               </form>
             </div>

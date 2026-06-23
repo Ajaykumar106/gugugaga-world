@@ -1,51 +1,39 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import Link from 'next/link';
 
 const BANNERS = [
   {
     id: 1,
-    image: "/images/hero_banner_1_new.png",
-    alt: "Gugu Gaga World Kawaii Plushies",
-    title: "KAWAII VIBES ONLY",
+    type: "image", // can be "video" later
+    src: "/images/uni_hero_1.png", // Gugu Gaga meme plushie placeholder
+    alt: "Gugu Gaga World Premium Plushies",
+    title: "KAWAII VIBES",
     subtitle: "New Premium Collection Drop",
     cta: "SHOP NOW",
     href: "/collections/all",
-    gradient: "from-white via-pink-200 to-white",
-    stroke: "2px #ff69b4"
   },
   {
     id: 2,
-    image: "/images/hero_banner_2_new.png",
+    type: "video",
+    src: "", // Video placeholder for user to add later
+    poster: "/images/uni_hero_2.png",
     alt: "Gugu Gaga World Aesthetic Room",
     title: "AESTHETIC LIVING",
-    subtitle: "Transform your space with our plushies",
+    subtitle: "Transform your space",
     cta: "DISCOVER",
     href: "/collections/all",
-    gradient: "from-white via-amber-100 to-white",
-    stroke: "2px #d97706"
   },
   {
     id: 3,
-    image: "/images/hero_banner_3_new.png",
+    type: "image",
+    src: "/images/uni_hero_3.png",
     alt: "Gugu Gaga World Cuddle Season",
-    title: "CUDDLE SEASON IS HERE",
-    subtitle: "The softest companions for every moment",
+    title: "CUDDLE SEASON",
+    subtitle: "The softest companions",
     cta: "SHOP PLUSHIES",
     href: "/collections/all",
-    gradient: "from-white via-blue-200 to-white",
-    stroke: "2px #3b82f6"
-  },
-  {
-    id: 4,
-    image: "/images/hero_banner_4_new.png",
-    alt: "Gugu Gaga World Gifts",
-    title: "GIFT SOMETHING CUTE",
-    subtitle: "Perfect presents for every occasion",
-    cta: "EXPLORE GIFTS",
-    href: "/collections/all",
-    gradient: "from-white via-purple-200 to-white",
-    stroke: "2px #9333ea"
   }
 ];
 
@@ -60,10 +48,9 @@ export default function HomeHeroCarousel() {
     if (autoSlideRef.current) clearInterval(autoSlideRef.current);
     autoSlideRef.current = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % BANNERS.length);
-    }, 5000);
+    }, 6000); // 6 seconds for better read time
   }, []);
 
-  // Auto-slide every 5 seconds
   useEffect(() => {
     resetAutoSlide();
     return () => {
@@ -87,7 +74,6 @@ export default function HomeHeroCarousel() {
     goTo((currentIndex - 1 + BANNERS.length) % BANNERS.length);
   }, [currentIndex, goTo]);
 
-  // Touch swipe support
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
     touchEndX.current = null;
@@ -100,14 +86,9 @@ export default function HomeHeroCarousel() {
   const handleTouchEnd = () => {
     if (touchStartX.current === null || touchEndX.current === null) return;
     const distance = touchStartX.current - touchEndX.current;
-    const minSwipeDistance = 50;
-
-    if (Math.abs(distance) >= minSwipeDistance) {
-      if (distance > 0) {
-        goNext();
-      } else {
-        goPrev();
-      }
+    if (Math.abs(distance) >= 50) {
+      if (distance > 0) goNext();
+      else goPrev();
     }
     touchStartX.current = null;
     touchEndX.current = null;
@@ -115,13 +96,12 @@ export default function HomeHeroCarousel() {
 
   return (
     <section
-      className="relative w-full h-[60vh] md:h-[85vh] overflow-hidden bg-white px-4 md:px-margin-desktop py-4 md:py-8"
+      className="relative w-full aspect-[4/5] md:aspect-auto md:h-[85vh] overflow-hidden bg-white"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl">
-        {/* Slides with crossfade */}
+      <div className="relative w-full h-full">
         {BANNERS.map((banner, index) => (
           <div
             key={banner.id}
@@ -130,33 +110,52 @@ export default function HomeHeroCarousel() {
             }`}
             aria-hidden={index !== currentIndex}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={banner.image}
-              alt={banner.alt}
-              className="absolute inset-0 w-full h-full object-cover object-center rounded-3xl"
-              loading={index === 0 ? "eager" : "lazy"}
-            />
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 rounded-3xl" />
+            {banner.type === 'video' ? (
+              <div className="absolute inset-0 w-full h-full bg-gray-100 flex items-center justify-center">
+                {banner.src ? (
+                  <video 
+                    src={banner.src} 
+                    poster={banner.poster}
+                    autoPlay 
+                    muted 
+                    loop 
+                    playsInline 
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="text-center p-4">
+                     <span className="material-symbols-outlined text-4xl text-gray-400 mb-2">movie</span>
+                     <p className="text-gray-500 font-body-md">Video Placeholder (Add src later)</p>
+                  </div>
+                )}
+              </div>
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={banner.src}
+                alt={banner.alt}
+                className="absolute inset-0 w-full h-full object-cover object-center"
+                loading={index === 0 ? "eager" : "lazy"}
+              />
+            )}
+            
+            {/* Minimalist Gradient Overlay for readability */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
 
-            {/* Content */}
-            <div className="absolute inset-0 flex flex-col justify-end pb-16 md:pb-32 px-6 md:px-16 lg:px-24 max-w-container-max-width mx-auto">
-              <h2
-                className={`font-display-lg text-4xl md:text-6xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-r ${banner.gradient} font-bold tracking-tight mb-4 drop-shadow-2xl`}
-                style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif', WebkitTextStroke: banner.stroke }}
-              >
+            {/* Content Container */}
+            <div className="absolute inset-0 flex flex-col justify-end pb-16 md:pb-24 px-6 md:px-16 lg:px-24 max-w-container-max-width mx-auto">
+              <h2 className="font-display-lg text-4xl md:text-6xl lg:text-7xl text-white font-bold tracking-tight mb-3 drop-shadow-md">
                 {banner.title}
               </h2>
-              <p className="text-lg md:text-2xl text-white/90 font-body-md mb-8 max-w-2xl drop-shadow-md">
+              <p className="text-lg md:text-xl text-white/95 font-body-md mb-8 max-w-xl drop-shadow">
                 {banner.subtitle}
               </p>
-              <a
+              <Link
                 href={banner.href}
-                className="inline-flex items-center justify-center bg-white text-elegant-charcoal px-8 py-4 rounded-full font-bold text-sm md:text-base uppercase tracking-widest hover:bg-digital-lavender hover:text-white transition-colors duration-300 w-fit shadow-xl"
+                className="inline-flex items-center justify-center bg-digital-lavender text-white px-8 py-4 rounded-full font-bold text-sm md:text-base uppercase tracking-widest hover:bg-elegant-charcoal hover:scale-105 transition-all duration-300 w-fit shadow-lg"
               >
                 {banner.cta}
-              </a>
+              </Link>
             </div>
           </div>
         ))}
@@ -164,27 +163,27 @@ export default function HomeHeroCarousel() {
         {/* Navigation Arrows */}
         <button
           onClick={goPrev}
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-12 md:h-12 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-sm flex items-center justify-center text-white transition-all z-20"
+          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/30 hover:bg-white/60 backdrop-blur-md flex items-center justify-center text-white hover:text-elegant-charcoal transition-all z-20"
           aria-label="Previous slide"
         >
-          <span className="material-symbols-outlined text-xl md:text-3xl">chevron_left</span>
+          <span className="material-symbols-outlined text-2xl">chevron_left</span>
         </button>
         <button
           onClick={goNext}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-12 md:h-12 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-sm flex items-center justify-center text-white transition-all z-20"
+          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/30 hover:bg-white/60 backdrop-blur-md flex items-center justify-center text-white hover:text-elegant-charcoal transition-all z-20"
           aria-label="Next slide"
         >
-          <span className="material-symbols-outlined text-xl md:text-3xl">chevron_right</span>
+          <span className="material-symbols-outlined text-2xl">chevron_right</span>
         </button>
 
-        {/* Dot Indicators */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+        {/* Minimal Dot Indicators */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2.5 z-20">
           {BANNERS.map((_, index) => (
             <button
               key={index}
               onClick={() => goTo(index)}
-              className={`h-3 rounded-full transition-all duration-300 ${
-                index === currentIndex ? "bg-white w-8" : "bg-white/50 hover:bg-white/80 w-3"
+              className={`h-2 rounded-full transition-all duration-300 ${
+                index === currentIndex ? "bg-white w-8" : "bg-white/50 hover:bg-white/80 w-2"
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />

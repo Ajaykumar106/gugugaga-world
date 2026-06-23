@@ -16,8 +16,8 @@ const UserIcon = ({ className = "w-6 h-6" }: { className?: string }) => (
 
 const NAV_LINKS = [
   { label: 'SHOP+', href: '/collections' },
+  { label: 'TRENDING', href: '/collections?sort=best-selling' },
   { label: 'NEW IN', href: '/collections?sort=newest' },
-  { label: 'COLLECTIONS', href: '/collections' },
   { label: 'ABOUT', href: '/about' },
 ];
 

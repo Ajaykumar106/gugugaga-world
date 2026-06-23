@@ -54,11 +54,11 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
   return (
     <section className="py-12 md:py-16 bg-white overflow-hidden">
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8">
-        <div className="flex justify-between items-end border-b border-elegant-charcoal/10 pb-4">
+        <div className="flex justify-between items-end border-b border-gray-100 pb-4">
           <h2 className="font-headline-md text-2xl md:text-4xl text-elegant-charcoal font-bold tracking-tight uppercase text-left">
             {title}
           </h2>
-          <a href={linkUrl || "/collections/all"} className="text-sm font-bold text-digital-lavender hover:text-elegant-charcoal uppercase tracking-widest transition-colors flex items-center gap-1">
+          <a href={linkUrl || "/collections"} className="text-sm font-bold text-digital-lavender hover:text-elegant-charcoal uppercase tracking-widest transition-colors flex items-center gap-1">
             VIEW ALL <span className="material-symbols-outlined text-sm">arrow_forward_ios</span>
           </a>
         </div>
@@ -68,7 +68,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
         {/* Left Arrow - desktop only */}
         <button
           onClick={() => scrollBy('left')}
-          className={`hidden md:flex absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
+          className={`hidden md:flex absolute left-4 md:left-8 top-1/3 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
             !canScrollLeft ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
           aria-label="Scroll left"
@@ -79,7 +79,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
         {/* Right Arrow - desktop only */}
         <button
           onClick={() => scrollBy('right')}
-          className={`hidden md:flex absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
+          className={`hidden md:flex absolute right-4 md:right-8 top-1/3 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all ${
             !canScrollRight ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
           aria-label="Scroll right"
@@ -105,7 +105,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                 href={`/products/${product.handle}`}
                 className="flex flex-col min-w-[160px] md:min-w-[260px] w-[160px] md:w-[260px] snap-start group"
               >
-                <div className="aspect-[4/5] bg-surface-container-low rounded-2xl overflow-hidden mb-4 relative">
+                <div className="aspect-[4/5] bg-gray-50 border border-gray-100 rounded-2xl overflow-hidden mb-4 relative transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
                   {firstImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -114,28 +114,35 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-elegant-charcoal/30">
+                    <div className="w-full h-full flex items-center justify-center text-elegant-charcoal/20">
                       <span className="material-symbols-outlined text-4xl">image</span>
                     </div>
                   )}
                   {/* NEW Badge */}
-                  <div className="absolute top-3 left-3 bg-teal-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                  <div className="absolute top-3 left-3 bg-digital-lavender text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
                     {badgeText || 'NEW'}
+                  </div>
+                  
+                  {/* Add to cart hover button overlay */}
+                  <div className="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none md:pointer-events-auto">
+                    <button className="w-full bg-white/90 backdrop-blur-sm text-elegant-charcoal py-2 rounded-full font-bold text-sm tracking-wide shadow-sm hover:bg-elegant-charcoal hover:text-white transition-colors">
+                      + ADD TO CART
+                    </button>
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-1.5 px-1">
                   {/* Star Rating */}
                   <StarRating />
                   <h3 className="font-bold text-sm md:text-base text-elegant-charcoal truncate">
                     {product.title}
                   </h3>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-base md:text-lg text-elegant-charcoal">
+                    <span className="font-bold text-base md:text-lg text-digital-lavender">
                       {priceAmount ? formatINR(priceAmount) : 'Price Unavailable'}
                     </span>
                     {hasCompareAt && (
-                      <span className="text-xs md:text-sm text-elegant-charcoal/50 line-through">
+                      <span className="text-xs md:text-sm text-gray-400 line-through">
                         {formatINR(compareAtAmount)}
                       </span>
                     )}

@@ -31,7 +31,6 @@ export async function generateMetadata(props: { params: Promise<{ handle: string
   };
 }
 
-import ReviewReels from '@/components/product/ReviewReels';
 import HappyCuties from '@/components/product/HappyCuties';
 import ReviewsSection from '@/components/product/ReviewsSection';
 
@@ -74,9 +73,9 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
         
         {/* Uniseoul Style Bottom Sections */}
         <div className="mt-16 md:mt-24">
+          <RelatedProducts products={allProducts} />
           <ReviewsSection />
           <HappyCuties />
-          <ReviewReels />
         </div>
       </main>
       <ProductFooter />
