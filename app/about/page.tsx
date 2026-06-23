@@ -13,34 +13,50 @@ export default function AboutPage() {
       <ProductNav />
       <main className="min-h-screen">
         {/* Hero */}
-        <section className="bg-gradient-to-br from-digital-lavender/30 via-warm-cream to-primary-container/40 py-20 md:py-32">
-          <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop text-center">
-            <h1 className="font-display-lg text-6xl md:text-8xl text-elegant-charcoal font-bold mb-6">About Gugu Gaga World</h1>
-            <p className="font-body-lg text-2xl text-elegant-charcoal/80 max-w-3xl mx-auto leading-relaxed">
+        <section className="relative w-full h-[60vh] bg-elegant-charcoal overflow-hidden flex items-center justify-center">
+          <div className="absolute inset-0 opacity-50">
+            <img src="/images/penguin_lifestyle_hero.png" alt="About Header" className="w-full h-full object-cover grayscale" />
+          </div>
+          <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <span className="text-digital-lavender font-bold tracking-[0.4em] uppercase text-sm md:text-base mb-6 block">
+              Gugu Gaga Official
+            </span>
+            <h1 className="text-5xl md:text-8xl font-display-lg font-black text-white uppercase tracking-wider drop-shadow-2xl leading-tight mb-6">
+              ABOUT GUGU GAGA WORLD
+            </h1>
+            <p className="font-body-lg text-xl md:text-2xl text-white/90 max-w-2xl mx-auto font-medium">
               We create premium penguin plushies and collectibles that bring comfort, joy, and a touch of magic to your everyday life.
             </p>
           </div>
         </section>
 
         {/* Our Story */}
-        <section className="py-20 max-w-container-max-width mx-auto px-4 md:px-margin-desktop">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <section className="py-24 max-w-7xl mx-auto px-4 md:px-margin-desktop">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <span className="text-primary font-bold uppercase tracking-widest text-sm mb-4 block">Our Story</span>
-              <h2 className="font-display-lg text-4xl text-elegant-charcoal mb-6">Born from a Love for Penguins</h2>
-              <p className="text-lg text-elegant-charcoal/80 mb-6 leading-relaxed">
-                Gugu Gaga World started with a simple idea: everyone deserves a soft, comforting companion. 
-                Our founder&apos;s fascination with penguins — their resilience, their community, their adorable waddle — 
-                inspired a brand dedicated to crafting the highest quality plush companions.
-              </p>
-              <p className="text-lg text-elegant-charcoal/80 leading-relaxed">
-                Every product we create is designed with care, using premium materials that feel incredible to touch 
-                and are built to last. From our signature plushies to our cozy apparel line, quality is never compromised.
-              </p>
+              <span className="text-[#00A896] font-bold uppercase tracking-[0.2em] text-sm mb-6 block border-b border-gray-200 pb-4">Our Story</span>
+              <h2 className="font-display-lg text-5xl md:text-6xl text-elegant-charcoal mb-8 leading-tight font-black uppercase tracking-wide">
+                BORN FROM A LOVE FOR PENGUINS
+              </h2>
+              <div className="prose prose-lg text-elegant-charcoal/80 leading-[1.8]">
+                <p className="text-xl font-medium text-elegant-charcoal">
+                  Gugu Gaga World started with a simple idea: everyone deserves a soft, comforting companion. 
+                </p>
+                <p>
+                  Our founder&apos;s fascination with penguins — their resilience, their community, their adorable waddle — 
+                  inspired a brand dedicated to crafting the highest quality plush companions.
+                </p>
+                <p>
+                  Every product we create is designed with care, using premium materials that feel incredible to touch 
+                  and are built to last. From our signature plushies to our cozy apparel line, quality is never compromised.
+                </p>
+              </div>
             </div>
-            <div className="bg-surface-container-low rounded-3xl p-12 flex flex-col items-center justify-center aspect-square border border-outline-variant/20">
-              <span className="text-8xl mb-4">🐧</span>
-              <span className="font-display-lg text-2xl text-primary text-center">Crafted with Love</span>
+            <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
+              <img src="/images/cute_penguin_hero.png" alt="Penguin Story" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-12">
+                <span className="font-display-lg text-4xl text-white tracking-widest uppercase">Crafted with Love</span>
+              </div>
             </div>
           </div>
         </section>

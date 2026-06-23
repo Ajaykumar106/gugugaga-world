@@ -32,7 +32,7 @@ export default function StickerDownload() {
               Bring some kawaii magic to your chats! Download our exclusive Gugu Gaga emoji packs and digital stickers directly from our Pinterest board.
             </p>
             <a 
-              href="https://pinterest.com" 
+              href="https://www.pinterest.com/search/pins/?q=gugu%20gaga" 
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#E60023] hover:bg-[#c8001e] text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest transition-transform active:scale-95 shadow-md"

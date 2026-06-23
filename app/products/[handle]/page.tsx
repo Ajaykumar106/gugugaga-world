@@ -34,6 +34,8 @@ export async function generateMetadata(props: { params: Promise<{ handle: string
 import HappyCuties from '@/components/product/HappyCuties';
 import ReviewsSection from '@/components/product/ReviewsSection';
 
+import ProductVideoCard from '@/components/product/ProductVideoCard';
+
 export default async function ProductPage(props: { params: Promise<{ handle: string }> }) {
   const { handle } = await props.params;
   const [product, policies, allProducts] = await Promise.all([
@@ -74,6 +76,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
         {/* Uniseoul Style Bottom Sections */}
         <div className="mt-16 md:mt-24">
           <RelatedProducts products={allProducts} />
+          <ProductVideoCard />
           <ReviewsSection />
           <HappyCuties />
         </div>

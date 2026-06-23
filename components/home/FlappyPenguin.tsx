@@ -20,6 +20,7 @@ export default function FlappyPenguin() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [gameOver, setGameOver] = useState(false);
   const [score, setScore] = useState(0);
+  const [selectedCharacter, setSelectedCharacter] = useState<string | null>(null);
 
   // Game State Refs (to avoid dependency cycles in requestAnimationFrame)
   const birdY = useRef(200);
@@ -28,16 +29,25 @@ export default function FlappyPenguin() {
   const frameRef = useRef<number>(0);
   const penguinImage = useRef<HTMLImageElement | null>(null);
 
-  // Load Image
+  const characters = [
+    { id: 'sleepy', name: 'Sleepy Gugu', src: '/images/sleeping_penguin_mascot.png' },
+    { id: 'hero', name: 'Hero Gugu', src: '/images/cute_penguin_hero.png' },
+    { id: 'plush', name: 'Plush Gugu', src: '/images/penguin_premium_plush_hero.png' },
+  ];
+
+  // Load Image when character is selected
   useEffect(() => {
+    if (!selectedCharacter) return;
     const img = new Image();
-    img.src = '/images/sleeping_penguin_mascot.png';
+    const character = characters.find(c => c.id === selectedCharacter);
+    img.src = character?.src || characters[0].src;
     img.onload = () => {
       penguinImage.current = img;
     };
-  }, []);
+  }, [selectedCharacter]);
 
   const jump = useCallback(() => {
+    if (!selectedCharacter) return;
     if (!isPlaying && !gameOver) {
       setIsPlaying(true);
       birdVelocity.current = JUMP_STRENGTH;
@@ -189,8 +199,28 @@ export default function FlappyPenguin() {
           />
 
           {/* Overlays */}
-          {!isPlaying && !gameOver && (
-            <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white p-6">
+          {!selectedCharacter && (
+            <div className="absolute inset-0 bg-white flex flex-col items-center justify-center p-6 z-40">
+              <h3 className="font-display-lg font-bold text-3xl mb-6 text-elegant-charcoal uppercase tracking-wider text-center">CHOOSE YOUR CHARACTER</h3>
+              <div className="flex gap-4">
+                {characters.map(c => (
+                  <button 
+                    key={c.id} 
+                    onClick={(e) => { e.stopPropagation(); setSelectedCharacter(c.id); }}
+                    className="flex flex-col items-center gap-2 p-4 bg-[#FFFDF8] border-2 border-outline-variant/30 rounded-2xl hover:border-[#00A896] hover:bg-[#F0FAFA] transition-all"
+                  >
+                    <div className="w-20 h-20 relative">
+                      <img src={c.src} alt={c.name} className="object-contain w-full h-full" />
+                    </div>
+                    <span className="font-bold text-sm text-elegant-charcoal">{c.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {selectedCharacter && !isPlaying && !gameOver && (
+            <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white p-6 z-30">
               <span className="material-symbols-outlined text-6xl mb-4 animate-bounce">touch_app</span>
               <h3 className="font-bold text-2xl uppercase tracking-widest">TAP TO START</h3>
             </div>

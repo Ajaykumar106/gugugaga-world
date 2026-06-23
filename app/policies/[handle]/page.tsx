@@ -81,30 +81,36 @@ export default async function PolicyPage({ params }: PolicyPageProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-stone-800">
+    <div className="min-h-screen flex flex-col bg-white text-stone-800">
       <ProductNav />
 
-      <main className="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
-        <article className="bg-white rounded-3xl shadow-sm border border-stone-100 p-8 md:p-16">
-          <header className="mb-12 border-b border-stone-200 pb-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-serif font-medium tracking-tight text-stone-900 mb-4">
-              {policy.title}
-            </h1>
-            <p className="text-stone-500 uppercase tracking-widest text-sm">
-              Gugu Gaga World Policies
-            </p>
-          </header>
+      {/* Hero Banner */}
+      <div className="relative w-full h-[40vh] md:h-[50vh] bg-elegant-charcoal overflow-hidden flex items-center justify-center">
+        <div className="absolute inset-0 opacity-40">
+          <img src="/images/penguin_lifestyle_hero.png" alt="Policy Header" className="w-full h-full object-cover grayscale blur-sm" />
+        </div>
+        <div className="relative z-10 text-center px-4">
+          <span className="text-digital-lavender font-bold tracking-[0.3em] uppercase text-sm md:text-base mb-4 block">
+            Gugu Gaga Official
+          </span>
+          <h1 className="text-5xl md:text-7xl font-display-lg font-black text-white uppercase tracking-wider drop-shadow-xl">
+            {policy.title}
+          </h1>
+        </div>
+      </div>
 
+      <main className="flex-grow max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
+        <article className="prose prose-lg md:prose-xl prose-stone max-w-none">
           <div
-            className="policy-content space-y-6 text-stone-700 leading-relaxed 
-              [&>h1]:text-3xl [&>h1]:font-display-lg [&>h1]:text-elegant-charcoal [&>h1]:mt-10 [&>h1]:mb-4 [&>h1]:uppercase
-              [&>h2]:text-2xl [&>h2]:font-display-lg [&>h2]:text-elegant-charcoal [&>h2]:mt-10 [&>h2]:mb-4 [&>h2]:uppercase
+            className="policy-content space-y-8 text-elegant-charcoal leading-relaxed 
+              [&>h1]:text-3xl [&>h1]:font-display-lg [&>h1]:text-elegant-charcoal [&>h1]:mt-12 [&>h1]:mb-6 [&>h1]:uppercase [&>h1]:tracking-wide
+              [&>h2]:text-2xl [&>h2]:font-display-lg [&>h2]:text-[#00A896] [&>h2]:mt-12 [&>h2]:mb-4 [&>h2]:uppercase [&>h2]:border-b [&>h2]:border-gray-100 [&>h2]:pb-4
               [&>h3]:text-xl [&>h3]:font-display-lg [&>h3]:text-elegant-charcoal [&>h3]:mt-8 [&>h3]:mb-3 [&>h3]:uppercase
-              [&>p]:mb-4 [&>p]:leading-relaxed
-              [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-4 [&>ul>li]:mb-2
-              [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-4 [&>ol>li]:mb-2
-              [&>a]:text-blue-600 [&>a]:underline hover:[&>a]:text-blue-800
-              [&>strong]:text-stone-900 [&>strong]:font-semibold"
+              [&>p]:mb-6 [&>p]:leading-[1.8] [&>p:first-of-type]:text-xl [&>p:first-of-type]:font-medium [&>p:first-of-type]:text-gray-500
+              [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul>li]:mb-3 [&>ul>li]:leading-relaxed
+              [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol>li]:mb-3 [&>ol>li]:leading-relaxed
+              [&>a]:text-[#00A896] [&>a]:underline hover:[&>a]:text-elegant-charcoal [&>a]:transition-colors
+              [&>strong]:text-elegant-charcoal [&>strong]:font-bold"
             dangerouslySetInnerHTML={{ __html: policy.body }}
           />
         </article>

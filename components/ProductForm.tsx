@@ -84,7 +84,13 @@ export default function ProductForm({ variants }: ProductFormProps) {
             </span>
           </div>
         ) : (
-          <span className="out-of-stock-text">Currently out of stock</span>
+          <div className="flex flex-col gap-2 p-4 bg-red-50 rounded-xl border border-red-100">
+            <span className="font-bold text-red-600 text-lg uppercase flex items-center gap-2">
+              <span className="material-symbols-outlined">error</span>
+              NOT AVAILABLE
+            </span>
+            <p className="text-sm text-red-500">This item is currently sold out. Check below for similar products you might love!</p>
+          </div>
         )}
       </div>
 
@@ -95,6 +101,7 @@ export default function ProductForm({ variants }: ProductFormProps) {
             type="button"
             onClick={() => setQuantity(Math.max(1, quantity - 1))}
             aria-label="Decrease quantity"
+            disabled={!selectedVariant.availableForSale}
           >
             -
           </button>
@@ -103,19 +110,29 @@ export default function ProductForm({ variants }: ProductFormProps) {
             type="button"
             onClick={() => setQuantity(quantity + 1)}
             aria-label="Increase quantity"
+            disabled={!selectedVariant.availableForSale}
           >
             +
           </button>
         </div>
 
-        <button 
-          className={`product-form__add-btn ${isAdding ? 'loading' : ''}`}
-          onClick={handleAddToCart}
-          onMouseEnter={playHoverSound}
-          disabled={isAdding || !selectedVariant.availableForSale}
-        >
-          {isAdding ? 'Adding...' : 'Add to Cart'}
-        </button>
+        {selectedVariant.availableForSale ? (
+          <button 
+            className={`product-form__add-btn ${isAdding ? 'loading' : ''}`}
+            onClick={handleAddToCart}
+            onMouseEnter={playHoverSound}
+            disabled={isAdding}
+          >
+            {isAdding ? 'Adding...' : 'Add to Cart'}
+          </button>
+        ) : (
+          <button 
+            className="w-full bg-gray-300 text-white rounded-full py-4 font-bold text-lg cursor-not-allowed transition-all"
+            disabled
+          >
+            SOLD OUT
+          </button>
+        )}
       </div>
 
       <StickyCartBar 
