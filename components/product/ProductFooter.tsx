@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import TrustBadges from '../TrustBadges';
 
 const SHOP_LINKS = [
   { label: 'Shop All', href: '/collections/all' },
@@ -37,7 +38,10 @@ export default function ProductFooter() {
 
   return (
     <>
-      <footer className="bg-[#FFFDF8] mt-16">
+      <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop py-8 border-t border-elegant-charcoal/5">
+        <TrustBadges />
+      </div>
+      <footer className="bg-[#FFFDF8] mt-8">
         {/* Main Footer Grid */}
         <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop py-12 md:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
