@@ -4,6 +4,10 @@ import ProductFooter from "@/components/product/ProductFooter";
 import HomeHeroCarousel from "@/components/home/HomeHeroCarousel";
 import CategoryRow from "@/components/home/CategoryRow";
 import ProductSlider from "@/components/home/ProductSlider";
+import LifestyleProductSlider from "@/components/home/LifestyleProductSlider";
+import FlappyPenguin from "@/components/home/FlappyPenguin";
+import StickerDownload from "@/components/home/StickerDownload";
+import ProductVideoGallery from "@/components/home/ProductVideoGallery";
 import OurJourney from "@/components/home/OurJourney";
 import HappyCuties from "@/components/product/HappyCuties";
 import ReviewReels from "@/components/product/ReviewReels";
@@ -42,16 +46,25 @@ export default async function Home() {
         {/* 5. Trending Product Slider */}
         <ProductSlider title="TRENDING NOW" products={trendingProducts} badgeText="TRENDING" linkUrl="/collections?category=Trending" />
 
-        {/* 6. New Arrivals Slider */}
-        <ProductSlider title="NEW IN" products={newArrivals} badgeText="NEW" />
+        {/* 6. New Lifestyle Slider (Perfume Screenshot Layout) */}
+        <LifestyleProductSlider title="NEW IN" products={newArrivals} />
 
-        {/* 7. Uniseoul Journey Section */}
+        {/* 7. Product Video Showcase */}
+        <ProductVideoGallery />
+
+        {/* 8. Uniseoul Journey Section */}
         <OurJourney />
 
-        {/* 8. Uniseoul Review Cards */}
+        {/* 9. Flappy Penguin Game */}
+        <FlappyPenguin />
+
+        {/* 10. Pinterest Stickers */}
+        <StickerDownload />
+
+        {/* 11. Uniseoul Review Cards */}
         <HappyCuties />
 
-        {/* 8. Uniseoul Reels */}
+        {/* 12. Uniseoul Reels */}
         <ReviewReels />
 
         {/* 9. Newsletter & Footer */}

@@ -4,6 +4,7 @@ import { SoundProvider } from "@/components/SoundContext";
 import { CartProvider } from "@/components/CartContext";
 import { CurrencyProvider } from "@/components/CurrencyContext";
 import CartDrawer from "@/components/CartDrawer";
+import NewsletterPopup from "@/components/home/NewsletterPopup";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -110,6 +111,7 @@ export default function RootLayout({
             <SoundProvider>
               {children}
               <CartDrawer />
+              <NewsletterPopup />
             </SoundProvider>
           </CartProvider>
         </CurrencyProvider>
