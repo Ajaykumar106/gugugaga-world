@@ -96,13 +96,13 @@ export default function AboutPage() {
           <h2 className="font-display-lg text-3xl text-elegant-charcoal text-center mb-10">Accepted Payment Methods</h2>
           <div className="flex flex-wrap justify-center gap-4 md:gap-6">
             {[
+              { name: 'Razorpay', svg: <svg viewBox="0 0 48 32" className="w-12 h-8"><rect width="48" height="32" rx="4" fill="#02042B"/><path d="M14 21.5l14.5-12h4L18 21.5h-4z" fill="#3395FF"/><path d="M23.5 21.5l5.5-12h4L27.5 21.5h-4z" fill="#00ED7C"/></svg> },
+              { name: 'UPI', svg: <svg viewBox="0 0 48 32" className="w-12 h-8"><rect width="48" height="32" rx="4" fill="#FFF" stroke="#E0E0E0"/><text x="24" y="20" textAnchor="middle" fill="#f7a21b" fontSize="12" fontWeight="bold">UPI</text></svg> },
               { name: 'Visa', svg: <svg viewBox="0 0 48 32" className="w-12 h-8"><rect width="48" height="32" rx="4" fill="#1A1F71"/><text x="24" y="20" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold" fontStyle="italic">VISA</text></svg> },
               { name: 'Mastercard', svg: <svg viewBox="0 0 48 32" className="w-12 h-8"><rect width="48" height="32" rx="4" fill="#252525"/><circle cx="19" cy="16" r="9" fill="#EB001B"/><circle cx="29" cy="16" r="9" fill="#F79E1B"/><path d="M24 9.3a9 9 0 010 13.4 9 9 0 000-13.4z" fill="#FF5F00"/></svg> },
               { name: 'Amex', svg: <svg viewBox="0 0 48 32" className="w-12 h-8"><rect width="48" height="32" rx="4" fill="#006FCF"/><text x="24" y="20" textAnchor="middle" fill="white" fontSize="9" fontWeight="bold">AMEX</text></svg> },
-              { name: 'PayPal', svg: <svg viewBox="0 0 48 32" className="w-12 h-8"><rect width="48" height="32" rx="4" fill="#FFF"/><text x="24" y="20" textAnchor="middle" fill="#003087" fontSize="10" fontWeight="bold">PayPal</text></svg> },
-              { name: 'Apple Pay', svg: <svg viewBox="0 0 48 32" className="w-12 h-8"><rect width="48" height="32" rx="4" fill="#000"/><text x="24" y="20" textAnchor="middle" fill="white" fontSize="9" fontWeight="600"> Pay</text></svg> },
               { name: 'Google Pay', svg: <svg viewBox="0 0 48 32" className="w-12 h-8"><rect width="48" height="32" rx="4" fill="#FFF" stroke="#E0E0E0"/><text x="24" y="20" textAnchor="middle" fill="#5F6368" fontSize="8" fontWeight="500">G Pay</text></svg> },
-              { name: 'Shop Pay', svg: <svg viewBox="0 0 48 32" className="w-12 h-8"><rect width="48" height="32" rx="4" fill="#5A31F4"/><text x="24" y="20" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold">Shop Pay</text></svg> },
+              { name: 'Apple Pay', svg: <svg viewBox="0 0 48 32" className="w-12 h-8"><rect width="48" height="32" rx="4" fill="#000"/><text x="24" y="20" textAnchor="middle" fill="white" fontSize="9" fontWeight="600"> Pay</text></svg> },
             ].map((method) => (
               <div key={method.name} className="flex items-center gap-2.5 bg-white border border-elegant-charcoal/10 rounded-xl px-5 py-3 shadow-sm hover:shadow-md transition-shadow">
                 {method.svg}
