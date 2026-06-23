@@ -107,7 +107,7 @@ export default function HappyCuties() {
           {REVIEWS.map((review) => (
             <div
               key={review.id}
-              className="min-w-[320px] md:min-w-[500px] lg:min-w-[560px] flex-none bg-white rounded-3xl border border-gray-100 overflow-hidden flex flex-col md:flex-row snap-start hover:shadow-md transition-shadow duration-300 group"
+              className="min-w-[240px] md:min-w-[400px] lg:min-w-[500px] w-[240px] md:w-[400px] flex-none bg-white rounded-[2rem] border border-gray-100 overflow-hidden flex flex-col md:flex-row snap-start hover:shadow-md transition-shadow duration-300 group"
             >
               {/* Left — Image */}
               <div className="w-full md:w-2/5 aspect-square md:aspect-auto relative overflow-hidden bg-gray-50 flex-shrink-0">
@@ -120,14 +120,14 @@ export default function HappyCuties() {
               </div>
 
               {/* Right — Content */}
-              <div className="w-full md:w-3/5 flex flex-col justify-center p-5 md:p-7 lg:p-8">
+              <div className="w-full md:w-3/5 flex flex-col justify-center p-4 md:p-6 lg:p-8">
                 <StarRating count={review.stars} />
 
-                <p className="mt-4 text-sm md:text-[15px] font-normal text-elegant-charcoal/85 uppercase tracking-wider leading-relaxed">
+                <p className="mt-3 text-xs md:text-sm font-normal text-elegant-charcoal/85 uppercase tracking-wider leading-relaxed">
                   &ldquo;{review.text}&rdquo;
                 </p>
 
-                <p className="mt-5 md:mt-6 text-sm font-bold text-digital-lavender uppercase tracking-[0.15em]">
+                <p className="mt-4 md:mt-6 text-xs md:text-sm font-bold text-digital-lavender uppercase tracking-[0.15em]">
                   {review.name}
                 </p>
               </div>

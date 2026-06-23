@@ -63,12 +63,12 @@ export default function ProductNav() {
           </Link>
 
           {/* Center — Nav Links */}
-          <div className="flex items-center gap-8 lg:gap-10">
+          <div className="flex items-center gap-8 lg:gap-12">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-sm font-semibold tracking-[0.15em] text-elegant-charcoal hover:text-digital-lavender transition-colors duration-200 uppercase"
+                className="text-[15px] font-bold tracking-[0.15em] text-[#005c53] hover:text-digital-lavender transition-colors duration-200 uppercase"
               >
                 {link.label}
               </Link>

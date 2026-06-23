@@ -25,24 +25,30 @@ const REELS = [
     poster: "/images/penguin_apparel_hero.png",
     username: "@aesthetic_collector",
   },
+  {
+    id: 5,
+    videoSrc: "",
+    poster: "/images/uni_hero_1.png",
+    username: "@gugu_lovers",
+  },
 ];
 
 export default function ReviewReels() {
   return (
     <section className="py-12 md:py-20 bg-white overflow-hidden">
       {/* Title */}
-      <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8 md:mb-12">
-        <h2 className="font-display-lg text-2xl md:text-3xl lg:text-4xl text-elegant-charcoal font-bold uppercase tracking-wide text-left">
+      <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8 md:mb-12 text-center md:text-left flex justify-center">
+        <h2 className="font-display-lg text-2xl md:text-3xl lg:text-4xl text-elegant-charcoal font-bold uppercase tracking-wide">
           SPOTTED ON SOCIAL
         </h2>
       </div>
 
       {/* Reel Cards — Horizontal Scroll */}
-      <div className="flex gap-4 md:gap-5 overflow-x-auto pl-6 pr-4 md:pl-12 md:pr-margin-desktop pb-6 hide-scrollbar snap-x snap-mandatory scroll-pl-6 md:scroll-pl-12">
+      <div className="flex gap-4 md:gap-5 overflow-x-auto pl-6 pr-4 md:px-margin-desktop md:justify-center pb-6 hide-scrollbar snap-x snap-mandatory scroll-pl-6 md:scroll-pl-margin-desktop">
         {REELS.map((reel) => (
           <div
             key={reel.id}
-            className="relative w-[160px] md:w-[200px] lg:w-[240px] flex-none aspect-[9/16] rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group bg-gray-100 shadow-sm hover:shadow-md transition-shadow"
+            className="relative w-[160px] md:w-[180px] lg:w-[200px] flex-none aspect-[9/16] rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group bg-gray-100 shadow-sm hover:shadow-md transition-shadow"
           >
             {/* Video or Image Poster */}
             {reel.videoSrc ? (

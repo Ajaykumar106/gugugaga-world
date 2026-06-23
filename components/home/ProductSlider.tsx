@@ -9,10 +9,10 @@ interface ProductSliderProps {
   linkUrl?: string;
 }
 
-function formatINR(amount: string | number): string {
+function formatPrice(amount: string | number): string {
   const num = typeof amount === 'string' ? parseFloat(amount) : amount;
-  if (isNaN(num)) return 'Rs. 0';
-  return `Rs. ${Math.round(num).toLocaleString('en-IN')}`;
+  if (isNaN(num)) return '$0.00';
+  return `$${num.toFixed(2)}`;
 }
 
 function StarRating() {
@@ -105,49 +105,48 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                 href={`/products/${product.handle}`}
                 className="flex flex-col min-w-[160px] md:min-w-[260px] w-[160px] md:w-[260px] snap-start group"
               >
-                <div className="aspect-[4/5] bg-gray-50 border border-gray-100 rounded-2xl overflow-hidden mb-4 relative transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
+                <div className="aspect-[4/5] bg-gray-50 border border-gray-100 rounded-t-[2.5rem] rounded-b-xl overflow-hidden mb-4 relative transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
                   {firstImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={firstImage}
                       alt={product.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover transition-transform duration-500"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-elegant-charcoal/20">
                       <span className="material-symbols-outlined text-4xl">image</span>
                     </div>
                   )}
-                  {/* NEW Badge */}
-                  <div className="absolute top-3 left-3 bg-digital-lavender text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
-                    {badgeText || 'NEW'}
-                  </div>
                   
-                  {/* Add to cart hover button overlay */}
-                  <div className="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none md:pointer-events-auto">
-                    <button className="w-full bg-white/90 backdrop-blur-sm text-elegant-charcoal py-2 rounded-full font-bold text-sm tracking-wide shadow-sm hover:bg-elegant-charcoal hover:text-white transition-colors">
-                      + ADD TO CART
-                    </button>
+                  {/* NEW ARRIVAL Badge - Sticker Style */}
+                  <div className="absolute top-2 right-2 w-12 h-12 md:w-16 md:h-16 bg-[#FFF9E6] border border-dashed border-[#00A896] text-[#00A896] rounded-full flex flex-col items-center justify-center rotate-12 shadow-sm">
+                    <span className="text-[7px] md:text-[9px] font-bold uppercase text-center leading-none tracking-widest">
+                      NEW<br/>ARRIVAL
+                    </span>
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-1.5 px-1">
-                  {/* Star Rating */}
-                  <StarRating />
-                  <h3 className="font-bold text-sm md:text-base text-elegant-charcoal truncate">
+                <div className="flex flex-col gap-1.5 px-1 mb-4 flex-grow">
+                  <h3 className="font-medium text-[11px] md:text-[13px] text-elegant-charcoal uppercase tracking-widest line-clamp-2 min-h-[32px]">
                     {product.title}
                   </h3>
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-base md:text-lg text-digital-lavender">
-                      {priceAmount ? formatINR(priceAmount) : 'Price Unavailable'}
+                  <div className="flex items-center gap-2 mt-1">
+                    <span className="font-bold text-[13px] md:text-[15px] text-elegant-charcoal">
+                      {priceAmount ? formatPrice(priceAmount) : 'Price Unavailable'}
                     </span>
                     {hasCompareAt && (
-                      <span className="text-xs md:text-sm text-gray-400 line-through">
-                        {formatINR(compareAtAmount)}
+                      <span className="text-[11px] md:text-[13px] text-gray-400 line-through">
+                        {formatPrice(compareAtAmount)}
                       </span>
                     )}
                   </div>
                 </div>
+
+                {/* Full Width Teal Add to Cart Button */}
+                <button className="w-full bg-[#00A896] text-white py-2.5 md:py-3 rounded-full font-bold text-[11px] md:text-[13px] uppercase tracking-widest hover:bg-[#008f80] transition-colors mt-auto">
+                  ADD TO CART
+                </button>
               </a>
             );
           })}

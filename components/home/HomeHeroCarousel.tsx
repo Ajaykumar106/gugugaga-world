@@ -4,36 +4,37 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 
 const BANNERS = [
-  {
-    id: 1,
-    type: "image", // can be "video" later
-    src: "/images/uni_hero_1.png", // Gugu Gaga meme plushie placeholder
-    alt: "Gugu Gaga World Premium Plushies",
-    title: "KAWAII VIBES",
-    subtitle: "New Premium Collection Drop",
+  { 
+    id: 1, src: "/images/uni_hero_1.png", alt: "Kawaii Vibes", href: "/collections",
+    title: "Meet your new favorite companions!",
     cta: "SHOP NOW",
-    href: "/collections/all",
+    textColor: "#FF85A1", // Pink
+    strokeColor: "white",
+    fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
   },
-  {
-    id: 2,
-    type: "video",
-    src: "", // Video placeholder for user to add later
-    poster: "/images/uni_hero_2.png",
-    alt: "Gugu Gaga World Aesthetic Room",
-    title: "AESTHETIC LIVING",
-    subtitle: "Transform your space",
+  { 
+    id: 2, src: "/images/uni_hero_2.png", alt: "Aesthetic Living", href: "/collections",
+    title: "Soft essentials for your daily cute routine",
     cta: "DISCOVER",
-    href: "/collections/all",
+    textColor: "#81C784", // Soft green
+    strokeColor: "white",
+    fontFamily: 'var(--font-fredoka), "Fredoka One", cursive'
   },
-  {
-    id: 3,
-    type: "image",
-    src: "/images/uni_hero_3.png",
-    alt: "Gugu Gaga World Cuddle Season",
-    title: "CUDDLE SEASON",
-    subtitle: "The softest companions",
+  { 
+    id: 3, src: "/images/uni_hero_3.png", alt: "Cuddle Season", href: "/collections",
+    title: "Cuddle season is here with the softest plushies",
     cta: "SHOP PLUSHIES",
-    href: "/collections/all",
+    textColor: "#9FA8DA", // Lavender/Blue
+    strokeColor: "white",
+    fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
+  },
+  { 
+    id: 4, src: "/images/uni_hero_4.png", alt: "Capybara Towels", href: "/collections",
+    title: "Transform your space into a kawaii paradise",
+    cta: "EXPLORE COLLECTIONS",
+    textColor: "#FFD54F", // Yellow
+    strokeColor: "#FF85A1", // Pink stroke
+    fontFamily: 'var(--font-fredoka), "Fredoka One", cursive'
   }
 ];
 
@@ -48,7 +49,7 @@ export default function HomeHeroCarousel() {
     if (autoSlideRef.current) clearInterval(autoSlideRef.current);
     autoSlideRef.current = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % BANNERS.length);
-    }, 6000); // 6 seconds for better read time
+    }, 4500); // 4.5 seconds like Uni Seoul
   }, []);
 
   useEffect(() => {
@@ -96,7 +97,7 @@ export default function HomeHeroCarousel() {
 
   return (
     <section
-      className="relative w-full aspect-[4/5] md:aspect-auto md:h-[85vh] overflow-hidden bg-white"
+      className="relative w-full aspect-[4/5] md:aspect-auto md:h-[85vh] overflow-hidden bg-[#FDF8F5]"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -106,53 +107,34 @@ export default function HomeHeroCarousel() {
           <div
             key={banner.id}
             className={`absolute inset-0 transition-opacity duration-[800ms] ease-in-out ${
-              index === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
+              index === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
             }`}
             aria-hidden={index !== currentIndex}
           >
-            {banner.type === 'video' ? (
-              <div className="absolute inset-0 w-full h-full bg-gray-100 flex items-center justify-center">
-                {banner.src ? (
-                  <video 
-                    src={banner.src} 
-                    poster={banner.poster}
-                    autoPlay 
-                    muted 
-                    loop 
-                    playsInline 
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="text-center p-4">
-                     <span className="material-symbols-outlined text-4xl text-gray-400 mb-2">movie</span>
-                     <p className="text-gray-500 font-body-md">Video Placeholder (Add src later)</p>
-                  </div>
-                )}
-              </div>
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={banner.src}
-                alt={banner.alt}
-                className="absolute inset-0 w-full h-full object-cover object-center"
-                loading={index === 0 ? "eager" : "lazy"}
-              />
-            )}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={banner.src}
+              alt={banner.alt}
+              className="absolute inset-0 w-full h-full object-cover object-center"
+              loading={index === 0 ? "eager" : "lazy"}
+            />
             
-            {/* Minimalist Gradient Overlay for readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
-
-            {/* Content Container */}
-            <div className="absolute inset-0 flex flex-col justify-end pb-16 md:pb-24 px-6 md:px-16 lg:px-24 max-w-container-max-width mx-auto">
-              <h2 className="font-display-lg text-4xl md:text-6xl lg:text-7xl text-white font-bold tracking-tight mb-3 drop-shadow-md">
+            {/* Cute Puffy Text Overlay - Mimicking Uni Seoul */}
+            <div className="absolute top-16 md:top-24 left-0 right-0 px-6 flex flex-col items-center text-center z-20">
+              <h2 
+                className="font-black text-3xl md:text-5xl lg:text-6xl max-w-2xl mx-auto leading-tight"
+                style={{ 
+                  color: banner.textColor,
+                  WebkitTextStroke: `2px ${banner.strokeColor}`, 
+                  textShadow: `3px 3px 0px rgba(0,0,0,0.1), -1px -1px 0 ${banner.strokeColor}, 1px -1px 0 ${banner.strokeColor}, -1px 1px 0 ${banner.strokeColor}, 1px 1px 0 ${banner.strokeColor}`,
+                  fontFamily: banner.fontFamily
+                }}
+              >
                 {banner.title}
               </h2>
-              <p className="text-lg md:text-xl text-white/95 font-body-md mb-8 max-w-xl drop-shadow">
-                {banner.subtitle}
-              </p>
               <Link
                 href={banner.href}
-                className="inline-flex items-center justify-center bg-digital-lavender text-white px-8 py-4 rounded-full font-bold text-sm md:text-base uppercase tracking-widest hover:bg-elegant-charcoal hover:scale-105 transition-all duration-300 w-fit shadow-lg"
+                className="mt-6 md:mt-8 inline-flex items-center justify-center bg-white border-2 border-[#00A896] text-[#00A896] px-8 py-3 rounded-full font-bold text-xs md:text-sm uppercase tracking-widest hover:bg-[#00A896] hover:text-white transition-all duration-300 shadow-sm"
               >
                 {banner.cta}
               </Link>
@@ -160,30 +142,14 @@ export default function HomeHeroCarousel() {
           </div>
         ))}
 
-        {/* Navigation Arrows */}
-        <button
-          onClick={goPrev}
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/30 hover:bg-white/60 backdrop-blur-md flex items-center justify-center text-white hover:text-elegant-charcoal transition-all z-20"
-          aria-label="Previous slide"
-        >
-          <span className="material-symbols-outlined text-2xl">chevron_left</span>
-        </button>
-        <button
-          onClick={goNext}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/30 hover:bg-white/60 backdrop-blur-md flex items-center justify-center text-white hover:text-elegant-charcoal transition-all z-20"
-          aria-label="Next slide"
-        >
-          <span className="material-symbols-outlined text-2xl">chevron_right</span>
-        </button>
-
-        {/* Minimal Dot Indicators */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2.5 z-20">
+        {/* Minimal Dot Indicators (Bottom Center) */}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
           {BANNERS.map((_, index) => (
             <button
               key={index}
               onClick={() => goTo(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                index === currentIndex ? "bg-white w-8" : "bg-white/50 hover:bg-white/80 w-2"
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                index === currentIndex ? "bg-white w-6" : "bg-white/60 hover:bg-white/80 w-1.5"
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />

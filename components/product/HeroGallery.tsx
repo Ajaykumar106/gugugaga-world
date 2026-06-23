@@ -100,7 +100,7 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
             <button
               key={idx}
               onClick={() => setCurrentIndex(idx)}
-              className={`relative w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all ${
+              className={`relative w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all bg-gray-50 ${
                 currentIndex === idx ? 'border-digital-lavender' : 'border-transparent hover:border-outline-variant/30 opacity-70 hover:opacity-100'
               }`}
             >
@@ -108,7 +108,7 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
               <img
                 src={img.src}
                 alt={img.alt}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain p-1"
               />
             </button>
           ))}

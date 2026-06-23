@@ -97,9 +97,9 @@ export default async function PolicyPage({ params }: PolicyPageProps) {
 
           <div
             className="policy-content space-y-6 text-stone-700 leading-relaxed 
-              [&>h1]:text-3xl [&>h1]:font-serif [&>h1]:text-stone-900 [&>h1]:mt-10 [&>h1]:mb-4
-              [&>h2]:text-2xl [&>h2]:font-serif [&>h2]:text-stone-900 [&>h2]:mt-10 [&>h2]:mb-4
-              [&>h3]:text-xl [&>h3]:font-serif [&>h3]:text-stone-900 [&>h3]:mt-8 [&>h3]:mb-3
+              [&>h1]:text-3xl [&>h1]:font-display-lg [&>h1]:text-elegant-charcoal [&>h1]:mt-10 [&>h1]:mb-4 [&>h1]:uppercase
+              [&>h2]:text-2xl [&>h2]:font-display-lg [&>h2]:text-elegant-charcoal [&>h2]:mt-10 [&>h2]:mb-4 [&>h2]:uppercase
+              [&>h3]:text-xl [&>h3]:font-display-lg [&>h3]:text-elegant-charcoal [&>h3]:mt-8 [&>h3]:mb-3 [&>h3]:uppercase
               [&>p]:mb-4 [&>p]:leading-relaxed
               [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-4 [&>ul>li]:mb-2
               [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-4 [&>ol>li]:mb-2

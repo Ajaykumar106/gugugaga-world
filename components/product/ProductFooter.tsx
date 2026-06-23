@@ -25,6 +25,7 @@ const SUPPORT_LINKS = [
 
 export default function ProductFooter() {
   const [email, setEmail] = useState('');
+  const [openSection, setOpenSection] = useState<string | null>(null);
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,88 +79,113 @@ export default function ProductFooter() {
               </div>
             </div>
 
-            {/* Column 2: SHOP */}
-            <div>
-              <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider mb-5">
-                Shop
-              </h4>
-              <ul className="space-y-3">
-                {SHOP_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="font-body-md text-sm text-elegant-charcoal/70 hover:text-digital-lavender transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 3: MORE */}
-            <div>
-              <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider mb-5">
-                More
-              </h4>
-              <ul className="space-y-3">
-                {MORE_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="font-body-md text-sm text-elegant-charcoal/70 hover:text-digital-lavender transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 4: SUPPORT */}
-            <div>
-              <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider mb-5">
-                Support
-              </h4>
-              <ul className="space-y-3">
-                {SUPPORT_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="font-body-md text-sm text-elegant-charcoal/70 hover:text-digital-lavender transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 5: Newsletter */}
-            <div>
-              <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider mb-5">
-                Sign Up to Our Newsletter
-              </h4>
-              <p className="font-body-md text-sm text-elegant-charcoal/70 mb-4 leading-relaxed">
-                Get exclusive offers, new arrivals &amp; kawaii updates straight to your inbox.
-              </p>
-              <form onSubmit={handleNewsletterSubmit} className="flex">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email"
-                  required
-                  className="flex-1 bg-white border border-elegant-charcoal/15 rounded-l-full px-4 py-2.5 text-sm font-body-md text-elegant-charcoal placeholder:text-elegant-charcoal/40 outline-none focus:border-digital-lavender transition-colors"
-                />
-                <button
-                  type="submit"
-                  className="bg-elegant-charcoal text-white px-6 py-2.5 rounded-r-full hover:bg-digital-lavender transition-colors flex items-center justify-center font-bold text-xs tracking-widest uppercase"
-                  aria-label="Subscribe"
+            {/* Accordion Columns for Mobile / Grid for Desktop */}
+            <div className="lg:col-span-4 flex flex-col md:grid md:grid-cols-4 gap-4 md:gap-8 w-full mt-8 md:mt-0">
+              
+              {/* SHOP Accordion */}
+              <div className="border-b border-elegant-charcoal/10 md:border-none pb-4 md:pb-0">
+                <button 
+                  onClick={() => setOpenSection(openSection === 'shop' ? null : 'shop')}
+                  className="w-full flex justify-between items-center md:cursor-default md:pointer-events-none"
                 >
-                  Subscribe
+                  <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider">
+                    Shop
+                  </h4>
+                  <span className="material-symbols-outlined text-digital-lavender bg-[#E5E9F4] rounded-full w-6 h-6 flex items-center justify-center text-sm md:hidden">
+                    {openSection === 'shop' ? 'remove' : 'add'}
+                  </span>
                 </button>
-              </form>
+                <div className={`mt-4 overflow-hidden transition-all duration-300 md:max-h-full md:opacity-100 ${openSection === 'shop' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
+                  <ul className="space-y-3">
+                    {SHOP_LINKS.map((link) => (
+                      <li key={link.label}>
+                        <Link href={link.href} className="font-body-md text-sm text-elegant-charcoal/70 hover:text-digital-lavender transition-colors">
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* MORE Accordion */}
+              <div className="border-b border-elegant-charcoal/10 md:border-none pb-4 md:pb-0">
+                <button 
+                  onClick={() => setOpenSection(openSection === 'more' ? null : 'more')}
+                  className="w-full flex justify-between items-center md:cursor-default md:pointer-events-none"
+                >
+                  <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider">
+                    More
+                  </h4>
+                  <span className="material-symbols-outlined text-digital-lavender bg-[#E5E9F4] rounded-full w-6 h-6 flex items-center justify-center text-sm md:hidden">
+                    {openSection === 'more' ? 'remove' : 'add'}
+                  </span>
+                </button>
+                <div className={`mt-4 overflow-hidden transition-all duration-300 md:max-h-full md:opacity-100 ${openSection === 'more' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
+                  <ul className="space-y-3">
+                    {MORE_LINKS.map((link) => (
+                      <li key={link.label}>
+                        <Link href={link.href} className="font-body-md text-sm text-elegant-charcoal/70 hover:text-digital-lavender transition-colors">
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* SUPPORT Accordion */}
+              <div className="border-b border-elegant-charcoal/10 md:border-none pb-4 md:pb-0">
+                <button 
+                  onClick={() => setOpenSection(openSection === 'support' ? null : 'support')}
+                  className="w-full flex justify-between items-center md:cursor-default md:pointer-events-none"
+                >
+                  <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider">
+                    Support
+                  </h4>
+                  <span className="material-symbols-outlined text-digital-lavender bg-[#E5E9F4] rounded-full w-6 h-6 flex items-center justify-center text-sm md:hidden">
+                    {openSection === 'support' ? 'remove' : 'add'}
+                  </span>
+                </button>
+                <div className={`mt-4 overflow-hidden transition-all duration-300 md:max-h-full md:opacity-100 ${openSection === 'support' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
+                  <ul className="space-y-3">
+                    {SUPPORT_LINKS.map((link) => (
+                      <li key={link.label}>
+                        <Link href={link.href} className="font-body-md text-sm text-elegant-charcoal/70 hover:text-digital-lavender transition-colors">
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* NEWSLETTER Section */}
+              <div className="col-span-1 md:col-span-4 mt-8 md:mt-0 border-t border-elegant-charcoal/10 md:border-none pt-8 md:pt-0">
+                <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider mb-5">
+                  Sign Up to Our Newsletter
+                </h4>
+                <p className="font-body-md text-sm text-elegant-charcoal/60 mb-6 leading-relaxed max-w-sm">
+                  Be the first one to know about discounts, offers and events. Unsubscribe whenever you like.
+                </p>
+                <form onSubmit={handleNewsletterSubmit} className="flex max-w-sm relative">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter Your Email"
+                    required
+                    className="w-full bg-white border-2 border-[#00A896] rounded-full px-5 py-3.5 text-sm font-body-md text-elegant-charcoal placeholder:text-elegant-charcoal/40 outline-none pr-14"
+                  />
+                  <button
+                    type="submit"
+                    className="absolute right-1 top-1 bottom-1 w-11 flex items-center justify-center text-[#00A896] hover:text-[#008f80] transition-colors bg-white rounded-full"
+                    aria-label="Subscribe"
+                  >
+                    <span className="material-symbols-outlined text-2xl font-bold">chevron_right</span>
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
         </div>

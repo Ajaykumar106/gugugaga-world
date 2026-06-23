@@ -4,6 +4,7 @@ import ProductFooter from "@/components/product/ProductFooter";
 import HomeHeroCarousel from "@/components/home/HomeHeroCarousel";
 import CategoryGrid from "@/components/home/CategoryGrid";
 import ProductSlider from "@/components/home/ProductSlider";
+import OurJourney from "@/components/home/OurJourney";
 import HappyCuties from "@/components/product/HappyCuties";
 import ReviewReels from "@/components/product/ReviewReels";
 import NewsletterSection from "@/components/home/NewsletterSection";
@@ -44,7 +45,10 @@ export default async function Home() {
         {/* 6. New Arrivals Slider */}
         <ProductSlider title="NEW IN" products={newArrivals} badgeText="NEW" />
 
-        {/* 7. Uniseoul Review Cards */}
+        {/* 7. Uniseoul Journey Section */}
+        <OurJourney />
+
+        {/* 8. Uniseoul Review Cards */}
         <HappyCuties />
 
         {/* 8. Uniseoul Reels */}
