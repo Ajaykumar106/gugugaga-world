@@ -6,23 +6,23 @@ const REVIEWS = [
   {
     id: 1,
     image: "/images/cute_penguin_hero.png",
-    name: "MARIA MIZE",
+    name: "Maria M.",
     stars: 5,
-    text: "SUCH A DREAMY STORE! EVERY CORNER IS INSTAGRAM-WORTHY AND THE COLLECTION IS BEYOND ADORABLE. GUGU GAGA TRULY BRINGS KAWAII VIBES!",
+    text: "I bought this for my 4-year-old daughter and she refuses to sleep without it now. The quality is incredible—no loose threads, and it's survived three trips through the washing machine without losing its shape. Worth every penny!",
   },
   {
     id: 2,
     image: "/images/penguin_lifestyle_hero.png",
-    name: "SNIGDA",
+    name: "Snigdha K.",
     stars: 5,
-    text: "I HAD THE BEST SHOPPING EXPERIENCE HERE. CUTE PRODUCTS, FAST DELIVERY AND THE PACKAGING WAS THE CHERRY ON TOP. MUST BUY!",
+    text: "Honestly, I'm a 24-year-old adult and I bought the penguin plushie for my own desk setup. The aesthetic is so calming and it's perfectly squishy. It shipped way faster than I expected too. 10/10 recommend.",
   },
   {
     id: 3,
     image: "/images/penguin_premium_plush_hero.png",
-    name: "ANANYA",
+    name: "Ananya R.",
     stars: 5,
-    text: "THE PLUSHIES ARE SO SOFT AND HUGGABLE. PERFECT GIFT FOR MY LITTLE SISTER AND HONESTLY I KEPT ONE FOR MYSELF TOO!",
+    text: "Got this as a gift for my best friend's birthday. The packaging was so premium, it felt like opening a luxury item. She absolutely adored the little Capybara towel that came with it!",
   },
 ];
 

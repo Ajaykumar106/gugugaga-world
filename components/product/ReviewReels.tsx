@@ -39,7 +39,7 @@ export default function ReviewReels() {
       {/* Title */}
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8 md:mb-12 text-center md:text-left flex justify-center">
         <h2 className="font-display-lg text-2xl md:text-3xl lg:text-4xl text-elegant-charcoal font-bold uppercase tracking-wide">
-          SPOTTED ON SOCIAL
+          GUGU GAGA IN ACTION
         </h2>
       </div>
 

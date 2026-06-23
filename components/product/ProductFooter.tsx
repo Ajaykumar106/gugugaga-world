@@ -37,7 +37,7 @@ export default function ProductFooter() {
 
   return (
     <>
-      <footer className="bg-[#FFF8E9] mt-16">
+      <footer className="bg-[#FFFDF8] mt-16">
         {/* Main Footer Grid */}
         <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop py-12 md:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
@@ -161,21 +161,21 @@ export default function ProductFooter() {
               </div>
 
               {/* NEWSLETTER Section */}
-              <div className="col-span-1 md:col-span-4 mt-8 md:mt-0 border-t border-elegant-charcoal/10 md:border-none pt-8 md:pt-0">
+              <div className="col-span-1 md:col-span-1 mt-8 md:mt-0 border-t border-elegant-charcoal/10 md:border-none pt-8 md:pt-0">
                 <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider mb-5">
                   Sign Up to Our Newsletter
                 </h4>
-                <p className="font-body-md text-sm text-elegant-charcoal/60 mb-6 leading-relaxed max-w-sm">
+                <p className="font-body-md text-sm text-elegant-charcoal/60 mb-6 leading-relaxed">
                   Be the first one to know about discounts, offers and events. Unsubscribe whenever you like.
                 </p>
-                <form onSubmit={handleNewsletterSubmit} className="flex max-w-sm relative">
+                <form onSubmit={handleNewsletterSubmit} className="flex w-full relative">
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter Your Email"
                     required
-                    className="w-full bg-white border-2 border-[#00A896] rounded-full px-5 py-3.5 text-sm font-body-md text-elegant-charcoal placeholder:text-elegant-charcoal/40 outline-none pr-14"
+                    className="w-full bg-transparent border-2 border-[#00A896] rounded-full px-5 py-3.5 text-sm font-body-md text-elegant-charcoal placeholder:text-elegant-charcoal/40 outline-none pr-14"
                   />
                   <button
                     type="submit"
@@ -190,10 +190,23 @@ export default function ProductFooter() {
           </div>
         </div>
 
+        {/* Mascot Wrapper */}
+        <div className="relative w-full flex justify-center -mb-4 z-10 pointer-events-none">
+          <div className="relative w-28 h-20 md:w-32 md:h-24">
+            <Image
+              src="/images/sleeping_penguin_mascot.png"
+              alt="Sleeping Penguin Mascot"
+              fill
+              className="object-contain drop-shadow-sm"
+              sizes="128px"
+            />
+          </div>
+        </div>
+
         {/* Bottom Copyright Bar */}
-        <div className="border-t border-elegant-charcoal/10">
-          <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop py-6 flex flex-col md:flex-row justify-between items-center gap-3">
-            <span className="font-body-md text-xs text-elegant-charcoal/60">
+        <div className="border-t border-elegant-charcoal/10 bg-[#FFFDF8] relative z-20">
+          <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop py-6 flex flex-col md:flex-row justify-center items-center gap-3">
+            <span className="font-body-md text-xs text-elegant-charcoal/60 text-center">
               © {new Date().getFullYear()} Gugu Gaga World. All rights reserved.
             </span>
           </div>

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ProductNav from "@/components/product/ProductNav";
 import ProductFooter from "@/components/product/ProductFooter";
 import HomeHeroCarousel from "@/components/home/HomeHeroCarousel";
-import CategoryGrid from "@/components/home/CategoryGrid";
+import CategoryRow from "@/components/home/CategoryRow";
 import ProductSlider from "@/components/home/ProductSlider";
 import OurJourney from "@/components/home/OurJourney";
 import HappyCuties from "@/components/product/HappyCuties";
@@ -37,7 +37,7 @@ export default async function Home() {
         <MarqueeBanner />
 
         {/* 4. Circular Category Grid */}
-        <CategoryGrid />
+        <CategoryRow />
 
         {/* 5. Trending Product Slider */}
         <ProductSlider title="TRENDING NOW" products={trendingProducts} badgeText="TRENDING" linkUrl="/collections?category=Trending" />

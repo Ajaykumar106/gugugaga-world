@@ -23,32 +23,29 @@ export default function OurJourney() {
           </div>
         </div>
 
-        {/* Decorative Blob & Title */}
-        <div className="relative mb-8 pl-4 md:pl-8">
-          <div className="w-16 h-16 md:w-20 md:h-20 mb-4 animate-bounce-slow">
-            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full text-[#C88A3B]">
-              {/* Cute star/blob SVG */}
-              <path d="M49.5 0C52.7 18.2 65.4 28.5 83 29C66.7 36.8 59.8 49.6 62.5 67.5C51.6 55.4 37.9 54.4 22 61C30.4 46.2 26 31.9 9 24.5C26.5 21.6 37 10.9 49.5 0Z" fill="currentColor" />
-              {/* Eyes */}
-              <circle cx="40" cy="35" r="3" fill="#4B3D3D" />
-              <circle cx="58" cy="35" r="3" fill="#4B3D3D" />
-              {/* Blush */}
-              <circle cx="34" cy="40" r="3" fill="#FFB6C1" opacity="0.8" />
-              <circle cx="64" cy="40" r="3" fill="#FFB6C1" opacity="0.8" />
-              {/* Smile */}
-              <path d="M46 42 Q49 46 52 42" stroke="#4B3D3D" strokeWidth="2" strokeLinecap="round" fill="none" />
-              {/* Bow */}
-              <path d="M30 18 C28 14 22 16 26 20 C22 24 28 26 30 22 C32 26 38 24 34 20 C38 16 32 14 30 18 Z" fill="#FFB6C1" />
-            </svg>
+        {/* Storytelling Section */}
+        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16 pl-4 md:pl-8">
+          <div className="w-full md:w-1/2 relative aspect-square md:aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-sm group">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img 
+              src="/images/uni_hero_3.png" 
+              alt="Gugu Gaga World Story" 
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
           </div>
           
-          <h2 className="font-display-lg text-4xl md:text-5xl lg:text-6xl text-elegant-charcoal font-black uppercase tracking-wider mb-6" style={{ textShadow: '2px 2px 0px rgba(0, 168, 150, 0.2)' }}>
-            OUR DESIGN<br />PHILOSOPHY
-          </h2>
-          
-          <p className="font-body-md text-base md:text-lg text-elegant-charcoal/80 leading-relaxed max-w-2xl">
-            At Gugu Gaga World, design is where joy meets purpose. We blend cute, playful aesthetics with thoughtful functionality, creating essentials that make everyday life brighter and easier.
-          </p>
+          <div className="w-full md:w-1/2 flex flex-col justify-center">
+            <h2 className="font-display-lg text-4xl md:text-5xl lg:text-6xl text-elegant-charcoal font-black uppercase tracking-wider mb-6 leading-tight">
+              OUR DESIGN<br />PHILOSOPHY
+            </h2>
+            
+            <p className="font-body-md text-base md:text-lg text-elegant-charcoal/80 leading-relaxed mb-6">
+              Welcome to Gugu Gaga World. Our story began with a simple idea: the world needs more cuddles. We set out to design not just plushies, but companions that bring warmth, aesthetic charm, and everyday joy into your life.
+            </p>
+            <p className="font-body-md text-base md:text-lg text-elegant-charcoal/80 leading-relaxed">
+              Every curve, every pastel hue, and every incredibly soft fabric is carefully chosen. We blend cute, playful aesthetics with thoughtful functionality, creating premium essentials that make your space brighter and your heart happier.
+            </p>
+          </div>
         </div>
       </div>
     </section>
