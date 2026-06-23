@@ -8,9 +8,9 @@ const cleanDomain = (domain: string | undefined) => {
 const SHOPIFY_DOMAIN = cleanDomain(process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.SHOPIFY_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || process.env.SHOPIFY_STORE_DOMAIN);
 const SHOPIFY_TOKEN = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN || process.env.SHOPIFY_STOREFRONT_TOKEN || process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN || process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
 
-const endpoint = SHOPIFY_DOMAIN ? `https://${SHOPIFY_DOMAIN}/api/2024-01/graphql.json` : '';
+const endpoint = SHOPIFY_DOMAIN ? `https://${SHOPIFY_DOMAIN}/api/2025-04/graphql.json` : '';
 
-async function shopifyFetch(query: string, variables = {}) {
+async function shopifyFetch(query: string, variables = {}, cacheable = false) {
   if (!endpoint) {
     throw new Error('Shopify storefront domain is not configured.');
   }
@@ -21,7 +21,7 @@ async function shopifyFetch(query: string, variables = {}) {
       'X-Shopify-Storefront-Access-Token': SHOPIFY_TOKEN || '',
     },
     body: JSON.stringify({ query, variables }),
-    cache: 'no-store',
+    ...(cacheable ? { next: { revalidate: 60 } } : { cache: 'no-store' as const }),
   });
   if (!res.ok) throw new Error(`Shopify fetch failed: ${res.status}`);
   const json = await res.json();
@@ -312,7 +312,7 @@ export async function getProducts(first = 50, query?: string) {
     if (query) {
       variables.query = query;
     }
-    const data = await shopifyFetch(PRODUCTS_QUERY, variables);
+    const data = await shopifyFetch(PRODUCTS_QUERY, variables, true);
     const normalized = data.products.edges.map((e: any) => normalizeProduct(e.node));
     return normalized || [];
   } catch (error) {
@@ -326,7 +326,7 @@ export async function getProductByHandle(handle: string) {
     if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
       return null;
     }
-    const data = await shopifyFetch(PRODUCT_BY_HANDLE_QUERY, { handle });
+    const data = await shopifyFetch(PRODUCT_BY_HANDLE_QUERY, { handle }, true);
     if (!data?.productByHandle) {
       return null;
     }
@@ -342,7 +342,7 @@ export async function getCollectionProducts(handle: string, first = 50) {
     if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
       return [];
     }
-    const data = await shopifyFetch(COLLECTION_BY_HANDLE_QUERY, { handle, first });
+    const data = await shopifyFetch(COLLECTION_BY_HANDLE_QUERY, { handle, first }, true);
     if (!data?.collectionByHandle?.products?.edges) return [];
     return data.collectionByHandle.products.edges.map((e: any) => normalizeProduct(e.node));
   } catch (error) {
@@ -387,7 +387,7 @@ export async function getShopPolicies() {
     if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
       return null;
     }
-    const data = await shopifyFetch(SHOP_POLICIES_QUERY);
+    const data = await shopifyFetch(SHOP_POLICIES_QUERY, {}, true);
     if (!data?.shop) return null;
     return data.shop;
   } catch (error) {

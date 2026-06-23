@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const BANNERS = [
   { 
@@ -111,12 +112,13 @@ export default function HomeHeroCarousel() {
             }`}
             aria-hidden={index !== currentIndex}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={banner.src}
               alt={banner.alt}
-              className="absolute inset-0 w-full h-full object-cover object-center"
-              loading={index === 0 ? "eager" : "lazy"}
+              fill
+              className="object-cover object-center"
+              priority={index === 0}
+              sizes="100vw"
             />
             
             {/* Cute Puffy Text Overlay - Mimicking Uni Seoul */}

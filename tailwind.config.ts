@@ -41,7 +41,7 @@ const config: Config = {
         "surface-container-high": "#f0f0f0",
         "on-tertiary-fixed": "#1e1b13",
         "soft-sage": "#71717a",
-        "digital-lavender": "#00B4AD",
+        "digital-lavender": "#00B4AD", // NOTE: This is actually brand teal, not lavender. Named for legacy reasons.
         "outline": "#e5e5e5",
         "on-primary-fixed": "#191b29",
         "primary-container": "#f4f4f5",

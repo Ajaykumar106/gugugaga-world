@@ -143,10 +143,10 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                   </div>
                 </div>
 
-                {/* Full Width Teal Add to Cart Button */}
-                <button className="w-full bg-[#00A896] text-white py-2.5 md:py-3 rounded-full font-bold text-[11px] md:text-[13px] uppercase tracking-widest hover:bg-[#008f80] transition-colors mt-auto">
-                  ADD TO CART
-                </button>
+                {/* Full Width Teal View Product Button */}
+                <span className="block w-full bg-[#00A896] text-white py-2.5 md:py-3 rounded-full font-bold text-[11px] md:text-[13px] uppercase tracking-widest text-center group-hover:bg-[#008f80] transition-colors mt-auto">
+                  VIEW PRODUCT
+                </span>
               </a>
             );
           })}

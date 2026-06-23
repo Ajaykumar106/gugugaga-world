@@ -1,11 +1,30 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCart } from './CartContext';
 import { useSound } from './SoundContext';
 import { formatPrice } from '../lib/shopify';
 import StickyCartBar from './StickyCartBar';
 import './ProductForm.css';
+
+// Fake viewer counter for FOMO/urgency
+function useViewerCount() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    // Generate an initial random count between 15-45
+    const initial = Math.floor(Math.random() * 30) + 15;
+    setCount(initial);
+    // Fluctuate slightly every 8 seconds
+    const interval = setInterval(() => {
+      setCount((prev) => {
+        const delta = Math.floor(Math.random() * 5) - 2; // -2 to +2
+        return Math.max(8, Math.min(50, prev + delta));
+      });
+    }, 8000);
+    return () => clearInterval(interval);
+  }, []);
+  return count;
+}
 
 interface Variant {
   id: string;
@@ -24,6 +43,7 @@ interface ProductFormProps {
 export default function ProductForm({ variants }: ProductFormProps) {
   const { addItem, loading: isAdding } = useCart();
   const { playClickSound, playHoverSound } = useSound();
+  const viewerCount = useViewerCount();
   
   // Default to first variant
   const [selectedVariant, setSelectedVariant] = useState<Variant>(variants[0]);
@@ -82,6 +102,11 @@ export default function ProductForm({ variants }: ProductFormProps) {
             <span style={{ color: '#ff6b6b', fontSize: '0.9rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '5px' }}>
               🔥 High demand - Only a few left in stock!
             </span>
+            {viewerCount > 0 && (
+              <span style={{ color: '#666', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                👀 <strong>{viewerCount} people</strong> are viewing this right now
+              </span>
+            )}
           </div>
         ) : (
           <div className="flex flex-col gap-2 p-4 bg-red-50 rounded-xl border border-red-100">

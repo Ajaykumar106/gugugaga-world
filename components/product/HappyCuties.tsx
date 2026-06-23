@@ -24,6 +24,55 @@ const REVIEWS = [
     stars: 5,
     text: "Got this as a gift for my best friend's birthday. The packaging was so premium, it felt like opening a luxury item. She absolutely adored the little Capybara towel that came with it!",
   },
+  {
+    id: 4,
+    image: "/images/kawaii_penguin_lifestyle.png",
+    name: "James T.",
+    stars: 4,
+    text: "Super cute plushie and the quality is really good. Took about 10 days to arrive which is slightly longer than expected, but the product itself is exactly as shown. My girlfriend loved it.",
+  },
+  {
+    id: 5,
+    image: "/images/cute_penguin_hero.png",
+    name: "Priya S.",
+    stars: 5,
+    text: "This is my third order from Gugu Gaga World! I now have the penguin, the capybara, and the duck. They're all consistently soft and well-made. The attention to detail is what keeps me coming back.",
+  },
+  {
+    id: 6,
+    image: "/images/penguin_premium_plush_hero.png",
+    name: "Sophie L.",
+    stars: 5,
+    text: "I'm a kindergarten teacher and I bought 5 of these for my classroom reading corner. The kids fight over who gets the penguin first every morning! Absolutely adorable and very durable.",
+  },
+  {
+    id: 7,
+    image: "/images/kawaii_penguin_room.png",
+    name: "Tomas R.",
+    stars: 4,
+    text: "Really nice quality for the price. The colors are vibrant and it looks great on my shelf. Only giving 4 stars because I wish there were more color options available. Will definitely order again when new designs drop!",
+  },
+  {
+    id: 8,
+    image: "/images/penguin_lifestyle_hero.png",
+    name: "Emily W.",
+    stars: 5,
+    text: "Ordered the plushie as a Valentine's Day gift for my boyfriend (yes, guys love plushies too!) and he keeps it on his gaming chair. The material is so premium — way better than what you'd find at a regular store.",
+  },
+  {
+    id: 9,
+    image: "/images/cute_penguin_hero.png",
+    name: "Aditya P.",
+    stars: 5,
+    text: "Placed my order on Monday, got it by Friday — impressive for international shipping! The plushie is exactly what I expected from the photos. No complaints at all. Already recommended to friends.",
+  },
+  {
+    id: 10,
+    image: "/images/penguin_premium_plush_hero.png",
+    name: "Luna C.",
+    stars: 5,
+    text: "I collect kawaii plushies from different brands and Gugu Gaga's quality genuinely rivals brands that cost 3x more. The stitching, the fill density, the facial expression — everything is perfect.",
+  },
 ];
 
 const StarRating = ({ count }: { count: number }) => (
