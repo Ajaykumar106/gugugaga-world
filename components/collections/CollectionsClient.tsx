@@ -206,7 +206,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
               <div className="col-span-full py-16 text-center">
                 <p className="font-body-lg text-on-surface-variant text-xl mb-12">No products found for this category, but check out these trending items!</p>
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4 text-left">
-                  {initialProducts.slice(0, 8).map((product) => (
+                  {(initialProducts || []).slice(0, 8).map((product) => (
                     <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
                       <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
                         <div className="relative aspect-square overflow-hidden bg-surface-container-low">
