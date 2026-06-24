@@ -84,14 +84,19 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
     try {
       const enabled = await isShopifyEnabled();
       if (enabled && variantId && !variantId.includes('101')) {
-        const newCart = await createCartAction(variantId, quantity);
-        if (newCart?.checkoutUrl) {
-          window.location.href = newCart.checkoutUrl;
+        // Direct Shopify Checkout Permalink (more reliable than Storefront API checkoutUrl for some headless setups)
+        const numericVariantId = variantId.split('/').pop();
+        const storeDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.SHOPIFY_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || process.env.SHOPIFY_STORE_DOMAIN;
+        
+        if (storeDomain && numericVariantId) {
+          const formattedDomain = storeDomain.includes('://') ? storeDomain : `https://${storeDomain}`;
+          window.location.href = `${formattedDomain}/cart/${numericVariantId}:${quantity}?checkout=true`;
           return;
         }
       }
-      // If we don't have a checkout URL, we just log it. Real site must have Shopify connected.
-      console.warn('Checkout requires Shopify API keys.');
+      
+      // Fallback: Just open the cart drawer if express checkout is not available
+      await addItem(variantId, quantity);
     } catch (err) {
       console.error('Express Checkout failed, adding to cart as fallback:', err);
       await addItem(variantId, quantity);

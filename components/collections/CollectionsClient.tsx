@@ -203,8 +203,30 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         {viewMode === 'grid' ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4">
             {filteredProducts.length === 0 ? (
-              <div className="col-span-full py-20 text-center">
-                <p className="font-body-lg text-on-surface-variant text-xl">No products found for this category.</p>
+              <div className="col-span-full py-16 text-center">
+                <p className="font-body-lg text-on-surface-variant text-xl mb-12">No products found for this category, but check out these trending items!</p>
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4 text-left">
+                  {initialProducts.slice(0, 8).map((product) => (
+                    <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+                      <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
+                        <div className="relative aspect-square overflow-hidden bg-surface-container-low">
+                          {product.image ? (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img alt={product.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src={product.image} />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center bg-outline-variant/20"><span className="material-symbols-outlined text-4xl text-on-surface-variant">image</span></div>
+                          )}
+                        </div>
+                        <div className="p-2 md:p-4 flex flex-col flex-1">
+                          <h4 className="font-headline-md text-xs md:text-sm text-elegant-charcoal mb-1 md:mb-2 line-clamp-2">{product.title}</h4>
+                          <div className="mt-auto pt-1 md:pt-2 flex items-center gap-2">
+                            <span className="font-headline-md text-sm md:text-base text-elegant-charcoal font-bold">{product.price}</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  ))}
+                </div>
               </div>
             ) : (
               filteredProducts.map((product) => (
@@ -249,7 +271,8 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
           <div className="space-y-6">
             {filteredProducts.length === 0 ? (
               <div className="py-20 text-center">
-                <p className="font-body-lg text-on-surface-variant text-xl">No products found for this category.</p>
+                <p className="font-body-lg text-on-surface-variant text-xl mb-4">No products found for this category.</p>
+                <button onClick={() => setActiveCategory('All')} className="text-digital-lavender font-bold uppercase underline">View All Products</button>
               </div>
             ) : (
               filteredProducts.map((product) => (
