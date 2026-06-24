@@ -23,7 +23,7 @@ export default async function CollectionsPage(props: { searchParams: Promise<{ [
   return (
     <>
       <ProductNav />
-      <main className="min-h-screen">
+      <main className="min-h-screen bg-white">
         <CollectionsClient 
           key={`${category}-${searchQuery}`}
           initialCategory={category}

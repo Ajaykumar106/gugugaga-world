@@ -141,15 +141,14 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
             
             {isFilterOpen && (
               <div className="absolute top-full left-0 mt-2 w-48 bg-white border border-outline-variant/30 rounded-xl shadow-lg z-10 py-2">
-                {['All', 'Plushies', 'Stationery', 'Lamps', 'Bags', 'Keychains', 'Gifts'].map(cat => (
-                  <Link 
+                {categories.map(cat => (
+                  <button 
                     key={cat}
-                    href={`?category=${encodeURIComponent(cat)}`}
-                    onClick={() => setIsFilterOpen(false)}
-                    className="block px-4 py-2 text-sm text-elegant-charcoal hover:bg-surface-container-lowest hover:text-digital-lavender"
+                    onClick={() => { setActiveCategory(cat); setIsFilterOpen(false); }}
+                    className={`block w-full text-left px-4 py-2 text-sm hover:bg-surface-container-lowest hover:text-digital-lavender ${activeCategory === cat ? 'text-digital-lavender font-bold' : 'text-elegant-charcoal'}`}
                   >
                     {cat}
-                  </Link>
+                  </button>
                 ))}
               </div>
             )}

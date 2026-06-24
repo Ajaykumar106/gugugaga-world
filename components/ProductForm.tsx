@@ -152,10 +152,15 @@ export default function ProductForm({ variants }: ProductFormProps) {
           </button>
         ) : (
           <button 
-            className="w-full bg-gray-300 text-white rounded-full py-4 font-bold text-lg cursor-not-allowed transition-all"
-            disabled
+            className="w-full bg-digital-lavender text-white rounded-full py-4 font-bold text-lg hover:bg-[#008f80] transition-colors shadow-md"
+            onClick={() => {
+              const relatedSection = document.getElementById('related-products');
+              if (relatedSection) {
+                relatedSection.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
           >
-            SOLD OUT
+            CHECK SIMILAR PRODUCTS 👇
           </button>
         )}
       </div>

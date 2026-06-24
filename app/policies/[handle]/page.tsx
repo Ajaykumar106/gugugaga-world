@@ -29,56 +29,66 @@ export default async function PolicyPage({ params }: PolicyPageProps) {
   const policies = await getShopPolicies();
 
   const policyKey = policyMap[handle];
-  let policy = policies ? (policies as any)[policyKey] : null;
-
-  if (!policy) {
-    const displayHandle = handle.charAt(0).toUpperCase() + handle.slice(1);
-    
-    // Provide a professional fallback text if not configured in Shopify
-    let fallbackBody = `<p>Our ${displayHandle} policy is designed to ensure a seamless and transparent experience for all our customers.</p>`;
-    
-    if (handle === 'privacy') {
-      fallbackBody += `
-        <h2>1. Information We Collect</h2>
-        <p>We collect information to provide better services to all our users. We respect your privacy and handle your data with care.</p>
-        <h2>2. How We Use Information</h2>
-        <p>We use the information we collect to provide, maintain, and improve our services, to develop new ones, and to protect our company and our users.</p>
-        <h2>3. Information Sharing</h2>
-        <p>We do not share your personal information with companies, organizations, or individuals outside of our company except in the following cases: With your consent, for legal reasons, or with domain administrators.</p>
-      `;
-    } else if (handle === 'terms') {
-      fallbackBody += `
-        <h2>1. Terms</h2>
-        <p>By accessing this website, you are agreeing to be bound by these Terms and Conditions of Use, applicable laws and regulations and their compliance.</p>
-        <h2>2. Use License</h2>
-        <p>Permission is granted to temporarily download one copy of the materials on this site for personal, non-commercial transitory viewing only.</p>
-        <h2>3. Disclaimer</h2>
-        <p>The materials on our website are provided "as is". We make no warranties, expressed or implied, and hereby disclaim and negate all other warranties.</p>
-      `;
-    } else if (handle === 'refunds') {
-      fallbackBody += `
-        <h2>1. Returns</h2>
-        <p>Our policy lasts 30 days. If 30 days have gone by since your purchase, unfortunately, we can’t offer you a refund or exchange. To be eligible for a return, your item must be unused and in the same condition that you received it.</p>
-        <h2>2. Refunds</h2>
-        <p>Once your return is received and inspected, we will send you an email to notify you that we have received your returned item. We will also notify you of the approval or rejection of your refund.</p>
-      `;
-    } else if (handle === 'shipping') {
-      fallbackBody += `
-        <h2>1. Shipping Times</h2>
-        <p>All orders are processed within 1-2 business days. Orders are not shipped or delivered on weekends or holidays.</p>
-        <h2>2. Shipping Rates</h2>
-        <p>Shipping charges for your order will be calculated and displayed at checkout.</p>
-        <h2>3. International Shipping</h2>
-        <p>We currently do not ship outside the country.</p>
-      `;
-    }
-
-    // Assign fallback to policy
-    policy = {
-      title: `${displayHandle} Policy`,
-      body: fallbackBody
-    };
+  const displayHandle = handle.charAt(0).toUpperCase() + handle.slice(1);
+  
+  // Provide a professional, detailed text
+  // This makes the store look premium and trustworthy like Flipkart/Amazon
+  let fallbackBody = `<p>Our ${displayHandle} policy is designed to ensure a seamless, transparent, and trustworthy experience for all our customers at Gugu Gaga World.</p>`;
+  
+  if (handle === 'privacy') {
+    fallbackBody += `
+      <h2>1. Information We Collect</h2>
+      <p>At Gugu Gaga World, we collect information to provide better services to all our users. We respect your privacy and handle your data with the utmost care. This includes information you provide us directly (such as your name, email, and shipping address during checkout), and information we collect automatically (such as cookies and usage data to improve our website experience).</p>
+      <h2>2. How We Use Information</h2>
+      <p>We use the information we collect to process your orders, provide customer support, maintain and improve our services, and protect our company and our users. We may also use your email to send you updates about new plushies or exclusive discounts, which you can opt out of at any time.</p>
+      <h2>3. Information Sharing & Security</h2>
+      <p>We do not sell, rent, or share your personal information with third parties except as necessary to fulfill your order (e.g., sharing your address with our shipping partners like Delhivery or FedEx, or processing payments securely through Razorpay/Shopify Payments). All transactions are secured with 256-bit SSL encryption.</p>
+      <h2>4. Your Rights</h2>
+      <p>You have the right to access, correct, or delete your personal data at any time. Please contact our support team to exercise these rights.</p>
+    `;
+  } else if (handle === 'terms') {
+    fallbackBody += `
+      <h2>1. Acceptance of Terms</h2>
+      <p>By accessing and shopping at Gugu Gaga World, you are agreeing to be bound by these Terms and Conditions of Use, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws. If you do not agree with any of these terms, you are prohibited from using this site.</p>
+      <h2>2. User Account & Security</h2>
+      <p>If you create an account on our website, you are responsible for maintaining the security of your account and password. We reserve the right to refuse service, terminate accounts, or cancel orders in our sole discretion if we suspect fraudulent activity.</p>
+      <h2>3. Pricing & Modifications</h2>
+      <p>Prices for our products are subject to change without notice. We reserve the right at any time to modify or discontinue a product without notice. We shall not be liable to you or to any third-party for any modification, price change, suspension, or discontinuance of the service.</p>
+      <h2>4. Governing Law</h2>
+      <p>These terms and conditions are governed by and construed in accordance with the laws of India, and you irrevocably submit to the exclusive jurisdiction of the courts in that State or location.</p>
+    `;
+  } else if (handle === 'refunds') {
+    fallbackBody += `
+      <h2>1. 100% Satisfaction Guarantee</h2>
+      <p>We want you to love your Gugu Gaga companions! Our return policy lasts 30 days from the date of delivery. If you are not completely satisfied with your purchase, you may return it within 30 days for a full refund or exchange.</p>
+      <h2>2. Eligibility for Returns</h2>
+      <p>To be eligible for a return, your item must be unused, in the same condition that you received it, and in its original premium packaging. Items that show signs of use, wear and tear, or damage caused by the customer are not eligible for refunds.</p>
+      <h2>3. Refund Process</h2>
+      <p>Once your return is received and inspected at our warehouse, we will send you an email to notify you. If approved, your refund will be processed immediately, and a credit will automatically be applied to your original method of payment (Credit Card, UPI, Razorpay) within 5-7 business days.</p>
+      <h2>4. Defective or Damaged Items</h2>
+      <p>If you received a defective or damaged item, please contact us within 48 hours of delivery with photo evidence. We will immediately ship a replacement at no extra cost to you.</p>
+    `;
+  } else if (handle === 'shipping') {
+    fallbackBody += `
+      <h2>1. Free Worldwide Shipping</h2>
+      <p>We are proud to offer Free Standard Shipping globally on all orders! No minimum purchase required.</p>
+      <h2>2. Processing & Dispatch Times</h2>
+      <p>All orders are processed and dispatched within 24-48 hours. Orders are not shipped on Sundays or national holidays. You will receive a tracking number via email as soon as your package ships.</p>
+      <h2>3. Estimated Delivery Times</h2>
+      <ul>
+        <li><strong>Domestic (India):</strong> 3-5 business days via premium couriers.</li>
+        <li><strong>International:</strong> 7-14 business days depending on customs clearance.</li>
+      </ul>
+      <h2>4. Customs, Duties and Taxes</h2>
+      <p>Gugu Gaga World is not responsible for any customs and taxes applied to your order. All fees imposed during or after shipping are the responsibility of the customer (tariffs, taxes, etc.).</p>
+    `;
   }
+
+  // Force override policy to use our extensive fallback
+  const policy = {
+    title: `${displayHandle} Policy`,
+    body: fallbackBody
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-stone-800">

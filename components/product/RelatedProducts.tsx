@@ -25,7 +25,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
   };
 
   return (
-    <section className="py-12 border-t border-elegant-charcoal/10 mt-16">
+    <section id="related-products" className="py-12 border-t border-elegant-charcoal/10 mt-16">
       <div className="flex justify-between items-end mb-8">
         <div>
           <h2 className="font-display-lg text-2xl md:text-3xl text-elegant-charcoal font-bold uppercase tracking-wide">
