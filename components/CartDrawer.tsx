@@ -104,24 +104,41 @@ export default function CartDrawer() {
             
             <p className="text-xs text-center text-on-surface-variant mb-4">Taxes and shipping calculated at checkout</p>
             
-            {checkoutUrl && checkoutUrl !== '#mock-checkout' ? (
-              <a
-                href={checkoutUrl}
-                className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-black transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4"
-              >
-                SECURE CHECKOUT
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-              </a>
-            ) : (
-              <button
-                className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-black transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4"
-                onClick={goToCheckout}
-                disabled={loading}
-              >
-                {loading ? 'Processing...' : 'SECURE CHECKOUT'}
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-              </button>
-            )}
+            {(() => {
+              let finalCheckoutUrl = checkoutUrl;
+              if (checkoutUrl && checkoutUrl !== '#mock-checkout') {
+                try {
+                  const urlObj = new URL(checkoutUrl);
+                  const storeDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN;
+                  // If we have a .myshopify.com domain in env, force the checkout URL to use it
+                  // This prevents the Headless Vercel 404 loop if Shopify's primary domain points to Vercel
+                  if (storeDomain && storeDomain.includes('myshopify.com')) {
+                    urlObj.hostname = storeDomain.replace(/^https?:\/\//i, '');
+                    finalCheckoutUrl = urlObj.toString();
+                  }
+                } catch(e) {}
+              }
+
+              return finalCheckoutUrl && finalCheckoutUrl !== '#mock-checkout' ? (
+                <a
+                  href={finalCheckoutUrl}
+                  className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-black transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4"
+                >
+                  SECURE CHECKOUT
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                </a>
+              ) : (
+                <button
+                  className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-black transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4"
+                  onClick={goToCheckout}
+                  disabled={loading}
+                >
+                  {loading ? 'Processing...' : 'SECURE CHECKOUT'}
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                </button>
+              );
+            })()}
+
 
           </div>
         )}
