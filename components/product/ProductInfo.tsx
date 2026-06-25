@@ -225,7 +225,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
         <button 
           onClick={handleExpressCheckout}
           disabled={checkoutLoading}
-          className="w-full bg-[#5A31F4] text-white rounded-xl py-4 text-lg font-bold flex items-center justify-center gap-3 hover:opacity-90 disabled:opacity-80"
+          className="w-full bg-[#00A896] text-white rounded-xl py-4 text-lg font-bold flex items-center justify-center gap-3 hover:bg-[#008f80] disabled:opacity-80 transition-colors"
         >
           <span className="material-symbols-outlined">payments</span>
           {checkoutLoading ? 'REDIRECTING...' : 'BUY IT NOW'}

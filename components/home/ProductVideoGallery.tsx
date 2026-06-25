@@ -3,40 +3,36 @@
 import React from 'react';
 
 const VIDEOS = [
-  { id: 1, src: '/videos/sample_video_1.mp4', title: 'Fluffy Capybara Unboxing' },
-  { id: 2, src: '/videos/sample_video_2.mp4', title: 'Kawaii Desk Setup' },
-  { id: 3, src: '/videos/sample_video_3.mp4', title: 'Squishy Penguin Test' },
+  { id: 1, ytid: 'ZEHuoq6i-vs' },
+  { id: 2, ytid: 'fs-W5jsPJ48' },
+  { id: 3, ytid: '31jw3lyb_MI' },
+  { id: 4, ytid: 'ZLqkKXaynIY' },
+  { id: 5, ytid: 'vwUDl5P1v_4' },
 ];
 
 export default function ProductVideoGallery() {
   return (
-    <section className="py-12 md:py-20 bg-white">
-      <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop">
-        <div className="text-center mb-10">
+    <section className="py-12 md:py-20 bg-white overflow-hidden">
+      <div className="w-full max-w-full mx-auto px-0">
+        <div className="text-center mb-10 px-4">
           <h2 className="font-display-lg text-3xl md:text-5xl text-elegant-charcoal font-black uppercase tracking-wider mb-4">
-            PRODUCT SHOWCASE
+            VIRAL ON SHORTS
           </h2>
           <p className="font-body-md text-elegant-charcoal/70 max-w-2xl mx-auto">
-            See our cutest plushies and accessories in action before you buy. 
+            See our cutest plushies in action!
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="flex overflow-x-auto gap-4 md:gap-8 pb-8 snap-x snap-mandatory hide-scrollbar justify-start xl:justify-center px-6">
           {VIDEOS.map((video) => (
-            <div key={video.id} className="group relative aspect-[9/16] bg-gray-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer">
-              
-              {/* Fallback/Mock Video Element */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#FFDAC1] to-[#B5EAD7] flex items-center justify-center">
-                <span className="material-symbols-outlined text-white text-6xl drop-shadow-md">play_circle</span>
-              </div>
-
-              {/* Title Overlay */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/60 to-transparent">
-                <h3 className="text-white font-bold text-lg">{video.title}</h3>
-              </div>
-
-              {/* Hover Effect */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+            <div key={video.id} className="group relative flex-shrink-0 w-[260px] md:w-[320px] aspect-[9/16] bg-black rounded-[2rem] overflow-hidden shadow-lg snap-center border-[6px] border-white">
+              <iframe
+                className="absolute inset-0 w-full h-full pointer-events-auto"
+                src={`https://www.youtube.com/embed/${video.ytid}?autoplay=0&loop=1&playlist=${video.ytid}&controls=1&mute=0&rel=0&modestbranding=1`}
+                title="YouTube Shorts"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              ></iframe>
             </div>
           ))}
         </div>

@@ -44,14 +44,27 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
         <div 
           className="rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-md aspect-square transition-all duration-300 cursor-pointer relative group bg-surface-container-low"
           onClick={() => setIsLightboxOpen(true)}
+          onTouchStart={(e) => {
+            const touch = e.touches[0];
+            (e.target as any).dataset.startX = touch.clientX;
+          }}
+          onTouchEnd={(e) => {
+            const startX = parseFloat((e.target as any).dataset.startX);
+            if (!startX) return;
+            const touch = e.changedTouches[0];
+            const endX = touch.clientX;
+            if (startX - endX > 50) goNext(); // Swiped left
+            if (endX - startX > 50) goPrev(); // Swiped right
+            (e.target as any).dataset.startX = '';
+          }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img 
             alt={mainImage.alt} 
-            className="w-full h-full object-cover" 
+            className="w-full h-full object-cover pointer-events-none" 
             src={mainImage.src} 
           />
-          <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
             <div className="bg-white/80 p-3 rounded-full backdrop-blur-sm">
               <span className="material-symbols-outlined text-elegant-charcoal">zoom_in</span>
             </div>
@@ -63,14 +76,14 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
           <>
             <button 
               onClick={(e) => { e.stopPropagation(); goPrev(); }}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
+              className="hidden md:flex absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
               aria-label="Previous image"
             >
               <span className="material-symbols-outlined text-elegant-charcoal">chevron_left</span>
             </button>
             <button 
               onClick={(e) => { e.stopPropagation(); goNext(); }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
+              className="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
               aria-label="Next image"
             >
               <span className="material-symbols-outlined text-elegant-charcoal">chevron_right</span>

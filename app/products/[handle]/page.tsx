@@ -69,17 +69,19 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ProductNav />
-      <main className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop mt-8 min-h-screen pb-16 bg-white">
-        {/* Hero PDP Section */}
-        <ProductClientLayout product={product} policies={policies} />
-        
-        {/* Uniseoul Style Bottom Sections */}
-        <div className="mt-16 md:mt-24">
-          <RelatedProducts products={allProducts} />
-          <ProductVideoCard />
-          <ReviewsSection productTitle={product.title} />
-        </div>
-      </main>
+      <div className="w-full bg-white min-h-screen">
+        <main className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop pt-8 pb-16">
+          {/* Hero PDP Section */}
+          <ProductClientLayout product={product} policies={policies} />
+          
+          {/* Uniseoul Style Bottom Sections */}
+          <div className="mt-16 md:mt-24">
+            <RelatedProducts products={allProducts} />
+            <ProductVideoCard />
+            <ReviewsSection productTitle={product.title} />
+          </div>
+        </main>
+      </div>
       <ProductFooter />
     </>
   );

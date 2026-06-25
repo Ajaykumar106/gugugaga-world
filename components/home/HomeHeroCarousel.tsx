@@ -28,14 +28,6 @@ const BANNERS = [
     textColor: "#9FA8DA", // Lavender/Blue
     strokeColor: "white",
     fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
-  },
-  { 
-    id: 4, src: "/images/uni_hero_4.png", alt: "Capybara Towels", href: "/collections",
-    title: "Transform your space into a kawaii paradise",
-    cta: "EXPLORE COLLECTIONS",
-    textColor: "#FFD54F", // Yellow
-    strokeColor: "#FF85A1", // Pink stroke
-    fontFamily: 'var(--font-fredoka), "Fredoka One", cursive'
   }
 ];
 

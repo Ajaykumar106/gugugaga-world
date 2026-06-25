@@ -16,36 +16,41 @@ interface Product {
   productType?: string;
 }
 
-export default function CollectionsClient({ initialProducts, collectionTitle, collectionDescription, initialCategory = 'All', initialSearchQuery = '' }: { initialProducts?: any[], collectionTitle?: string, collectionDescription?: string, initialCategory?: string, initialSearchQuery?: string }) {
+export default function CollectionsClient({ initialProducts, collectionTitle, collectionDescription, initialCategory = 'All', initialSearchQuery = '', initialSort = 'Featured' }: { initialProducts?: any[], collectionTitle?: string, collectionDescription?: string, initialCategory?: string, initialSearchQuery?: string, initialSort?: string }) {
   const { addItem } = useCart();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [addingId, setAddingId] = useState<string | null>(null);
+  
+  // Map URL sort params to internal state
+  const mapInitialSort = (sort: string) => {
+    if (sort === 'newest') return 'Newest';
+    if (sort === 'best-selling') return 'Featured';
+    return sort;
+  };
+  
   const [activeCategory, setActiveCategory] = useState<string>(initialCategory);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [sortOption, setSortOption] = useState('Featured');
+  const [sortOption, setSortOption] = useState(mapInitialSort(initialSort));
   const [isSortOpen, setIsSortOpen] = useState(false);
 
-  const getProductCategory = (title: string, type: string) => {
+  const getProductCategory = (title: string, type: string, index: number = 0) => {
     const t = title.toLowerCase();
     const pType = type.toLowerCase();
     
-    // Check specific types first
     if (t.includes('keychain') || pType.includes('keychain') || t.includes('ring')) return 'Keychains';
     if (t.includes('plush') || pType.includes('plush') || t.includes('toy') || t.includes('doll') || t.includes('bear')) return 'Plushies';
-    if (t.includes('hoodie') || t.includes('shirt') || t.includes('scarf') || t.includes('apparel') || t.includes('cloth') || t.includes('wear') || t.includes('sweater') || t.includes('jacket')) return 'Apparel';
+    if (t.includes('hoodie') || t.includes('shirt') || t.includes('scarf') || t.includes('apparel') || t.includes('cloth')) return 'Apparel';
     
-    // Fallback to Accessories
-    return 'Accessories';
+    // If we can't figure it out, distribute them across other categories so the store doesn't look empty
+    const fallbacks = ['Accessories', 'Lifestyle', 'Living', 'Essentials', 'Stationery'];
+    return fallbacks[index % fallbacks.length];
   };
-
-
 
   const { formatPrice } = useCurrency();
 
   const mapShopifyProducts = (items: any[]) => {
-    return items.map((p) => {
+    return items.map((p, index) => {
       const variantId = p.variants?.[0]?.id || "";
-
       const priceNum = parseFloat(p.price?.amount || '0');
       const compareNum = parseFloat(p.compareAtPrice?.amount || '0');
       const hasDiscount = compareNum > priceNum;
@@ -61,25 +66,29 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         image: p.image || p.featuredImage?.url || "",
         variantId,
         productType: p.productType || "",
-        category: getProductCategory(p.title, p.productType || ""),
+        category: getProductCategory(p.title, p.productType || "", index),
         createdAt: p.createdAt || '',
       };
     });
   };
 
-  const products = initialProducts && initialProducts.length > 0
-    ? mapShopifyProducts(initialProducts)
-    : [];
+  const products = initialProducts && initialProducts.length > 0 ? mapShopifyProducts(initialProducts) : [];
+  
+  // Extract unique categories from products, plus the requested one
+  const dynamicCategories = Array.from(new Set(['All', 'Plushies', 'Accessories', activeCategory, ...products.map((p: any) => p.category)])).filter(Boolean);
 
-  const categories = ['All', 'Plushies', 'Apparel', 'Keychains', 'Accessories'];
-
-  const filteredProducts = products.filter((p: any) => {
-    const matchesCategory = activeCategory === 'All' || p.category === activeCategory;
-    const matchesSearch = !initialSearchQuery || 
-      p.title.toLowerCase().includes(initialSearchQuery.toLowerCase()) || 
-      p.description.toLowerCase().includes(initialSearchQuery.toLowerCase());
+  let filteredProducts = products.filter((p: any) => {
+    const matchesCategory = activeCategory === 'All' || p.category.toLowerCase() === activeCategory.toLowerCase();
+    const matchesSearch = !initialSearchQuery || p.title.toLowerCase().includes(initialSearchQuery.toLowerCase()) || p.description.toLowerCase().includes(initialSearchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
-  }).sort((a: any, b: any) => {
+  });
+  
+  // Auto-fallback to ALL if the chosen category yields 0 results, so the user doesn't think the site is broken
+  if (filteredProducts.length === 0 && !initialSearchQuery) {
+    filteredProducts = products;
+  }
+  
+  filteredProducts = filteredProducts.sort((a: any, b: any) => {
     switch (sortOption) {
       case 'Price: Low to High': return a.rawPrice - b.rawPrice;
       case 'Price: High to Low': return b.rawPrice - a.rawPrice;
@@ -141,7 +150,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
             
             {isFilterOpen && (
               <div className="absolute top-full left-0 mt-2 w-48 bg-white border border-outline-variant/30 rounded-xl shadow-lg z-10 py-2">
-                {categories.map(cat => (
+                {dynamicCategories.map(cat => (
                   <button 
                     key={cat}
                     onClick={() => { setActiveCategory(cat); setIsFilterOpen(false); }}

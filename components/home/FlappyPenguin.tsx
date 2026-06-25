@@ -192,7 +192,8 @@ export default function FlappyPenguin() {
 
         <div 
           className="relative inline-block w-full max-w-[600px] aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border-4 border-white cursor-pointer touch-none" 
-          onPointerDown={(e) => { e.preventDefault(); jump(); }}
+          onClick={(e) => { e.preventDefault(); jump(); }}
+          onTouchStart={(e) => { e.preventDefault(); jump(); }}
         >
           <canvas
             ref={canvasRef}
@@ -209,7 +210,8 @@ export default function FlappyPenguin() {
                 {characters.map(c => (
                   <button 
                     key={c.id} 
-                    onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); setSelectedCharacter(c.id); }}
+                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); setSelectedCharacter(c.id); }}
+                    onTouchStart={(e) => { e.stopPropagation(); setSelectedCharacter(c.id); }}
                     className="flex flex-col items-center gap-2 p-4 bg-[#FFFDF8] border-2 border-outline-variant/30 rounded-2xl hover:border-[#00A896] hover:bg-[#F0FAFA] transition-all"
                   >
                     <div className="w-20 h-20 relative">
@@ -234,7 +236,8 @@ export default function FlappyPenguin() {
               <h3 className="font-display-lg font-bold text-4xl mb-2 text-[#FF6B6B]">GAME OVER</h3>
               <p className="text-2xl mb-6 font-bold">SCORE: {score}</p>
               <button 
-                onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); jump(); }}
+                onClick={(e) => { e.preventDefault(); e.stopPropagation(); jump(); }}
+                onTouchStart={(e) => { e.stopPropagation(); jump(); }}
                 className="bg-[#00A896] hover:bg-[#008f80] text-white px-8 py-3 rounded-full font-bold uppercase tracking-wider transition-transform active:scale-95"
               >
                 PLAY AGAIN

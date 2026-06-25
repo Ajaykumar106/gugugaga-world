@@ -23,6 +23,9 @@ const NAV_LINKS = [
 ];
 
 export default function ProductNav() {
+  const storeDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || 'gugugaga-world.myshopify.com';
+  const accountUrl = storeDomain.includes('://') ? `${storeDomain}/account` : `https://${storeDomain}/account`;
+  
   const router = useRouter();
   const { openCart, itemCount } = useCart();
   const { currency, setCurrency } = useCurrency();
@@ -89,7 +92,7 @@ export default function ProductNav() {
 
             {/* User / Account */}
             <a
-              href="/account"
+              href={accountUrl}
               className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
               aria-label="Account"
             >
@@ -233,7 +236,7 @@ export default function ProductNav() {
             <div className="flex flex-col px-3 py-4">
               <a
                 onClick={() => setMobileMenuOpen(false)}
-                href="/account"
+                href={accountUrl}
                 className="flex items-center justify-between py-3.5 px-3 rounded-xl text-elegant-charcoal hover:bg-gray-50 transition-colors group"
               >
                 <div className="flex items-center gap-3">
