@@ -191,9 +191,12 @@ export default function FlappyPenguin() {
         </div>
 
         <div 
-          className="relative inline-block w-full max-w-[600px] aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border-4 border-white cursor-pointer touch-none" 
-          onClick={(e) => { e.preventDefault(); jump(); }}
-          onTouchStart={(e) => { e.preventDefault(); jump(); }}
+          className="relative inline-block w-full max-w-[600px] aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border-4 border-white cursor-pointer select-none touch-none" 
+          onClick={(e) => {
+            // Prevent default behavior to stop any weird scrolling/highlighting
+            e.preventDefault();
+            jump();
+          }}
         >
           <canvas
             ref={canvasRef}
@@ -210,12 +213,11 @@ export default function FlappyPenguin() {
                 {characters.map(c => (
                   <button 
                     key={c.id} 
-                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); setSelectedCharacter(c.id); }}
-                    onTouchStart={(e) => { e.stopPropagation(); setSelectedCharacter(c.id); }}
+                    onClick={(e) => { e.stopPropagation(); setSelectedCharacter(c.id); }}
                     className="flex flex-col items-center gap-2 p-4 bg-[#FFFDF8] border-2 border-outline-variant/30 rounded-2xl hover:border-[#00A896] hover:bg-[#F0FAFA] transition-all"
                   >
                     <div className="w-20 h-20 relative">
-                      <img src={c.src} alt={c.name} className="object-contain w-full h-full" />
+                      <img src={c.src} alt={c.name} className="object-contain w-full h-full pointer-events-none" />
                     </div>
                     <span className="font-bold text-sm text-elegant-charcoal">{c.name}</span>
                   </button>
@@ -225,20 +227,19 @@ export default function FlappyPenguin() {
           )}
 
           {selectedCharacter && !isPlaying && !gameOver && (
-            <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white p-6 z-30">
+            <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white p-6 z-30 pointer-events-none">
               <span className="material-symbols-outlined text-6xl mb-4 animate-bounce">touch_app</span>
               <h3 className="font-bold text-2xl uppercase tracking-widest">TAP TO START</h3>
             </div>
           )}
 
           {gameOver && (
-            <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white p-6 backdrop-blur-sm">
+            <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white p-6 backdrop-blur-sm z-30">
               <h3 className="font-display-lg font-bold text-4xl mb-2 text-[#FF6B6B]">GAME OVER</h3>
               <p className="text-2xl mb-6 font-bold">SCORE: {score}</p>
               <button 
-                onClick={(e) => { e.preventDefault(); e.stopPropagation(); jump(); }}
-                onTouchStart={(e) => { e.stopPropagation(); jump(); }}
-                className="bg-[#00A896] hover:bg-[#008f80] text-white px-8 py-3 rounded-full font-bold uppercase tracking-wider transition-transform active:scale-95"
+                onClick={(e) => { e.stopPropagation(); jump(); }}
+                className="bg-[#00A896] hover:bg-[#008f80] text-white px-8 py-3 rounded-full font-bold uppercase tracking-wider transition-transform active:scale-95 pointer-events-auto"
               >
                 PLAY AGAIN
               </button>

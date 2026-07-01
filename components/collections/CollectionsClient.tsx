@@ -187,22 +187,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                 )}
               </div>
             
-            <div className="flex gap-2 border-l border-outline-variant/30 pl-4 ml-2">
-              <button 
-                onClick={() => setViewMode('grid')}
-                className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${viewMode === 'grid' ? 'bg-surface-container-low text-elegant-charcoal' : 'text-on-surface-variant hover:bg-surface-container-lowest'}`}
-                title="Grid view"
-              >
-                <span className="material-symbols-outlined">grid_view</span>
-              </button>
-              <button 
-                onClick={() => setViewMode('list')}
-                className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${viewMode === 'list' ? 'bg-surface-container-low text-elegant-charcoal' : 'text-on-surface-variant hover:bg-surface-container-lowest'}`}
-                title="List view"
-              >
-                <span className="material-symbols-outlined">view_list</span>
-              </button>
-            </div>
+
           </div>
         </div>
       </section>

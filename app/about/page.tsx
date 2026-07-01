@@ -11,7 +11,7 @@ export default function AboutPage() {
   return (
     <>
       <ProductNav />
-      <main className="min-h-screen">
+      <main className="min-h-screen bg-white">
         {/* Hero */}
         <section className="relative w-full h-[60vh] bg-elegant-charcoal overflow-hidden flex items-center justify-center">
           <div className="absolute inset-0 opacity-50">

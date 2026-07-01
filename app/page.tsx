@@ -44,7 +44,7 @@ export default async function Home() {
         <CategoryRow />
 
         {/* 5. Trending Product Slider */}
-        <ProductSlider title="TRENDING NOW" products={trendingProducts} badgeText="TRENDING" linkUrl="/collections?category=Trending" />
+        <ProductSlider title="TRENDING NOW" products={trendingProducts} badgeText="NEW TRENDING" linkUrl="/collections?category=Trending" />
 
         {/* 6. New Lifestyle Slider (Perfume Screenshot Layout) */}
         <LifestyleProductSlider title="NEW IN" products={newArrivals} />

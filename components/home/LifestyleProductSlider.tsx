@@ -30,22 +30,27 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
           {title}
         </h2>
         
-        {/* Navigation Arrows */}
-        <div className="hidden md:flex gap-4">
-          <button
-            onClick={() => scrollBy('left')}
-            className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all"
-            aria-label="Scroll left"
-          >
-            <span className="material-symbols-outlined text-xl">arrow_back</span>
-          </button>
-          <button
-            onClick={() => scrollBy('right')}
-            className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all"
-            aria-label="Scroll right"
-          >
-            <span className="material-symbols-outlined text-xl">arrow_forward</span>
-          </button>
+        {/* Navigation Arrows & View All */}
+        <div className="flex items-center gap-4">
+          <a href="/collections?sort=newest" className="text-sm font-bold text-[#00A896] hover:text-elegant-charcoal uppercase tracking-widest transition-colors flex items-center gap-1 mr-4">
+            VIEW ALL <span className="material-symbols-outlined text-sm">arrow_forward_ios</span>
+          </a>
+          <div className="hidden md:flex gap-4">
+            <button
+              onClick={() => scrollBy('left')}
+              className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all"
+              aria-label="Scroll left"
+            >
+              <span className="material-symbols-outlined text-xl">arrow_back</span>
+            </button>
+            <button
+              onClick={() => scrollBy('right')}
+              className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all"
+              aria-label="Scroll right"
+            >
+              <span className="material-symbols-outlined text-xl">arrow_forward</span>
+            </button>
+          </div>
         </div>
       </div>
 

@@ -122,7 +122,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                   {/* NEW ARRIVAL Badge - Sticker Style */}
                   <div className="absolute top-2 right-2 w-12 h-12 md:w-16 md:h-16 bg-[#FFF9E6] border border-dashed border-[#00A896] text-[#00A896] rounded-full flex flex-col items-center justify-center rotate-12 shadow-sm">
                     <span className="text-[7px] md:text-[9px] font-bold uppercase text-center leading-none tracking-widest">
-                      NEW<br/>ARRIVAL
+                      {badgeText ? badgeText.split(' ').map((word, i) => <React.Fragment key={i}>{word}<br/></React.Fragment>) : <>NEW<br/>TRENDING</>}
                     </span>
                   </div>
                 </div>
