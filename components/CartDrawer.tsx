@@ -109,10 +109,11 @@ export default function CartDrawer() {
               if (checkoutUrl && checkoutUrl !== '#mock-checkout') {
                 try {
                   const urlObj = new URL(checkoutUrl);
-                  const storeDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN;
-                  // If we have a .myshopify.com domain in env, force the checkout URL to use it
+                  const rawStoreDomain = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || 'gugugaga-world.myshopify.com';
+                  const storeDomain = rawStoreDomain.includes('myshopify.com') ? rawStoreDomain : 'gugugaga-world.myshopify.com';
+                  // Force the checkout URL to use it
                   // This prevents the Headless Vercel 404 loop if Shopify's primary domain points to Vercel
-                  if (storeDomain && storeDomain.includes('myshopify.com')) {
+                  if (storeDomain) {
                     urlObj.hostname = storeDomain.replace(/^https?:\/\//i, '');
                     finalCheckoutUrl = urlObj.toString();
                   }

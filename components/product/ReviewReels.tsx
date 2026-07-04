@@ -3,33 +3,28 @@ import React from 'react';
 const REELS = [
   {
     id: 1,
-    videoSrc: "", // User to add video later
-    poster: "/images/penguin_lifestyle_hero.png",
-    username: "@penguin_stays",
+    youtubeId: "ZEHuoq6i-vs",
+    username: "@gugugaga",
   },
   {
     id: 2,
-    videoSrc: "",
-    poster: "/images/cute_penguin_hero.png",
-    username: "@minimalist_vibes",
+    youtubeId: "fs-W5jsPJ48",
+    username: "@gugugaga",
   },
   {
     id: 3,
-    videoSrc: "",
-    poster: "/images/penguin_premium_plush_hero.png",
-    username: "@dreamy_interiors",
+    youtubeId: "31jw3lyb_MI",
+    username: "@gugugaga",
   },
   {
     id: 4,
-    videoSrc: "",
-    poster: "/images/penguin_apparel_hero.png",
-    username: "@aesthetic_collector",
+    youtubeId: "ZLqkKXaynIY",
+    username: "@gugugaga",
   },
   {
     id: 5,
-    videoSrc: "",
-    poster: "/images/uni_hero_1.png",
-    username: "@gugu_lovers",
+    youtubeId: "vwUDl5P1v_4",
+    username: "@gugugaga",
   },
 ];
 
@@ -50,32 +45,18 @@ export default function ReviewReels() {
             key={reel.id}
             className="relative w-[280px] md:w-[320px] lg:w-[400px] flex-none aspect-[4/3] rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group bg-gray-100 shadow-sm hover:shadow-md transition-shadow"
           >
-            {/* Video or Image Poster */}
-            {reel.videoSrc ? (
-              <video 
-                src={reel.videoSrc}
-                poster={reel.poster}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                muted
-                loop
-                playsInline
-                onMouseOver={(e) => e.currentTarget.play()}
-                onMouseOut={(e) => e.currentTarget.pause()}
-              />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                alt={`Reel by ${reel.username}`}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                src={reel.poster}
-              />
-            )}
-
-            {/* Play Button Overlay — CSS hover only */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20">
-              <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center">
-                <span className="material-symbols-outlined text-white text-3xl">play_arrow</span>
-              </div>
+            {/* YouTube Embed */}
+            <div className="w-full h-full">
+              <iframe 
+                width="100%" 
+                height="100%" 
+                src={`https://www.youtube.com/embed/${reel.youtubeId}?autoplay=0&loop=1&playlist=${reel.youtubeId}&mute=1&controls=0&modestbranding=1&rel=0`} 
+                title="YouTube short player" 
+                frameBorder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowFullScreen
+                className="w-full h-full object-cover rounded-2xl md:rounded-[2rem] pointer-events-auto"
+              ></iframe>
             </div>
 
             {/* Brand Badge — Bottom Left */}

@@ -129,6 +129,9 @@ export default function HomeHeroCarousel() {
               sizes="100vw"
             />
             
+            {/* Gradient Overlay for Text Readability */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-transparent pointer-events-none" />
+            
             {/* Cute Puffy Text Overlay - Mimicking Uni Seoul */}
             <div className="absolute top-16 md:top-24 left-0 right-0 px-6 flex flex-col items-center text-center z-20">
               <h2 

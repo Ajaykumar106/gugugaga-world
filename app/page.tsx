@@ -5,7 +5,6 @@ import HomeHeroCarousel from "@/components/home/HomeHeroCarousel";
 import CategoryRow from "@/components/home/CategoryRow";
 import ProductSlider from "@/components/home/ProductSlider";
 import LifestyleProductSlider from "@/components/home/LifestyleProductSlider";
-import FlappyPenguin from "@/components/home/FlappyPenguin";
 import StickerDownload from "@/components/home/StickerDownload";
 import ProductVideoGallery from "@/components/home/ProductVideoGallery";
 import OurJourney from "@/components/home/OurJourney";
@@ -54,9 +53,6 @@ export default async function Home() {
 
         {/* 8. Uniseoul Journey Section */}
         <OurJourney />
-
-        {/* 9. Flappy Penguin Game */}
-        <FlappyPenguin />
 
         {/* 10. Pinterest Stickers */}
         <StickerDownload />

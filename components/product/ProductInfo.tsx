@@ -86,7 +86,8 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
       if (enabled && variantId && !variantId.includes('101')) {
         // Direct Shopify Checkout Permalink (more reliable than Storefront API checkoutUrl for some headless setups)
         const numericVariantId = variantId.split('/').pop();
-        const storeDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.SHOPIFY_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || process.env.SHOPIFY_STORE_DOMAIN;
+        const rawStoreDomain = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || 'gugugaga-world.myshopify.com';
+        const storeDomain = rawStoreDomain.includes('myshopify.com') ? rawStoreDomain : 'gugugaga-world.myshopify.com';
         
         if (storeDomain && numericVariantId) {
           const formattedDomain = storeDomain.includes('://') ? storeDomain : `https://${storeDomain}`;
