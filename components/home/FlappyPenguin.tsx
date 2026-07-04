@@ -15,12 +15,26 @@ interface Pipe {
   passed: boolean;
 }
 
+interface LeaderboardEntry {
+  name: string;
+  score: number;
+}
+
+const DEFAULT_LEADERBOARD: LeaderboardEntry[] = [
+  { name: 'Sarah', score: 42 },
+  { name: 'Mike', score: 35 },
+  { name: 'GuguFan', score: 28 },
+];
+
 export default function FlappyPenguin() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [gameOver, setGameOver] = useState(false);
   const [score, setScore] = useState(0);
   const [selectedCharacter, setSelectedCharacter] = useState<string | null>(null);
+  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>(DEFAULT_LEADERBOARD);
+  const [playerName, setPlayerName] = useState('');
+  const [isHighScore, setIsHighScore] = useState(false);
 
   // Game State Refs (to avoid dependency cycles in requestAnimationFrame)
   const birdY = useRef(200);
@@ -45,6 +59,43 @@ export default function FlappyPenguin() {
       penguinImage.current = img;
     };
   }, [selectedCharacter]);
+
+  // Load Leaderboard on Mount
+  useEffect(() => {
+    const saved = localStorage.getItem('gugu_leaderboard');
+    if (saved) {
+      try {
+        setLeaderboard(JSON.parse(saved));
+      } catch (e) {}
+    }
+  }, []);
+
+  // Check for High Score
+  useEffect(() => {
+    if (gameOver) {
+      const lowestScore = leaderboard.length < 5 ? 0 : leaderboard[leaderboard.length - 1].score;
+      if (score > lowestScore && score > 0) {
+        setIsHighScore(true);
+      }
+    } else {
+      setIsHighScore(false);
+    }
+  }, [gameOver, score, leaderboard]);
+
+  const submitScore = (e: React.FormEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!playerName.trim()) return;
+    const newEntry = { name: playerName.trim(), score };
+    const newLeaderboard = [...leaderboard, newEntry]
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5); // Keep top 5
+    
+    setLeaderboard(newLeaderboard);
+    localStorage.setItem('gugu_leaderboard', JSON.stringify(newLeaderboard));
+    setIsHighScore(false);
+    setPlayerName('');
+  };
 
   const jump = useCallback(() => {
     if (!selectedCharacter) return;
@@ -234,24 +285,75 @@ export default function FlappyPenguin() {
           )}
 
           {gameOver && (
-            <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white p-6 backdrop-blur-sm z-30">
+            <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white p-6 backdrop-blur-sm z-30 pointer-events-auto cursor-default" onClick={e => e.stopPropagation()}>
               <h3 className="font-display-lg font-bold text-4xl mb-2 text-[#FF6B6B]">GAME OVER</h3>
               <p className="text-2xl mb-6 font-bold">SCORE: {score}</p>
-              <button 
-                onClick={(e) => { e.stopPropagation(); jump(); }}
-                className="bg-[#00A896] hover:bg-[#008f80] text-white px-8 py-3 rounded-full font-bold uppercase tracking-wider transition-transform active:scale-95 pointer-events-auto"
-              >
-                PLAY AGAIN
-              </button>
+              
+              {isHighScore ? (
+                <div className="bg-white p-6 rounded-2xl w-full max-w-sm mb-6 text-center shadow-lg">
+                  <h4 className="text-[#00A896] font-bold text-xl uppercase mb-2">NEW HIGH SCORE!</h4>
+                  <p className="text-elegant-charcoal/80 text-sm mb-4">Enter your name for the leaderboard</p>
+                  <form onSubmit={submitScore} className="flex gap-2">
+                    <input 
+                      type="text" 
+                      maxLength={12}
+                      placeholder="Your Name"
+                      value={playerName}
+                      onChange={(e) => setPlayerName(e.target.value)}
+                      className="flex-1 px-4 py-2 rounded-xl bg-gray-100 border-2 border-transparent focus:border-[#00A896] focus:outline-none text-elegant-charcoal font-bold"
+                      required
+                    />
+                    <button type="submit" className="bg-[#00A896] hover:bg-[#008f80] text-white px-6 py-2 rounded-xl font-bold transition-colors">
+                      SAVE
+                    </button>
+                  </form>
+                </div>
+              ) : (
+                <button 
+                  onClick={(e) => { e.stopPropagation(); jump(); }}
+                  className="bg-[#00A896] hover:bg-[#008f80] text-white px-8 py-3 rounded-full font-bold uppercase tracking-wider transition-transform active:scale-95 mb-4"
+                >
+                  PLAY AGAIN
+                </button>
+              )}
             </div>
           )}
 
           {/* Score HUD */}
           {(isPlaying || gameOver) && (
-            <div className="absolute top-4 right-6 text-3xl font-bold text-elegant-charcoal font-display-lg" style={{ WebkitTextStroke: '1px white' }}>
+            <div className="absolute top-4 right-6 text-3xl font-bold text-elegant-charcoal font-display-lg pointer-events-none z-20" style={{ WebkitTextStroke: '1px white' }}>
               {score}
             </div>
           )}
+        </div>
+
+        {/* Leaderboard UI Below Game */}
+        <div className="w-full max-w-[600px] mx-auto mt-12 bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100">
+          <div className="flex flex-col md:flex-row items-center justify-between mb-8 gap-4">
+            <h3 className="font-display-lg text-2xl md:text-3xl text-elegant-charcoal font-bold uppercase tracking-wide">
+              TOP PLAYERS
+            </h3>
+            <div className="bg-[#FFF8E9] px-4 py-2 rounded-full border border-[#F4C430]/30 shadow-sm flex items-center gap-2">
+              <span className="material-symbols-outlined text-[#F4C430] text-xl">stars</span>
+              <span className="text-sm font-bold text-elegant-charcoal uppercase tracking-wider">Top Player Wins a Lucky Draw!</span>
+            </div>
+          </div>
+          
+          <div className="flex flex-col gap-3">
+            {leaderboard.map((entry, idx) => (
+              <div key={idx} className={`flex items-center justify-between p-4 rounded-2xl ${idx === 0 ? 'bg-[#00A896]/10 border-2 border-[#00A896]' : 'bg-gray-50 border border-gray-100'}`}>
+                <div className="flex items-center gap-4">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${idx === 0 ? 'bg-[#00A896] text-white' : 'bg-gray-200 text-gray-500'}`}>
+                    #{idx + 1}
+                  </div>
+                  <span className="font-bold text-elegant-charcoal text-lg uppercase">{entry.name}</span>
+                </div>
+                <div className="font-display-lg text-2xl font-black text-[#00A896]">
+                  {entry.score}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
       </div>

@@ -48,7 +48,7 @@ export default function ReviewReels() {
         {REELS.map((reel) => (
           <div
             key={reel.id}
-            className="relative w-[160px] md:w-[180px] lg:w-[200px] flex-none aspect-[9/16] rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group bg-gray-100 shadow-sm hover:shadow-md transition-shadow"
+            className="relative w-[280px] md:w-[320px] lg:w-[400px] flex-none aspect-[4/3] rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group bg-gray-100 shadow-sm hover:shadow-md transition-shadow"
           >
             {/* Video or Image Poster */}
             {reel.videoSrc ? (

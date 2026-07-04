@@ -128,8 +128,12 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
     <div className="min-h-screen bg-background font-body-md text-elegant-charcoal">
       {/* Hero Context */}
       <section className="relative pt-12 pb-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto text-center">
-        <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight mb-2 uppercase">
-          {activeCategory === 'All' ? (collectionTitle || 'ALL PRODUCTS') : activeCategory}
+        <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight mb-2 uppercase text-[#00A896]">
+          {activeCategory === 'All' 
+            ? (sortOption === 'best-selling' || sortOption === 'Featured' && typeof window !== 'undefined' && window.location.search.includes('sort=best-selling') ? 'TRENDING' 
+                : sortOption === 'newest' ? 'NEW IN' 
+                : (collectionTitle || 'ALL PRODUCTS')) 
+            : activeCategory}
         </h1>
         <p className="font-body-md text-on-surface-variant max-w-2xl mx-auto">
           {collectionDescription || "Explore our selection of items curated just for you."}

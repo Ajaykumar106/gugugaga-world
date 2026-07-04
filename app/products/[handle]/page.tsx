@@ -76,9 +76,9 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           
           {/* Uniseoul Style Bottom Sections */}
           <div className="mt-16 md:mt-24">
-            <RelatedProducts products={allProducts} />
             <ProductVideoCard />
             <ReviewsSection productTitle={product.title} />
+            <RelatedProducts products={allProducts} />
           </div>
         </main>
       </div>

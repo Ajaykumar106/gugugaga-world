@@ -84,6 +84,11 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
                   />
                 </Link>
 
+                {/* NEW Badge */}
+                <div className="absolute top-6 left-6 z-20 w-12 h-12 bg-white text-[#00A896] rounded-full flex items-center justify-center shadow-lg pointer-events-none transform -rotate-12 border-2 border-dashed border-[#00A896]">
+                  <span className="font-bold text-xs uppercase tracking-widest leading-none text-center">NEW</span>
+                </div>
+
                 {/* Big 3D Category Text Bottom Left */}
                 <div className="absolute bottom-6 left-6 z-20 pointer-events-none">
                   <span 
