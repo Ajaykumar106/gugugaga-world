@@ -19,10 +19,10 @@ export default function ProductVideoGallery() {
       <div className="w-full max-w-full mx-auto px-0">
         <div className="text-center mb-10 px-4">
           <h2 className="font-display-lg text-3xl md:text-5xl text-elegant-charcoal font-black uppercase tracking-wider mb-4">
-            VIRAL ON SHORTS
+            WATCH TRENDINGS & SHOP
           </h2>
           <p className="font-body-md text-elegant-charcoal/70 max-w-2xl mx-auto">
-            See our cutest plushies in action!
+            Trending plushies everyone&apos;s loving right now!
           </p>
         </div>
 

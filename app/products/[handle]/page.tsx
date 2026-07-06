@@ -33,8 +33,8 @@ export async function generateMetadata(props: { params: Promise<{ handle: string
 
 import HappyCuties from '@/components/product/HappyCuties';
 import ReviewsSection from '@/components/product/ReviewsSection';
-
 import ProductVideoCard from '@/components/product/ProductVideoCard';
+import MiniHeroBanner from '@/components/home/MiniHeroBanner';
 
 export default async function ProductPage(props: { params: Promise<{ handle: string }> }) {
   const { handle } = await props.params;
@@ -80,6 +80,13 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
             <ReviewsSection productTitle={product.title} />
             <RelatedProducts products={allProducts} />
           </div>
+
+          <MiniHeroBanner 
+            title="FIND MORE CUTE COMPANIONS"
+            subtitle="EXPLORE OUR FULL RANGE"
+            ctaText="SHOP ALL PRODUCTS" 
+            ctaLink="/collections/all" 
+          />
         </main>
       </div>
       <ProductFooter />

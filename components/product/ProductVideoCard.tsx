@@ -2,16 +2,20 @@
 
 import React, { useState } from 'react';
 
+import WavyMarquee from './WavyMarquee';
+
 export default function ProductVideoCard() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <section className="py-12 md:py-16 mt-8">
-      <div className="text-center mb-8">
-        <h2 className="font-display-lg text-3xl text-elegant-charcoal font-black uppercase tracking-wider mb-2">
-          SEE IT IN ACTION
-        </h2>
-        <p className="text-elegant-charcoal/70">Watch our real product showcase videos.</p>
+    <>
+      <WavyMarquee />
+      <section className="py-12 md:py-16 mt-4">
+        <div className="text-center mb-8">
+          <h2 className="font-display-lg text-3xl text-elegant-charcoal font-black uppercase tracking-wider mb-2">
+            Product Live Review
+          </h2>
+          <p className="text-elegant-charcoal/70">Watch our real product showcase videos.</p>
       </div>
 
       <div className="relative w-full max-w-4xl mx-auto aspect-video bg-gray-100 rounded-3xl overflow-hidden shadow-lg border-4 border-white cursor-pointer group" onClick={() => setIsPlaying(!isPlaying)}>
@@ -35,5 +39,6 @@ export default function ProductVideoCard() {
         )}
       </div>
     </section>
+    </>
   );
 }

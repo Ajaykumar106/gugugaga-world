@@ -12,6 +12,9 @@ import HappyCuties from "@/components/product/HappyCuties";
 import ReviewReels from "@/components/product/ReviewReels";
 import NewsletterSection from "@/components/home/NewsletterSection";
 import MarqueeBanner from "@/components/home/MarqueeBanner";
+import OurCommunity from "@/components/home/OurCommunity";
+import GameSection from "@/components/home/GameSection";
+import MiniHeroBanner from "@/components/home/MiniHeroBanner";
 import { getProducts } from "@/lib/shopify";
 
 export const metadata: Metadata = {
@@ -51,6 +54,9 @@ export default async function Home() {
         {/* 7. Product Video Showcase */}
         <ProductVideoGallery />
 
+        {/* 7.5 Plushies Slider */}
+        <ProductSlider title="PLUSHIES" products={products} badgeText="BEST SELLER" linkUrl="/collections?category=plushies" />
+
         {/* 8. Uniseoul Journey Section */}
         <OurJourney />
 
@@ -62,6 +68,18 @@ export default async function Home() {
 
         {/* 12. Uniseoul Reels */}
         <ReviewReels />
+
+        {/* 12.5 Customers Choice Slider */}
+        <ProductSlider title="CUSTOMERS CHOICE" products={trendingProducts} badgeText="LOVED" linkUrl="/collections?category=loved" />
+
+        {/* 13. Our Community */}
+        <OurCommunity />
+
+        {/* 14. Game Section */}
+        <GameSection />
+
+        {/* 15. Mini Hero Banner */}
+        <MiniHeroBanner />
 
         {/* 9. Newsletter & Footer */}
         <NewsletterSection />

@@ -2,24 +2,35 @@
 
 import React from 'react';
 
-const MESSAGES = [
-  "💕 CUTE, CUDDLY & OH-SO-ADORABLE!",
-  "💕 CRAFTED WITH LOVE, SHIPPED WITH JOY!",
-  "💕 YOUR DAILY DOSE OF HAPPINESS!",
-  "💕 MADE WITH LOVE, PACKED WITH JOY!",
-  "💕 PREMIUM QUALITY PENGUIN PLUSHIES!",
+const CATEGORIES = [
+  "PLUSHIES",
+  "KAWAII",
+  "NEW IN",
+  "TRENDING",
+  "GUGU GAGA WORLD",
+  "GUGU GAGA @GuguGagaCN",
+  "HOME DECOR",
+  "CUTE GIFTS",
 ];
 
 export default function MarqueeBanner() {
   return (
-    <div className="w-full bg-digital-lavender py-3 overflow-hidden">
+    <div className="w-full bg-[#FFFDF8] py-8 overflow-hidden border-y border-outline-variant/10">
+      <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-6 text-center">
+        <p className="text-sm font-bold text-gray-500 uppercase tracking-[0.15em]">
+          EXPLORE THE RANGE
+        </p>
+      </div>
       <div className="marquee-wrapper">
         <div className="marquee-track">
           {/* Duplicate content for seamless loop */}
-          {[...MESSAGES, ...MESSAGES, ...MESSAGES].map((msg, idx) => (
-            <span key={idx} className="inline-flex items-center gap-4 px-6 text-white font-headline-md text-sm md:text-base uppercase tracking-wider whitespace-nowrap">
-              {msg}
-            </span>
+          {[...CATEGORIES, ...CATEGORIES, ...CATEGORIES, ...CATEGORIES].map((item, idx) => (
+            <div key={idx} className="inline-flex items-center gap-8 px-8">
+              <span className="text-elegant-charcoal font-display-lg text-2xl md:text-3xl uppercase tracking-wider font-bold opacity-80 hover:opacity-100 transition-opacity cursor-default">
+                {item}
+              </span>
+              <span className="text-digital-lavender text-2xl opacity-50">★</span>
+            </div>
           ))}
         </div>
       </div>
@@ -30,12 +41,12 @@ export default function MarqueeBanner() {
         }
         .marquee-track {
           display: inline-flex;
-          animation: marquee-scroll 30s linear infinite;
+          animation: marquee-scroll 40s linear infinite;
           white-space: nowrap;
         }
         @keyframes marquee-scroll {
           0% { transform: translateX(0); }
-          100% { transform: translateX(-33.333%); }
+          100% { transform: translateX(-50%); }
         }
       `}</style>
     </div>
