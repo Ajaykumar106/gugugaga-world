@@ -1,6 +1,5 @@
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 
@@ -56,14 +55,14 @@ export default function BlogPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {BLOG_POSTS.map((post) => (
-            <article key={post.id} className="group flex flex-col bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100">
-              <Link href={`/blog/${post.id}`} className="block relative aspect-[4/3] overflow-hidden bg-stone-100">
+            <article key={post.id} className="group flex flex-col bg-white rounded-[2rem] overflow-hidden shadow-sm border border-stone-100">
+              <div className="block relative aspect-[4/3] overflow-hidden bg-stone-100">
                 {post.image ? (
                   <Image
                     src={post.image}
                     alt={post.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="object-cover"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
                 ) : (
@@ -74,27 +73,16 @@ export default function BlogPage() {
                 <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-stone-800">
                   {post.category}
                 </div>
-              </Link>
+              </div>
               
               <div className="p-8 flex flex-col flex-grow">
                 <time className="text-sm text-stone-400 font-medium mb-3">{post.date}</time>
-                <Link href={`/blog/${post.id}`} className="block group-hover:text-digital-lavender transition-colors mb-4">
-                  <h2 className="text-2xl font-serif font-medium text-stone-900 leading-snug line-clamp-2">
-                    {post.title}
-                  </h2>
-                </Link>
-                <p className="text-stone-500 leading-relaxed line-clamp-3 mb-6 flex-grow">
+                <h2 className="text-2xl font-serif font-medium text-stone-900 leading-snug line-clamp-2 mb-4">
+                  {post.title}
+                </h2>
+                <p className="text-stone-500 leading-relaxed line-clamp-3 flex-grow">
                   {post.excerpt}
                 </p>
-                <Link 
-                  href={`/blog/${post.id}`}
-                  className="inline-flex items-center text-sm font-bold uppercase tracking-widest text-stone-900 group-hover:text-digital-lavender transition-colors mt-auto"
-                >
-                  Read More 
-                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </Link>
               </div>
             </article>
           ))}

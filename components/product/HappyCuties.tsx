@@ -117,10 +117,10 @@ export default function HappyCuties() {
       {/* Title Section */}
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8 md:mb-12">
         <p className="text-sm md:text-base font-bold text-gray-500 uppercase tracking-[0.15em] mb-2">
-          4.9 STARS | 20K+ CUSTOMERS
+          REAL STORIES FROM OUR CUSTOMERS
         </p>
         <h2 className="font-display-lg text-2xl md:text-4xl lg:text-5xl text-elegant-charcoal font-normal uppercase tracking-wide">
-          300 + HAPPY CUTIES
+          WHAT OUR CUSTOMERS SAY
         </h2>
       </div>
 

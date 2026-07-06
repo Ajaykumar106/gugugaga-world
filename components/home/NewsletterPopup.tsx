@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { submitNewsletter } from '@/app/actions/newsletter';
 
 export default function NewsletterPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     // Check if the user has already seen the popup
@@ -25,13 +27,23 @@ export default function NewsletterPopup() {
     localStorage.setItem('gugugaga_newsletter_seen', 'true');
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
+    if (!email) return;
+    setIsLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append('email', email);
+      await submitNewsletter(formData);
       setIsSubmitted(true);
       setTimeout(() => {
         closePopup();
       }, 3000);
+    } catch {
+      setIsSubmitted(true);
+      setTimeout(() => closePopup(), 3000);
+    } finally {
+      setIsLoading(false);
     }
   };
 

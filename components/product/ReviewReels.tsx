@@ -1,4 +1,7 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
 
 const REELS = [
   {
@@ -29,6 +32,8 @@ const REELS = [
 ];
 
 export default function ReviewReels() {
+  const [playingId, setPlayingId] = useState<number | null>(null);
+
   return (
     <section className="py-12 md:py-20 bg-white overflow-hidden">
       {/* Title */}
@@ -45,22 +50,48 @@ export default function ReviewReels() {
             key={reel.id}
             className="relative w-[280px] md:w-[320px] lg:w-[400px] flex-none aspect-[4/3] rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group bg-gray-100 shadow-sm hover:shadow-md transition-shadow"
           >
-            {/* YouTube Embed */}
+            {/* YouTube Embed — Lazy Loaded */}
             <div className="w-full h-full">
-              <iframe 
-                width="100%" 
-                height="100%" 
-                src={`https://www.youtube.com/embed/${reel.youtubeId}?autoplay=0&loop=1&playlist=${reel.youtubeId}&mute=1&controls=0&modestbranding=1&rel=0`} 
-                title="YouTube short player" 
-                frameBorder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowFullScreen
-                className="w-full h-full object-cover rounded-2xl md:rounded-[2rem] pointer-events-auto"
-              ></iframe>
+              {playingId === reel.id ? (
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src={`https://www.youtube.com/embed/${reel.youtubeId}?autoplay=1&loop=1&playlist=${reel.youtubeId}&mute=0&controls=1&modestbranding=1&rel=0`}
+                  title="YouTube short player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full object-cover rounded-2xl md:rounded-[2rem] pointer-events-auto"
+                ></iframe>
+              ) : (
+                <button
+                  type="button"
+                  aria-label={`Play video by ${reel.username}`}
+                  onClick={() => setPlayingId(reel.id)}
+                  className="relative w-full h-full block"
+                >
+                  <Image
+                    src={`https://img.youtube.com/vi/${reel.youtubeId}/hqdefault.jpg`}
+                    alt={`Video thumbnail by ${reel.username}`}
+                    fill
+                    className="object-cover rounded-2xl md:rounded-[2rem]"
+                    sizes="(max-width: 768px) 280px, (max-width: 1024px) 320px, 400px"
+                    unoptimized
+                  />
+                  {/* Play Button Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-16 h-16 bg-black/60 rounded-full flex items-center justify-center group-hover:bg-black/80 transition-colors">
+                      <svg className="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                  </div>
+                </button>
+              )}
             </div>
 
             {/* Brand Badge — Bottom Left */}
-            <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2">
+            <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2 pointer-events-none">
               <div className="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
                 <span className="text-xs font-bold text-elegant-charcoal tracking-wide">
                   {reel.username}

@@ -1,13 +1,13 @@
-import { Metadata } from 'next';
+'use client';
+
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 
-export const metadata: Metadata = {
-  title: 'Track Your Order - Gugu Gaga World',
-  description: 'Track the status of your Gugu Gaga World international order.',
-};
-
 export default function TrackOrderPage() {
+  const handleTrackOrder = () => {
+    window.open('https://gugugaga-world.myshopify.com/account', '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <>
       <ProductNav />
@@ -20,7 +20,7 @@ export default function TrackOrderPage() {
             </p>
           </div>
 
-          <form className="space-y-6">
+          <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); handleTrackOrder(); }}>
             <div>
               <label htmlFor="trackingNumber" className="block text-label-sm font-bold tracking-widest uppercase text-elegant-charcoal mb-2">
                 Tracking Number or Order ID
@@ -45,7 +45,7 @@ export default function TrackOrderPage() {
             </div>
             
             <button 
-              type="button"
+              type="submit"
               className="w-full bg-elegant-charcoal text-white font-label-lg text-lg py-4 rounded-full shadow-lg hover:bg-black transition-all active:scale-95"
             >
               Track Order

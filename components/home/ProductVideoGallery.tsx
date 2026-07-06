@@ -1,6 +1,7 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
+import Image from 'next/image';
 
 const VIDEOS = [
   { id: 1, ytid: 'ZEHuoq6i-vs' },
@@ -11,6 +12,8 @@ const VIDEOS = [
 ];
 
 export default function ProductVideoGallery() {
+  const [playingId, setPlayingId] = useState<number | null>(null);
+
   return (
     <section className="py-12 md:py-20 bg-white overflow-hidden">
       <div className="w-full max-w-full mx-auto px-0">
@@ -26,13 +29,39 @@ export default function ProductVideoGallery() {
         <div className="flex overflow-x-auto gap-4 md:gap-8 pb-8 snap-x snap-mandatory hide-scrollbar justify-start xl:justify-center px-6">
           {VIDEOS.map((video) => (
             <div key={video.id} className="group relative flex-shrink-0 w-[260px] md:w-[320px] aspect-[9/16] bg-black rounded-[2rem] overflow-hidden shadow-lg snap-center border-[6px] border-white">
-              <iframe
-                className="absolute inset-0 w-full h-full pointer-events-auto"
-                src={`https://www.youtube.com/embed/${video.ytid}?autoplay=0&loop=1&playlist=${video.ytid}&controls=1&mute=0&rel=0&modestbranding=1`}
-                title="YouTube Shorts"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              ></iframe>
+              {playingId === video.id ? (
+                <iframe
+                  className="absolute inset-0 w-full h-full pointer-events-auto"
+                  src={`https://www.youtube.com/embed/${video.ytid}?autoplay=1&loop=1&playlist=${video.ytid}&controls=1&mute=0&rel=0&modestbranding=1`}
+                  title="YouTube Shorts"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                ></iframe>
+              ) : (
+                <button
+                  type="button"
+                  aria-label="Play video"
+                  onClick={() => setPlayingId(video.id)}
+                  className="absolute inset-0 w-full h-full"
+                >
+                  <Image
+                    src={`https://img.youtube.com/vi/${video.ytid}/hqdefault.jpg`}
+                    alt="YouTube Shorts thumbnail"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 260px, 320px"
+                    unoptimized
+                  />
+                  {/* Play Button Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-16 h-16 bg-black/60 rounded-full flex items-center justify-center group-hover:bg-black/80 transition-colors">
+                      <svg className="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                  </div>
+                </button>
+              )}
             </div>
           ))}
         </div>

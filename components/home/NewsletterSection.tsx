@@ -1,20 +1,33 @@
 "use client";
 
 import React, { useState } from 'react';
+import { submitNewsletter } from '@/app/actions/newsletter';
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
     setStatus('loading');
-    // Simulate API request so it always works for the user's testing
-    setTimeout(() => {
-      setStatus('success');
-      setEmail('');
-    }, 1000);
+    setErrorMessage('');
+    try {
+      const formData = new FormData();
+      formData.append('email', email);
+      const result = await submitNewsletter(formData);
+      if (result.success) {
+        setStatus('success');
+        setEmail('');
+      } else {
+        setStatus('error');
+        setErrorMessage(result.error || 'Something went wrong. Please try again.');
+      }
+    } catch {
+      setStatus('error');
+      setErrorMessage('Something went wrong. Please try again.');
+    }
   };
 
   return (

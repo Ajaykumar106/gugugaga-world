@@ -32,11 +32,24 @@ export default function CartDrawer() {
 
         {/* Gamification: Free Shipping Bar */}
         {lines.length > 0 && (
-          <div className="bg-surface-container-low px-6 py-4 border-b border-outline-variant/20 flex items-center justify-center gap-2">
-            <span className="material-symbols-outlined text-[#00A896]">flight_takeoff</span>
-            <p className="text-center text-sm font-bold text-elegant-charcoal">
-              Congratulations! Your order qualifies for <span className="text-[#00A896]">FREE Worldwide Delivery 🌍</span>
-            </p>
+          <div className="bg-surface-container-low px-6 py-4 border-b border-outline-variant/20">
+            {currentTotal >= FREE_SHIPPING_THRESHOLD ? (
+              <div className="flex items-center justify-center gap-2">
+                <span className="material-symbols-outlined text-[#00A896]">flight_takeoff</span>
+                <p className="text-center text-sm font-bold text-elegant-charcoal">
+                  Congratulations! Your order qualifies for <span className="text-[#00A896]">FREE Worldwide Delivery 🌍</span>
+                </p>
+              </div>
+            ) : (
+              <div className="flex flex-col items-center gap-2">
+                <p className="text-center text-sm font-bold text-elegant-charcoal">
+                  Add <span className="text-[#00A896]">{globalFormatPrice(amountNeeded)}</span> more for <span className="text-[#00A896]">FREE Shipping!</span>
+                </p>
+                <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div className="h-full bg-[#00A896] rounded-full transition-all duration-500" style={{ width: `${progressPercent}%` }} />
+                </div>
+              </div>
+            )}
           </div>
         )}
 

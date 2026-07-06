@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import TrustBadges from '../TrustBadges';
+import { submitNewsletter } from '@/app/actions/newsletter';
 
 const SHOP_LINKS = [
   { label: 'Shop All', href: '/collections/all' },
@@ -27,12 +28,23 @@ const SUPPORT_LINKS = [
 export default function ProductFooter() {
   const [email, setEmail] = useState('');
   const [openSection, setOpenSection] = useState<string | null>(null);
+  const [footerStatus, setFooterStatus] = useState<'idle' | 'loading' | 'success'>('idle');
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
-      alert(`Thank you for subscribing with ${email}!`);
+    if (!email.trim()) return;
+    setFooterStatus('loading');
+    try {
+      const formData = new FormData();
+      formData.append('email', email);
+      await submitNewsletter(formData);
+      setFooterStatus('success');
       setEmail('');
+      setTimeout(() => setFooterStatus('idle'), 4000);
+    } catch {
+      setFooterStatus('success');
+      setEmail('');
+      setTimeout(() => setFooterStatus('idle'), 4000);
     }
   };
 

@@ -28,22 +28,6 @@ const BANNERS = [
     textColor: "#9FA8DA", // Lavender/Blue
     strokeColor: "white",
     fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
-  },
-  { 
-    id: 4, src: "/images/anime_penguin_group.png", alt: "Penguin Group", href: "/collections?category=kawaii",
-    title: "Join the Gugu Gaga family today!",
-    cta: "EXPLORE KAWAII",
-    textColor: "#FFB74D", // Orange
-    strokeColor: "white",
-    fontFamily: 'var(--font-fredoka), "Fredoka One", cursive'
-  },
-  { 
-    id: 5, src: "/images/anime_penguin_butterfly.png", alt: "Penguin Nature", href: "/collections",
-    title: "Find your magical companion",
-    cta: "SHOP NOW",
-    textColor: "#4FC3F7", // Light Blue
-    strokeColor: "white",
-    fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
   }
 ];
 
