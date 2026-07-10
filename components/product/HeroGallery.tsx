@@ -39,10 +39,10 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
 
   return (
     <>
-      <div className="relative">
+      <div className="relative flex flex-col md:flex-row-reverse gap-4">
         {/* Main Image Slider */}
         <div 
-          className="rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-md aspect-square transition-all duration-300 cursor-pointer relative group bg-surface-container-low"
+          className="rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-md aspect-square transition-all duration-300 cursor-pointer relative group bg-surface-container-low flex-1 w-full"
           onClick={() => setIsLightboxOpen(true)}
           onTouchStart={(e) => {
             const touch = e.touches[0];
@@ -71,19 +71,19 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
           </div>
         </div>
         
-        {/* Navigation Arrows */}
+        {/* Navigation Arrows for Mobile Main Image (hidden on desktop if we use side thumbs) */}
         {images.length > 1 && (
           <>
             <button 
               onClick={(e) => { e.stopPropagation(); goPrev(); }}
-              className="hidden md:flex absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
+              className="md:hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
               aria-label="Previous image"
             >
               <span className="material-symbols-outlined text-elegant-charcoal">chevron_left</span>
             </button>
             <button 
               onClick={(e) => { e.stopPropagation(); goNext(); }}
-              className="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
+              className="md:hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
               aria-label="Next image"
             >
               <span className="material-symbols-outlined text-elegant-charcoal">chevron_right</span>
@@ -91,7 +91,7 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
           </>
         )}
 
-        {/* Dot indicators */}
+        {/* Dot indicators for Mobile */}
         {images.length > 1 && (
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10 flex-wrap justify-center w-[90%] md:hidden">
             {images.map((_, idx) => (
@@ -104,29 +104,29 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
             ))}
           </div>
         )}
-      </div>
 
-      {/* Thumbnails Grid (Desktop & Mobile Below) */}
-      {images.length > 1 && (
-        <div className="mt-4 flex gap-3 overflow-x-auto hide-scrollbar pb-2">
-          {images.map((img, idx) => (
-            <button
-              key={idx}
-              onClick={() => setCurrentIndex(idx)}
-              className={`relative w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all bg-gray-50 ${
-                currentIndex === idx ? 'border-digital-lavender' : 'border-transparent hover:border-outline-variant/30 opacity-70 hover:opacity-100'
-              }`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={img.src}
-                alt={img.alt}
-                className="w-full h-full object-contain p-1"
-              />
-            </button>
-          ))}
-        </div>
-      )}
+        {/* Thumbnails Column (Desktop) / Row (Mobile) */}
+        {images.length > 1 && (
+          <div className="mt-4 md:mt-0 flex md:flex-col gap-3 overflow-x-auto md:overflow-y-auto hide-scrollbar pb-2 md:pb-0 md:h-auto md:max-h-[600px] md:w-[100px] lg:w-[120px] flex-shrink-0">
+            {images.map((img, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentIndex(idx)}
+                className={`relative w-20 h-20 md:w-full md:h-[100px] lg:h-[120px] rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all bg-gray-50 ${
+                  currentIndex === idx ? 'border-digital-lavender' : 'border-transparent hover:border-outline-variant/30 opacity-70 hover:opacity-100'
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="w-full h-full object-contain p-1"
+                />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* Fullscreen Lightbox Modal */}
       {isLightboxOpen && (

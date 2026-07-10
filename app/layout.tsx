@@ -1,25 +1,10 @@
 import type { Metadata } from "next";
-import { Fredoka, Poppins } from "next/font/google";
 import { SoundProvider } from "@/components/SoundContext";
 import { CartProvider } from "@/components/CartContext";
 import { CurrencyProvider } from "@/components/CurrencyContext";
 import CartDrawer from "@/components/CartDrawer";
 import NewsletterPopup from "@/components/home/NewsletterPopup";
 import "./globals.css";
-
-const fredoka = Fredoka({
-  subsets: ["latin"],
-  variable: "--font-fredoka",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
 
 export const viewport = {
   width: 'device-width',
@@ -97,11 +82,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fredoka.variable} ${poppins.variable} light`}>
+    <html lang="en" className="light">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
       </head>
-      <body className="bg-warm-cream text-elegant-charcoal font-body-md selection:bg-digital-lavender selection:text-elegant-charcoal">
+      <body className="font-poppins bg-warm-cream text-elegant-charcoal selection:bg-digital-lavender selection:text-elegant-charcoal">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
