@@ -6,7 +6,7 @@ import Image from 'next/image';
 
 const BANNERS = [
   { 
-    id: 1, src: "/images/uni_hero_1.png", alt: "Kawaii Vibes", href: "/collections",
+    id: 1, src: "/images/hero_banner_1_new.png", alt: "Kawaii Vibes", href: "/collections",
     title: "Meet your new favorite companions!",
     cta: "SHOP NOW",
     textColor: "#FF85A1", // Pink
@@ -28,6 +28,14 @@ const BANNERS = [
     textColor: "#9FA8DA", // Lavender/Blue
     strokeColor: "white",
     fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
+  },
+  { 
+    id: 4, src: "/images/hero_banner_2_new.png", alt: "New Arrivals", href: "/collections",
+    title: "Fresh new arrivals to brighten your day!",
+    cta: "EXPLORE",
+    textColor: "#FFB74D", // Orange
+    strokeColor: "white",
+    fontFamily: 'var(--font-fredoka), "Fredoka One", cursive'
   }
 ];
 

@@ -84,14 +84,9 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
     try {
       const enabled = await isShopifyEnabled();
       if (enabled && variantId && !variantId.includes('101')) {
-        // Direct Shopify Checkout Permalink (more reliable than Storefront API checkoutUrl for some headless setups)
-        const numericVariantId = variantId.split('/').pop();
-        const rawStoreDomain = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || 'gugugaga-world.myshopify.com';
-        const storeDomain = rawStoreDomain.includes('myshopify.com') ? rawStoreDomain : 'gugugaga-world.myshopify.com';
-        
-        if (storeDomain && numericVariantId) {
-          const formattedDomain = storeDomain.includes('://') ? storeDomain : `https://${storeDomain}`;
-          window.location.href = `${formattedDomain}/cart/${numericVariantId}:${quantity}?checkout=true`;
+        const cart = await createCartAction(variantId, quantity);
+        if (cart && cart.checkoutUrl) {
+          window.location.href = cart.checkoutUrl;
           return;
         }
       }
@@ -149,6 +144,15 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
         <div className="flex flex-col gap-4">
           {product.options.map((option: any) => {
             if (option.name === 'Title' || option.values.length <= 1) return null;
+            
+            // Map common color names to hex codes for the Color option
+            const colorMap: Record<string, string> = {
+              'Gray': '#808080', 'Pink': '#FFC0CB', 'Sky Blue': '#87CEEB', 
+              'Black': '#2d2d2d', 'White': '#FFFFFF', 'Brown': '#8B4513',
+              'Navy': '#000080', 'Red': '#FF0000', 'Green': '#008000',
+              'Yellow': '#FFD700', 'Purple': '#800080', 'Orange': '#FFA500'
+            };
+
             return (
               <div key={option.name}>
                 <span className="font-bold text-label-sm uppercase tracking-wider text-elegant-charcoal/80 block mb-2">{option.name}</span>
@@ -159,8 +163,14 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
                       <button
                         key={val}
                         onClick={() => handleOptionChange(option.name, val)}
-                        className={`px-4 py-2 rounded-lg font-bold border-2 transition-colors ${isSelected ? 'border-elegant-charcoal bg-elegant-charcoal text-white' : 'border-outline-variant/30 bg-surface-container-low hover:border-elegant-charcoal/50 text-elegant-charcoal'}`}
+                        className={`flex items-center px-4 py-2 rounded-lg font-bold border-2 transition-colors ${isSelected ? 'border-elegant-charcoal bg-elegant-charcoal text-white' : 'border-outline-variant/30 bg-surface-container-low hover:border-elegant-charcoal/50 text-elegant-charcoal'}`}
                       >
+                        {option.name === 'Color' && colorMap[val] && (
+                          <span 
+                            className="w-3.5 h-3.5 rounded-full mr-2 inline-block border border-white/20 shadow-sm" 
+                            style={{ backgroundColor: colorMap[val] }}
+                          />
+                        )}
                         {val}
                       </button>
                     )

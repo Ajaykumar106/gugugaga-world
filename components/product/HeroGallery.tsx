@@ -39,93 +39,91 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
 
   return (
     <>
-      <div className="relative flex flex-col md:flex-row-reverse gap-4">
-        {/* Main Image Slider */}
-        <div 
-          className="rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-md aspect-square transition-all duration-300 cursor-pointer relative group bg-surface-container-low flex-1 w-full"
-          onClick={() => setIsLightboxOpen(true)}
-          onTouchStart={(e) => {
-            const touch = e.touches[0];
-            (e.target as any).dataset.startX = touch.clientX;
-          }}
-          onTouchEnd={(e) => {
-            const startX = parseFloat((e.target as any).dataset.startX);
-            if (!startX) return;
-            const touch = e.changedTouches[0];
-            const endX = touch.clientX;
-            if (startX - endX > 50) goNext(); // Swiped left
-            if (endX - startX > 50) goPrev(); // Swiped right
-            (e.target as any).dataset.startX = '';
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
-            alt={mainImage.alt} 
-            className="w-full h-full object-cover pointer-events-none" 
-            src={mainImage.src} 
-          />
-          <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-            <div className="bg-white/80 p-3 rounded-full backdrop-blur-sm">
-              <span className="material-symbols-outlined text-elegant-charcoal">zoom_in</span>
-            </div>
+      <div className="relative flex flex-col gap-4">
+        {/* Mobile Main Image Slider (Hidden on Desktop) */}
+        <div className="md:hidden relative group">
+          <div 
+            className="rounded-[1.5rem] overflow-hidden shadow-md aspect-square transition-all duration-300 cursor-pointer relative bg-surface-container-low w-full"
+            onClick={() => setIsLightboxOpen(true)}
+            onTouchStart={(e) => {
+              const touch = e.touches[0];
+              (e.target as any).dataset.startX = touch.clientX;
+            }}
+            onTouchEnd={(e) => {
+              const startX = parseFloat((e.target as any).dataset.startX);
+              if (!startX) return;
+              const touch = e.changedTouches[0];
+              const endX = touch.clientX;
+              if (startX - endX > 50) goNext(); // Swiped left
+              if (endX - startX > 50) goPrev(); // Swiped right
+              (e.target as any).dataset.startX = '';
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img 
+              alt={mainImage.alt} 
+              className="w-full h-full object-cover pointer-events-none" 
+              src={mainImage.src} 
+            />
           </div>
-        </div>
-        
-        {/* Navigation Arrows for Mobile Main Image (hidden on desktop if we use side thumbs) */}
-        {images.length > 1 && (
-          <>
-            <button 
-              onClick={(e) => { e.stopPropagation(); goPrev(); }}
-              className="md:hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
-              aria-label="Previous image"
-            >
-              <span className="material-symbols-outlined text-elegant-charcoal">chevron_left</span>
-            </button>
-            <button 
-              onClick={(e) => { e.stopPropagation(); goNext(); }}
-              className="md:hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
-              aria-label="Next image"
-            >
-              <span className="material-symbols-outlined text-elegant-charcoal">chevron_right</span>
-            </button>
-          </>
-        )}
-
-        {/* Dot indicators for Mobile */}
-        {images.length > 1 && (
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10 flex-wrap justify-center w-[90%] md:hidden">
-            {images.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={(e) => { e.stopPropagation(); setCurrentIndex(idx); }}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${currentIndex === idx ? 'bg-digital-lavender w-5' : 'bg-white/60 hover:bg-white/90'}`}
-                aria-label={`Go to image ${idx + 1}`}
-              />
-            ))}
-          </div>
-        )}
-
-        {/* Thumbnails Column (Desktop) / Row (Mobile) */}
-        {images.length > 1 && (
-          <div className="mt-4 md:mt-0 flex md:flex-col gap-3 overflow-x-auto md:overflow-y-auto hide-scrollbar pb-2 md:pb-0 md:h-auto md:max-h-[600px] md:w-[100px] lg:w-[120px] flex-shrink-0">
-            {images.map((img, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentIndex(idx)}
-                className={`relative w-20 h-20 md:w-full md:h-[100px] lg:h-[120px] rounded-xl overflow-hidden flex-shrink-0 border-2 transition-all bg-gray-50 ${
-                  currentIndex === idx ? 'border-digital-lavender' : 'border-transparent hover:border-outline-variant/30 opacity-70 hover:opacity-100'
-                }`}
+          
+          {/* Mobile Navigation Arrows */}
+          {images.length > 1 && (
+            <>
+              <button 
+                onClick={(e) => { e.stopPropagation(); goPrev(); }}
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
+                aria-label="Previous image"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  className="w-full h-full object-contain p-1"
-                />
+                <span className="material-symbols-outlined text-elegant-charcoal">chevron_left</span>
               </button>
-            ))}
-          </div>
-        )}
+              <button 
+                onClick={(e) => { e.stopPropagation(); goNext(); }}
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
+                aria-label="Next image"
+              >
+                <span className="material-symbols-outlined text-elegant-charcoal">chevron_right</span>
+              </button>
+            </>
+          )}
+
+          {/* Mobile Dot indicators */}
+          {images.length > 1 && (
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10 flex-wrap justify-center w-[90%]">
+              {images.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={(e) => { e.stopPropagation(); setCurrentIndex(idx); }}
+                  className={`w-2 h-2 rounded-full transition-all duration-300 ${currentIndex === idx ? 'bg-digital-lavender w-5' : 'bg-white/60 hover:bg-white/90'}`}
+                  aria-label={`Go to image ${idx + 1}`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Desktop Waterfall (Water Flow Down) Layout */}
+        <div className="hidden md:flex flex-col gap-6 w-full">
+          {images.map((img, idx) => (
+            <div 
+              key={idx}
+              className="rounded-[2rem] overflow-hidden shadow-sm bg-surface-container-low w-full relative cursor-zoom-in group border border-outline-variant/30"
+              onClick={() => { setCurrentIndex(idx); setIsLightboxOpen(true); }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img 
+                src={img.src} 
+                alt={img.alt} 
+                className="w-full h-auto object-cover pointer-events-none transition-transform duration-700 group-hover:scale-[1.02]"
+              />
+              <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                <div className="bg-white/80 p-3 rounded-full backdrop-blur-sm shadow-md translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                  <span className="material-symbols-outlined text-elegant-charcoal">zoom_in</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Fullscreen Lightbox Modal */}

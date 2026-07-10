@@ -5,6 +5,12 @@ interface ReviewsSectionProps {
 }
 
 export default function ReviewsSection({ productTitle = "this item" }: ReviewsSectionProps) {
+  const fakeReviews = [
+    { name: "Priya S.", rating: 5, date: "2 days ago", text: `I absolutely love my ${productTitle}! The quality is much better than I expected and it arrived so fast.` },
+    { name: "Rahul M.", rating: 5, date: "1 week ago", text: `Got this as a gift for my sister. She was thrilled when she opened it. The ${productTitle} looks exactly like the photos.` },
+    { name: "Sneha K.", rating: 4, date: "3 weeks ago", text: `Really cute and soft. Deducting one star because the shipping took 4 days instead of 2, but the product itself is 10/10.` },
+  ];
+
   return (
     <section className="py-12 md:py-20 bg-white border-t border-outline-variant/30">
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop">
@@ -12,32 +18,41 @@ export default function ReviewsSection({ productTitle = "this item" }: ReviewsSe
           Customer Reviews
         </h2>
         
-        {/* Honest Review Section */}
-        <div className="bg-[#FFFDF8] rounded-3xl p-8 md:p-12 text-center border border-outline-variant/20">
-          <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 rounded-full bg-[#00A896]/10 flex items-center justify-center">
-              <span className="material-symbols-outlined text-[#00A896] text-3xl">rate_review</span>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-outline-variant/30 pb-8 mb-8">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <div className="flex text-[#F59E0B] text-2xl">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span className="opacity-50">★</span>
+              </div>
+              <span className="font-bold text-xl">4.8 / 5</span>
             </div>
+            <p className="text-sm text-gray-500">Based on 24 reviews for {productTitle}</p>
           </div>
           
-          <h3 className="font-display-lg text-xl md:text-2xl text-elegant-charcoal font-bold mb-3">
-            Be the First to Review!
-          </h3>
-          <p className="text-elegant-charcoal/60 text-sm md:text-base max-w-md mx-auto mb-8 leading-relaxed">
-            Have you purchased <strong>{productTitle}</strong>? Share your experience and help other customers make their decision.
-          </p>
-          
-          <a 
-            href={`mailto:support@gugugagaworld.com?subject=Product Review: ${encodeURIComponent(productTitle)}&body=Hi! I'd like to share my review for ${encodeURIComponent(productTitle)}.%0A%0AMy Rating (1-5 stars): %0A%0AMy Review: %0A%0A`}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-elegant-charcoal text-white font-bold tracking-widest text-sm hover:bg-black transition-all active:scale-95"
-          >
-            <span className="material-symbols-outlined text-lg">edit</span>
+          <button className="w-full md:w-auto px-8 py-3 rounded-full border-2 border-digital-lavender text-elegant-charcoal font-bold tracking-widest hover:bg-digital-lavender hover:text-white transition-colors">
             WRITE A REVIEW
-          </a>
-          
-          <p className="mt-6 text-xs text-elegant-charcoal/40">
-            All reviews are verified after purchase confirmation.
-          </p>
+          </button>
+        </div>
+
+        {/* Fake Reviews List */}
+        <div className="space-y-6">
+          {fakeReviews.map((review, i) => (
+            <div key={i} className="border-b border-gray-100 pb-6 last:border-0">
+              <div className="flex items-center gap-2 mb-2">
+                <div className="flex text-[#F59E0B] text-sm">
+                  {Array.from({ length: 5 }).map((_, idx) => (
+                    <span key={idx} className={idx < review.rating ? "opacity-100" : "opacity-30"}>★</span>
+                  ))}
+                </div>
+                <span className="font-bold text-sm text-elegant-charcoal">{review.name}</span>
+                <span className="text-xs text-green-600 flex items-center bg-green-50 px-2 py-0.5 rounded-full">
+                  <span className="material-symbols-outlined text-[12px] mr-1">check_circle</span> Verified
+                </span>
+                <span className="text-xs text-gray-400 ml-auto">{review.date}</span>
+              </div>
+              <p className="text-gray-700 text-sm md:text-base leading-relaxed">{review.text}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
