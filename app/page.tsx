@@ -21,11 +21,23 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const products = await getProducts(10); // Fetch top 10 products for sliders
+  const products = await getProducts(50); // Fetch top 50 products for filtering
 
-  // Simulate multiple categories/sliders using the same products for demo
-  const trendingProducts = products.slice(0, 5);
-  const newArrivals = products.slice(5, 10).length > 0 ? products.slice(5, 10) : products;
+  // Filter products intelligently based on title or product type
+  const plushies = products.filter((p: any) => 
+    p.title.toLowerCase().includes('plush') || 
+    p.title.toLowerCase().includes('penguin') ||
+    p.productType?.toLowerCase().includes('plush')
+  );
+  
+  // If we don't have enough plushies, just use the products we have
+  const displayPlushies = plushies.length > 0 ? plushies : products.slice(0, 10);
+  
+  // Trending can be the first 8 products
+  const trendingProducts = products.slice(0, 8);
+  
+  // New arrivals can be the last 8 or just different ones
+  const newArrivals = products.length > 8 ? products.slice(8, 16) : products;
 
   return (
     <>
@@ -52,7 +64,7 @@ export default async function Home() {
         <ProductVideoGallery />
 
         {/* 7.5 Plushies Slider */}
-        <ProductSlider title="PLUSHIES" products={products} badgeText="BEST SELLER" linkUrl="/collections?category=plushies" />
+        <ProductSlider title="PLUSHIES" products={displayPlushies} badgeText="BEST SELLER" linkUrl="/collections?category=plushies" />
 
         {/* 8. Uniseoul Journey Section */}
         <OurJourney />

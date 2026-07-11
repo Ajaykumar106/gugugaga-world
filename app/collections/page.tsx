@@ -15,8 +15,8 @@ export default async function CollectionsPage(props: { searchParams: Promise<{ [
   const searchQuery = (searchParams?.q as string) || '';
   
   // Format query for Shopify Storefront API
-  // e.g. title:keyword* OR tag:keyword*
-  const shopifyQuery = searchQuery ? `${searchQuery}*` : undefined;
+  // Using native Shopify token matching
+  const shopifyQuery = searchQuery ? searchQuery : undefined;
   
   const products = await getProducts(50, shopifyQuery);
 

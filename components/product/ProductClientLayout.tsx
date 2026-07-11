@@ -13,34 +13,11 @@ export default function ProductClientLayout({ product, policies }: { product: an
     }
   };
 
-  // Extract images from descriptionHtml and remove them from the HTML
-  const extractedImages: Array<{url: string, altText?: string}> = [];
-  let cleanDescriptionHtml = product.descriptionHtml || "";
+  const allImages = [...(product.images || [])];
 
-  if (cleanDescriptionHtml) {
-    // Regex to match img tags and extract their src
-    const imgRegex = /<img[^>]+src="([^">]+)"[^>]*>/gi;
-    let match;
-    while ((match = imgRegex.exec(cleanDescriptionHtml)) !== null) {
-      // Ensure we don't add empty srcs or base64 tiny placeholders
-      if (match[1] && !match[1].startsWith('data:')) {
-        extractedImages.push({ url: match[1], altText: 'Description Image' });
-      }
-    }
-    // Remove all img tags from the description
-    cleanDescriptionHtml = cleanDescriptionHtml.replace(/<img[^>]*>/gi, "");
-  }
-
-  const existingUrls = new Set((product.images || []).map((img: any) => img?.url || img?.src));
-  const uniqueExtracted = extractedImages.filter(img => !existingUrls.has(img.url));
-
-  // Combine product.images with extracted images
-  const allImages = [...(product.images || []), ...uniqueExtracted];
-
-  // Update product object with cleaned description
+  // Update product object with cleaned description (skip modifying description to keep original images intact inside HTML, just don't add to gallery)
   const cleanProduct = {
-    ...product,
-    descriptionHtml: cleanDescriptionHtml
+    ...product
   };
 
   return (

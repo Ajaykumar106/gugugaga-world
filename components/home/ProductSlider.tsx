@@ -105,7 +105,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                 href={`/products/${product.handle}`}
                 className="flex flex-col min-w-[160px] md:min-w-[260px] w-[160px] md:w-[260px] snap-start group"
               >
-                <div className="aspect-[4/5] bg-gray-50 border border-gray-100 rounded-t-[2.5rem] rounded-b-xl overflow-hidden mb-4 relative transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
+                <div className="aspect-square bg-white border border-gray-100 rounded-t-[2.5rem] rounded-b-xl overflow-hidden mb-4 relative transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
                   {firstImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
