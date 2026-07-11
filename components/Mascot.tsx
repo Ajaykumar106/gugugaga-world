@@ -82,9 +82,12 @@ export default function Mascot() {
      Initial position (centred-ish)
      ============================================ */
   useEffect(() => {
-    const startX = clampX(getViewportWidth() * 0.3 + randomBetween(-80, 80));
-    setPosition({ x: startX, y: 0 });
-    posRef.current = { x: startX, y: 0 };
+    const timer = setTimeout(() => {
+      const startX = clampX(getViewportWidth() * 0.3 + randomBetween(-80, 80));
+      setPosition({ x: startX, y: 0 });
+      posRef.current = { x: startX, y: 0 };
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   /* ============================================
@@ -291,38 +294,38 @@ export default function Mascot() {
   /* ============================================
      Random autonomous actions every 8-15s
      ============================================ */
-  const scheduleRandomAction = useCallback(() => {
-    const delay = randomBetween(8000, 15000);
-
-    actionTimerRef.current = setTimeout(() => {
-      if (!mountedRef.current) return;
-      if (stateLockedRef.current || mascotState === 'sleeping') {
-        // Retry later
-        scheduleRandomAction();
-        return;
-      }
-
-      const roll = Math.random();
-      if (roll < 0.40) {
-        doWalk();
-      } else if (roll < 0.65) {
-        transitionTo('waving', 2800);
-      } else if (roll < 0.85) {
-        doPeek();
-      } else {
-        doSlide();
-      }
-
-      scheduleRandomAction();
-    }, delay);
-  }, [mascotState, doWalk, doSlide, doPeek, transitionTo]);
-
   useEffect(() => {
+    const scheduleRandomAction = () => {
+      const delay = randomBetween(8000, 15000);
+
+      actionTimerRef.current = setTimeout(() => {
+        if (!mountedRef.current) return;
+        if (stateLockedRef.current || mascotState === 'sleeping') {
+          // Retry later
+          scheduleRandomAction();
+          return;
+        }
+
+        const roll = Math.random();
+        if (roll < 0.40) {
+          doWalk();
+        } else if (roll < 0.65) {
+          transitionTo('waving', 2800);
+        } else if (roll < 0.85) {
+          doPeek();
+        } else {
+          doSlide();
+        }
+
+        scheduleRandomAction();
+      }, delay);
+    };
+
     scheduleRandomAction();
     return () => {
       if (actionTimerRef.current) clearTimeout(actionTimerRef.current);
     };
-  }, [scheduleRandomAction]);
+  }, [mascotState, doWalk, doSlide, doPeek, transitionTo]);
 
   /* ============================================
      Random blink while idle

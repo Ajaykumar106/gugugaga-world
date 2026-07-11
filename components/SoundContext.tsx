@@ -57,9 +57,7 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
           ambientRef.current.pause();
         } else {
           // Play ambient gracefully on unmute
-          ambientRef.current.play().catch(() => {
-            console.log("Audio play blocked by browser");
-          });
+          ambientRef.current.play().catch(() => {});
         }
       }
       return nextMuted;

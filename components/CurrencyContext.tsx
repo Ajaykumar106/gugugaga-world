@@ -26,15 +26,18 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    try {
-      const stored = localStorage.getItem('gugugaga_currency') as CurrencyCode;
-      if (stored && EXCHANGE_RATES[stored]) {
-        setCurrencyState(stored);
+    const timer = setTimeout(() => {
+      setMounted(true);
+      try {
+        const stored = localStorage.getItem('gugugaga_currency') as CurrencyCode;
+        if (stored && EXCHANGE_RATES[stored]) {
+          setCurrencyState(stored);
+        }
+      } catch (e) {
+        console.warn('Currency load failed');
       }
-    } catch (e) {
-      console.warn('Currency load failed');
-    }
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const setCurrency = (code: CurrencyCode) => {

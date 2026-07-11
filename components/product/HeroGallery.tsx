@@ -12,16 +12,18 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
   }, [propImages]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [prevActiveImage, setPrevActiveImage] = useState<string | null>(null);
 
-  // Sync with activeImage from variant change
-  React.useEffect(() => {
-    if (activeImage) {
-      const matchIdx = images.findIndex(img => img.src === activeImage);
+  const normalizedActiveImage = activeImage || null;
+  if (normalizedActiveImage !== prevActiveImage) {
+    setPrevActiveImage(normalizedActiveImage);
+    if (normalizedActiveImage) {
+      const matchIdx = images.findIndex(img => img.src === normalizedActiveImage);
       if (matchIdx >= 0) {
         setCurrentIndex(matchIdx);
       }
     }
-  }, [activeImage, images]);
+  }
 
   const mainImage = images[currentIndex] || null;
 
@@ -102,27 +104,47 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
           )}
         </div>
 
-        {/* Desktop Waterfall (Water Flow Down) Layout */}
-        <div className="hidden md:flex flex-col gap-6 w-full">
-          {images.map((img, idx) => (
-            <div 
-              key={idx}
-              className="rounded-[2rem] overflow-hidden shadow-sm bg-surface-container-low w-full relative cursor-zoom-in group border border-outline-variant/30"
-              onClick={() => { setCurrentIndex(idx); setIsLightboxOpen(true); }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img 
-                src={img.src} 
-                alt={img.alt} 
-                className="w-full h-auto object-cover pointer-events-none transition-transform duration-700 group-hover:scale-[1.02]"
-              />
-              <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                <div className="bg-white/80 p-3 rounded-full backdrop-blur-sm shadow-md translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                  <span className="material-symbols-outlined text-elegant-charcoal">zoom_in</span>
-                </div>
+        {/* Desktop Standard Ecommerce Layout (Main Image + Thumbnails) */}
+        <div className="hidden md:flex flex-col gap-4 w-full">
+          {/* Main Image */}
+          <div 
+            className="rounded-[2rem] overflow-hidden shadow-sm bg-surface-container-low w-full relative cursor-zoom-in group border border-outline-variant/30 aspect-square"
+            onClick={() => setIsLightboxOpen(true)}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img 
+              src={mainImage.src} 
+              alt={mainImage.alt} 
+              className="w-full h-full object-cover pointer-events-none transition-transform duration-700 group-hover:scale-[1.02]"
+            />
+            <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+              <div className="bg-white/80 p-3 rounded-full backdrop-blur-sm shadow-md translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <span className="material-symbols-outlined text-elegant-charcoal">zoom_in</span>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Thumbnails Row */}
+          {images.length > 1 && (
+            <div className="flex gap-3 overflow-x-auto hide-scrollbar pb-2 pt-1 px-1">
+              {images.map((img, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentIndex(idx)}
+                  className={`relative w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-all ${
+                    currentIndex === idx ? 'border-digital-lavender shadow-md scale-105' : 'border-transparent hover:border-outline-variant/50'
+                  }`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img 
+                    src={img.src} 
+                    alt={img.alt} 
+                    className="w-full h-full object-cover pointer-events-none"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

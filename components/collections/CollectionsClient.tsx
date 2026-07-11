@@ -103,9 +103,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
     e.stopPropagation();
     
     const product = products.find(p => p.id === productId);
-    let variantId = product?.variantId || "";
-    
-    if (!variantId) return;
+    const variantId = product?.variantId || "";
     
     if (!variantId) return;
 

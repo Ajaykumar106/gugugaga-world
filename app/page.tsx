@@ -5,15 +5,12 @@ import HomeHeroCarousel from "@/components/home/HomeHeroCarousel";
 import CategoryRow from "@/components/home/CategoryRow";
 import ProductSlider from "@/components/home/ProductSlider";
 import LifestyleProductSlider from "@/components/home/LifestyleProductSlider";
-import StickerDownload from "@/components/home/StickerDownload";
 import ProductVideoGallery from "@/components/home/ProductVideoGallery";
 import OurJourney from "@/components/home/OurJourney";
-import HappyCuties from "@/components/product/HappyCuties";
 import ReviewReels from "@/components/product/ReviewReels";
 import NewsletterSection from "@/components/home/NewsletterSection";
 import MarqueeBanner from "@/components/home/MarqueeBanner";
 import OurCommunity from "@/components/home/OurCommunity";
-import GameSection from "@/components/home/GameSection";
 import MiniHeroBanner from "@/components/home/MiniHeroBanner";
 import { getProducts } from "@/lib/shopify";
 
@@ -60,12 +57,6 @@ export default async function Home() {
         {/* 8. Uniseoul Journey Section */}
         <OurJourney />
 
-        {/* 10. Pinterest Stickers */}
-        <StickerDownload />
-
-        {/* 11. Uniseoul Review Cards */}
-        <HappyCuties />
-
         {/* 12. Uniseoul Reels */}
         <ReviewReels />
 
@@ -74,9 +65,6 @@ export default async function Home() {
 
         {/* 13. Our Community */}
         <OurCommunity />
-
-        {/* 14. Game Section */}
-        <GameSection />
 
         {/* 15. Mini Hero Banner */}
         <MiniHeroBanner />

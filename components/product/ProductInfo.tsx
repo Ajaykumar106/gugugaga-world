@@ -15,8 +15,10 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
   const { formatPrice } = useCurrency();
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
+  const [prevProduct, setPrevProduct] = useState<any>(null);
 
-  React.useEffect(() => {
+  if (product !== prevProduct) {
+    setPrevProduct(product);
     if (product?.variants?.length) {
       const firstAvailable = product.variants.find((v: any) => v.availableForSale) || product.variants[0];
       const initialOptions: Record<string, string> = {};
@@ -27,7 +29,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
       }
       setSelectedOptions(initialOptions);
     }
-  }, [product]);
+  }
 
   const handleOptionChange = (name: string, value: string) => {
     setSelectedOptions(prev => ({ ...prev, [name]: value }));
@@ -61,7 +63,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
     ? Math.round(((rawOriginalPrice - rawPrice) / rawOriginalPrice) * 100)
     : 0;
 
-  const variantId = currentVariant?.id || "gid://shopify/ProductVariant/101";
+  const variantId = currentVariant?.id || "mock-variant-101";
 
   const handleAddToCart = async () => {
     if (cartState !== 'idle') return;
@@ -83,7 +85,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
     setCheckoutLoading(true);
     try {
       const enabled = await isShopifyEnabled();
-      if (enabled && variantId && !variantId.includes('101')) {
+      if (enabled && variantId && !variantId.startsWith('mock-')) {
         const cart = await createCartAction(variantId, quantity);
         if (cart && cart.checkoutUrl) {
           window.location.href = cart.checkoutUrl;
@@ -106,7 +108,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
       {/* 1. Title and Price First */}
       <div className="flex flex-col gap-2">
         <div className="flex justify-between items-start gap-4">
-          <h1 className="font-display-lg text-4xl md:text-5xl leading-tight text-elegant-charcoal font-bold" dangerouslySetInnerHTML={{ __html: title }}></h1>
+          <h1 className="font-display-lg text-4xl md:text-5xl leading-tight text-elegant-charcoal font-bold">{title}</h1>
           <button 
             onClick={() => {
               if (navigator.share) {

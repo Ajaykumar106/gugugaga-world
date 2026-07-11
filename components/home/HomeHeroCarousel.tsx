@@ -6,7 +6,7 @@ import Image from 'next/image';
 
 const BANNERS = [
   { 
-    id: 1, src: "/images/hero_banner_1_new.png", alt: "Kawaii Vibes", href: "/collections",
+    id: 1, src: "/images/image1.jpeg", alt: "Gugu Gaga Mascot", href: "/collections",
     title: "Meet your new favorite companions!",
     cta: "SHOP NOW",
     textColor: "#FF85A1", // Pink
@@ -14,7 +14,7 @@ const BANNERS = [
     fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
   },
   { 
-    id: 2, src: "/images/uni_hero_2.png", alt: "Aesthetic Living", href: "/collections",
+    id: 2, src: "/images/image2.jpeg", alt: "Cute Penguin", href: "/collections",
     title: "Soft essentials for your daily cute routine",
     cta: "DISCOVER",
     textColor: "#81C784", // Soft green

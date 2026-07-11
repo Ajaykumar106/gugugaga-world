@@ -18,18 +18,21 @@ export default function WishlistPage() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    const stored = localStorage.getItem("gugugaga_wishlist_items");
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) {
-          setWishlistItems(parsed);
+    const timer = setTimeout(() => {
+      setMounted(true);
+      const stored = localStorage.getItem("gugugaga_wishlist_items");
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) {
+            setWishlistItems(parsed);
+          }
+        } catch (e) {
+          console.error("Failed to parse wishlist items", e);
         }
-      } catch (e) {
-        console.error("Failed to parse wishlist items", e);
       }
-    }
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const removeFromWishlist = (handle: string) => {

@@ -353,33 +353,53 @@ export async function getCollectionProducts(handle: string, first = 50) {
 
 
 export async function createCart(variantId?: string, quantity = 1) {
-  const lines = variantId ? [{ merchandiseId: variantId, quantity }] : [];
-  const data = await shopifyFetch(CREATE_CART_MUTATION, { lines });
-  return data.cartCreate.cart;
+  try {
+    const lines = variantId ? [{ merchandiseId: variantId, quantity }] : [];
+    const data = await shopifyFetch(CREATE_CART_MUTATION, { lines });
+    return data.cartCreate.cart;
+  } catch (error) {
+    console.error('Failed to create cart:', error);
+    throw new Error('Could not create cart. Please try again.');
+  }
 }
 
 export async function addToCart(cartId: string, variantId: string, quantity = 1) {
-  const data = await shopifyFetch(ADD_TO_CART_MUTATION, {
-    cartId,
-    lines: [{ merchandiseId: variantId, quantity }],
-  });
-  return data.cartLinesAdd.cart;
+  try {
+    const data = await shopifyFetch(ADD_TO_CART_MUTATION, {
+      cartId,
+      lines: [{ merchandiseId: variantId, quantity }],
+    });
+    return data.cartLinesAdd.cart;
+  } catch (error) {
+    console.error('Failed to add to cart:', error);
+    throw new Error('Could not add item to cart.');
+  }
 }
 
 export async function updateCartLine(cartId: string, lineId: string, quantity: number) {
-  const data = await shopifyFetch(UPDATE_CART_MUTATION, {
-    cartId,
-    lines: [{ id: lineId, quantity }],
-  });
-  return data.cartLinesUpdate.cart;
+  try {
+    const data = await shopifyFetch(UPDATE_CART_MUTATION, {
+      cartId,
+      lines: [{ id: lineId, quantity }],
+    });
+    return data.cartLinesUpdate.cart;
+  } catch (error) {
+    console.error('Failed to update cart:', error);
+    throw new Error('Could not update cart quantity.');
+  }
 }
 
 export async function removeCartLine(cartId: string, lineId: string) {
-  const data = await shopifyFetch(REMOVE_CART_LINES_MUTATION, {
-    cartId,
-    lineIds: [lineId],
-  });
-  return data.cartLinesRemove.cart;
+  try {
+    const data = await shopifyFetch(REMOVE_CART_LINES_MUTATION, {
+      cartId,
+      lineIds: [lineId],
+    });
+    return data.cartLinesRemove.cart;
+  } catch (error) {
+    console.error('Failed to remove from cart:', error);
+    throw new Error('Could not remove item from cart.');
+  }
 }
 
 export async function getShopPolicies() {
@@ -398,11 +418,8 @@ export async function getShopPolicies() {
 
 export async function subscribeNewsletter(email: string) {
   try {
-    const domain = process.env.SHOPIFY_STORE_DOMAIN;
-    const token = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
-    
     // If credentials are missing, fake a success response for demo purposes
-    if (!domain || !token) {
+    if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
       await new Promise(resolve => setTimeout(resolve, 1000)); // Fake network delay
       return { success: true, message: 'Subscribed successfully (Mock)!' };
     }

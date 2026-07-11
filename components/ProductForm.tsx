@@ -9,11 +9,8 @@ import './ProductForm.css';
 
 // Fake viewer counter for FOMO/urgency
 function useViewerCount() {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(() => Math.floor(Math.random() * 30) + 15);
   useEffect(() => {
-    // Generate an initial random count between 15-45
-    const initial = Math.floor(Math.random() * 30) + 15;
-    setCount(initial);
     // Fluctuate slightly every 8 seconds
     const interval = setInterval(() => {
       setCount((prev) => {

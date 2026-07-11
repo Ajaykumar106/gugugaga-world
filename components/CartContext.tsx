@@ -26,6 +26,114 @@ interface CartContextType {
   itemCount: number;
 }
 
+const getMockProductInfo = (variantId: string) => {
+  return {
+    product: { title: "Demo Product", featuredImage: { url: "/images/hero.png" } },
+    variant: { title: "Default Variant", price: { amount: "89.00", currencyCode: "USD" } }
+  };
+};
+
+const simulateAddMockItem = (currentCart: any, variantId: string, quantity = 1) => {
+  const { product, variant } = getMockProductInfo(variantId);
+  let edges = currentCart?.lines?.edges ? [...currentCart.lines.edges] : [];
+  const existingIndex = edges.findIndex((e: any) => e.node.merchandise.id === variantId);
+
+  if (existingIndex > -1) {
+    const existing = edges[existingIndex];
+    edges[existingIndex] = {
+      ...existing,
+      node: {
+        ...existing.node,
+        quantity: existing.node.quantity + quantity,
+      },
+    };
+  } else {
+    edges.push({
+      node: {
+        id: `mock-line-${Date.now()}-${Math.random()}`,
+        quantity,
+        merchandise: {
+          id: variantId,
+          title: variant.title,
+          price: variant.price,
+          image: product.featuredImage,
+          product: {
+            title: product.title,
+            featuredImage: product.featuredImage,
+          },
+        },
+      },
+    });
+  }
+
+  const total = edges.reduce((sum: number, edge: any) => {
+    return sum + (parseFloat(edge.node.merchandise.price.amount) * edge.node.quantity);
+  }, 0);
+
+  return {
+    id: currentCart?.id || 'mock-cart-id',
+    checkoutUrl: '#mock-checkout',
+    lines: { edges },
+    cost: {
+      totalAmount: {
+        amount: total.toFixed(2),
+        currencyCode: 'USD',
+      },
+    },
+  };
+};
+
+const simulateUpdateMockItem = (currentCart: any, lineId: string, quantity: number) => {
+  let edges = currentCart?.lines?.edges ? [...currentCart.lines.edges] : [];
+  const index = edges.findIndex((e: any) => e.node.id === lineId);
+  if (index > -1) {
+    edges[index] = {
+      ...edges[index],
+      node: {
+        ...edges[index].node,
+        quantity,
+      },
+    };
+  }
+
+  const total = edges.reduce((sum: number, edge: any) => {
+    return sum + (parseFloat(edge.node.merchandise.price.amount) * edge.node.quantity);
+  }, 0);
+
+  return {
+    id: currentCart.id,
+    checkoutUrl: '#mock-checkout',
+    lines: { edges },
+    cost: {
+      totalAmount: {
+        amount: total.toFixed(2),
+        currencyCode: 'USD',
+      },
+    },
+  };
+};
+
+const simulateRemoveMockItem = (currentCart: any, lineId: string) => {
+  let edges = currentCart?.lines?.edges ? [...currentCart.lines.edges] : [];
+  edges = edges.filter((e: any) => e.node.id !== lineId);
+
+  const total = edges.reduce((sum: number, edge: any) => {
+    return sum + (parseFloat(edge.node.merchandise.price.amount) * edge.node.quantity);
+  }, 0);
+
+  return {
+    id: currentCart.id,
+    checkoutUrl: '#mock-checkout',
+    lines: { edges },
+    cost: {
+      totalAmount: {
+        amount: total.toFixed(2),
+        currencyCode: 'USD',
+      },
+    },
+  };
+};
+
 const CartContext = createContext<CartContextType | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
@@ -36,25 +144,37 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   // Check connection status on mount and load saved cart
   useEffect(() => {
+    let active = true;
     async function checkConnection() {
       try {
         const enabled = await isShopifyEnabled();
-        setUseShopify(enabled);
+        if (active) setUseShopify(enabled);
       } catch (err) {
         console.error('Failed to check Shopify configuration status:', err);
-        setUseShopify(false);
+        if (active) setUseShopify(false);
       }
     }
     checkConnection();
 
-    const savedCart = localStorage.getItem('shopify_cart');
-    if (savedCart) {
-      try {
-        setCart(JSON.parse(savedCart));
-      } catch (e) {
-        console.error('Error parsing saved cart:', e);
+    const timer = setTimeout(() => {
+      const savedCart = localStorage.getItem('shopify_cart');
+      if (savedCart && active) {
+        try {
+          const parsedCart = JSON.parse(savedCart);
+          // Only load the saved cart if it's not a mock cart OR if Shopify is disabled
+          if (parsedCart.id !== 'mock-cart-id') {
+            setCart(parsedCart);
+          }
+        } catch (e) {
+          console.error('Error parsing saved cart:', e);
+        }
       }
-    }
+    }, 0);
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, []);
 
   // Sync cart to localStorage
@@ -70,114 +190,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const openCart = () => setIsOpen(true);
   const closeCart = () => setIsOpen(false);
-
-  const getMockProductInfo = (variantId: string) => {
-    return {
-      product: { title: "Demo Product", featuredImage: { url: "/images/hero.png" } },
-      variant: { title: "Default Variant", price: { amount: "89.00", currencyCode: "USD" } }
-    };
-  };
-
-  const simulateAddMockItem = (currentCart: any, variantId: string, quantity = 1) => {
-    const { product, variant } = getMockProductInfo(variantId);
-    let edges = currentCart?.lines?.edges ? [...currentCart.lines.edges] : [];
-    const existingIndex = edges.findIndex((e: any) => e.node.merchandise.id === variantId);
-
-    if (existingIndex > -1) {
-      const existing = edges[existingIndex];
-      edges[existingIndex] = {
-        ...existing,
-        node: {
-          ...existing.node,
-          quantity: existing.node.quantity + quantity,
-        },
-      };
-    } else {
-      edges.push({
-        node: {
-          id: `mock-line-${Date.now()}-${Math.random()}`,
-          quantity,
-          merchandise: {
-            id: variantId,
-            title: variant.title,
-            price: variant.price,
-            image: product.featuredImage,
-            product: {
-              title: product.title,
-              featuredImage: product.featuredImage,
-            },
-          },
-        },
-      });
-    }
-
-    const total = edges.reduce((sum: number, edge: any) => {
-      return sum + (parseFloat(edge.node.merchandise.price.amount) * edge.node.quantity);
-    }, 0);
-
-    return {
-      id: currentCart?.id || 'mock-cart-id',
-      checkoutUrl: '#mock-checkout',
-      lines: { edges },
-      cost: {
-        totalAmount: {
-          amount: total.toFixed(2),
-          currencyCode: 'USD',
-        },
-      },
-    };
-  };
-
-  const simulateUpdateMockItem = (currentCart: any, lineId: string, quantity: number) => {
-    let edges = currentCart?.lines?.edges ? [...currentCart.lines.edges] : [];
-    const index = edges.findIndex((e: any) => e.node.id === lineId);
-    if (index > -1) {
-      edges[index] = {
-        ...edges[index],
-        node: {
-          ...edges[index].node,
-          quantity,
-        },
-      };
-    }
-
-    const total = edges.reduce((sum: number, edge: any) => {
-      return sum + (parseFloat(edge.node.merchandise.price.amount) * edge.node.quantity);
-    }, 0);
-
-    return {
-      id: currentCart.id,
-      checkoutUrl: '#mock-checkout',
-      lines: { edges },
-      cost: {
-        totalAmount: {
-          amount: total.toFixed(2),
-          currencyCode: 'USD',
-        },
-      },
-    };
-  };
-
-  const simulateRemoveMockItem = (currentCart: any, lineId: string) => {
-    let edges = currentCart?.lines?.edges ? [...currentCart.lines.edges] : [];
-    edges = edges.filter((e: any) => e.node.id !== lineId);
-
-    const total = edges.reduce((sum: number, edge: any) => {
-      return sum + (parseFloat(edge.node.merchandise.price.amount) * edge.node.quantity);
-    }, 0);
-
-    return {
-      id: currentCart.id,
-      checkoutUrl: '#mock-checkout',
-      lines: { edges },
-      cost: {
-        totalAmount: {
-          amount: total.toFixed(2),
-          currencyCode: 'USD',
-        },
-      },
-    };
-  };
 
   const addItem = useCallback(
     async (variantId: string, quantity = 1) => {
@@ -199,6 +211,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         }
       } catch (e) {
         console.error('addItem error:', e);
+        alert('Failed to add item to cart. Please check your connection or try again.');
       } finally {
         setLoading(false);
       }
@@ -251,7 +264,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const goToCheckout = () => {
     if (checkoutUrl) {
       if (checkoutUrl === '#mock-checkout') {
-        alert('Checkout requires valid Shopify API keys (Storefront Token) to be configured in your environment variables.');
+        alert('Checkout requires valid Shopify API keys. If you just set them up, try clearing your cart and adding items again.');
         console.warn('Checkout requires Shopify API keys.');
       } else {
         window.location.href = checkoutUrl;
