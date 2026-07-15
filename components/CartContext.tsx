@@ -10,6 +10,32 @@ import {
   removeCartLineAction,
 } from '@/app/actions/cart';
 
+/**
+ * CRITICAL FIX: Shopify generates checkoutUrl using the store's primary domain.
+ * In a headless setup, the primary domain (gugugagaworld.com) points to Vercel,
+ * so checkout lands on Vercel and returns 404.
+ * We must rewrite the URL hostname to use the myshopify.com domain,
+ * which is where Shopify actually serves the checkout pages.
+ */
+function forceMyshopifyCheckoutUrl(checkoutUrl: string | null): string | null {
+  if (!checkoutUrl || checkoutUrl === '#mock-checkout') return checkoutUrl;
+  const shopifyDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || '';
+  if (!shopifyDomain) return checkoutUrl;
+  try {
+    const clean = shopifyDomain.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+    // Ensure we use the myshopify.com hostname
+    const myshopifyHost = clean.includes('myshopify.com')
+      ? clean
+      : `${clean}.myshopify.com`;
+    const url = new URL(checkoutUrl);
+    url.hostname = myshopifyHost;
+    url.port = '';
+    return url.toString();
+  } catch {
+    return checkoutUrl;
+  }
+}
+
 interface CartContextType {
   cart: any;
   lines: any[];
@@ -199,9 +225,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         if (useShopify) {
           if (!cart || cart.id === 'mock-cart-id') {
             const newCart = await createCartAction(variantId, quantity);
+            // Fix checkout URL to use myshopify.com domain
+            if (newCart) newCart.checkoutUrl = forceMyshopifyCheckoutUrl(newCart.checkoutUrl);
             setCart(newCart);
           } else {
             const updated = await addToCartAction(cart.id, variantId, quantity);
+            if (updated) updated.checkoutUrl = forceMyshopifyCheckoutUrl(updated.checkoutUrl);
             setCart(updated);
           }
         } else {
@@ -226,6 +255,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       try {
         if (useShopify && cart.id !== 'mock-cart-id') {
           const updated = await updateCartLineAction(cart.id, lineId, quantity);
+          if (updated) updated.checkoutUrl = forceMyshopifyCheckoutUrl(updated.checkoutUrl);
           setCart(updated);
         } else {
           const updatedCart = simulateUpdateMockItem(cart, lineId, quantity);
@@ -247,6 +277,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       try {
         if (useShopify && cart.id !== 'mock-cart-id') {
           const updated = await removeCartLineAction(cart.id, lineId);
+          if (updated) updated.checkoutUrl = forceMyshopifyCheckoutUrl(updated.checkoutUrl);
           setCart(updated);
         } else {
           const updatedCart = simulateRemoveMockItem(cart, lineId);
