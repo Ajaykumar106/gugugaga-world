@@ -103,7 +103,7 @@ const PRODUCT_FIELDS = `
 
 const PRODUCTS_QUERY = `
   query GetProducts($first: Int!, $query: String) {
-    products(first: $first, query: $query, sortKey: BEST_SELLING) {
+    products(first: $first, query: $query) {
       edges {
         node {
           ${PRODUCT_FIELDS}
@@ -126,7 +126,7 @@ const COLLECTION_BY_HANDLE_QUERY = `
     collectionByHandle(handle: $handle) {
       id
       title
-      products(first: $first, sortKey: BEST_SELLING) {
+      products(first: $first) {
         edges {
           node {
             ${PRODUCT_FIELDS}

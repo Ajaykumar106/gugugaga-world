@@ -14,6 +14,10 @@ import OurCommunity from "@/components/home/OurCommunity";
 import MiniHeroBanner from "@/components/home/MiniHeroBanner";
 import { getProducts } from "@/lib/shopify";
 
+// Force server-side rendering so products always load fresh from Shopify
+// (Static pre-rendering bakes in empty arrays when env vars aren't set at build time)
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: "Gugu Gaga World | Premium Penguin Mascot Plushies & Home Decor",
   description: "Welcome to Gugu Gaga World. Shop our premium penguin plushies, exclusive collectibles, apparel, and cute gifts.",
