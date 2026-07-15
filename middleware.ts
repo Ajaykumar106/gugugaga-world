@@ -2,11 +2,13 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
   // Only apply to HTML document requests (not api, _next, images, etc.)
   if (
-    request.nextUrl.pathname.startsWith('/_next') ||
-    request.nextUrl.pathname.startsWith('/api') ||
-    request.nextUrl.pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|css|js|webp|avif)$/)
+    pathname.startsWith('/_next') ||
+    pathname.startsWith('/api') ||
+    pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|css|js|webp|avif)$/)
   ) {
     return NextResponse.next();
   }
@@ -143,10 +145,10 @@ export function middleware(request: NextRequest) {
             document.getElementById('check-text').innerText = 'Verifying...';
             document.getElementById('verify-btn').style.pointerEvents = 'none';
 
-            // Set cookie valid for 1 day
+            // Set cookie valid for 7 days, lax so it survives cross-site redirects (e.g. from Shopify checkout)
             const d = new Date();
-            d.setTime(d.getTime() + (24*60*60*1000));
-            document.cookie = "gg_verified=true; expires=" + d.toUTCString() + "; path=/; secure; samesite=strict";
+            d.setTime(d.getTime() + (7*24*60*60*1000));
+            document.cookie = "gg_verified=true; expires=" + d.toUTCString() + "; path=/; secure; samesite=lax";
 
             // Reload page after a short realistic delay
             setTimeout(() => {

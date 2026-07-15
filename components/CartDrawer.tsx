@@ -118,24 +118,13 @@ export default function CartDrawer() {
             <p className="text-xs text-center text-on-surface-variant mb-4">Taxes and shipping calculated at checkout</p>
             
             {(() => {
-              let finalCheckoutUrl = checkoutUrl;
-              if (checkoutUrl && checkoutUrl !== '#mock-checkout') {
-                try {
-                  const urlObj = new URL(checkoutUrl);
-                  const rawStoreDomain = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN;
-                  if (rawStoreDomain) {
-                    const storeDomain = rawStoreDomain.includes('myshopify.com') ? rawStoreDomain : `${rawStoreDomain}.myshopify.com`;
-                    // Force the checkout URL to use it
-                    // This prevents the Headless Vercel 404 loop if Shopify's primary domain points to Vercel
-                    urlObj.hostname = storeDomain.replace(/^https?:\/\//i, '');
-                    finalCheckoutUrl = urlObj.toString();
-                  }
-                } catch(e) {}
-              }
+              // Use the checkout URL exactly as returned by Shopify — do NOT rewrite the hostname.
+              // The Shopify Storefront API returns the correct URL pointing to myshopify.com checkout.
+              const validCheckoutUrl = checkoutUrl && checkoutUrl !== '#mock-checkout' ? checkoutUrl : null;
 
-              return finalCheckoutUrl && finalCheckoutUrl !== '#mock-checkout' ? (
+              return validCheckoutUrl ? (
                 <a
-                  href={finalCheckoutUrl}
+                  href={validCheckoutUrl}
                   className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-black transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4"
                 >
                   SECURE CHECKOUT
