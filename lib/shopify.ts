@@ -54,15 +54,13 @@ async function shopifyFetch(
   }
 
   let cacheOptions: RequestInit = { cache: 'no-store' };
+  // Temporarily disable all caching to ensure live data loads after the API fix
   if (cacheStrategy === 'product-page') {
-    // Product pages: cache for 5 minutes, refresh in background
-    cacheOptions = { next: { revalidate: 300 } };
+    cacheOptions = { cache: 'no-store' };
   } else if (cacheStrategy === 'collection') {
-    // Collections/home page sliders: cache for 2 minutes
-    cacheOptions = { next: { revalidate: 120 } };
+    cacheOptions = { cache: 'no-store' };
   } else if (cacheStrategy === 'search') {
-    // Search results: cache for 60 seconds
-    cacheOptions = { next: { revalidate: 60 } };
+    cacheOptions = { cache: 'no-store' };
   }
 
   const res = await fetch(endpoint, {

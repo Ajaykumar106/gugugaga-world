@@ -7,6 +7,8 @@ import ProductClientLayout from '@/components/product/ProductClientLayout';
 import RelatedProducts from '@/components/product/RelatedProducts';
 import { getProducts } from '@/lib/shopify';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata(props: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await props.params;
   const product = await getProductByHandle(handle);
