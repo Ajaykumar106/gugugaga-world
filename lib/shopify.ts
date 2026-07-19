@@ -304,20 +304,14 @@ export function normalizeProduct(node: any) {
 // ─── Public API Functions ───────────────────────────────────────────────────
 
 export async function getProducts(first = 50, query?: string) {
-  try {
-    if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
-      console.warn('Shopify credentials missing. Returning empty products array.');
-      return [];
-    }
-    const variables: any = { first };
-    if (query) variables.query = query;
-    const strategy: CacheStrategy = query ? 'search' : 'collection';
-    const data = await shopifyFetch(PRODUCTS_QUERY, variables, strategy);
-    return data.products.edges.map((e: any) => normalizeProduct(e.node));
-  } catch (error) {
-    console.error('getProducts failed:', error);
-    return [];
+  if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
+    throw new Error(`MISSING_CREDS in shopify.ts - DOMAIN: "${SHOPIFY_DOMAIN || ''}", TOKEN: "${SHOPIFY_TOKEN ? 'SET' : 'MISSING'}"`);
   }
+  const variables: any = { first };
+  if (query) variables.query = query;
+  const strategy: CacheStrategy = query ? 'search' : 'collection';
+  const data = await shopifyFetch(PRODUCTS_QUERY, variables, strategy);
+  return data.products.edges.map((e: any) => normalizeProduct(e.node));
 }
 
 export async function getProductByHandle(handle: string) {
