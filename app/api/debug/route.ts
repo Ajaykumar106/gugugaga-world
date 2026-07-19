@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getProducts } from '@/lib/shopify';
 
 export const dynamic = 'force-dynamic';
 
@@ -65,10 +66,18 @@ export async function GET() {
   );
 
   let apiTests: any[] = [];
+  let getProductsResult: any = null;
   if (domain && token) {
     // Test multiple API versions to find the working one
     const versions = ['2024-10', '2024-07', '2024-04', '2023-10'];
     apiTests = await Promise.all(versions.map(v => testShopifyVersion(domain, token, v)));
+    
+    try {
+      const prods = await getProducts(5);
+      getProductsResult = { status: 'SUCCESS', count: prods.length, data: prods.map((p: any) => p.title) };
+    } catch (e: any) {
+      getProductsResult = { status: 'ERROR', message: e.message, stack: e.stack };
+    }
   }
 
   const working = apiTests.find(t => t.status === '✅ WORKS');
@@ -80,6 +89,7 @@ export async function GET() {
       : domain && token
         ? '❌ SHOPIFY NOT CONNECTING — credentials set but all API versions failed'
         : '❌ ENV VARS MISSING — set NEXT_PUBLIC_SHOPIFY_DOMAIN and NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN in Vercel',
+    get_products_test: getProductsResult,
     env_check: envStatus,
     resolved: {
       domain: domain || '❌ MISSING',
