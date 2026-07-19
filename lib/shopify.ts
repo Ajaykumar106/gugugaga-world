@@ -34,8 +34,8 @@ if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
   console.log(`[Shopify] ✅ Connected to ${SHOPIFY_DOMAIN}`);
 }
 
-// Use the latest stable Shopify Storefront API version
-const API_VERSION = '2025-04';
+// Use a stable Shopify Storefront API version
+const API_VERSION = '2024-10';
 const endpoint = SHOPIFY_DOMAIN
   ? `https://${SHOPIFY_DOMAIN}/api/${API_VERSION}/graphql.json`
   : '';
@@ -76,10 +76,18 @@ async function shopifyFetch(
   });
 
   if (!res.ok) {
-    throw new Error(`Shopify API error ${res.status}: ${res.statusText}`);
+    const body = await res.text();
+    throw new Error(`Shopify API ${res.status}: ${body.substring(0, 200)}`);
   }
 
-  const json = await res.json();
+  let json: any;
+  try {
+    json = await res.json();
+  } catch (e) {
+    const body = await res.text().catch(() => 'unreadable');
+    throw new Error(`Shopify returned non-JSON: ${body.substring(0, 200)}`);
+  }
+
   if (json.errors?.length) {
     throw new Error(`Shopify GraphQL error: ${json.errors[0].message}`);
   }

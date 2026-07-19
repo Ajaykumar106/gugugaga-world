@@ -2,111 +2,98 @@ import { NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
 
+async function testShopifyVersion(domain: string, token: string, version: string) {
+  const endpoint = `https://${domain}/api/${version}/graphql.json`;
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Shopify-Storefront-Access-Token': token,
+      },
+      body: JSON.stringify({
+        query: `{ shop { name } products(first: 3) { edges { node { id title } } } }`,
+      }),
+      cache: 'no-store',
+    });
+
+    const text = await res.text();
+    if (!res.ok) return { version, status: `HTTP_${res.status}`, error: text.substring(0, 150) };
+
+    let json: any;
+    try { json = JSON.parse(text); } catch { return { version, status: 'NON_JSON', error: text.substring(0, 150) }; }
+
+    if (json.errors?.length) return { version, status: 'GRAPHQL_ERROR', error: json.errors[0].message };
+
+    return {
+      version,
+      status: '✅ WORKS',
+      shopName: json.data?.shop?.name,
+      products: json.data?.products?.edges?.map((e: any) => e.node.title) || [],
+    };
+  } catch (e: any) {
+    return { version, status: 'FETCH_ERROR', error: e.message };
+  }
+}
+
 export async function GET() {
-  // Check every possible variable name
-  const allEnvChecks = {
+  const allEnvChecks: Record<string, string | undefined> = {
     'NEXT_PUBLIC_SHOPIFY_DOMAIN': process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN,
     'SHOPIFY_DOMAIN': process.env.SHOPIFY_DOMAIN,
-    'NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN': process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN,
-    'SHOPIFY_STORE_DOMAIN': process.env.SHOPIFY_STORE_DOMAIN,
-    'NEXT_PUBLIC_SHOPIFY_STOREFRONT_DOMAIN': process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_DOMAIN,
     'NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN': process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN,
     'NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN': process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN,
     'SHOPIFY_STOREFRONT_ACCESS_TOKEN': process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN,
     'SHOPIFY_STOREFRONT_TOKEN': process.env.SHOPIFY_STOREFRONT_TOKEN,
   };
 
-  // Resolve which ones are actually set
-  const domain =
+  const domain = (
     process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN ||
-    process.env.SHOPIFY_DOMAIN ||
-    process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN ||
-    process.env.SHOPIFY_STORE_DOMAIN ||
-    process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_DOMAIN ||
-    null;
+    process.env.SHOPIFY_DOMAIN || ''
+  ).replace(/^https?:\/\//i, '').replace(/\/+$/, '');
 
   const token =
     process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN ||
     process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN ||
     process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN ||
-    process.env.SHOPIFY_STOREFRONT_TOKEN ||
-    null;
-
-  const cleanDomain = domain?.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
-  const endpoint = cleanDomain
-    ? `https://${cleanDomain}/api/2025-04/graphql.json`
-    : null;
-
-  // Try a live ping to Shopify
-  let shopifyStatus = 'NOT_TESTED';
-  let shopifyError: string | null = null;
-  let sampleProducts: string[] = [];
-  let httpStatus: number | null = null;
-
-  if (endpoint && token) {
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Shopify-Storefront-Access-Token': token,
-        },
-        body: JSON.stringify({
-          query: `{ products(first: 5) { edges { node { id title } } } }`,
-        }),
-        cache: 'no-store',
-      });
-
-      httpStatus = res.status;
-      const json = await res.json();
-
-      if (!res.ok) {
-        shopifyStatus = `HTTP_ERROR_${res.status}`;
-        shopifyError = `HTTP ${res.status}: ${res.statusText}`;
-      } else if (json.errors?.length) {
-        shopifyStatus = 'GRAPHQL_ERROR';
-        shopifyError = json.errors[0]?.message;
-      } else if (json.data?.products?.edges) {
-        shopifyStatus = '✅ CONNECTED';
-        sampleProducts = json.data.products.edges.map((e: any) => e.node.title);
-      } else {
-        shopifyStatus = 'UNEXPECTED_RESPONSE';
-        shopifyError = JSON.stringify(json).substring(0, 200);
-      }
-    } catch (e: any) {
-      shopifyStatus = 'FETCH_FAILED';
-      shopifyError = e.message;
-    }
-  }
+    process.env.SHOPIFY_STOREFRONT_TOKEN || '';
 
   const envStatus = Object.fromEntries(
     Object.entries(allEnvChecks).map(([key, val]) => [
       key,
-      val ? `✅ SET (${val.substring(0, 12)}...)` : '❌ NOT SET',
+      val ? `✅ "${val.substring(0, 15)}..."` : '❌ NOT SET',
     ])
   );
 
+  let apiTests: any[] = [];
+  if (domain && token) {
+    // Test multiple API versions to find the working one
+    const versions = ['2024-10', '2024-07', '2024-04', '2023-10'];
+    apiTests = await Promise.all(versions.map(v => testShopifyVersion(domain, token, v)));
+  }
+
+  const working = apiTests.find(t => t.status === '✅ WORKS');
+
   return NextResponse.json({
     timestamp: new Date().toISOString(),
-    instructions: {
-      vercel_env_vars_to_set: {
-        'NEXT_PUBLIC_SHOPIFY_DOMAIN': 'gugugaga-world.myshopify.com',
-        'NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN': 'your-token-from-shopify-admin',
-      },
-      how_to_get_token: 'Shopify Admin → Settings → Apps and sales channels → Develop apps → Your App → API credentials → Storefront API access token',
-      after_adding_vars: 'You MUST redeploy on Vercel after adding env vars',
-    },
+    summary: working
+      ? `✅ SHOPIFY CONNECTED via API version ${working.version} — Shop: "${working.shopName}" — ${working.products.length} products found`
+      : domain && token
+        ? '❌ SHOPIFY NOT CONNECTING — credentials set but all API versions failed'
+        : '❌ ENV VARS MISSING — set NEXT_PUBLIC_SHOPIFY_DOMAIN and NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN in Vercel',
     env_check: envStatus,
     resolved: {
-      domain: domain || '❌ NO DOMAIN RESOLVED',
-      token: token ? `✅ ${token.substring(0, 8)}...` : '❌ NO TOKEN RESOLVED',
-      endpoint: endpoint || '❌ NO ENDPOINT',
+      domain: domain || '❌ MISSING',
+      token: token ? `✅ ${token.substring(0, 8)}...` : '❌ MISSING',
     },
-    shopify_live_test: {
-      status: shopifyStatus,
-      http_status: httpStatus,
-      error: shopifyError,
-      sample_products: sampleProducts,
+    api_version_tests: apiTests,
+    fix_instructions: {
+      step1: 'Vercel → Settings → Environment Variables → Add:',
+      vars: {
+        'NEXT_PUBLIC_SHOPIFY_DOMAIN': 'gugugaga-world.myshopify.com',
+        'NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN': 'your-storefront-api-token',
+      },
+      step2: 'Vercel → Deployments → Redeploy after saving vars',
+      step3: 'Get token from: Shopify Admin → Settings → Apps → Develop apps → API credentials → Storefront API access token',
     },
-  }, { status: 200 });
+  });
 }
