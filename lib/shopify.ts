@@ -4,18 +4,35 @@ const cleanDomain = (domain: string | undefined) => {
   return domain.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
 };
 
+// ── Canonical env var names ─────────────────────────────────────────────────
+// In Vercel, set EXACTLY these two variable names:
+//   NEXT_PUBLIC_SHOPIFY_DOMAIN              = gugugaga-world.myshopify.com
+//   NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN = your-token
+
 const SHOPIFY_DOMAIN = cleanDomain(
   process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN ||
   process.env.SHOPIFY_DOMAIN ||
   process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN ||
-  process.env.SHOPIFY_STORE_DOMAIN
+  process.env.SHOPIFY_STORE_DOMAIN ||
+  process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_DOMAIN
 );
 
 const SHOPIFY_TOKEN =
-  process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN ||
-  process.env.SHOPIFY_STOREFRONT_TOKEN ||
   process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN ||
-  process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
+  process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN ||
+  process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN ||
+  process.env.SHOPIFY_STOREFRONT_TOKEN;
+
+// Log connection status at startup (visible in Vercel Function logs)
+if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
+  console.error(
+    '[Shopify] ❌ MISSING CREDENTIALS\n' +
+    `  DOMAIN: ${SHOPIFY_DOMAIN ? SHOPIFY_DOMAIN : 'NOT FOUND - check NEXT_PUBLIC_SHOPIFY_DOMAIN in Vercel'}\n` +
+    `  TOKEN:  ${SHOPIFY_TOKEN ? '[SET]' : 'NOT FOUND - check NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN in Vercel'}`
+  );
+} else {
+  console.log(`[Shopify] ✅ Connected to ${SHOPIFY_DOMAIN}`);
+}
 
 // Use the latest stable Shopify Storefront API version
 const API_VERSION = '2025-04';
