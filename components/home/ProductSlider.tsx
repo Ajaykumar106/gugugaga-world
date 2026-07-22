@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState } from 'react';
+import { useCart } from '../CartContext';
 
 interface ProductSliderProps {
   title: string;
@@ -23,11 +24,14 @@ function StarRating() {
           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
         </svg>
       ))}
+      <span className="text-[10px] text-gray-500 font-bold ml-1">5.0</span>
     </div>
   );
 }
 
 export default function ProductSlider({ title, products, badgeText, linkUrl }: ProductSliderProps) {
+  const { addItem } = useCart();
+  const [addingId, setAddingId] = useState<string | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -99,55 +103,82 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
             const compareAtNum = parseFloat(compareAtAmount || '0');
             const hasCompareAt = compareAtAmount && compareAtNum > 0 && compareAtNum > parseFloat(priceAmount || '0');
 
+            const variantId = product.variants?.[0]?.id || product.variantId || "";
+
+            const handleQuickAdd = async (e: React.MouseEvent) => {
+              e.preventDefault();
+              e.stopPropagation();
+              if (!variantId) return;
+              setAddingId(product.id);
+              try {
+                await addItem(variantId, 1);
+              } finally {
+                setTimeout(() => setAddingId(null), 1000);
+              }
+            };
+
             return (
-              <a
+              <div
                 key={product.id}
-                href={`/products/${product.handle}`}
-                className="flex flex-col min-w-[160px] md:min-w-[260px] w-[160px] md:w-[260px] snap-start group"
+                className="flex flex-col min-w-[200px] md:min-w-[260px] w-[200px] md:w-[260px] snap-start group bg-white border border-gray-100 hover:border-gray-200 rounded-2xl p-3 shadow-sm hover:shadow-md transition-all duration-300"
               >
-                <div className="aspect-square bg-white border border-gray-100 rounded-t-[2.5rem] rounded-b-xl overflow-hidden mb-4 relative transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
+                <a href={`/products/${product.handle}`} className="block relative aspect-square bg-gray-50 rounded-xl overflow-hidden mb-3">
                   {firstImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={firstImage}
                       alt={product.title}
-                      className="w-full h-full object-cover transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-elegant-charcoal/20">
+                    <div className="w-full h-full flex items-center justify-center text-gray-300">
                       <span className="material-symbols-outlined text-4xl">image</span>
                     </div>
                   )}
                   
-                  {/* NEW ARRIVAL Badge - Sticker Style */}
-                  <div className="absolute top-2 right-2 w-12 h-12 md:w-16 md:h-16 bg-[#FFF9E6] border border-dashed border-[#00A896] text-[#00A896] rounded-full flex flex-col items-center justify-center rotate-12 shadow-sm">
-                    <span className="text-[7px] md:text-[9px] font-bold uppercase text-center leading-none tracking-widest">
-                      {badgeText ? badgeText.split(' ').map((word, i) => <React.Fragment key={i}>{word}<br/></React.Fragment>) : <>NEW<br/>TRENDING</>}
+                  {/* Badge */}
+                  {badgeText && (
+                    <span className="absolute top-2 left-2 bg-[#00A896] text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs">
+                      {badgeText}
                     </span>
-                  </div>
-                </div>
+                  )}
 
-                <div className="flex flex-col gap-1.5 px-1 mb-4 flex-grow">
-                  <h3 className="font-medium text-[11px] md:text-[13px] text-elegant-charcoal uppercase tracking-widest line-clamp-2 min-h-[32px]">
+                  {/* Quick Add Button */}
+                  <button
+                    onClick={handleQuickAdd}
+                    className="absolute bottom-2 right-2 bg-white text-[#00A896] hover:bg-[#00A896] hover:text-white w-9 h-9 rounded-full shadow-md flex items-center justify-center transition-all hover:scale-110 font-bold"
+                    title="Quick Add to Cart"
+                  >
+                    <span className="material-symbols-outlined text-lg">
+                      {addingId === product.id ? 'check' : 'add'}
+                    </span>
+                  </button>
+                </a>
+
+                <div className="flex flex-col gap-1 px-1 mb-3 flex-grow">
+                  <StarRating />
+                  <a href={`/products/${product.handle}`} className="font-bold text-xs md:text-sm text-gray-900 line-clamp-2 hover:text-[#00A896] transition-colors min-h-[36px]">
                     {product.title}
-                  </h3>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="font-bold text-[13px] md:text-[15px] text-elegant-charcoal">
+                  </a>
+                  <div className="flex items-center gap-2 mt-auto">
+                    <span className="font-extrabold text-sm md:text-base text-gray-900">
                       {priceAmount ? formatPrice(priceAmount) : 'Price Unavailable'}
                     </span>
                     {hasCompareAt && (
-                      <span className="text-[11px] md:text-[13px] text-gray-400 line-through">
+                      <span className="text-xs text-gray-400 line-through">
                         {formatPrice(compareAtAmount)}
                       </span>
                     )}
                   </div>
                 </div>
 
-                {/* Full Width Teal View Product Button */}
-                <span className="block w-full bg-[#00A896] text-white py-2.5 md:py-3 rounded-full font-bold text-[11px] md:text-[13px] uppercase tracking-widest text-center group-hover:bg-[#008f80] transition-colors mt-auto">
-                  VIEW PRODUCT
-                </span>
-              </a>
+                <a
+                  href={`/products/${product.handle}`}
+                  className="block w-full bg-gray-50 text-gray-800 hover:bg-[#00A896] hover:text-white py-2 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center transition-colors"
+                >
+                  View Details
+                </a>
+              </div>
             );
           })}
         </div>

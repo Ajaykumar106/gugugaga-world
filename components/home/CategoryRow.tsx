@@ -50,18 +50,12 @@ const CATEGORIES = [
 
 export default function CategoryRow() {
   return (
-    <section className="py-10 bg-[#FFFDF8] overflow-hidden border-b border-elegant-charcoal/5">
+    <section className="py-12 bg-white overflow-hidden border-b border-gray-100">
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8 text-center">
-        <h2 
-          className="font-black text-3xl md:text-4xl text-white uppercase tracking-widest inline-block"
-          style={{ 
-            WebkitTextStroke: '1.5px #005C53', 
-            textShadow: '2px 2px 0px rgba(0,0,0,0.05)',
-            fontFamily: 'var(--font-fredoka), "Fredoka One", cursive'
-          }}
-        >
-          NEW PRODUCTS
+        <h2 className="font-extrabold text-2xl md:text-3xl text-gray-900 uppercase tracking-widest">
+          EXPLORE CATEGORIES
         </h2>
+        <div className="w-12 h-1 bg-[#00A896] mx-auto mt-2 rounded-full" />
       </div>
 
       <div className="flex gap-4 md:gap-8 overflow-x-auto pl-6 pr-4 md:px-margin-desktop md:justify-center pb-6 hide-scrollbar">
@@ -71,18 +65,18 @@ export default function CategoryRow() {
             href={category.href}
             className="flex flex-col items-center gap-3 group shrink-0"
           >
-            <div className={`w-[80px] h-[80px] md:w-[100px] md:h-[100px] rounded-[1.2rem] md:rounded-2xl ${category.bgColor} p-1 overflow-hidden transition-transform duration-300 group-hover:-translate-y-2 shadow-sm group-hover:shadow-md`}>
-              <div className="w-full h-full rounded-[1rem] overflow-hidden bg-white/20">
+            <div className="w-[84px] h-[84px] md:w-[104px] md:h-[104px] rounded-2xl bg-white border-2 border-gray-100 group-hover:border-[#00A896] p-1.5 overflow-hidden transition-all duration-300 group-hover:-translate-y-1 shadow-sm group-hover:shadow-md">
+              <div className="w-full h-full rounded-xl overflow-hidden bg-gray-50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img 
                   src={category.image} 
                   alt={category.title}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
                 />
               </div>
             </div>
-            <span className="font-bold text-[10px] md:text-xs text-[#005C53] uppercase tracking-widest text-center leading-tight max-w-[80px] md:max-w-[100px]">
-              {category.title.replace(' ', '\n')}
+            <span className="font-bold text-[11px] md:text-xs text-gray-800 group-hover:text-[#00A896] uppercase tracking-wider text-center leading-tight max-w-[84px] md:max-w-[104px] transition-colors">
+              {category.title}
             </span>
           </Link>
         ))}

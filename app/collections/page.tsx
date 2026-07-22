@@ -4,7 +4,7 @@ import ProductFooter from '@/components/product/ProductFooter';
 import CollectionsClient from '@/components/collections/CollectionsClient';
 import { getProducts } from '@/lib/shopify';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 30;
 
 export const metadata = {
   title: "Premium Plushie Sanctuary | Collections - Gugu Gaga World",
@@ -15,23 +15,39 @@ export default async function CollectionsPage(props: { searchParams: Promise<{ [
   const searchParams = await props.searchParams;
   const category = (searchParams?.category as string) || 'All';
   const searchQuery = (searchParams?.q as string) || '';
+  const sort = (searchParams?.sort as string) || 'Featured';
   
   // Format query for Shopify Storefront API
-  // Using native Shopify token matching
   const shopifyQuery = searchQuery ? searchQuery : undefined;
   
-  const products = await getProducts(50, shopifyQuery);
+  let products: any[] = [];
+  try {
+    products = await getProducts(50, shopifyQuery);
+  } catch (error) {
+    console.warn('Shopify products fetch failed or unconfigured, fallback loaded:', error);
+  }
 
   return (
     <>
       <ProductNav />
       <main className="min-h-screen bg-white">
         <CollectionsClient 
-          key={`${category}-${searchQuery}`}
+          key={`${category}-${searchQuery}-${sort}`}
           initialCategory={category}
           initialSearchQuery={searchQuery}
+          initialSort={sort}
           initialProducts={products}
-          collectionTitle={searchQuery ? `Search Results for "${searchQuery}"` : "All Products"}
+          collectionTitle={
+            searchQuery 
+              ? `Search Results for "${searchQuery}"` 
+              : category !== 'All' 
+                ? category 
+                : sort === 'best-selling' 
+                  ? 'TRENDING PRODUCTS' 
+                  : sort === 'newest' 
+                    ? 'NEW ARRIVALS' 
+                    : 'ALL PRODUCTS'
+          }
         />
       </main>
       <ProductFooter />

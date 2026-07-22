@@ -55,18 +55,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  let productPaths: MetadataRoute.Sitemap = [];
   try {
     const products = await getProducts(100);
-    const productPaths = products.map((product: any) => ({
-      url: `${baseUrl}/products/${product.handle}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-    }));
-
-    return [...staticPaths, ...productPaths];
+    if (Array.isArray(products)) {
+      productPaths = products.map((product: any) => ({
+        url: `${baseUrl}/products/${product.handle}`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.7,
+      }));
+    }
   } catch (error) {
     console.error('Failed to generate dynamic product sitemap paths:', error);
-    return staticPaths;
   }
+
+  return [...staticPaths, ...productPaths];
 }

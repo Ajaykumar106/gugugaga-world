@@ -44,70 +44,71 @@ export default function ProductNav() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center justify-between w-full max-w-container-max-width mx-auto px-margin-desktop py-4">
+        <nav className="hidden md:flex items-center justify-between w-full max-w-container-max-width mx-auto px-margin-desktop py-3.5">
           {/* Left — Logo */}
           <Link
             href="/"
             className="flex items-center gap-3 group"
           >
-            <div className="relative w-12 h-12 overflow-hidden rounded-full border-2 border-transparent group-hover:border-digital-lavender transition-all shadow-sm">
+            <div className="relative w-11 h-11 overflow-hidden rounded-full border-2 border-[#00A896]/20 group-hover:border-[#00A896] transition-all shadow-sm">
               <Image 
                 src="/images/gugugaga-logo.png" 
                 alt="Gugu Gaga Logo" 
                 fill 
-                className="object-cover"
-                sizes="48px"
+                className="object-cover group-hover:scale-110 transition-transform duration-300"
+                sizes="44px"
               />
             </div>
-            <span className="font-display-lg text-2xl lg:text-3xl font-bold text-elegant-charcoal tracking-tight whitespace-nowrap group-hover:text-digital-lavender transition-colors">
+            <span className="font-display-lg text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight whitespace-nowrap group-hover:text-[#00A896] transition-colors">
               Gugu Gaga World
             </span>
           </Link>
 
           {/* Center — Nav Links */}
-          <div className="flex items-center gap-8 lg:gap-12">
+          <div className="flex items-center gap-8 lg:gap-10">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-[15px] font-bold tracking-[0.15em] text-[#005c53] hover:text-digital-lavender transition-colors duration-200 uppercase"
+                className="relative text-[14px] font-extrabold tracking-[0.12em] text-gray-800 hover:text-[#00A896] transition-colors duration-200 uppercase py-1 group"
               >
                 {link.label}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00A896] transition-all duration-300 group-hover:w-full rounded-full" />
               </Link>
             ))}
           </div>
 
           {/* Right — Icons */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             {/* Search Toggle */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
+              className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#00A896] transition-colors"
               aria-label="Search"
             >
-              <SearchIcon className="w-5 h-5 text-elegant-charcoal" />
+              <SearchIcon className="w-5 h-5" />
             </button>
 
             {/* User / Account */}
             <a
               href={accountUrl}
-              className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
+              className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#00A896] transition-colors"
               aria-label="Account"
             >
-              <UserIcon className="w-5 h-5 text-elegant-charcoal" />
+              <UserIcon className="w-5 h-5" />
             </a>
 
             {/* Cart */}
             <button
               onClick={openCart}
-              className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
+              className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#00A896] transition-colors"
               aria-label="Cart"
             >
-              <ShoppingBagIcon className="w-5 h-5 text-elegant-charcoal" />
+              <ShoppingBagIcon className="w-5 h-5" />
               {itemCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 bg-digital-lavender text-white text-[10px] min-w-[18px] h-[18px] rounded-full flex items-center justify-center font-bold leading-none">
+                <span className="absolute top-0 right-0 bg-[#00A896] text-white text-[10px] min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center font-extrabold shadow-sm animate-pulse">
                   {itemCount}
                 </span>
               )}
@@ -117,18 +118,27 @@ export default function ProductNav() {
 
         {/* Desktop Search Bar (slides down) */}
         {searchOpen && (
-          <div className="hidden md:block border-t border-gray-100 bg-white">
-            <div className="max-w-container-max-width mx-auto px-margin-desktop py-3">
-              <form onSubmit={handleSearch} className="relative max-w-lg mx-auto">
+          <div className="hidden md:block border-t border-gray-100 bg-white/95 backdrop-blur-md py-4 px-4 shadow-inner">
+            <div className="max-w-container-max-width mx-auto">
+              <form onSubmit={handleSearch} className="relative max-w-xl mx-auto">
                 <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-full py-2.5 pl-12 pr-4 text-sm focus:ring-2 focus:ring-digital-lavender focus:outline-none"
-                  placeholder="Search products..."
+                  className="w-full bg-gray-50 border border-gray-200 rounded-full py-3 pl-12 pr-12 text-sm text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#00A896] focus:border-transparent focus:outline-none transition-all shadow-sm"
+                  placeholder="Search plushies, keychains, apparel..."
                   type="text"
                   autoFocus
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-bold bg-gray-200 rounded-full w-5 h-5 flex items-center justify-center"
+                  >
+                    ✕
+                  </button>
+                )}
               </form>
             </div>
           </div>

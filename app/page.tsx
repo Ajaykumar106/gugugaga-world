@@ -14,9 +14,9 @@ import OurCommunity from "@/components/home/OurCommunity";
 import MiniHeroBanner from "@/components/home/MiniHeroBanner";
 import { getProducts } from "@/lib/shopify";
 
-// Force server-side rendering so products always load fresh from Shopify
-// (Static pre-rendering bakes in empty arrays when env vars aren't set at build time)
-export const dynamic = 'force-dynamic';
+// Use ISR (Incremental Static Regeneration) — cache the page and revalidate every 60s
+// This allows serving 1000+ concurrent users from the edge cache
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Gugu Gaga World | Premium Penguin Mascot Plushies & Home Decor",

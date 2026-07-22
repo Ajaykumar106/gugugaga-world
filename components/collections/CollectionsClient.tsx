@@ -63,10 +63,11 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         price: p.price?.amount ? formatPrice(priceNum) : "Price Unavailable",
         rawPrice: priceNum,
         compareAtPrice: hasDiscount ? formatPrice(compareNum) : null,
-        image: p.image || p.featuredImage?.url || "",
+        image: p.image || p.featuredImage?.url || p.images?.[0]?.url || "",
         variantId,
         productType: p.productType || "",
         category: getProductCategory(p.title, p.productType || "", index),
+        tags: p.tags || [],
         createdAt: p.createdAt || '',
       };
     });
@@ -78,13 +79,19 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const dynamicCategories = Array.from(new Set(['All', 'Plushies', 'Accessories', activeCategory, ...products.map((p: any) => p.category)])).filter(Boolean);
 
   let filteredProducts = products.filter((p: any) => {
-    const matchesCategory = activeCategory === 'All' || p.category.toLowerCase() === activeCategory.toLowerCase();
-    const matchesSearch = !initialSearchQuery || p.title.toLowerCase().includes(initialSearchQuery.toLowerCase()) || p.description.toLowerCase().includes(initialSearchQuery.toLowerCase());
+    const matchesCategory = activeCategory === 'All' || p.category.toLowerCase() === activeCategory.toLowerCase() || p.productType.toLowerCase().includes(activeCategory.toLowerCase());
+    const matchesSearch = !initialSearchQuery || 
+      p.title.toLowerCase().includes(initialSearchQuery.toLowerCase()) || 
+      p.description.toLowerCase().includes(initialSearchQuery.toLowerCase()) ||
+      p.category.toLowerCase().includes(initialSearchQuery.toLowerCase()) ||
+      p.tags?.some((t: string) => t.toLowerCase().includes(initialSearchQuery.toLowerCase()));
+    
     return matchesCategory && matchesSearch;
   });
   
   // Auto-fallback to ALL if the chosen category yields 0 results, so the user doesn't think the site is broken
-  if (filteredProducts.length === 0 && !initialSearchQuery) {
+  const isFallback = filteredProducts.length === 0;
+  if (isFallback) {
     filteredProducts = products;
   }
   
@@ -198,33 +205,16 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
       <section className="py-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
         {viewMode === 'grid' ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4">
-            {filteredProducts.length === 0 ? (
-              <div className="col-span-full py-16 text-center">
-                <p className="font-body-lg text-on-surface-variant text-xl mb-12">No products found for this category, but check out these trending items!</p>
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4 text-left">
-                  {(initialProducts || []).slice(0, 8).map((product) => (
-                    <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
-                      <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
-                        <div className="relative aspect-square overflow-hidden bg-surface-container-low">
-                          {product.image ? (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img alt={product.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src={product.image} />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-outline-variant/20"><span className="material-symbols-outlined text-4xl text-on-surface-variant">image</span></div>
-                          )}
-                        </div>
-                        <div className="p-2 md:p-4 flex flex-col flex-1">
-                          <h4 className="font-headline-md text-xs md:text-sm text-elegant-charcoal mb-1 md:mb-2 line-clamp-2">{product.title}</h4>
-                          <div className="mt-auto pt-1 md:pt-2 flex items-center gap-2">
-                            <span className="font-headline-md text-sm md:text-base text-elegant-charcoal font-bold">{product.price}</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  ))}
-                </div>
+            {isFallback && (
+              <div className="col-span-full pb-8 text-center">
+                <p className="font-body-lg text-on-surface-variant text-lg">
+                  {initialSearchQuery 
+                    ? `We couldn't find exact matches for "${initialSearchQuery}", but check out these trending items!` 
+                    : `No products found for this category, but check out these trending items!`}
+                </p>
               </div>
-            ) : (
+            )}
+            {(
               filteredProducts.map((product) => (
                 <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
                   <Link href={`/products/${product.handle}`} className="flex flex-col h-full">

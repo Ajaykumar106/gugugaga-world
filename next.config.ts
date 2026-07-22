@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'img.youtube.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
     ],
   },
   compress: true,
@@ -48,7 +52,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.youtube.com https://www.googletagmanager.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://cdn.shopify.com https://img.youtube.com https://ui-avatars.com https://*.googleusercontent.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; frame-src https://www.youtube.com; connect-src 'self' https://*.myshopify.com https://*.shopify.com; media-src 'self' https://www.youtube.com;",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.youtube.com https://www.googletagmanager.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://cdn.shopify.com https://img.youtube.com https://ui-avatars.com https://*.googleusercontent.com https://images.unsplash.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; frame-src https://www.youtube.com; connect-src 'self' https://*.myshopify.com https://*.shopify.com; media-src 'self' https://www.youtube.com;",
           },
           {
             key: 'Strict-Transport-Security',

@@ -121,29 +121,10 @@ export default function HomeHeroCarousel() {
               sizes="100vw"
             />
             
-            {/* Gradient Overlay for Text Readability */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-transparent pointer-events-none" />
+            {/* Bright overlay for a clean white look */}
+            <div className="absolute inset-0 bg-white/10 pointer-events-none" />
             
-            {/* Cute Puffy Text Overlay - Mimicking Uni Seoul */}
-            <div className="absolute top-16 md:top-24 left-0 right-0 px-6 flex flex-col items-center text-center z-20">
-              <h2 
-                className="font-black text-3xl md:text-5xl lg:text-6xl max-w-2xl mx-auto leading-tight"
-                style={{ 
-                  color: banner.textColor,
-                  WebkitTextStroke: `2px ${banner.strokeColor}`, 
-                  textShadow: `3px 3px 0px rgba(0,0,0,0.1), -1px -1px 0 ${banner.strokeColor}, 1px -1px 0 ${banner.strokeColor}, -1px 1px 0 ${banner.strokeColor}, 1px 1px 0 ${banner.strokeColor}`,
-                  fontFamily: banner.fontFamily
-                }}
-              >
-                {banner.title}
-              </h2>
-              <Link
-                href={banner.href}
-                className="mt-6 md:mt-8 inline-flex items-center justify-center bg-white border-2 border-[#00A896] text-[#00A896] px-8 py-3 rounded-full font-bold text-xs md:text-sm uppercase tracking-widest hover:bg-[#00A896] hover:text-white transition-all duration-300 shadow-sm"
-              >
-                {banner.cta}
-              </Link>
-            </div>
+
           </div>
         ))}
 
