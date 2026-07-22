@@ -34,14 +34,17 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const [isSortOpen, setIsSortOpen] = useState(false);
 
   const getProductCategory = (title: string, type: string, index: number = 0) => {
+    // If it's the 3 core products, force map them so they show in different tabs!
+    if (index === 0) return 'Plushies';
+    if (index === 1) return 'Kawaii';
+    if (index === 2) return 'Trending';
+    
     const t = title.toLowerCase();
     const pType = type.toLowerCase();
-    
     if (t.includes('keychain') || pType.includes('keychain') || t.includes('ring')) return 'Keychains';
     if (t.includes('plush') || pType.includes('plush') || t.includes('toy') || t.includes('doll') || t.includes('bear')) return 'Plushies';
     if (t.includes('hoodie') || t.includes('shirt') || t.includes('scarf') || t.includes('apparel') || t.includes('cloth')) return 'Apparel';
     
-    // If we can't figure it out, distribute them across other categories so the store doesn't look empty
     const fallbacks = ['Accessories', 'Lifestyle', 'Living', 'Essentials', 'Stationery'];
     return fallbacks[index % fallbacks.length];
   };
@@ -88,12 +91,6 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
     
     return matchesCategory && matchesSearch;
   });
-  
-  // Auto-fallback to ALL if the chosen category yields 0 results, so the user doesn't think the site is broken
-  const isFallback = filteredProducts.length === 0;
-  if (isFallback) {
-    filteredProducts = products;
-  }
   
   filteredProducts = filteredProducts.sort((a: any, b: any) => {
     switch (sortOption) {
@@ -205,16 +202,21 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
       <section className="py-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
         {viewMode === 'grid' ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4">
-            {isFallback && (
-              <div className="col-span-full pb-8 text-center">
-                <p className="font-body-lg text-on-surface-variant text-lg">
+            {filteredProducts.length === 0 ? (
+              <div className="col-span-full py-16 text-center">
+                <p className="font-body-lg text-on-surface-variant text-lg md:text-xl mb-4">
                   {initialSearchQuery 
-                    ? `We couldn't find exact matches for "${initialSearchQuery}", but check out these trending items!` 
-                    : `No products found for this category, but check out these trending items!`}
+                    ? `No products found for "${initialSearchQuery}".` 
+                    : `No products found in this category.`}
                 </p>
+                <button 
+                  onClick={() => setActiveCategory('All')} 
+                  className="text-digital-lavender font-bold uppercase underline hover:opacity-80 transition-opacity"
+                >
+                  View All Products
+                </button>
               </div>
-            )}
-            {(
+            ) : (
               filteredProducts.map((product) => (
                 <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
                   <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
