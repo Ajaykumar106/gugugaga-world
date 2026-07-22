@@ -29,6 +29,12 @@ function forceMyshopifyCheckoutUrl(checkoutUrl: string | null): string | null {
     const myshopifyHost = clean.includes('myshopify.com')
       ? clean
       : `${clean}.myshopify.com`;
+    
+    // If Shopify returns a relative URL (e.g. /cart/c/...)
+    if (checkoutUrl.startsWith('/')) {
+      return `https://${myshopifyHost}${checkoutUrl}`;
+    }
+
     const url = new URL(checkoutUrl);
     url.hostname = myshopifyHost;
     url.port = '';

@@ -118,25 +118,7 @@ export default function CartDrawer() {
             <p className="text-xs text-center text-on-surface-variant mb-4">Taxes and shipping calculated at checkout</p>
             
             {(() => {
-              // Fix checkout URL routing issue:
-              // If Shopify is configured with a custom domain that matches the Next.js deployment,
-              // the checkoutUrl will point to Next.js and cause a 404. We must ensure it directs to Shopify.
-              let validCheckoutUrl = checkoutUrl && checkoutUrl !== '#mock-checkout' ? checkoutUrl : null;
-              
-              if (validCheckoutUrl && process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN) {
-                try {
-                  const url = new URL(validCheckoutUrl);
-                  const shopifyDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN;
-                  // If the shopify domain is different from the returned checkout domain (e.g. custom domain collision)
-                  if (url.hostname !== shopifyDomain) {
-                    url.hostname = shopifyDomain;
-                    validCheckoutUrl = url.toString();
-                  }
-                } catch (e) {
-                  console.error("Failed to parse checkout URL", e);
-                }
-              }
-
+              const validCheckoutUrl = checkoutUrl && checkoutUrl !== '#mock-checkout' ? checkoutUrl : null;
               return validCheckoutUrl ? (
                 <a
                   href={validCheckoutUrl}

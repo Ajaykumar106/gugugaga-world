@@ -12,10 +12,10 @@ const COMMUNITY_REVIEWS = [
 ];
 
 const COMMUNITY_IMAGES = [
-  "/images/friends_hoodie_hero.png",
-  "/images/plushie_hug_hero.png",
   "/images/plushie_bed_hero.png",
-  "/images/cozy_lamp_hero.png",
+  "/images/kawaii_flatlay_hero.png",
+  "/images/penguin_lifestyle_hero.png",
+  "/images/penguin_gifts_hero.png",
 ];
 
 export default function OurCommunity() {

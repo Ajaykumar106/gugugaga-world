@@ -88,17 +88,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
       if (enabled && variantId && !variantId.startsWith('mock-')) {
         const cart = await createCartAction(variantId, quantity);
         if (cart && cart.checkoutUrl) {
-          let validUrl = cart.checkoutUrl;
-          if (process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN) {
-            try {
-              const url = new URL(validUrl);
-              url.hostname = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN;
-              validUrl = url.toString();
-            } catch (e) {
-              console.error(e);
-            }
-          }
-          window.location.href = validUrl;
+          window.location.href = cart.checkoutUrl;
           return;
         }
       }
