@@ -4,6 +4,7 @@ import { CartProvider } from "@/components/CartContext";
 import { CurrencyProvider } from "@/components/CurrencyContext";
 import CartDrawer from "@/components/CartDrawer";
 import NewsletterPopup from "@/components/home/NewsletterPopup";
+import { GoogleAnalytics } from '@next/third-parties/google';
 import "./globals.css";
 
 export const viewport = {
@@ -103,6 +104,7 @@ export default function RootLayout({
             </SoundProvider>
           </CartProvider>
         </CurrencyProvider>
+        <GoogleAnalytics gaId="G-J3NK60QX7Y" />
       </body>
     </html>
   );
