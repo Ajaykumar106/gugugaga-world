@@ -12,10 +12,10 @@ const COMMUNITY_REVIEWS = [
 ];
 
 const COMMUNITY_IMAGES = [
-  "/images/k_lifestyle_room_2_1782205889018.png",
-  "/images/k_lifestyle_towel_4_1782233114621.png",
-  "/images/k_lifestyle_cuddle_3_1782205902746.png",
-  "/images/k_lifestyle_plushie_1_1782205876053.png",
+  "/images/friends_hoodie_hero.png",
+  "/images/plushie_hug_hero.png",
+  "/images/plushie_bed_hero.png",
+  "/images/cozy_lamp_hero.png",
 ];
 
 export default function OurCommunity() {
@@ -27,7 +27,7 @@ export default function OurCommunity() {
           <h2 className="font-display-lg text-3xl md:text-5xl text-elegant-charcoal font-black uppercase tracking-wider">
             OUR COMMUNITY
           </h2>
-          <a href="https://youtube.com/@GuguGagaCN" target="_blank" rel="noopener noreferrer" className="hidden md:inline-block border-2 border-[#00A896] text-[#00A896] px-6 py-2 rounded-full font-bold uppercase tracking-widest text-sm hover:bg-[#00A896] hover:text-white transition-colors">
+          <a href="https://youtube.com/@gugugagacn?si=ibzjJ3Etwg5DeGAJ" target="_blank" rel="noopener noreferrer" className="hidden md:inline-block border-2 border-[#00A896] text-[#00A896] px-6 py-2 rounded-full font-bold uppercase tracking-widest text-sm hover:bg-[#00A896] hover:text-white transition-colors">
             JOIN OUR YOUTUBE
           </a>
         </div>
@@ -51,14 +51,14 @@ export default function OurCommunity() {
           ))}
         </div>
 
-        <a href="https://youtube.com/@GuguGagaCN" target="_blank" rel="noopener noreferrer" className="md:hidden block text-center border-2 border-[#00A896] text-[#00A896] px-6 py-3 rounded-full font-bold uppercase tracking-widest text-sm mb-8 hover:bg-[#00A896] hover:text-white transition-colors">
+        <a href="https://youtube.com/@gugugagacn?si=ibzjJ3Etwg5DeGAJ" target="_blank" rel="noopener noreferrer" className="md:hidden block text-center border-2 border-[#00A896] text-[#00A896] px-6 py-3 rounded-full font-bold uppercase tracking-widest text-sm mb-8 hover:bg-[#00A896] hover:text-white transition-colors">
           JOIN OUR YOUTUBE
         </a>
 
         {/* Image Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
           {COMMUNITY_IMAGES.map((src, i) => (
-            <div key={i} className={`relative rounded-3xl overflow-hidden bg-gray-100 ${i === 0 || i === 3 ? 'aspect-[3/4]' : 'aspect-square'}`}>
+            <div key={i} className="relative rounded-full overflow-hidden bg-gray-100 aspect-square">
               <Image 
                 src={src} 
                 alt="Community image" 

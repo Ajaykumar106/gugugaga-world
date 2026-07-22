@@ -37,11 +37,12 @@ export default async function Home() {
   // If we don't have enough plushies, just use the products we have
   const displayPlushies = plushies.length > 0 ? plushies : products.slice(0, 10);
   
-  // Trending can be the first 8 products
-  const trendingProducts = products.slice(0, 8);
+  // Trending: Reverse the products array so it looks different from plushies
+  const trendingProducts = [...products].reverse().slice(0, 8);
   
-  // New arrivals can be the last 8 or just different ones
-  const newArrivals = products.length > 8 ? products.slice(8, 16) : products;
+  // New arrivals: Shuffle the products array so it looks completely different
+  const shuffled = [...products].sort(() => 0.5 - Math.random());
+  const newArrivals = products.length > 8 ? products.slice(8, 16) : shuffled;
 
   return (
     <>
