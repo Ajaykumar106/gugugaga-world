@@ -15,6 +15,12 @@ export default function ProductAccordions({ descriptionHtml, policies }: Product
     setOpenSection((prev) => (prev === section ? '' : section));
   };
 
+  const cleanHtml = descriptionHtml 
+    ? descriptionHtml
+        .replace(/Product Image:/gi, '')
+        .replace(/<img[^>]*>/gi, '')
+    : null;
+
   return (
     <div className="product-accordions">
       {/* Product Details */}
@@ -29,10 +35,10 @@ export default function ProductAccordions({ descriptionHtml, policies }: Product
         </button>
         <div className="accordion-content">
           <div className="accordion-content-inner">
-            {descriptionHtml ? (
+            {cleanHtml ? (
               <div 
                 className="accordion-html" 
-                dangerouslySetInnerHTML={{ __html: descriptionHtml }} 
+                dangerouslySetInnerHTML={{ __html: cleanHtml }} 
               />
             ) : (
               <p>Cute and premium quality companion from Gugu Gaga World.</p>

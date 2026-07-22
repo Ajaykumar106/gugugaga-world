@@ -118,14 +118,29 @@ export default function CartDrawer() {
             <p className="text-xs text-center text-on-surface-variant mb-4">Taxes and shipping calculated at checkout</p>
             
             {(() => {
-              // Use the checkout URL exactly as returned by Shopify — do NOT rewrite the hostname.
-              // The Shopify Storefront API returns the correct URL pointing to myshopify.com checkout.
-              const validCheckoutUrl = checkoutUrl && checkoutUrl !== '#mock-checkout' ? checkoutUrl : null;
+              // Fix checkout URL routing issue:
+              // If Shopify is configured with a custom domain that matches the Next.js deployment,
+              // the checkoutUrl will point to Next.js and cause a 404. We must ensure it directs to Shopify.
+              let validCheckoutUrl = checkoutUrl && checkoutUrl !== '#mock-checkout' ? checkoutUrl : null;
+              
+              if (validCheckoutUrl && process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN) {
+                try {
+                  const url = new URL(validCheckoutUrl);
+                  const shopifyDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN;
+                  // If the shopify domain is different from the returned checkout domain (e.g. custom domain collision)
+                  if (url.hostname !== shopifyDomain) {
+                    url.hostname = shopifyDomain;
+                    validCheckoutUrl = url.toString();
+                  }
+                } catch (e) {
+                  console.error("Failed to parse checkout URL", e);
+                }
+              }
 
               return validCheckoutUrl ? (
                 <a
                   href={validCheckoutUrl}
-                  className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-black transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4"
+                  className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-[#00A896] transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4 uppercase tracking-widest"
                 >
                   SECURE CHECKOUT
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>

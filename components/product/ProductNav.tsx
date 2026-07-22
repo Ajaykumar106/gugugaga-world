@@ -46,33 +46,35 @@ export default function ProductNav() {
     <>
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center justify-between w-full max-w-container-max-width mx-auto px-margin-desktop py-3.5">
+        <nav className="hidden lg:flex max-w-[1600px] mx-auto h-[72px] items-center justify-between px-6 xl:px-12">
           {/* Left — Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-3 group"
-          >
-            <div className="relative w-11 h-11 overflow-hidden rounded-full border-2 border-[#00A896]/20 group-hover:border-[#00A896] transition-all shadow-sm">
-              <Image 
-                src="/images/gugugaga-logo.png" 
-                alt="Gugu Gaga Logo" 
-                fill 
-                className="object-cover group-hover:scale-110 transition-transform duration-300"
-                sizes="44px"
-              />
-            </div>
-            <span className="font-display-lg text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight whitespace-nowrap group-hover:text-[#00A896] transition-colors">
-              Gugu Gaga World
-            </span>
-          </Link>
+          <div className="flex-1 flex justify-start">
+            <Link
+              href="/"
+              className="flex items-center gap-3 group"
+            >
+              <div className="relative w-11 h-11 overflow-hidden rounded-full border-2 border-[#00A896]/20 group-hover:border-[#00A896] transition-all shadow-sm">
+                <Image 
+                  src="/images/gugugaga-logo.png" 
+                  alt="Gugu Gaga Logo" 
+                  fill 
+                  className="object-cover group-hover:scale-110 transition-transform duration-300"
+                  sizes="44px"
+                />
+              </div>
+              <span className="font-display-lg text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight whitespace-nowrap group-hover:text-[#00A896] transition-colors">
+                Gugu Gaga World
+              </span>
+            </Link>
+          </div>
 
           {/* Center — Nav Links */}
-          <div className="flex items-center gap-8 lg:gap-10">
+          <div className="flex-1 flex justify-center items-center gap-6 xl:gap-8">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="relative text-[14px] font-extrabold tracking-[0.12em] text-gray-800 hover:text-[#00A896] transition-colors duration-200 uppercase py-1 group"
+                className="relative text-[14px] font-extrabold tracking-[0.12em] text-gray-800 hover:text-[#00A896] transition-colors duration-200 uppercase py-1 group whitespace-nowrap"
               >
                 {link.label}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00A896] transition-all duration-300 group-hover:w-full rounded-full" />
@@ -81,14 +83,15 @@ export default function ProductNav() {
           </div>
 
           {/* Right — Icons */}
-          <div className="flex items-center gap-2">
+          <div className="flex-1 flex justify-end items-center gap-4">
             {/* Search Toggle */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#00A896] transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 hover:text-[#00A896] transition-colors font-bold text-xs tracking-wider uppercase"
               aria-label="Search"
             >
               <SearchIcon className="w-5 h-5" />
+              <span>SEARCH</span>
             </button>
 
             {/* User / Account */}
@@ -118,7 +121,7 @@ export default function ProductNav() {
 
         {/* Desktop Search Bar (slides down) */}
         {searchOpen && (
-          <div className="hidden md:block border-t border-gray-100 bg-white/95 backdrop-blur-md py-4 px-4 shadow-inner">
+          <div className="hidden lg:block border-t border-gray-100 bg-white/95 backdrop-blur-md py-4 px-4 shadow-inner">
             <div className="max-w-container-max-width mx-auto">
               <form onSubmit={handleSearch} className="relative max-w-xl mx-auto">
                 <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -145,7 +148,7 @@ export default function ProductNav() {
         )}
 
         {/* Mobile Navigation */}
-        <nav className="flex md:hidden items-center justify-between w-full px-4 py-3">
+        <nav className="flex lg:hidden items-center justify-between w-full px-4 py-3">
           {/* Left — Hamburger */}
           <button
             onClick={() => setMobileMenuOpen(true)}
@@ -181,7 +184,7 @@ export default function ProductNav() {
 
       {/* Mobile Drawer — slides from left */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[60] flex md:hidden">
+        <div className="fixed inset-0 z-[60] flex lg:hidden">
           {/* Backdrop */}
           <div
             className="fixed inset-0 bg-black/40 backdrop-blur-sm"

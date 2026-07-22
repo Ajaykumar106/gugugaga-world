@@ -11,7 +11,7 @@ const MESSAGES = [
 
 export default function WavyMarquee() {
   return (
-    <div className="w-full relative overflow-hidden py-6 my-8 bg-[#A1C9F1]">
+    <div className="w-full relative overflow-hidden py-6 my-8 bg-[#1a365d]">
       {/* Top Wave */}
       <div className="absolute top-0 left-0 w-full overflow-hidden leading-0">
         <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-[200%] md:w-full h-[20px] md:h-[30px]" fill="#ffffff">
