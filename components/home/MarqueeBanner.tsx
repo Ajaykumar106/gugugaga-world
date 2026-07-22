@@ -35,6 +35,8 @@ export default function MarqueeBanner() {
             </div>
           ))}
         </div>
+      </div>
+
       {/* Bottom Wave */}
       <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-0 rotate-180">
         <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-[200%] md:w-full h-[10px] md:h-[15px]" fill="#ffffff">
