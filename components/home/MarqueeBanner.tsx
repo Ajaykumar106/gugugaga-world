@@ -15,40 +15,32 @@ const CATEGORIES = [
 
 export default function MarqueeBanner() {
   return (
-    <div className="w-full bg-[#1a365d] py-8 overflow-hidden border-y border-blue-900 shadow-inner">
-      <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-6 text-center">
-        <p className="text-sm font-bold text-blue-200/90 uppercase tracking-[0.15em]">
-          EXPLORE THE RANGE
-        </p>
+    <div className="w-full relative overflow-hidden py-3 my-4 bg-[#A1C9F1]">
+      {/* Top Wave */}
+      <div className="absolute top-0 left-0 w-full overflow-hidden leading-0">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-[200%] md:w-full h-[10px] md:h-[15px]" fill="#ffffff">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+        </svg>
       </div>
-      <div className="marquee-wrapper">
-        <div className="marquee-track">
+
+      <div className="relative z-10 w-full inline-flex flex-nowrap overflow-hidden mt-2 md:mt-3">
+        <div className="flex animate-marquee items-center justify-center whitespace-nowrap">
           {/* Duplicate content for seamless loop */}
           {[...CATEGORIES, ...CATEGORIES, ...CATEGORIES, ...CATEGORIES].map((item, idx) => (
-            <div key={idx} className="inline-flex items-center gap-8 px-8">
-              <span className="text-white font-display-lg text-2xl md:text-3xl uppercase tracking-wider font-bold opacity-90 hover:opacity-100 transition-opacity cursor-default drop-shadow-sm">
+            <div key={idx} className="inline-flex items-center gap-6 px-6">
+              <span className="text-elegant-charcoal font-display-lg text-lg md:text-xl uppercase tracking-widest font-extrabold opacity-90 cursor-default">
                 {item}
               </span>
-              <span className="text-blue-300 text-2xl opacity-70">★</span>
+              <span className="text-white text-lg opacity-80">✦</span>
             </div>
           ))}
         </div>
+      {/* Bottom Wave */}
+      <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-0 rotate-180">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-[200%] md:w-full h-[10px] md:h-[15px]" fill="#ffffff">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+        </svg>
       </div>
-      <style jsx>{`
-        .marquee-wrapper {
-          width: 100%;
-          overflow: hidden;
-        }
-        .marquee-track {
-          display: inline-flex;
-          animation: marquee-scroll 40s linear infinite;
-          white-space: nowrap;
-        }
-        @keyframes marquee-scroll {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-      `}</style>
     </div>
   );
 }
