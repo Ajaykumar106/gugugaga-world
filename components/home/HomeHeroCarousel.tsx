@@ -30,12 +30,20 @@ const BANNERS = [
     fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
   },
   { 
-    id: 4, src: "/images/hero_banner_2_new.png", alt: "New Arrivals", href: "/collections",
-    title: "Fresh new arrivals to brighten your day!",
+    id: 4, src: "/images/plushie_bed_hero.png", alt: "Cozy Plushies", href: "/collections",
+    title: "Make your room the coziest place on earth",
     cta: "EXPLORE",
     textColor: "#FFB74D", // Orange
     strokeColor: "white",
     fontFamily: 'var(--font-fredoka), "Fredoka One", cursive'
+  },
+  { 
+    id: 5, src: "/images/kawaii_flatlay_hero.png", alt: "Kawaii Essentials", href: "/collections",
+    title: "Elevate your aesthetic with premium kawaii essentials",
+    cta: "SHOP GIFTS",
+    textColor: "#FF85A1", // Pink
+    strokeColor: "white",
+    fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
   }
 ];
 
