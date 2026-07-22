@@ -128,14 +128,24 @@ export default function HomeHeroCarousel() {
           </div>
         ))}
 
+        {/* Shop Now Button (Bottom Center) */}
+        <div className="absolute bottom-16 left-0 right-0 flex justify-center z-20">
+          <Link
+            href="/collections/all"
+            className="px-10 py-4 bg-white/90 backdrop-blur-md text-elegant-charcoal rounded-full font-bold uppercase tracking-[0.2em] text-sm hover:bg-elegant-charcoal hover:text-white transition-all duration-300 shadow-lg hover:scale-105"
+          >
+            Shop Now
+          </Link>
+        </div>
+
         {/* Minimal Dot Indicators (Bottom Center) */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
           {BANNERS.map((_, index) => (
             <button
               key={index}
               onClick={() => goTo(index)}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                index === currentIndex ? "bg-white w-6" : "bg-white/60 hover:bg-white/80 w-1.5"
+                index === currentIndex ? "bg-white w-8" : "bg-white/60 hover:bg-white/90 w-2"
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />
