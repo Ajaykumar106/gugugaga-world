@@ -12,7 +12,19 @@ export async function GET() {
         'Content-Type': 'application/json',
         'X-Shopify-Storefront-Access-Token': token,
       },
-      body: JSON.stringify({ query: 'query { shop { name primaryDomain { url host } } }' }),
+      body: JSON.stringify({ query: `
+        query getProducts($first: Int!) {
+          products(first: $first) {
+            edges {
+              node {
+                id
+                handle
+                title
+              }
+            }
+          }
+        }
+      `, variables: { first: 5 } }),
     });
 
     const status = res.status;
