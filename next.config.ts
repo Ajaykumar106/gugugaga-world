@@ -24,6 +24,18 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        // CRITICAL: Shopify sets gugugagaworld.com as primary domain,
+        // so checkout URLs point to Vercel instead of Shopify.
+        // This server-side redirect catches them and sends users to the real Shopify checkout.
+        source: '/cart/c/:path*',
+        destination: 'https://puffy-penguin.myshopify.com/cart/c/:path*',
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
