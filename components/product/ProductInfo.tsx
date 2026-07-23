@@ -158,36 +158,69 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
 
       {/* Variant Selection */}
       {product?.options && product.options.length > 0 && (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           {product.options.map((option: any) => {
             if (option.name === 'Title' || option.values.length <= 1) return null;
             
-            // Map common color names to hex codes for the Color option
-            const colorMap: Record<string, string> = {
-              'Gray': '#808080', 'Pink': '#FFC0CB', 'Sky Blue': '#87CEEB', 
-              'Black': '#2d2d2d', 'White': '#FFFFFF', 'Brown': '#8B4513',
-              'Navy': '#000080', 'Red': '#FF0000', 'Green': '#008000',
-              'Yellow': '#FFD700', 'Purple': '#800080', 'Orange': '#FFA500'
-            };
+            // Check if this option is a visual one (Color, Style, Design, etc.)
+            const isVisualOption = ['Color', 'Style', 'Design', 'Pattern'].includes(option.name);
 
             return (
               <div key={option.name}>
-                <span className="font-bold text-label-sm uppercase tracking-wider text-elegant-charcoal/80 block mb-2">{option.name}</span>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="font-bold text-label-sm uppercase tracking-wider text-elegant-charcoal/80 block">{option.name}:</span>
+                  <span className="font-semibold text-elegant-charcoal text-sm">{selectedOptions[option.name]}</span>
+                </div>
+                
+                <div className="flex flex-wrap gap-3">
                   {option.values.map((val: string) => {
                     const isSelected = selectedOptions[option.name] === val;
+                    
+                    // Try to find a variant image for this specific option value
+                    let variantImageUrl = null;
+                    if (isVisualOption && product.variants) {
+                      const matchingVariant = product.variants.find((v: any) => 
+                        v.selectedOptions?.some((opt: any) => opt.name === option.name && opt.value === val) && v.image?.url
+                      );
+                      if (matchingVariant) {
+                        variantImageUrl = matchingVariant.image.url;
+                      }
+                    }
+
+                    if (variantImageUrl) {
+                      // Render Amazon-style image swatch
+                      return (
+                        <button
+                          key={val}
+                          onClick={() => handleOptionChange(option.name, val)}
+                          title={val}
+                          className={`relative w-14 h-14 rounded-full overflow-hidden border-2 transition-all duration-200 ${
+                            isSelected 
+                              ? 'border-elegant-charcoal shadow-md scale-110 ring-2 ring-offset-2 ring-elegant-charcoal' 
+                              : 'border-outline-variant/30 hover:border-elegant-charcoal/50 hover:scale-105 opacity-80 hover:opacity-100'
+                          }`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img 
+                            src={variantImageUrl} 
+                            alt={val} 
+                            className="w-full h-full object-cover"
+                          />
+                        </button>
+                      );
+                    }
+
+                    // Fallback to text button
                     return (
                       <button
                         key={val}
                         onClick={() => handleOptionChange(option.name, val)}
-                        className={`flex items-center px-4 py-2 rounded-lg font-bold border-2 transition-colors ${isSelected ? 'border-elegant-charcoal bg-elegant-charcoal text-white' : 'border-outline-variant/30 bg-surface-container-low hover:border-elegant-charcoal/50 text-elegant-charcoal'}`}
+                        className={`flex items-center px-5 py-2.5 rounded-xl font-bold border-2 transition-all ${
+                          isSelected 
+                            ? 'border-elegant-charcoal bg-elegant-charcoal text-white shadow-md' 
+                            : 'border-outline-variant/30 bg-surface-container-low hover:border-elegant-charcoal/50 text-elegant-charcoal'
+                        }`}
                       >
-                        {option.name === 'Color' && colorMap[val] && (
-                          <span 
-                            className="w-3.5 h-3.5 rounded-full mr-2 inline-block border border-white/20 shadow-sm" 
-                            style={{ backgroundColor: colorMap[val] }}
-                          />
-                        )}
                         {val}
                       </button>
                     )

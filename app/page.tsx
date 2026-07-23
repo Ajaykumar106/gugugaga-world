@@ -84,7 +84,7 @@ export default async function Home() {
         <OurCommunity />
 
         {/* 15. Mini Hero Banner */}
-        <MiniHeroBanner />
+        <MiniHeroBanner products={trendingProducts} />
 
         {/* 9. Newsletter & Footer */}
         <NewsletterSection />

@@ -101,6 +101,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
             subtitle="EXPLORE OUR FULL RANGE"
             ctaText="SHOP ALL PRODUCTS" 
             ctaLink="/collections/all" 
+            products={allProducts}
           />
         </main>
       </div>
