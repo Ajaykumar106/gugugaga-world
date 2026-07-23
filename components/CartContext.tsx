@@ -22,25 +22,28 @@ import {
  */
 function forceMyshopifyCheckoutUrl(checkoutUrl: string | null): string | null {
   if (!checkoutUrl || checkoutUrl === '#mock-checkout') return checkoutUrl;
-  const shopifyDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || '';
-  if (!shopifyDomain) return checkoutUrl;
+  
+  // HARDCODE: The .myshopify.com domain where Shopify serves checkout.
+  // process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN may be empty on the client if
+  // Vercel env var uses a non-NEXT_PUBLIC name, so we hardcode it here.
+  const MYSHOPIFY_HOST = 'puffy-penguin.myshopify.com';
+
   try {
-    const clean = shopifyDomain.replace(/^https?:\/\//i, '').replace(/\/$/, '');
-    const myshopifyHost = clean.includes('myshopify.com')
-      ? clean
-      : `${clean}.myshopify.com`;
-    
     // If Shopify returns a relative URL (e.g. /cart/c/...)
     if (checkoutUrl.startsWith('/')) {
-      return `https://${myshopifyHost}${checkoutUrl}`;
+      return `https://${MYSHOPIFY_HOST}${checkoutUrl}`;
     }
 
     const url = new URL(checkoutUrl);
-    url.hostname = myshopifyHost;
-    url.port = '';
+    // Always rewrite to the myshopify domain
+    if (url.hostname !== MYSHOPIFY_HOST) {
+      url.hostname = MYSHOPIFY_HOST;
+      url.port = '';
+    }
     return url.toString();
   } catch {
-    return checkoutUrl;
+    // Last resort: prefix the raw string
+    return `https://${MYSHOPIFY_HOST}${checkoutUrl.startsWith('/') ? '' : '/'}${checkoutUrl}`;
   }
 }
 

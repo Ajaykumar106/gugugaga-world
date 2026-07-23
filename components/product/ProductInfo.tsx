@@ -88,7 +88,22 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
       if (enabled && variantId && !variantId.startsWith('mock-')) {
         const cart = await createCartAction(variantId, quantity);
         if (cart && cart.checkoutUrl) {
-          window.location.href = cart.checkoutUrl;
+          // Rewrite checkout URL to myshopify.com domain
+          let checkoutUrl = cart.checkoutUrl;
+          const MYSHOPIFY_HOST = 'puffy-penguin.myshopify.com';
+          try {
+            if (checkoutUrl.startsWith('/')) {
+              checkoutUrl = `https://${MYSHOPIFY_HOST}${checkoutUrl}`;
+            } else {
+              const url = new URL(checkoutUrl);
+              if (url.hostname !== MYSHOPIFY_HOST) {
+                url.hostname = MYSHOPIFY_HOST;
+                url.port = '';
+                checkoutUrl = url.toString();
+              }
+            }
+          } catch { /* use raw URL */ }
+          window.location.href = checkoutUrl;
           return;
         }
       }
