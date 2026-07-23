@@ -1,4 +1,6 @@
-import React from 'react';
+"use client";
+
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -7,20 +9,43 @@ interface MiniHeroBannerProps {
   subtitle?: string;
   ctaText?: string;
   ctaLink?: string;
-  imageSrc?: string;
+  imageSrc?: string; // Kept for backwards compatibility
+  images?: string[];
   bgColor?: string;
 }
+
+const DEFAULT_IMAGES = [
+  "/images/penguin_premium_plush_hero.png",
+  "/images/kawaii_penguin_lifestyle.png",
+  "/images/plushie_bed_hero.png",
+  "/images/cute_penguin_hero.png"
+];
 
 export default function MiniHeroBanner({
   title = "PLUSHIES THAT SPARK JOY, OH-SO-PERFECT!",
   subtitle = "FIND YOUR ULTIMATE COZY COMPANION TODAY",
   ctaText = "EXPLORE COLLECTION",
   ctaLink = "/collections/all",
-  imageSrc = "/images/penguin_premium_plush_hero.png",
+  imageSrc,
+  images,
   bgColor = "#F3EFFB"
 }: MiniHeroBannerProps) {
-  // Use premium image if default image was requested
-  const finalImage = imageSrc === "/images/cute_penguin_hero.png" ? "/images/penguin_premium_plush_hero.png" : imageSrc;
+  // Use provided images, or fallback to single imageSrc, or use defaults
+  const carouselImages = images && images.length > 0 
+    ? images 
+    : (imageSrc ? [imageSrc === "/images/cute_penguin_hero.png" ? "/images/penguin_premium_plush_hero.png" : imageSrc] : DEFAULT_IMAGES);
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    if (carouselImages.length <= 1) return;
+    
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % carouselImages.length);
+    }, 3000); // Change image every 3 seconds
+    
+    return () => clearInterval(interval);
+  }, [carouselImages.length]);
 
   return (
     <section className="py-8 md:py-16">
@@ -59,18 +84,46 @@ export default function MiniHeroBanner({
             </Link>
           </div>
           
-          {/* Right Hero Image Container */}
-          <div className="w-full md:w-1/2 relative h-[280px] md:h-[380px] z-10 flex items-center justify-center">
+          {/* Right Hero Image Container (Animated Carousel) */}
+          <div className="w-full md:w-1/2 relative h-[280px] md:h-[380px] z-10 flex items-center justify-center overflow-hidden">
             <div className="absolute inset-0 bg-white/30 rounded-full blur-2xl transform scale-75" />
-            <div className="relative w-full h-full transform transition-transform duration-700 hover:scale-105">
-              <Image 
-                src={finalImage} 
-                alt={title} 
-                fill 
-                priority
-                className="object-contain object-center drop-shadow-2xl" 
-              />
-            </div>
+            
+            {carouselImages.map((src, idx) => (
+              <div 
+                key={`${src}-${idx}`}
+                className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out transform ${
+                  idx === currentIndex 
+                    ? 'opacity-100 translate-y-0 scale-100' 
+                    : 'opacity-0 translate-y-8 scale-95 pointer-events-none'
+                }`}
+              >
+                <div className="relative w-full h-full transform transition-transform duration-700 hover:scale-105">
+                  <Image 
+                    src={src} 
+                    alt={`${title} - Image ${idx + 1}`} 
+                    fill 
+                    priority={idx === 0}
+                    className="object-contain object-center drop-shadow-2xl" 
+                  />
+                </div>
+              </div>
+            ))}
+
+            {/* Dot Indicators */}
+            {carouselImages.length > 1 && (
+              <div className="absolute bottom-2 md:bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+                {carouselImages.map((_, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setCurrentIndex(idx)}
+                    aria-label={`Go to image ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      idx === currentIndex ? 'w-6 bg-elegant-charcoal' : 'w-2 bg-elegant-charcoal/30 hover:bg-elegant-charcoal/50'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
