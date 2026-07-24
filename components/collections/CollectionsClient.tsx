@@ -33,20 +33,15 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const [sortOption, setSortOption] = useState(mapInitialSort(initialSort));
   const [isSortOpen, setIsSortOpen] = useState(false);
 
-  const getProductCategory = (title: string, type: string, index: number = 0) => {
-    // If it's the 3 core products, force map them so they show in different tabs!
-    if (index === 0) return 'Plushies';
-    if (index === 1) return 'Kawaii';
-    if (index === 2) return 'Trending';
-    
+  const getProductCategory = (title: string, type: string) => {
     const t = title.toLowerCase();
     const pType = type.toLowerCase();
     if (t.includes('keychain') || pType.includes('keychain') || t.includes('ring')) return 'Keychains';
     if (t.includes('plush') || pType.includes('plush') || t.includes('toy') || t.includes('doll') || t.includes('bear')) return 'Plushies';
-    if (t.includes('hoodie') || t.includes('shirt') || t.includes('scarf') || t.includes('apparel') || t.includes('cloth')) return 'Apparel';
+    if (t.includes('hoodie') || t.includes('shirt') || t.includes('scarf') || t.includes('apparel') || t.includes('cloth') || t.includes('wear')) return 'Apparel';
+    if (t.includes('cute') || t.includes('kawaii') || t.includes('duck') || t.includes('bunny') || t.includes('panda') || t.includes('cat')) return 'Kawaii';
     
-    const fallbacks = ['Accessories', 'Lifestyle', 'Living', 'Essentials', 'Stationery'];
-    return fallbacks[index % fallbacks.length];
+    return 'Lifestyle';
   };
 
   const { formatPrice } = useCurrency();
@@ -69,7 +64,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         image: p.image || p.featuredImage?.url || p.images?.[0]?.url || "",
         variantId,
         productType: p.productType || "",
-        category: getProductCategory(p.title, p.productType || "", index),
+        category: getProductCategory(p.title, p.productType || ""),
         tags: p.tags || [],
         createdAt: p.createdAt || '',
       };

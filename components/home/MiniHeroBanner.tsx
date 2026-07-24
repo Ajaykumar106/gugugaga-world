@@ -41,6 +41,8 @@ export default function MiniHeroBanner({
   const displayTitle = currentProduct?.title || title;
   const productLink = currentProduct?.handle ? `/products/${currentProduct.handle}` : ctaLink;
   const productImage = currentProduct?.featuredImage?.url || currentProduct?.images?.[0]?.url || "/images/penguin_premium_plush_hero.png";
+  const displayPrice = currentProduct?.price?.amount ? `$${parseFloat(currentProduct.price.amount).toFixed(2)}` : '';
+  const displayCtaText = currentProduct ? `BUY NOW ${displayPrice ? `- ${displayPrice}` : ''}` : ctaText;
 
   const goNext = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -88,7 +90,7 @@ export default function MiniHeroBanner({
               href={productLink}
               className="group relative inline-flex items-center gap-3 bg-elegant-charcoal text-white hover:bg-digital-lavender transition-all duration-300 px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs md:text-sm shadow-md hover:shadow-lg hover:scale-[1.02]"
             >
-              <span>{ctaText}</span>
+              <span key={displayCtaText} className="animate-fade-in-up">{displayCtaText}</span>
               <span className="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
             </Link>
           </div>

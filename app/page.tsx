@@ -37,8 +37,17 @@ export default async function Home() {
   // If we don't have enough plushies, just use the products we have
   const displayPlushies = plushies.length > 0 ? plushies : products.slice(0, 10);
   
-  // Trending: Reverse the products array so it looks different from plushies
-  const trendingProducts = [...products].reverse().slice(0, 8);
+  // Trending: Prioritize the specific products requested by the user
+  const targetKeywords = ['elephant penguin panda', 'bedroom bedside', 'cute rose penguin', 'colorful lights cute penguin'];
+  const trendingProducts = [...products].sort((a, b) => {
+    const aTitle = a.title.toLowerCase();
+    const bTitle = b.title.toLowerCase();
+    const aIsTarget = targetKeywords.some(kw => aTitle.includes(kw));
+    const bIsTarget = targetKeywords.some(kw => bTitle.includes(kw));
+    if (aIsTarget && !bIsTarget) return -1;
+    if (!aIsTarget && bIsTarget) return 1;
+    return 0;
+  }).slice(0, 8);
   
   // New arrivals: Shuffle the products array so it looks completely different
   const shuffled = [...products].sort(() => 0.5 - Math.random());

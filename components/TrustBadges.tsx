@@ -1,58 +1,51 @@
 'use client';
 
-import './TrustBadges.css';
-
 const BADGES = [
   {
     title: 'Secure Checkout',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-      </svg>
-    ),
+    desc: 'SSL Encrypted Payment',
+    icon: 'lock',
+    color: 'bg-blue-50 text-blue-500'
   },
   {
     title: 'Worldwide Shipping',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="2" y1="12" x2="22" y2="12"></line>
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-      </svg>
-    ),
+    desc: 'Fast & Reliable Delivery',
+    icon: 'public',
+    color: 'bg-[#F3EFFB] text-digital-lavender'
   },
   {
     title: '30-Day Returns',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="1 4 1 10 7 10"></polyline>
-        <polyline points="23 20 23 14 17 14"></polyline>
-        <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
-      </svg>
-    ),
+    desc: 'Hassle-Free Returns',
+    icon: 'assignment_return',
+    color: 'bg-green-50 text-green-500'
   },
   {
-    title: 'Customer Support',
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-      </svg>
-    ),
+    title: '24/7 Support',
+    desc: 'We are here to help',
+    icon: 'support_agent',
+    color: 'bg-orange-50 text-orange-500'
   },
 ];
 
 export default function TrustBadges() {
   return (
-    <div className="trust-badges">
-      <div className="trust-badges-grid">
-        {BADGES.map((badge) => (
-          <div key={badge.title} className="trust-badge-item">
-            <div className="trust-badge-icon">{badge.icon}</div>
-            <span className="trust-badge-title">{badge.title}</span>
-          </div>
-        ))}
+    <section className="py-16 md:py-24 bg-white border-y border-outline-variant/30">
+      <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {BADGES.map((badge) => (
+            <div 
+              key={badge.title} 
+              className="flex flex-col items-center justify-center p-8 bg-surface-container-lowest rounded-[2rem] border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-center group"
+            >
+              <div className={`w-16 h-16 rounded-full ${badge.color} flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform duration-500`}>
+                <span className="material-symbols-outlined text-[32px]">{badge.icon}</span>
+              </div>
+              <h3 className="font-display-lg text-lg font-bold text-elegant-charcoal mb-2">{badge.title}</h3>
+              <p className="text-sm font-medium text-on-surface-variant">{badge.desc}</p>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

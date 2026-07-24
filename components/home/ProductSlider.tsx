@@ -122,9 +122,9 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
             return (
               <div
                 key={product.id}
-                className="flex flex-col min-w-[200px] md:min-w-[260px] w-[200px] md:w-[260px] snap-start group bg-white border border-gray-100 hover:border-gray-200 rounded-2xl p-3 shadow-sm hover:shadow-md transition-all duration-300"
+                className="flex flex-col min-w-[240px] md:min-w-[320px] w-[240px] md:w-[320px] snap-start group bg-transparent transition-all duration-500"
               >
-                <a href={`/products/${product.handle}`} className="block relative aspect-square bg-gray-50 rounded-xl overflow-hidden mb-3">
+                <a href={`/products/${product.handle}`} className="block relative aspect-[4/5] bg-[#F8F7F9] rounded-3xl overflow-hidden mb-4 shadow-sm group-hover:shadow-xl transition-all duration-500">
                   {firstImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -146,25 +146,16 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                   )}
                   
                   {/* Wishlist Button */}
-                  <div className="absolute top-2 right-2">
-                    <WishlistButton productId={product.id} className="w-8 h-8" iconClassName="text-[18px]" />
+                  <div className="absolute top-4 right-4 z-20">
+                    <WishlistButton productId={product.id} className="w-10 h-10 bg-white/90 backdrop-blur text-gray-400 hover:text-red-500 rounded-full shadow-lg" iconClassName="text-[20px]" />
                   </div>
 
-                  {/* Quick Add Button */}
-                  <button
-                    onClick={handleQuickAdd}
-                    className="absolute bottom-2 right-2 bg-white text-[#00A896] hover:bg-[#00A896] hover:text-white w-9 h-9 rounded-full shadow-md flex items-center justify-center transition-all hover:scale-110 font-bold"
-                    title="Quick Add to Cart"
-                  >
-                    <span className="material-symbols-outlined text-lg">
-                      {addingId === product.id ? 'check' : 'add'}
-                    </span>
-                  </button>
+                  {/* No extra Quick Add here, it's moved below */}
                 </a>
 
                 <div className="flex flex-col gap-1 px-1 mb-3 flex-grow">
                   <StarRating />
-                  <a href={`/products/${product.handle}`} className="font-bold text-xs md:text-sm text-gray-900 line-clamp-2 hover:text-[#00A896] transition-colors min-h-[36px]">
+                  <a href={`/products/${product.handle}`} className="font-bold text-base md:text-lg text-elegant-charcoal line-clamp-2 hover:text-[#00A896] transition-colors min-h-[50px] leading-tight">
                     {product.title}
                   </a>
                   <div className="flex items-center gap-2 mt-auto">
@@ -179,12 +170,20 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                   </div>
                 </div>
 
-                <a
-                  href={`/products/${product.handle}`}
-                  className="block w-full bg-gray-50 text-gray-800 hover:bg-[#00A896] hover:text-white py-2 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center transition-colors"
+                <button
+                  onClick={handleQuickAdd}
+                  disabled={addingId === product.id}
+                  className="mt-3 w-full bg-elegant-charcoal text-white hover:bg-[#00A896] py-3.5 rounded-2xl font-bold text-sm uppercase tracking-widest text-center transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
                 >
-                  View Details
-                </a>
+                  {addingId === product.id ? (
+                    <span className="material-symbols-outlined animate-spin text-lg">progress_activity</span>
+                  ) : (
+                    <>
+                      <span className="material-symbols-outlined text-lg">shopping_bag</span>
+                      Quick Add
+                    </>
+                  )}
+                </button>
               </div>
             );
           })}
