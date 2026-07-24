@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { useCart } from '../CartContext';
 import { useCurrency, CurrencyCode } from '../CurrencyContext';
 import { SearchIcon, ShoppingBagIcon, MenuIcon, CloseIcon, ArrowForwardIosIcon } from '../Icons';
+import SearchModal from '../SearchModal';
 
 const UserIcon = ({ className = "w-6 h-6" }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
@@ -94,6 +95,15 @@ export default function ProductNav() {
               <span>SEARCH</span>
             </button>
 
+            {/* Wishlist */}
+            <Link
+              href="/wishlist"
+              className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-red-50 text-gray-700 hover:text-red-500 transition-colors"
+              aria-label="Wishlist"
+            >
+              <span className="material-symbols-outlined text-[20px]">favorite</span>
+            </Link>
+
             {/* User / Account */}
             <a
               href={accountUrl}
@@ -119,33 +129,8 @@ export default function ProductNav() {
           </div>
         </nav>
 
-        {/* Desktop Search Bar (slides down) */}
-        {searchOpen && (
-          <div className="hidden lg:block border-t border-gray-100 bg-white/95 backdrop-blur-md py-4 px-4 shadow-inner">
-            <div className="max-w-container-max-width mx-auto">
-              <form onSubmit={handleSearch} className="relative max-w-xl mx-auto">
-                <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                <input
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-full py-3 pl-12 pr-12 text-sm text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#00A896] focus:border-transparent focus:outline-none transition-all shadow-sm"
-                  placeholder="Search plushies, keychains, apparel..."
-                  type="text"
-                  autoFocus
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-bold bg-gray-200 rounded-full w-5 h-5 flex items-center justify-center"
-                  >
-                    ✕
-                  </button>
-                )}
-              </form>
-            </div>
-          </div>
-        )}
+        {/* Desktop Search Modal */}
+        <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
         {/* Mobile Navigation */}
         <nav className="flex lg:hidden items-center justify-between w-full px-4 py-3">

@@ -1,15 +1,30 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { useCart } from './CartContext';
 import { useCurrency } from './CurrencyContext';
+import { fetchAllProducts } from '@/app/actions/products';
 import './CartDrawer.css';
 
 const FREE_SHIPPING_THRESHOLD = 150;
 
 export default function CartDrawer() {
-  const { lines, totalAmount, isOpen, closeCart, loading, updateItem, removeItem, goToCheckout, itemCount, checkoutUrl } = useCart();
+  const { lines, totalAmount, isOpen, closeCart, loading, updateItem, removeItem, goToCheckout, itemCount, checkoutUrl, addItem } = useCart();
   const { formatPrice: globalFormatPrice } = useCurrency();
+  const [upsellProducts, setUpsellProducts] = useState<any[]>([]);
   
+  useEffect(() => {
+    if (isOpen && upsellProducts.length === 0) {
+      fetchAllProducts().then(res => {
+        if (res.success && res.products.length > 0) {
+          // Shuffle and pick 4
+          const shuffled = res.products.sort(() => 0.5 - Math.random());
+          setUpsellProducts(shuffled.slice(0, 4));
+        }
+      });
+    }
+  }, [isOpen, upsellProducts.length]);
+
   const currentTotal = totalAmount?.amount ? parseFloat(totalAmount.amount) : 0;
   const progressPercent = Math.min(100, (currentTotal / FREE_SHIPPING_THRESHOLD) * 100);
   const amountNeeded = FREE_SHIPPING_THRESHOLD - currentTotal;
@@ -103,6 +118,42 @@ export default function CartDrawer() {
                 );
               })}
             </ul>
+          )}
+
+          {/* Upsells Section */}
+          {lines.length > 0 && upsellProducts.length > 0 && (
+            <div className="border-t border-outline-variant/20 p-6 bg-surface-container-low">
+              <h3 className="font-display-lg text-lg text-elegant-charcoal font-bold mb-4 uppercase tracking-widest text-center">You May Also Like</h3>
+              <div className="flex gap-4 overflow-x-auto hide-scrollbar pb-2 snap-x">
+                {upsellProducts.map(product => {
+                  const imageSrc = product.featuredImage?.url || product.images?.[0]?.url;
+                  const price = parseFloat(product.price?.amount || '0').toFixed(2);
+                  const variantId = product.variants?.[0]?.id || product.variantId || "";
+                  return (
+                    <div key={product.id} className="min-w-[140px] bg-white rounded-xl overflow-hidden shadow-sm border border-outline-variant/10 snap-start flex flex-col group">
+                      <a href={`/products/${product.handle}`} className="block relative aspect-square bg-[#F9F7FB] overflow-hidden">
+                        {imageSrc && <img src={imageSrc} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />}
+                      </a>
+                      <div className="p-3 flex flex-col flex-grow">
+                        <a href={`/products/${product.handle}`} className="block">
+                          <p className="font-bold text-xs text-elegant-charcoal line-clamp-2 mb-1 group-hover:text-digital-lavender transition-colors">{product.title}</p>
+                          <p className="text-sm font-black text-elegant-charcoal">${price}</p>
+                        </a>
+                        <button 
+                          onClick={async (e) => {
+                            e.preventDefault();
+                            if(variantId) await addItem(variantId, 1);
+                          }}
+                          className="w-full py-2 bg-elegant-charcoal text-white rounded-lg font-bold text-[10px] uppercase mt-auto hover:bg-[#00A896] transition-colors"
+                        >
+                          + Add
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           )}
         </div>
 

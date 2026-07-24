@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useCart } from '../CartContext';
 import { isShopifyEnabled, createCartAction } from '@/app/actions/cart';
 import { useCurrency } from '../CurrencyContext';
+import WishlistButton from '../wishlist/WishlistButton';
 import ProductAccordions from '../ProductAccordions';
 import StickyCartBar from '../StickyCartBar';
 import TrustBadges from '../TrustBadges';
@@ -139,6 +140,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
           >
             <span className="material-symbols-outlined text-[20px]">share</span>
           </button>
+          {product?.id && <WishlistButton productId={product.id} className="w-10 h-10 border border-outline-variant/30" />}
         </div>
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 mt-2">
           <span className="text-4xl md:text-5xl font-display-lg text-elegant-charcoal font-bold">{formatPrice(rawPrice)}</span>

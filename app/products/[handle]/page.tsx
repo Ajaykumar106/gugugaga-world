@@ -4,6 +4,7 @@ import { getProductByHandle, getShopPolicies } from '@/lib/shopify';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 import ProductClientLayout from '@/components/product/ProductClientLayout';
+import CustomerReviews from "@/components/product/CustomerReviews";
 import RelatedProducts from '@/components/product/RelatedProducts';
 import { getProducts } from '@/lib/shopify';
 
@@ -92,7 +93,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           
           {/* Uniseoul Style Bottom Sections */}
           <div className="mt-16 md:mt-24">
-            <ReviewsSection productTitle={product.title} />
+            <CustomerReviews />
             <RelatedProducts products={allProducts} />
           </div>
 

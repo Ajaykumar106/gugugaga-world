@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useRef, useState } from 'react';
+
 import { useCart } from '../CartContext';
+import WishlistButton from '../wishlist/WishlistButton';
 
 interface ProductSliderProps {
   title: string;
@@ -142,6 +144,11 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                       {badgeText}
                     </span>
                   )}
+                  
+                  {/* Wishlist Button */}
+                  <div className="absolute top-2 right-2">
+                    <WishlistButton productId={product.id} className="w-8 h-8" iconClassName="text-[18px]" />
+                  </div>
 
                   {/* Quick Add Button */}
                   <button
