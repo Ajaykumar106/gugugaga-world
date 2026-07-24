@@ -62,9 +62,10 @@ export default function NewsletterSection() {
             </button>
           </form>
           {status === 'success' && (
-            <div className="mt-6 p-4 bg-[#22c55e]/10 border border-[#22c55e]/20 rounded-xl">
+            <div className="mt-6 p-4 bg-[#22c55e]/10 border border-[#22c55e]/20 rounded-xl animate-fade-in-up">
               <p className="text-sm text-[#22c55e] font-bold mb-1">🎉 Subscribed Successfully!</p>
-              <p className="text-elegant-charcoal font-medium text-lg">Use code <span className="font-bold bg-white px-2 py-1 rounded shadow-sm border border-outline-variant/30">WELCOME10</span> at checkout!</p>
+              <p className="text-elegant-charcoal font-medium text-lg">Use code <span className="font-bold bg-white px-2 py-1 rounded shadow-sm border border-outline-variant/30 text-[#00A896]">GUGU10</span> at checkout!</p>
+              <p className="text-xs text-elegant-charcoal/70 mt-2">We also sent this code to your email.</p>
             </div>
           )}
           {status === 'error' && (
