@@ -25,7 +25,7 @@ const NAV_LINKS = [
 
 export default function ProductNav() {
   const storeDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || 'gugugaga-world.myshopify.com';
-  const accountUrl = storeDomain.includes('://') ? `${storeDomain}/account` : `https://${storeDomain}/account`;
+  const accountUrl = '/account/login';
   
   const router = useRouter();
   const { openCart, itemCount } = useCart();
@@ -105,13 +105,13 @@ export default function ProductNav() {
             </Link>
 
             {/* User / Account */}
-            <a
+            <Link
               href={accountUrl}
               className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#00A896] transition-colors"
               aria-label="Account"
             >
               <UserIcon className="w-5 h-5" />
-            </a>
+            </Link>
 
             {/* Cart */}
             <button
@@ -232,7 +232,7 @@ export default function ProductNav() {
 
             {/* Extra Links */}
             <div className="flex flex-col px-3 py-4">
-              <a
+              <Link
                 onClick={() => setMobileMenuOpen(false)}
                 href={accountUrl}
                 className="flex items-center justify-between py-3.5 px-3 rounded-xl text-elegant-charcoal hover:bg-gray-50 transition-colors group"
@@ -242,7 +242,7 @@ export default function ProductNav() {
                   <span className="text-[15px] font-semibold tracking-wide">Account</span>
                 </div>
                 <ArrowForwardIosIcon className="w-4 h-4 text-gray-300 group-hover:text-digital-lavender group-hover:translate-x-0.5 transition-all" />
-              </a>
+              </Link>
 
               <button
                 onClick={() => {
