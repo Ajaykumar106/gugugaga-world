@@ -70,10 +70,18 @@ export default function CartDrawer() {
 
         <div className="cart-drawer__body flex-1 overflow-y-auto bg-white">
           {lines.length === 0 ? (
-            <div className="cart-drawer__empty">
-              <div className="cart-drawer__empty-icon">🐧</div>
-              <p>Your cart is empty!</p>
-              <button className="cart-drawer__empty-btn" onClick={closeCart}>Continue Shopping</button>
+            <div className="flex flex-col items-center justify-center h-full gap-6 px-6 text-center">
+              <div className="text-8xl animate-bounce">🐧</div>
+              <div className="space-y-2">
+                <h3 className="font-display-lg text-2xl font-bold text-elegant-charcoal">Your cart is empty!</h3>
+                <p className="text-on-surface-variant max-w-[250px] mx-auto">Looks like you haven't added any cute companions yet. Let's find you a friend!</p>
+              </div>
+              <button 
+                className="bg-digital-lavender text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg shadow-digital-lavender/30 hover:scale-105 active:scale-95 transition-all mt-4 uppercase tracking-widest"
+                onClick={closeCart}
+              >
+                Start Shopping
+              </button>
             </div>
           ) : (
             <ul className="cart-drawer__list">
@@ -173,22 +181,30 @@ export default function CartDrawer() {
               return validCheckoutUrl ? (
                 <a
                   href={validCheckoutUrl}
-                  className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-[#00A896] transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4 uppercase tracking-widest"
+                  className="w-full bg-[#00A896] text-white rounded-full py-4 font-bold text-lg hover:bg-[#008f80] transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4 uppercase tracking-widest"
                 >
+                  <span className="material-symbols-outlined">lock</span>
                   SECURE CHECKOUT
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
                 </a>
               ) : (
                 <button
-                  className="w-full bg-elegant-charcoal text-white rounded-full py-4 font-bold text-lg hover:bg-black transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4"
+                  className="w-full bg-[#00A896] text-white rounded-full py-4 font-bold text-lg hover:bg-[#008f80] transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4 uppercase tracking-widest"
                   onClick={goToCheckout}
                   disabled={loading}
                 >
+                  <span className="material-symbols-outlined">lock</span>
                   {loading ? 'Processing...' : 'SECURE CHECKOUT'}
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
                 </button>
               );
             })()}
+
+            {/* Trust Badges under Checkout */}
+            <div className="flex items-center justify-center gap-4 text-outline-variant mt-2">
+              <span className="material-symbols-outlined text-[32px] opacity-70">credit_card</span>
+              <span className="material-symbols-outlined text-[32px] opacity-70">account_balance</span>
+              <span className="font-bold font-sans text-xl opacity-70 tracking-tighter italic">Pay</span>
+              <span className="font-bold font-sans text-xl opacity-70 tracking-tighter">G Pay</span>
+            </div>
 
 
           </div>
