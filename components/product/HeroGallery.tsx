@@ -24,20 +24,19 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
   }, [propImages, activeImage]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [prevActiveImage, setPrevActiveImage] = useState<string | null>(null);
 
-  const normalizedActiveImage = activeImage || null;
-  if (normalizedActiveImage !== prevActiveImage) {
-    setPrevActiveImage(normalizedActiveImage);
-    if (normalizedActiveImage) {
+  React.useEffect(() => {
+    if (activeImage) {
       const getBase = (url: string) => url.split('?')[0];
-      const activeBase = getBase(normalizedActiveImage);
+      const activeBase = getBase(activeImage);
       const matchIdx = images.findIndex(img => getBase(img.src) === activeBase);
       if (matchIdx >= 0) {
         setCurrentIndex(matchIdx);
       }
     }
-  }
+  }, [activeImage, images]);
+
+  // UseEffect handles the syncing above
 
   const mainImage = images[currentIndex] || null;
 
