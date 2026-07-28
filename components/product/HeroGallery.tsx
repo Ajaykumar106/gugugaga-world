@@ -6,10 +6,22 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   const images = React.useMemo(() => {
-    return propImages && propImages.length > 0
+    let baseImages = propImages && propImages.length > 0
       ? propImages.map((img) => typeof img === 'string' ? { src: img, alt: "Product Image" } : { src: img.url, alt: img.altText || "Product Image" })
       : [];
-  }, [propImages]);
+
+    // If there's an active variant image, ensure it's in the list
+    if (activeImage) {
+      const getBase = (url: string) => url.split('?')[0];
+      const activeBase = getBase(activeImage);
+      const exists = baseImages.some(img => getBase(img.src) === activeBase);
+      if (!exists) {
+        baseImages = [{ src: activeImage, alt: "Selected Variant Image" }, ...baseImages];
+      }
+    }
+
+    return baseImages;
+  }, [propImages, activeImage]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [prevActiveImage, setPrevActiveImage] = useState<string | null>(null);
@@ -18,7 +30,9 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
   if (normalizedActiveImage !== prevActiveImage) {
     setPrevActiveImage(normalizedActiveImage);
     if (normalizedActiveImage) {
-      const matchIdx = images.findIndex(img => img.src === normalizedActiveImage);
+      const getBase = (url: string) => url.split('?')[0];
+      const activeBase = getBase(normalizedActiveImage);
+      const matchIdx = images.findIndex(img => getBase(img.src) === activeBase);
       if (matchIdx >= 0) {
         setCurrentIndex(matchIdx);
       }
