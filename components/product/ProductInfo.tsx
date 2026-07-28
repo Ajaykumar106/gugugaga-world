@@ -33,7 +33,30 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
   }
 
   const handleOptionChange = (name: string, value: string) => {
-    setSelectedOptions(prev => ({ ...prev, [name]: value }));
+    const newOptions = { ...selectedOptions, [name]: value };
+    
+    // Check if a variant exists with these exact new options
+    let exactMatch = product?.variants?.find((v: any) => 
+      v.selectedOptions?.every((opt: any) => newOptions[opt.name] === opt.value)
+    );
+    
+    // If no exact match, find the first available variant that matches the newly clicked option
+    if (!exactMatch && product?.variants) {
+      const fallbackVariant = product.variants.find((v: any) => 
+        v.selectedOptions?.some((opt: any) => opt.name === name && opt.value === value)
+      );
+      
+      if (fallbackVariant && fallbackVariant.selectedOptions) {
+        const validOptions: Record<string, string> = {};
+        fallbackVariant.selectedOptions.forEach((opt: any) => {
+          validOptions[opt.name] = opt.value;
+        });
+        setSelectedOptions(validOptions);
+        return;
+      }
+    }
+
+    setSelectedOptions(newOptions);
   };
 
   const currentVariant = React.useMemo(() => {
@@ -170,8 +193,11 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
             return (
               <div key={option.name}>
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="font-bold text-label-sm uppercase tracking-wider text-elegant-charcoal/80 block">{option.name}:</span>
-                  <span className="font-semibold text-elegant-charcoal text-sm">{selectedOptions[option.name]}</span>
+                  <span className="font-bold text-label-sm uppercase tracking-wider text-elegant-charcoal/80 block">{option.name}</span>
+                  {/* Only show the value text if it's not a generic CJ SKU code or if we just want to be cleaner */}
+                  {!selectedOptions[option.name]?.match(/^[A-Z0-9]{5,}$/) && (
+                    <span className="font-semibold text-elegant-charcoal text-sm">: {selectedOptions[option.name]}</span>
+                  )}
                 </div>
                 
                 <div className="flex flex-wrap gap-3">
