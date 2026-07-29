@@ -20,6 +20,7 @@ const NAV_LINKS = [
   { label: 'TRENDING', href: '/collections?sort=best-selling' },
   { label: 'KAWAII', href: '/collections?category=kawaii' },
   { label: 'NEW IN', href: '/collections?sort=newest' },
+  { label: 'TRACK ORDER', href: '/track-order' },
   { label: 'ABOUT', href: '/about' },
 ];
 

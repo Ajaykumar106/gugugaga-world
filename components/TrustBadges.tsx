@@ -9,7 +9,7 @@ const BADGES = [
   },
   {
     title: 'Worldwide Shipping',
-    desc: 'Fast & Reliable Delivery',
+    desc: 'Premium Delivery (7-12 Days)',
     icon: 'public',
     color: 'bg-[#F3EFFB] text-digital-lavender'
   },

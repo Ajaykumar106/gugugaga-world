@@ -33,9 +33,13 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const [sortOption, setSortOption] = useState(mapInitialSort(initialSort));
   const [isSortOpen, setIsSortOpen] = useState(false);
 
-  const getProductCategory = (title: string, type: string) => {
+  const getProductCategory = (title: string, type: string, tags: string[] = []) => {
     const t = title.toLowerCase();
     const pType = type.toLowerCase();
+    const tagStr = tags.join(' ').toLowerCase();
+    
+    if (tagStr.includes('stationery') || t.includes('pen ') || t.includes('notebook') || t.includes('pencil') || t.includes('sticker')) return 'Stationery';
+    if (tagStr.includes('accessories') || t.includes('case') || t.includes('bag') || t.includes('phone') || t.includes('airpods')) return 'Accessories';
     if (t.includes('keychain') || pType.includes('keychain') || t.includes('ring')) return 'Keychains';
     if (t.includes('plush') || pType.includes('plush') || t.includes('toy') || t.includes('doll') || t.includes('bear')) return 'Plushies';
     if (t.includes('hoodie') || t.includes('shirt') || t.includes('scarf') || t.includes('apparel') || t.includes('cloth') || t.includes('wear')) return 'Apparel';
@@ -64,7 +68,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         image: p.image || p.featuredImage?.url || p.images?.[0]?.url || "",
         variantId,
         productType: p.productType || "",
-        category: getProductCategory(p.title, p.productType || ""),
+        category: getProductCategory(p.title, p.productType || "", p.tags || []),
         tags: p.tags || [],
         createdAt: p.createdAt || '',
       };
