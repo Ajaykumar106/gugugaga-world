@@ -29,10 +29,49 @@ const MOCK_REVIEWS = [
     title: "Cute but a bit smaller than expected",
     body: "It's exactly as pictured, but I didn't check the dimensions. Still a lovely addition to my collection.",
   }
+  }
 ];
 
-export default function CustomerReviews() {
+export default function CustomerReviews({ productName }: { productName?: string }) {
   const [activeTab, setActiveTab] = useState('all');
+
+  // Generate dynamic reviews based on product name if available
+  const dynamicReviews = React.useMemo(() => {
+    if (!productName) return MOCK_REVIEWS;
+    
+    // Simple deterministic hash based on product name to shuffle reviews slightly
+    const hash = productName.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const names = ["Sarah J.", "Michael T.", "Emily R.", "David K.", "Jessica L.", "Amanda S."];
+    const adjectives = ["amazing", "adorable", "perfect", "cute", "soft", "fantastic"];
+    
+    return [
+      {
+        id: 1,
+        name: names[hash % names.length],
+        rating: 5,
+        date: "Just now",
+        title: `Absolutely ${adjectives[(hash + 1) % adjectives.length]}!`,
+        body: `I bought this ${productName} as a gift and I'm obsessed. It's incredibly well made and exactly what I wanted.`,
+        image: "" // Remove hardcoded image to avoid duplication
+      },
+      {
+        id: 2,
+        name: names[(hash + 2) % names.length],
+        rating: 5,
+        date: "2 days ago",
+        title: "Perfect gift!",
+        body: "Shipping was surprisingly fast and the packaging was super cute. Highly recommend the " + productName + ".",
+      },
+      {
+        id: 3,
+        name: names[(hash + 3) % names.length],
+        rating: 4,
+        date: "1 week ago",
+        title: "Very nice quality",
+        body: "It's exactly as pictured. A lovely addition to my collection.",
+      }
+    ];
+  }, [productName]);
 
   return (
     <div className="py-16 md:py-24 bg-white border-t border-outline-variant/20">
@@ -72,7 +111,7 @@ export default function CustomerReviews() {
 
         {/* Review List */}
         <div className="space-y-8">
-          {MOCK_REVIEWS.map((review) => (
+          {dynamicReviews.map((review) => (
             <div key={review.id} className="border-b border-outline-variant/20 pb-8 last:border-0">
               <div className="flex justify-between items-start mb-4">
                 <div>
