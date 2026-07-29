@@ -15,11 +15,20 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
   const [cartState, setCartState] = useState<'idle' | 'adding' | 'added'>('idle');
   const { formatPrice } = useCurrency();
   const [checkoutLoading, setCheckoutLoading] = useState(false);
-  const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
-  const [prevProduct, setPrevProduct] = useState<any>(null);
+  const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() => {
+    const initialOptions: Record<string, string> = {};
+    if (product?.variants?.length) {
+      const firstAvailable = product.variants.find((v: any) => v.availableForSale) || product.variants[0];
+      if (firstAvailable?.selectedOptions) {
+        firstAvailable.selectedOptions.forEach((opt: any) => {
+          initialOptions[opt.name] = opt.value;
+        });
+      }
+    }
+    return initialOptions;
+  });
 
-  if (product !== prevProduct) {
-    setPrevProduct(product);
+  React.useEffect(() => {
     if (product?.variants?.length) {
       const firstAvailable = product.variants.find((v: any) => v.availableForSale) || product.variants[0];
       const initialOptions: Record<string, string> = {};
@@ -30,7 +39,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
       }
       setSelectedOptions(initialOptions);
     }
-  }
+  }, [product?.id]);
 
   const handleOptionChange = (name: string, value: string) => {
     const newOptions = { ...selectedOptions, [name]: value };
