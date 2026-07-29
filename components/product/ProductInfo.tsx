@@ -159,11 +159,11 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
           <h1 className="font-display-lg text-4xl md:text-5xl leading-tight text-elegant-charcoal font-bold">{title}</h1>
           <button 
             onClick={() => {
-              if (navigator.share) {
+              if (navigator.share && /mobile|android|iphone/i.test(navigator.userAgent)) {
                 navigator.share({ title, url: window.location.href }).catch(console.error);
               } else {
                 navigator.clipboard.writeText(window.location.href);
-                alert('Link copied to clipboard!');
+                alert('Link copied to clipboard! You can now paste it to share.');
               }
             }}
             className="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center hover:bg-surface-container-high transition-colors shrink-0 border border-outline-variant/30 text-elegant-charcoal"
@@ -175,9 +175,9 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
           {product?.id && <WishlistButton productId={product.id} className="w-10 h-10 border border-outline-variant/30" />}
         </div>
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 mt-2">
-          <span className="text-4xl md:text-5xl font-display-lg text-elegant-charcoal font-bold">{formatPrice(rawPrice)}</span>
+          <span className="text-4xl md:text-5xl font-display-lg text-elegant-charcoal font-bold">{formatPrice(rawPrice * quantity)}</span>
           {rawOriginalPrice && rawOriginalPrice > rawPrice && (
-            <span className="text-xl text-elegant-charcoal/40 line-through">{formatPrice(rawOriginalPrice)}</span>
+            <span className="text-xl text-elegant-charcoal/40 line-through">{formatPrice(rawOriginalPrice * quantity)}</span>
           )}
           {savePercent > 0 && (
             <span className="text-sm font-bold text-[#22c55e]">Save {savePercent}%</span>
