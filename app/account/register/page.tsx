@@ -24,10 +24,6 @@ export default function RegisterPage() {
               <span className="text-xl font-bold font-serif tracking-tighter">shop</span>
               Sign in with Shop
             </button>
-            <button className="w-full flex items-center justify-center gap-3 bg-white border border-outline-variant/30 text-elegant-charcoal font-bold text-sm py-3.5 rounded-xl hover:bg-surface-container-low transition-all shadow-sm">
-              <img src="https://www.google.com/favicon.ico" alt="Google" className="w-4 h-4" />
-              Sign in with Google
-            </button>
           </div>
 
           <div className="relative flex items-center py-2 mb-6">
