@@ -27,8 +27,6 @@ const MOCK_REVIEWS = [
     rating: 4,
     date: "June 15, 2026",
     title: "Cute but a bit smaller than expected",
-    body: "It's exactly as pictured, but I didn't check the dimensions. Still a lovely addition to my collection.",
-  }
   }
 ];
 
