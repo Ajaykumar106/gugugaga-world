@@ -23,7 +23,7 @@ export default function TrackOrderPage() {
             </h1>
             
             <p className="font-body-md text-on-surface-variant mb-8 max-w-lg mx-auto">
-              Please check the email you provided during checkout for your tracking link. If you have your tracking number, you can also track it directly on the carrier's website.
+              Since you securely logged in during checkout, you can track your order instantly using the <strong>Shop App</strong>. Alternatively, you can check your email for your tracking link!
             </p>
             
             <div className="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/20 max-w-md mx-auto mb-8 text-left">
@@ -32,20 +32,13 @@ export default function TrackOrderPage() {
                 Our support team is here to assist you 24/7.
               </p>
               <a 
-                href="mailto:support@gugugagaworld.com" 
+                href="mailto:gugugagaworld.support@gmail.com" 
                 className="inline-flex items-center gap-2 text-digital-lavender font-bold hover:underline"
               >
                 <span className="material-symbols-outlined text-sm">mail</span>
-                support@gugugagaworld.com
+                gugugagaworld.support@gmail.com
               </a>
             </div>
-
-            <a 
-              href="/account/login"
-              className="inline-block bg-elegant-charcoal text-white rounded-full px-8 py-4 font-bold text-sm uppercase tracking-widest hover:bg-digital-lavender transition-all shadow-lg"
-            >
-              Log in to view orders
-            </a>
           </div>
         </div>
       </main>

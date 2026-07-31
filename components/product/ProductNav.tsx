@@ -26,7 +26,8 @@ const NAV_LINKS = [
 
 export default function ProductNav() {
   const storeDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || 'gugugaga-world.myshopify.com';
-  const accountUrl = '/account/login';
+  // Route the User icon to the Track Order page since Shopify handles auth at checkout
+  const accountUrl = '/track-order';
   
   const router = useRouter();
   const { openCart, itemCount } = useCart();

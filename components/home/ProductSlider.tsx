@@ -155,15 +155,15 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
 
                 <div className="flex flex-col gap-1 px-1 mb-3 flex-grow">
                   <StarRating />
-                  <a href={`/products/${product.handle}`} className="font-bold text-base md:text-lg text-elegant-charcoal line-clamp-2 hover:text-[#00A896] transition-colors min-h-[50px] leading-tight">
+                  <a href={`/products/${product.handle}`} className="font-bold text-[12px] md:text-lg text-elegant-charcoal line-clamp-2 hover:text-[#00A896] transition-colors min-h-[40px] md:min-h-[50px] leading-tight">
                     {product.title}
                   </a>
-                  <div className="flex items-center gap-2 mt-auto">
-                    <span className="font-extrabold text-sm md:text-base text-gray-900">
+                  <div className="flex items-center gap-1.5 md:gap-2 mt-auto">
+                    <span className="font-extrabold text-[13px] md:text-base text-gray-900">
                       {priceAmount ? formatPrice(priceAmount) : 'Price Unavailable'}
                     </span>
                     {hasCompareAt && (
-                      <span className="text-xs text-gray-400 line-through">
+                      <span className="text-[10px] md:text-xs text-gray-400 line-through">
                         {formatPrice(compareAtAmount)}
                       </span>
                     )}
@@ -173,13 +173,13 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                 <button
                   onClick={handleQuickAdd}
                   disabled={addingId === product.id}
-                  className="mt-3 w-full bg-elegant-charcoal text-white hover:bg-[#00A896] py-3.5 rounded-2xl font-bold text-sm uppercase tracking-widest text-center transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
+                  className="mt-2 md:mt-3 w-full bg-elegant-charcoal text-white hover:bg-[#00A896] py-2.5 md:py-3.5 rounded-xl md:rounded-2xl font-bold text-[10px] md:text-sm uppercase tracking-widest text-center transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 md:gap-2"
                 >
                   {addingId === product.id ? (
-                    <span className="material-symbols-outlined animate-spin text-lg">progress_activity</span>
+                    <span className="material-symbols-outlined animate-spin text-sm md:text-lg">progress_activity</span>
                   ) : (
                     <>
-                      <span className="material-symbols-outlined text-lg">shopping_bag</span>
+                      <span className="material-symbols-outlined text-sm md:text-lg">shopping_bag</span>
                       Quick Add
                     </>
                   )}

@@ -20,7 +20,7 @@ export default function ContactPage() {
               
               <div className="mb-6">
                 <strong className="text-elegant-charcoal text-lg font-bold block mb-1">Email:</strong>
-                <a href="mailto:support@gugugagaworld.com" className="text-digital-lavender hover:underline">support@gugugagaworld.com</a>
+                <a href="mailto:gugugagaworld.support@gmail.com" className="text-digital-lavender hover:underline">gugugagaworld.support@gmail.com</a>
               </div>
               
               <div className="mb-6">
@@ -36,7 +36,7 @@ export default function ContactPage() {
               <h3 className="text-xl font-bold text-elegant-charcoal mb-4">Fastest way to reach us</h3>
               <p className="mb-6">For order inquiries, please include your order number in the subject line.</p>
               <a 
-                href="mailto:support@gugugagaworld.com" 
+                href="mailto:gugugagaworld.support@gmail.com" 
                 className="inline-block bg-elegant-charcoal text-white rounded-xl py-4 px-8 font-bold uppercase tracking-wider hover:bg-black transition-colors"
               >
                 Email Support
