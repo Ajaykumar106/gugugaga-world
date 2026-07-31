@@ -7,9 +7,11 @@ import { formatPrice } from '@/lib/shopify';
 
 interface RelatedProductsProps {
   products: any[];
+  title?: string;
+  subtitle?: string;
 }
 
-export default function RelatedProducts({ products }: RelatedProductsProps) {
+export default function RelatedProducts({ products, title = "YOU MAY ALSO LIKE", subtitle = "Customers who viewed this item also bought" }: RelatedProductsProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   if (!products || products.length === 0) return null;
@@ -30,13 +32,13 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
         <div>
           <div className="flex items-center gap-4">
             <h2 className="font-display-lg text-2xl md:text-3xl text-elegant-charcoal font-bold uppercase tracking-wide">
-              YOU MAY ALSO LIKE
+              {title}
             </h2>
             <Link href="/collections/all" className="hidden md:inline-block text-xs font-bold text-digital-lavender uppercase tracking-widest hover:underline">
               View All
             </Link>
           </div>
-          <p className="text-elegant-charcoal/60 mt-1 text-sm">Customers who viewed this item also bought</p>
+          <p className="text-elegant-charcoal/60 mt-1 text-sm">{subtitle}</p>
         </div>
         
         {/* Navigation Arrows */}

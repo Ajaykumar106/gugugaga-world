@@ -347,13 +347,6 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
         </button>
       </div>
 
-      {/* High Visibility Trust Signals */}
-      <div className="py-2">
-        <TrustBadges />
-      </div>
-
-
-
       {/* Trust & Policy Details */}
       <ProductAccordions descriptionHtml={product?.descriptionHtml || null} policies={policies} />
 

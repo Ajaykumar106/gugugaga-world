@@ -96,6 +96,11 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           <div className="mt-16 md:mt-24">
             <CustomerReviews productName={product.title} />
             <RelatedProducts products={allProducts} />
+            <RelatedProducts 
+              products={[...allProducts].reverse()} 
+              title="TRENDING NOW" 
+              subtitle="Popular choices from our community" 
+            />
             <RecentlyViewed />
           </div>
 
