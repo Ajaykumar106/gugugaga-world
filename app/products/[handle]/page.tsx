@@ -6,6 +6,7 @@ import ProductFooter from '@/components/product/ProductFooter';
 import ProductClientLayout from '@/components/product/ProductClientLayout';
 import CustomerReviews from "@/components/product/CustomerReviews";
 import RelatedProducts from '@/components/product/RelatedProducts';
+import RecentlyViewed from '@/components/product/RecentlyViewed';
 import { getProducts } from '@/lib/shopify';
 
 export const revalidate = 60;
@@ -95,6 +96,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
           <div className="mt-16 md:mt-24">
             <CustomerReviews productName={product.title} />
             <RelatedProducts products={allProducts} />
+            <RecentlyViewed />
           </div>
 
           <MiniHeroBanner 

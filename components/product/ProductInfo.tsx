@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useCart } from '../CartContext';
 import { isShopifyEnabled, createCartAction } from '@/app/actions/cart';
 import { useCurrency } from '../CurrencyContext';
 import WishlistButton from '../wishlist/WishlistButton';
+import { useRecentlyViewed } from './useRecentlyViewed';
 import ProductAccordions from '../ProductAccordions';
 import StickyCartBar from '../StickyCartBar';
 import TrustBadges from '../TrustBadges';
@@ -15,6 +16,22 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
   const [cartState, setCartState] = useState<'idle' | 'adding' | 'added'>('idle');
   const { formatPrice } = useCurrency();
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const { addViewedItem } = useRecentlyViewed();
+
+  // Add to recently viewed on mount
+  useEffect(() => {
+    if (product) {
+      addViewedItem({
+        id: product.id,
+        title: product.title,
+        handle: product.handle,
+        image: product.featuredImage?.url || '',
+        price: product.priceRange?.minVariantPrice?.amount || '0',
+        currencyCode: product.priceRange?.minVariantPrice?.currencyCode || 'USD',
+      });
+    }
+  }, [product?.id]);
+
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() => {
     const initialOptions: Record<string, string> = {};
     if (product?.variants?.length) {

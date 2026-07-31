@@ -246,9 +246,9 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                       </button>
                     </div>
                     <div className="p-2 md:p-4 flex flex-col flex-1">
-                      <h4 className="font-headline-md text-xs md:text-sm text-elegant-charcoal mb-1 md:mb-2 line-clamp-2">{product.title}</h4>
-                      <div className="mt-auto pt-1 md:pt-2 flex items-center gap-2">
-                        <span className="font-headline-md text-sm md:text-base text-elegant-charcoal font-bold">{product.price}</span>
+                      <h4 className="font-headline-md text-[13px] md:text-xl text-elegant-charcoal mb-1 md:mb-2 leading-tight line-clamp-2">{product.title}</h4>
+                      <div className="flex items-center gap-1.5 md:gap-2 mb-2 md:mb-4">
+                        <span className="font-headline-md text-sm md:text-xl text-elegant-charcoal font-bold">{product.price}</span>
                         {product.compareAtPrice && (
                           <span className="text-sm text-on-surface-variant line-through">{product.compareAtPrice}</span>
                         )}
