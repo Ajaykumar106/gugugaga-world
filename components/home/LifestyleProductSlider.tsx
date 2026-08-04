@@ -71,7 +71,7 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
             return (
               <div
                 key={product.id}
-                className={`group relative min-w-[280px] w-[280px] md:min-w-[320px] md:w-[320px] aspect-[3/4] rounded-[2.5rem] ${bgColor} overflow-visible snap-start shrink-0 flex items-center justify-center`}
+                className={`group relative min-w-[160px] w-[160px] md:min-w-[320px] md:w-[320px] aspect-[3/4] rounded-3xl md:rounded-[2.5rem] ${bgColor} overflow-visible snap-start shrink-0 flex items-center justify-center`}
               >
                 {/* Product Image */}
                 <Link href={`/products/${product.handle}`} className="absolute inset-0 z-10">
@@ -79,29 +79,29 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
                     src={imgUrl}
                     alt={product.title}
                     fill
-                    className="object-contain p-8 group-hover:scale-105 transition-transform duration-700 drop-shadow-xl"
-                    sizes="(max-width: 600px) 280px, 320px"
+                    className="object-contain p-4 md:p-8 group-hover:scale-105 transition-transform duration-700 drop-shadow-xl"
+                    sizes="(max-width: 600px) 160px, 320px"
                   />
                 </Link>
 
                 {/* NEW Badge */}
-                <div className="absolute top-6 left-6 z-20 w-12 h-12 bg-white text-[#00A896] rounded-full flex items-center justify-center shadow-lg pointer-events-none transform -rotate-12 border-2 border-dashed border-[#00A896]">
-                  <span className="font-bold text-xs uppercase tracking-widest leading-none text-center">NEW</span>
+                <div className="absolute top-3 left-3 md:top-6 md:left-6 z-20 w-8 h-8 md:w-12 md:h-12 bg-white text-[#00A896] rounded-full flex items-center justify-center shadow-lg pointer-events-none transform -rotate-12 border border-dashed border-[#00A896] md:border-2">
+                  <span className="font-bold text-[8px] md:text-xs uppercase tracking-widest leading-none text-center">NEW</span>
                 </div>
 
                 {/* Big 3D Category Text Bottom Left */}
-                <div className="absolute bottom-6 left-6 z-20 pointer-events-none">
+                <div className="absolute bottom-3 left-3 md:bottom-6 md:left-6 z-20 pointer-events-none">
                   <span 
-                    className="font-display-lg text-4xl text-white font-black tracking-widest uppercase"
-                    style={{ WebkitTextStroke: '1.5px #005C53', textShadow: '3px 3px 0px rgba(0,0,0,0.15)' }}
+                    className="font-display-lg text-xl md:text-4xl text-white font-black tracking-widest uppercase"
+                    style={{ WebkitTextStroke: '1px #005C53', textShadow: '2px 2px 0px rgba(0,0,0,0.15)' }}
                   >
                     {categoryLabel}
                   </span>
                 </div>
 
                 {/* Arrow Icon Button Bottom Right */}
-                <div className="absolute bottom-6 right-6 z-20 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md group-hover:scale-0 transition-transform duration-300">
-                  <span className="material-symbols-outlined text-[#00A896]">north_east</span>
+                <div className="absolute bottom-3 right-3 md:bottom-6 md:right-6 z-20 w-8 h-8 md:w-10 md:h-10 bg-white rounded-full flex items-center justify-center shadow-md group-hover:scale-0 transition-transform duration-300">
+                  <span className="material-symbols-outlined text-sm md:text-base text-[#00A896]">north_east</span>
                 </div>
 
                 {/* Hover Pop-up White Box Bottom Right */}

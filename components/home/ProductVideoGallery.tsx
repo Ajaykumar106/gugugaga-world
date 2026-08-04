@@ -28,7 +28,7 @@ export default function ProductVideoGallery() {
 
         <div className="flex overflow-x-auto gap-4 md:gap-8 pb-8 snap-x snap-mandatory hide-scrollbar justify-start xl:justify-center px-6">
           {VIDEOS.map((video) => (
-            <div key={video.id} className="group relative flex-shrink-0 w-[260px] md:w-[320px] aspect-[9/16] bg-black rounded-[2rem] overflow-hidden shadow-lg snap-center border-[6px] border-white">
+            <div key={video.id} className="group relative flex-shrink-0 w-[180px] md:w-[320px] aspect-[9/16] bg-black rounded-2xl md:rounded-[2rem] overflow-hidden shadow-lg snap-center border-[4px] md:border-[6px] border-white">
               {playingId === video.id ? (
                 <iframe
                   className="absolute inset-0 w-full h-full pointer-events-auto"
@@ -54,8 +54,8 @@ export default function ProductVideoGallery() {
                   />
                   {/* Play Button Overlay */}
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-16 h-16 bg-black/60 rounded-full flex items-center justify-center group-hover:bg-black/80 transition-colors">
-                      <svg className="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                    <div className="w-12 h-12 md:w-16 md:h-16 bg-black/60 rounded-full flex items-center justify-center group-hover:bg-black/80 transition-colors">
+                      <svg className="w-6 h-6 md:w-7 md:h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M8 5v14l11-7z" />
                       </svg>
                     </div>
