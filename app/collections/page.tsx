@@ -22,7 +22,7 @@ export default async function CollectionsPage(props: { searchParams: Promise<{ [
   
   let products: any[] = [];
   try {
-    products = await getProducts(50, shopifyQuery);
+    products = await getProducts(250, shopifyQuery);
   } catch (error) {
     console.warn('Shopify products fetch failed or unconfigured, fallback loaded:', error);
   }
