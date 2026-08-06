@@ -106,6 +106,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   );
                 })}
               </div>
+              </>
             ) : (
               <div className="text-center py-16">
                 <span className="material-symbols-outlined text-6xl text-outline-variant/50 mb-4">search_off</span>
