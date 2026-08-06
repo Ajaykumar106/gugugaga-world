@@ -95,6 +95,15 @@ const config: Config = {
         "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "400" }],
         "label-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "600" }],
         "headline-lg": ["30px", { "lineHeight": "38px", "fontWeight": "600" }]
+      },
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        }
+      },
+      animation: {
+        marquee: 'marquee 25s linear infinite',
       }
     },
   },

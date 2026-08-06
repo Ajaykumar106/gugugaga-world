@@ -89,7 +89,10 @@ export default function CustomerReviews({ productName }: { productName?: string 
               <span className="text-on-surface-variant font-medium">(128 Reviews)</span>
             </div>
           </div>
-          <button className="bg-elegant-charcoal text-white rounded-full px-8 py-4 font-bold text-sm uppercase tracking-widest hover:bg-digital-lavender transition-all">
+          <button 
+            onClick={() => alert("To ensure verified purchases, review requests are sent to your email 7 days after delivery. Please check your email to submit a review!")}
+            className="bg-elegant-charcoal text-white rounded-full px-8 py-4 font-bold text-sm uppercase tracking-widest hover:bg-digital-lavender transition-all"
+          >
             WRITE A REVIEW
           </button>
         </div>

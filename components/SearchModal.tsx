@@ -39,9 +39,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   if (!isOpen) return null;
 
+  // If query is empty, show a mix of latest/trending products (up to 12) to encourage discovery
   const filteredProducts = query.trim() === '' 
-    ? [] 
-    : products.filter(p => p.title.toLowerCase().includes(query.toLowerCase()) || p.description?.toLowerCase().includes(query.toLowerCase())).slice(0, 8);
+    ? products.slice(0, 12) 
+    : products.filter(p => p.title.toLowerCase().includes(query.toLowerCase()) || p.description?.toLowerCase().includes(query.toLowerCase())).slice(0, 24);
 
   return (
     <div className="fixed inset-0 z-[110] flex flex-col animate-fade-in">
@@ -68,28 +69,35 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
         </div>
 
         {/* Search Results */}
-        {query.trim() !== '' && (
+        {(query.trim() !== '' || true) && (
           <div className="bg-white rounded-3xl p-6 shadow-2xl overflow-y-auto custom-scrollbar flex-1 animate-fade-in-up">
             {isLoading ? (
               <div className="flex justify-center py-12">
                 <div className="w-8 h-8 border-4 border-digital-lavender border-t-transparent rounded-full animate-spin"></div>
               </div>
             ) : filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {filteredProducts.map((product) => {
-                  const imageSrc = product.featuredImage?.url || product.images?.[0]?.url || '/images/penguin_premium_plush_hero.png';
-                  return (
-                    <Link 
-                      key={product.id} 
-                      href={`/products/${product.handle}`}
-                      onClick={onClose}
-                      className="group flex flex-col rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-outline-variant/30"
-                    >
-                      <div className="relative aspect-square bg-[#F3EFFB] p-4 flex items-center justify-center">
-                        <div className="relative w-full h-full transform transition-transform duration-500 group-hover:scale-110">
-                          <Image src={imageSrc} alt={product.title} fill className="object-contain" />
+              <>
+                {query.trim() === '' && (
+                  <h3 className="text-xl font-bold text-elegant-charcoal mb-4 flex items-center gap-2">
+                    <span className="material-symbols-outlined text-digital-lavender">trending_up</span>
+                    Trending Now
+                  </h3>
+                )}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-12">
+                  {filteredProducts.map((product) => {
+                    const imageSrc = product.featuredImage?.url || product.images?.[0]?.url || '/images/penguin_premium_plush_hero.png';
+                    return (
+                      <Link 
+                        key={product.id} 
+                        href={`/products/${product.handle}`}
+                        onClick={onClose}
+                        className="group flex flex-col rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-outline-variant/30"
+                      >
+                        <div className="relative aspect-square bg-[#F3EFFB] p-4 flex items-center justify-center">
+                          <div className="relative w-full h-full transform transition-transform duration-500 group-hover:scale-110">
+                            <Image src={imageSrc} alt={product.title} fill className="object-contain" />
+                          </div>
                         </div>
-                      </div>
                       <div className="p-3 bg-white">
                         <p className="font-bold text-sm text-elegant-charcoal truncate">{product.title}</p>
                         <p className="text-digital-lavender font-bold mt-1">${parseFloat(product.price?.amount || '0').toFixed(2)}</p>
