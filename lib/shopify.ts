@@ -393,7 +393,7 @@ const MOCK_FALLBACK_PRODUCTS = [
   }
 ];
 
-export async function getProducts(first = 50, query?: string) {
+export async function getProducts(first = 250, query?: string) {
   if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
     if (query) {
       const q = query.toLowerCase();
