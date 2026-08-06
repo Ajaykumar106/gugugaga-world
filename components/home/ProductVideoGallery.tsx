@@ -28,7 +28,7 @@ export default function ProductVideoGallery() {
 
         <div className="flex overflow-x-auto gap-4 md:gap-8 pb-8 snap-x snap-mandatory hide-scrollbar justify-start xl:justify-center px-6">
           {VIDEOS.map((video) => (
-            <div key={video.id} className="group relative flex-shrink-0 w-[180px] md:w-[320px] aspect-[9/16] bg-black rounded-2xl md:rounded-[2rem] overflow-hidden shadow-lg snap-center border-[4px] md:border-[6px] border-white">
+            <div key={video.id} className="group relative flex-shrink-0 w-[180px] md:w-[260px] aspect-[9/16] bg-black rounded-2xl md:rounded-[2rem] overflow-hidden shadow-lg snap-center border-[4px] md:border-[6px] border-white">
               {playingId === video.id ? (
                 <iframe
                   className="absolute inset-0 w-full h-full pointer-events-auto"

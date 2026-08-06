@@ -71,7 +71,7 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
             return (
               <div
                 key={product.id}
-                className={`group relative min-w-[160px] w-[160px] md:min-w-[320px] md:w-[320px] aspect-[3/4] rounded-3xl md:rounded-[2.5rem] ${bgColor} overflow-visible snap-start shrink-0 flex items-center justify-center`}
+                className={`group relative min-w-[160px] w-[160px] md:min-w-[260px] md:w-[260px] aspect-[3/4] rounded-3xl md:rounded-[2.5rem] ${bgColor} overflow-visible snap-start shrink-0 flex items-center justify-center`}
               >
                 {/* Product Image */}
                 <Link href={`/products/${product.handle}`} className="absolute inset-0 z-10">
@@ -80,7 +80,7 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
                     alt={product.title}
                     fill
                     className="object-contain p-4 md:p-8 group-hover:scale-105 transition-transform duration-700 drop-shadow-xl"
-                    sizes="(max-width: 600px) 160px, 320px"
+                    sizes="(max-width: 600px) 160px, 260px"
                   />
                 </Link>
 
