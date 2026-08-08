@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
-export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'CAD' | 'AUD' | 'INR';
+export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'CAD' | 'AUD' | 'INR' | 'IDR' | 'BRL';
 
 interface CurrencyContextType {
   currency: CurrencyCode;
@@ -17,6 +17,8 @@ const EXCHANGE_RATES: Record<CurrencyCode, { rate: number; symbol: string; local
   CAD: { rate: 1.36, symbol: 'CA$', locale: 'en-CA' },
   AUD: { rate: 1.53, symbol: 'A$', locale: 'en-AU' },
   INR: { rate: 83.12, symbol: '₹', locale: 'en-IN' },
+  IDR: { rate: 16200.00, symbol: 'Rp', locale: 'id-ID' },
+  BRL: { rate: 5.15, symbol: 'R$', locale: 'pt-BR' },
 };
 
 const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);

@@ -153,19 +153,28 @@ export default function ProductNav() {
             Gugu Gaga World
           </Link>
 
-          {/* Right — Cart */}
-          <button
-            onClick={openCart}
-            className="relative flex items-center justify-center w-10 h-10 -mr-1 hover:bg-gray-100 rounded-full transition-colors"
-            aria-label="Cart"
-          >
-            <ShoppingBagIcon className="w-6 h-6 text-elegant-charcoal" />
-            {itemCount > 0 && (
-              <span className="absolute top-0 right-0 bg-digital-lavender text-white text-[10px] min-w-[18px] h-[18px] rounded-full flex items-center justify-center font-bold leading-none">
-                {itemCount}
-              </span>
-            )}
-          </button>
+          {/* Right — Wishlist & Cart */}
+          <div className="flex items-center gap-1">
+            <Link
+              href="/wishlist"
+              className="flex items-center justify-center w-10 h-10 hover:bg-gray-100 rounded-full transition-colors"
+              aria-label="Wishlist"
+            >
+              <span className="material-symbols-outlined text-[20px] text-elegant-charcoal">favorite</span>
+            </Link>
+            <button
+              onClick={openCart}
+              className="relative flex items-center justify-center w-10 h-10 -mr-1 hover:bg-gray-100 rounded-full transition-colors"
+              aria-label="Cart"
+            >
+              <ShoppingBagIcon className="w-6 h-6 text-elegant-charcoal" />
+              {itemCount > 0 && (
+                <span className="absolute top-0 right-0 bg-digital-lavender text-white text-[10px] min-w-[18px] h-[18px] rounded-full flex items-center justify-center font-bold leading-none">
+                  {itemCount}
+                </span>
+              )}
+            </button>
+          </div>
         </nav>
       </header>
 
@@ -282,6 +291,8 @@ export default function ProductNav() {
                 <option value="CAD">🇨🇦 CAD (C$)</option>
                 <option value="AUD">🇦🇺 AUD (A$)</option>
                 <option value="INR">🇮🇳 INR (₹)</option>
+                <option value="IDR">🇮🇩 IDR (Rp)</option>
+                <option value="BRL">🇧🇷 BRL (R$)</option>
               </select>
             </div>
           </div>

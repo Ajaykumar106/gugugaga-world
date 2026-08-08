@@ -81,7 +81,10 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const dynamicCategories = Array.from(new Set(['All', 'Plushies', 'Accessories', activeCategory, ...products.map((p: any) => p.category)])).filter(Boolean);
 
   let filteredProducts = products.filter((p: any) => {
-    const matchesCategory = activeCategory === 'All' || p.category.toLowerCase() === activeCategory.toLowerCase() || p.productType.toLowerCase().includes(activeCategory.toLowerCase());
+    const matchesCategory = activeCategory === 'All' || 
+      p.category.toLowerCase() === activeCategory.toLowerCase() || 
+      p.productType.toLowerCase().includes(activeCategory.toLowerCase()) ||
+      (p.tags && p.tags.some((t: string) => t.toLowerCase() === activeCategory.toLowerCase()));
     const matchesSearch = !initialSearchQuery || 
       p.title.toLowerCase().includes(initialSearchQuery.toLowerCase()) || 
       p.description.toLowerCase().includes(initialSearchQuery.toLowerCase()) ||
@@ -90,6 +93,11 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
     
     return matchesCategory && matchesSearch;
   });
+  
+  // Fallback for 'Trending' if no tags exist
+  if (activeCategory.toLowerCase() === 'trending' && filteredProducts.length === 0) {
+    filteredProducts = products.slice(0, 16);
+  }
   
   filteredProducts = filteredProducts.sort((a: any, b: any) => {
     switch (sortOption) {
