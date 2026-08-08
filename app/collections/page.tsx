@@ -3,6 +3,7 @@ import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 import CollectionsClient from '@/components/collections/CollectionsClient';
 import { getProducts } from '@/lib/shopify';
+import RelatedProducts from '@/components/product/RelatedProducts';
 
 export const revalidate = 30;
 
@@ -49,6 +50,13 @@ export default async function CollectionsPage(props: { searchParams: Promise<{ [
                     : 'ALL PRODUCTS'
           }
         />
+        <div className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop pb-16">
+          <RelatedProducts 
+            products={products.slice(0, 8)} 
+            title="TRENDING RIGHT NOW" 
+            subtitle="Explore these community favorites before you go" 
+          />
+        </div>
       </main>
       <ProductFooter />
     </>

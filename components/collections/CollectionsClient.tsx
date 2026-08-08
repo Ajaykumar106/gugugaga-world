@@ -94,11 +94,6 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
     return matchesCategory && matchesSearch;
   });
   
-  // Fallback for 'Trending' if no tags exist
-  if (activeCategory.toLowerCase() === 'trending' && filteredProducts.length === 0) {
-    filteredProducts = products.slice(0, 16);
-  }
-  
   filteredProducts = filteredProducts.sort((a: any, b: any) => {
     switch (sortOption) {
       case 'Price: Low to High': return a.rawPrice - b.rawPrice;
@@ -216,18 +211,77 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         {viewMode === 'grid' ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4">
             {filteredProducts.length === 0 ? (
-              <div className="col-span-full py-16 text-center">
-                <p className="font-body-lg text-on-surface-variant text-lg md:text-xl mb-4">
-                  {initialSearchQuery 
-                    ? `No products found for "${initialSearchQuery}".` 
-                    : `No products found in this category.`}
-                </p>
-                <button 
-                  onClick={() => setActiveCategory('All')} 
-                  className="text-digital-lavender font-bold uppercase underline hover:opacity-80 transition-opacity"
-                >
-                  View All Products
-                </button>
+              <div className="col-span-full pb-16">
+                <div className="py-16 text-center">
+                  <p className="font-body-lg text-on-surface-variant text-lg md:text-xl mb-4">
+                    {initialSearchQuery 
+                      ? `No products found for "${initialSearchQuery}".` 
+                      : `No products found in this category.`}
+                  </p>
+                  <button 
+                    onClick={() => setActiveCategory('All')} 
+                    className="text-digital-lavender font-bold uppercase underline hover:opacity-80 transition-opacity mb-8"
+                  >
+                    View All Products
+                  </button>
+                </div>
+                
+                {/* Fallback Products */}
+                <div className="mt-8">
+                  <div className="text-left mb-6">
+                    <h2 className="text-2xl md:text-3xl font-display-lg text-elegant-charcoal uppercase tracking-widest font-extrabold">YOU MAY ALSO LIKE</h2>
+                    <p className="text-on-surface-variant mt-2">Explore our selection of items curated just for you.</p>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4">
+                    {products.slice(0, 16).map((product) => (
+                      <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+                        <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
+                          <div className="relative aspect-square overflow-hidden bg-surface-container-low">
+                            {product.image ? (
+                              /* eslint-disable-next-line @next/next/no-img-element */
+                              <img 
+                                alt={product.title} 
+                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+                                src={product.image} 
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center bg-outline-variant/20">
+                                <span className="material-symbols-outlined text-4xl text-on-surface-variant">image</span>
+                              </div>
+                            )}
+                            {(() => {
+                              const isTrending = product.tags?.some((t: string) => t.toLowerCase() === 'trending');
+                              const isNew = product.tags?.some((t: string) => t.toLowerCase() === 'new');
+                              if (isTrending) return <span className="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs z-10 tracking-widest">TRENDING</span>;
+                              if (isNew) return <span className="absolute top-2 left-2 bg-blue-500 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs z-10 tracking-widest">NEW</span>;
+                              return null;
+                            })()}
+                            <button 
+                              onClick={(e) => handleAddToCart(e, product.id)}
+                              className="absolute bottom-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-md text-elegant-charcoal hover:bg-digital-lavender hover:text-white transition-all transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 z-10"
+                              aria-label="Add to cart"
+                            >
+                              <span className="material-symbols-outlined text-xl">shopping_bag</span>
+                            </button>
+                          </div>
+                          <div className="p-3 md:p-4 flex flex-col flex-grow">
+                            <h3 className="font-body-md font-semibold text-elegant-charcoal text-sm md:text-base line-clamp-2 mb-1 group-hover:text-digital-lavender transition-colors">
+                              {product.title}
+                            </h3>
+                            <div className="mt-auto flex items-center gap-2">
+                              <span className="font-bold text-digital-lavender text-sm md:text-base">{product.price}</span>
+                              {product.compareAtPrice && (
+                                <span className="text-xs md:text-sm text-on-surface-variant line-through decoration-on-surface-variant/50">
+                                  {product.compareAtPrice}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             ) : (
               filteredProducts.map((product) => (
@@ -246,6 +300,13 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                           <span className="material-symbols-outlined text-4xl text-on-surface-variant">image</span>
                         </div>
                       )}
+                      {(() => {
+                        const isTrending = activeCategory.toLowerCase() === 'trending' || product.tags?.some((t: string) => t.toLowerCase() === 'trending');
+                        const isNew = activeCategory.toLowerCase() === 'new' || product.tags?.some((t: string) => t.toLowerCase() === 'new');
+                        if (isTrending) return <span className="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs z-10 tracking-widest">TRENDING</span>;
+                        if (isNew) return <span className="absolute top-2 left-2 bg-blue-500 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs z-10 tracking-widest">NEW</span>;
+                        return null;
+                      })()}
                       <button 
                         onClick={(e) => handleAddToCart(e, product.id)}
                         className="absolute bottom-4 right-4 w-12 h-12 bg-digital-lavender text-white rounded-full shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:scale-110"
