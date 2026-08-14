@@ -20,6 +20,7 @@ export default function NewsletterSection() {
       if (result.success) {
         setStatus('success');
         setEmail('');
+        alert('Thank you for registering! Use code GUGU10 for 10% off your first order.');
       } else {
         setStatus('error');
         setErrorMessage(result.error || 'Something went wrong. Please try again.');

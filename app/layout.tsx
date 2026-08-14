@@ -5,6 +5,8 @@ import { CurrencyProvider } from "@/components/CurrencyContext";
 import CartDrawer from "@/components/CartDrawer";
 import NewsletterPopup from "@/components/home/NewsletterPopup";
 import { GoogleAnalytics } from '@next/third-parties/google';
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 export const viewport = {
@@ -105,6 +107,8 @@ export default function RootLayout({
           </CartProvider>
         </CurrencyProvider>
         <GoogleAnalytics gaId="G-J3NK60QX7Y" />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

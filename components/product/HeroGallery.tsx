@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 
 export default function HeroGallery({ images: propImages, activeImage }: { images?: Array<{ url: string; altText?: string }> | string[], activeImage?: string | null }) {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const images = React.useMemo(() => {
     let baseImages = propImages && propImages.length > 0
@@ -60,18 +61,19 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
           <div 
             className="rounded-[1.5rem] overflow-hidden shadow-md aspect-square transition-all duration-300 cursor-pointer relative bg-surface-container-low w-full"
             onClick={() => setIsLightboxOpen(true)}
-            onTouchStart={(e) => {
-              const touch = e.touches[0];
-              (e.target as any).dataset.startX = touch.clientX;
-            }}
+            onTouchStart={(e) => setTouchStart(e.targetTouches[0].clientX)}
             onTouchEnd={(e) => {
-              const startX = parseFloat((e.target as any).dataset.startX);
-              if (!startX) return;
-              const touch = e.changedTouches[0];
-              const endX = touch.clientX;
-              if (startX - endX > 50) goNext(); // Swiped left
-              if (endX - startX > 50) goPrev(); // Swiped right
-              (e.target as any).dataset.startX = '';
+              if (touchStart === null) return;
+              const touchEnd = e.changedTouches[0].clientX;
+              if (touchStart - touchEnd > 50) {
+                e.stopPropagation();
+                goNext();
+              }
+              if (touchEnd - touchStart > 50) {
+                e.stopPropagation();
+                goPrev();
+              }
+              setTouchStart(null);
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

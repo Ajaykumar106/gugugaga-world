@@ -122,7 +122,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
             return (
               <div
                 key={product.id}
-                className="flex flex-col min-w-[130px] md:min-w-[240px] w-[130px] md:w-[240px] snap-start group bg-transparent transition-all duration-500"
+                className="flex flex-col min-w-[110px] md:min-w-[240px] w-[110px] md:w-[240px] snap-start group bg-transparent transition-all duration-500"
               >
                 <a href={`/products/${product.handle}`} className="block relative aspect-[4/5] bg-[#F8F7F9] rounded-3xl overflow-hidden mb-4 shadow-sm group-hover:shadow-xl transition-all duration-500">
                   {firstImage ? (

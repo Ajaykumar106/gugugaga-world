@@ -36,6 +36,7 @@ export default function NewsletterPopup() {
       formData.append('email', email);
       await submitNewsletter(formData);
       setIsSubmitted(true);
+      alert('Thank you for registering! Use code GUGU10 for 10% off your first order.');
       setTimeout(() => {
         closePopup();
       }, 3000);

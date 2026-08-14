@@ -100,6 +100,7 @@ const PRODUCT_FIELDS = `
   title
   description
   descriptionHtml
+  availableForSale
   featuredImage { url altText }
   images(first: 10) { edges { node { url altText } } }
   priceRange { minVariantPrice { amount currencyCode } }
@@ -310,6 +311,7 @@ export function normalizeProduct(node: any) {
     options: node.options,
     productType: node.productType || '',
     tags: node.tags || [],
+    availableForSale: node.availableForSale !== false, // Default true if not provided
   };
 }
 
@@ -408,13 +410,17 @@ export async function getProducts(first = 250, query?: string) {
     if (query) variables.query = query;
     const strategy: CacheStrategy = query ? 'search' : 'collection';
     const data = await shopifyFetch(PRODUCTS_QUERY, variables, strategy);
-    const results = data.products.edges.map((e: any) => normalizeProduct(e.node));
+    let results = data.products.edges.map((e: any) => normalizeProduct(e.node));
+    
+    // Filter out 0-price or unavailable products
+    results = results.filter((p: any) => p.availableForSale && parseFloat(p.price.amount) > 0);
+
     if (results.length === 0 && query) {
       // If shopify query yielded 0 results, check mock fallbacks
       const q = query.toLowerCase();
       return MOCK_FALLBACK_PRODUCTS.filter(
         p => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)
-      );
+      ).filter(p => parseFloat(p.price.amount) > 0);
     }
     return results;
   } catch (err) {
@@ -446,7 +452,8 @@ export async function getCollectionProducts(handle: string, first = 50) {
     if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) return [];
     const data = await shopifyFetch(COLLECTION_BY_HANDLE_QUERY, { handle, first }, 'collection');
     if (!data?.collectionByHandle?.products?.edges) return [];
-    return data.collectionByHandle.products.edges.map((e: any) => normalizeProduct(e.node));
+    let results = data.collectionByHandle.products.edges.map((e: any) => normalizeProduct(e.node));
+    return results.filter((p: any) => p.availableForSale && parseFloat(p.price.amount) > 0);
   } catch (error) {
     console.error(`getCollectionProducts(${handle}) failed:`, error);
     return [];
