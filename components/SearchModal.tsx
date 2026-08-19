@@ -40,9 +40,17 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   if (!isOpen) return null;
 
   // If query is empty, show a mix of latest/trending products (up to 12) to encourage discovery
+  const searchTerms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const filteredProducts = query.trim() === '' 
     ? products.slice(0, 12) 
-    : products.filter(p => p.title.toLowerCase().includes(query.toLowerCase()) || p.description?.toLowerCase().includes(query.toLowerCase())).slice(0, 24);
+    : products.filter(p => {
+        const title = (p.title || '').toLowerCase();
+        const desc = (p.description || '').toLowerCase();
+        const type = (p.productType || '').toLowerCase();
+        const tags = (p.tags || []).join(' ').toLowerCase();
+        const combined = `${title} ${desc} ${type} ${tags}`;
+        return searchTerms.every(term => combined.includes(term));
+      }).slice(0, 24);
 
   return (
     <div className="fixed inset-0 z-[110] flex flex-col animate-fade-in">
