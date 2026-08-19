@@ -201,6 +201,13 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
           )}
           <span className="text-sm text-elegant-charcoal/50 font-medium">* Inclusive Of All Taxes</span>
         </div>
+        {/* Low Stock Indicator FOMO */}
+        <div className="flex items-center gap-2 mt-1">
+          <div className="flex items-center">
+            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse mr-2"></span>
+            <span className="text-sm font-bold text-red-500">Only {(product?.id?.charCodeAt(product.id.length - 1) % 9) + 3} left in stock - Order soon!</span>
+          </div>
+        </div>
       </div>
 
       {/* Description moved to Accordions */}
@@ -316,7 +323,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
           {/* Add to Cart */}
           <button 
             onClick={handleAddToCart}
-            className={`flex-1 rounded-xl py-4 text-lg font-bold uppercase tracking-wider transition-colors ${
+            className={`flex-1 rounded-xl py-4 text-lg font-bold uppercase tracking-wider transition-all active:scale-95 ${
               cartState === 'added' ? 'bg-[#22c55e] text-white' : 'bg-elegant-charcoal text-white hover:bg-black'
             }`}
           >
@@ -340,7 +347,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
         <button 
           onClick={handleExpressCheckout}
           disabled={checkoutLoading}
-          className="w-full bg-[#00A896] text-white rounded-xl py-4 text-lg font-bold flex items-center justify-center gap-3 hover:bg-[#008f80] disabled:opacity-80 transition-colors"
+          className="w-full bg-[#00A896] text-white rounded-xl py-4 text-lg font-bold flex items-center justify-center gap-3 hover:bg-[#008f80] disabled:opacity-80 transition-all active:scale-95"
         >
           <span className="material-symbols-outlined">payments</span>
           {checkoutLoading ? 'REDIRECTING...' : 'BUY IT NOW'}

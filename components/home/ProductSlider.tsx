@@ -124,7 +124,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                 key={product.id}
                 className="flex flex-col min-w-[110px] md:min-w-[240px] w-[110px] md:w-[240px] snap-start group bg-transparent transition-all duration-500"
               >
-                <a href={`/products/${product.handle}`} className="block relative aspect-[4/5] bg-[#F8F7F9] rounded-3xl overflow-hidden mb-4 shadow-sm group-hover:shadow-xl transition-all duration-500">
+                <a href={`/products/${product.handle}`} className="block relative aspect-[4/5] bg-[#F8F7F9] rounded-3xl overflow-hidden mb-4 shadow-sm group-hover:shadow-xl active:scale-95 transition-all duration-300">
                   {firstImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -138,11 +138,18 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                     </div>
                   )}
                   
-                  {/* Badge */}
                   {badgeText && (
-                    <span className="absolute top-2 left-2 bg-[#00A896] text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs">
-                      {badgeText}
-                    </span>
+                    <div className="absolute top-2 md:top-4 left-2 md:left-4 z-10">
+                      <span className="bg-digital-lavender text-white text-[10px] md:text-xs font-bold px-2 py-1 md:px-3 md:py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+                        {badgeText}
+                      </span>
+                    </div>
+                  )}
+
+                  {hasCompareAt && (
+                    <div className="absolute top-2 md:top-4 right-2 md:right-4 z-10 bg-[#FF5A5F] text-white text-[10px] md:text-xs font-bold px-2 py-1 md:px-3 md:py-1.5 rounded-full shadow-sm">
+                      SALE
+                    </div>
                   )}
                   
                   {/* Wishlist Button */}
