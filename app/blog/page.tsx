@@ -1,39 +1,14 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
+import { BLOG_POSTS } from './data';
 
 export const metadata = {
   title: "The Kawaii Journal | Gugu Gaga World Blog",
   description: "Read about the latest trends in kawaii aesthetic, lifestyle tips, and behind-the-scenes at Gugu Gaga World.",
 };
-
-const BLOG_POSTS = [
-  {
-    id: 1,
-    title: "How to Create the Perfect Kawaii Aesthetic Room",
-    excerpt: "Transform your space into a comforting sanctuary with these 5 simple interior design tips focusing on soft lighting and plushie placement.",
-    date: "June 15, 2026",
-    category: "Lifestyle",
-    image: "/images/hero.png"
-  },
-  {
-    id: 2,
-    title: "Meet the Team: The Designers Behind Our Premium Plushies",
-    excerpt: "Take an exclusive look behind the scenes at how we sketch, prototype, and manufacture the softest companions in the world.",
-    date: "June 02, 2026",
-    category: "Behind the Scenes",
-    image: "/images/lifestyle.png"
-  },
-  {
-    id: 3,
-    title: "The Psychological Benefits of Plush Toys for Adults",
-    excerpt: "Why more and more adults are turning to plushies for emotional support, stress relief, and better sleep.",
-    date: "May 28, 2026",
-    category: "Wellness",
-    image: "/images/texture.png"
-  }
-];
 
 export default function BlogPage() {
   return (
@@ -55,36 +30,38 @@ export default function BlogPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {BLOG_POSTS.map((post) => (
-            <article key={post.id} className="group flex flex-col bg-white rounded-[2rem] overflow-hidden shadow-sm border border-stone-100">
-              <div className="block relative aspect-[4/3] overflow-hidden bg-stone-100">
-                {post.image ? (
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-stone-200">
-                    <span className="text-stone-400">No Image</span>
+            <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col bg-white rounded-[2rem] overflow-hidden shadow-sm border border-stone-100 hover:shadow-xl transition-all duration-300">
+              <article className="flex flex-col h-full">
+                <div className="block relative aspect-[4/3] overflow-hidden bg-stone-100">
+                  {post.image ? (
+                    <Image
+                      src={post.image}
+                      alt={post.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-stone-200">
+                      <span className="text-stone-400">No Image</span>
+                    </div>
+                  )}
+                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-stone-800">
+                    {post.category}
                   </div>
-                )}
-                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-stone-800">
-                  {post.category}
                 </div>
-              </div>
-              
-              <div className="p-8 flex flex-col flex-grow">
-                <time className="text-sm text-stone-400 font-medium mb-3">{post.date}</time>
-                <h2 className="text-2xl font-serif font-medium text-stone-900 leading-snug line-clamp-2 mb-4">
-                  {post.title}
-                </h2>
-                <p className="text-stone-500 leading-relaxed line-clamp-3 flex-grow">
-                  {post.excerpt}
-                </p>
-              </div>
-            </article>
+                
+                <div className="p-8 flex flex-col flex-grow">
+                  <time className="text-sm text-stone-400 font-medium mb-3">{post.date}</time>
+                  <h2 className="text-2xl font-serif font-medium text-stone-900 leading-snug line-clamp-2 mb-4 group-hover:text-digital-lavender transition-colors">
+                    {post.title}
+                  </h2>
+                  <p className="text-stone-500 leading-relaxed line-clamp-3 flex-grow">
+                    {post.excerpt}
+                  </p>
+                </div>
+              </article>
+            </Link>
           ))}
         </div>
       </main>
