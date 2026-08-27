@@ -153,8 +153,15 @@ export default function ProductNav() {
             Gugu Gaga World
           </Link>
 
-          {/* Right — Wishlist & Cart */}
+          {/* Right — Search, Wishlist & Cart */}
           <div className="flex items-center gap-1">
+            <button
+              onClick={() => setSearchOpen(true)}
+              className="flex items-center justify-center w-10 h-10 hover:bg-gray-100 rounded-full transition-colors"
+              aria-label="Search"
+            >
+              <SearchIcon className="w-6 h-6 text-elegant-charcoal" />
+            </button>
             <Link
               href="/wishlist"
               className="flex items-center justify-center w-10 h-10 hover:bg-gray-100 rounded-full transition-colors"
@@ -208,16 +215,15 @@ export default function ProductNav() {
 
             {/* Search Bar */}
             <div className="px-5 py-4">
-              <form onSubmit={handleSearch} className="relative">
+              <div 
+                onClick={() => { setSearchOpen(true); setMobileMenuOpen(false); }}
+                className="relative cursor-pointer"
+              >
                 <SearchIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                <input
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-full py-3 pl-11 pr-4 text-sm focus:ring-2 focus:ring-digital-lavender focus:outline-none"
-                  placeholder="Search products..."
-                  type="text"
-                />
-              </form>
+                <div className="w-full bg-gray-50 border border-gray-200 rounded-full py-3 pl-11 pr-4 text-sm text-gray-400">
+                  Search products...
+                </div>
+              </div>
             </div>
 
             {/* Navigation Links */}
