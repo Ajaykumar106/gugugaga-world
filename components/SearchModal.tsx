@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { fetchAllProducts } from '@/app/actions/products';
+import { StarRating } from '@/components/home/ProductSlider';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -99,18 +100,34 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         key={product.id} 
                         href={`/products/${product.handle}`}
                         onClick={onClose}
-                        className="group flex flex-col rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-outline-variant/30"
+                        className="group flex flex-col snap-start bg-transparent transition-all duration-300"
                       >
-                        <div className="relative aspect-square bg-[#F3EFFB] p-4 flex items-center justify-center">
-                          <div className="relative w-full h-full transform transition-transform duration-500 group-hover:scale-110">
-                            <Image src={imageSrc} alt={product.title} fill className="object-contain" />
+                        <div className="block relative aspect-[4/5] bg-[#F8F7F9] rounded-3xl overflow-hidden mb-3 shadow-sm group-hover:shadow-xl active:scale-95 transition-all duration-300">
+                          {imageSrc ? (
+                            <Image src={imageSrc} alt={product.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-gray-300">
+                              <span className="material-symbols-outlined text-4xl">image</span>
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex flex-col gap-1 px-1 flex-grow">
+                          <StarRating />
+                          <p className="font-bold text-[12px] md:text-sm text-elegant-charcoal line-clamp-2 min-h-[34px] md:min-h-[40px] leading-tight">
+                            {product.title}
+                          </p>
+                          <div className="flex items-center gap-2 mt-1">
+                            <span className="text-[14px] md:text-lg font-bold text-digital-lavender">
+                              ${parseFloat(product.price?.amount || '0').toFixed(2)}
+                            </span>
+                            {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
+                              <span className="text-[10px] md:text-xs text-gray-400 line-through">
+                                ${parseFloat(product.compareAtPrice.amount).toFixed(2)}
+                              </span>
+                            )}
                           </div>
                         </div>
-                      <div className="p-3 bg-white">
-                        <p className="font-bold text-sm text-elegant-charcoal truncate">{product.title}</p>
-                        <p className="text-digital-lavender font-bold mt-1">${parseFloat(product.price?.amount || '0').toFixed(2)}</p>
-                      </div>
-                    </Link>
+                      </Link>
                   );
                 })}
               </div>
