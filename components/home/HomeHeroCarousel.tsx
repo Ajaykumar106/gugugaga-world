@@ -7,43 +7,21 @@ import Image from 'next/image';
 const BANNERS = [
   { 
     id: 1, src: "/images/image1.jpeg", alt: "Gugu Gaga Mascot", href: "/collections",
-    title: "Meet your new favorite companions!",
-    cta: "SHOP NOW",
-    textColor: "#FF85A1", // Pink
-    strokeColor: "white",
-    fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
+    title: "Gugu Gaga World",
+    subtitle: "Your Kawaii Journey Starts Here",
+    cta: "DISCOVER MORE",
   },
   { 
-    id: 2, src: "/images/image2.jpeg", alt: "Cute Penguin", href: "/collections",
-    title: "Soft essentials for your daily cute routine",
-    cta: "DISCOVER",
-    textColor: "#81C784", // Soft green
-    strokeColor: "white",
-    fontFamily: 'var(--font-fredoka), "Fredoka One", cursive'
+    id: 2, src: "/images/hero_ad_sale.png", alt: "Huge Summer Sale", href: "/collections/sale",
+    title: "MEGA PLUSHIE SALE",
+    subtitle: "Up to 50% Off Your Favorite Cuddles",
+    cta: "SHOP THE SALE",
   },
   { 
-    id: 3, src: "/images/uni_hero_3.png", alt: "Cuddle Season", href: "/collections",
-    title: "Cuddle season is here with the softest plushies",
-    cta: "SHOP PLUSHIES",
-    textColor: "#9FA8DA", // Lavender/Blue
-    strokeColor: "white",
-    fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
-  },
-  { 
-    id: 4, src: "/images/plushie_bed_hero.png", alt: "Cozy Plushies", href: "/collections",
-    title: "Make your room the coziest place on earth",
-    cta: "EXPLORE",
-    textColor: "#FFB74D", // Orange
-    strokeColor: "white",
-    fontFamily: 'var(--font-fredoka), "Fredoka One", cursive'
-  },
-  { 
-    id: 5, src: "/images/kawaii_flatlay_hero.png", alt: "Kawaii Essentials", href: "/collections",
-    title: "Elevate your aesthetic with premium kawaii essentials",
-    cta: "SHOP GIFTS",
-    textColor: "#FF85A1", // Pink
-    strokeColor: "white",
-    fontFamily: '"Comic Sans MS", "Baloo 2", cursive, sans-serif'
+    id: 3, src: "/images/hero_ad_new.png", alt: "New Kawaii Arrivals", href: "/collections/new",
+    title: "NEW ARRIVALS",
+    subtitle: "Premium Aesthetic Room Decor & Plushies",
+    cta: "EXPLORE NOW",
   }
 ];
 
@@ -129,22 +107,26 @@ export default function HomeHeroCarousel() {
               sizes="100vw"
             />
             
-            {/* Bright overlay for a clean white look */}
-            <div className="absolute inset-0 bg-white/10 pointer-events-none" />
+            {/* Subtle overlay for text readability */}
+            <div className="absolute inset-0 bg-black/20 pointer-events-none" />
             
-
+            {/* Text Overlay for Advertisements */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-20 pointer-events-none">
+              <h2 className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-white mb-2 md:mb-4 tracking-tight drop-shadow-lg" style={{ fontFamily: 'var(--font-fredoka), "Fredoka One", cursive' }}>
+                {banner.title}
+              </h2>
+              <p className="text-sm md:text-xl lg:text-2xl font-bold text-white mb-6 md:mb-10 drop-shadow-md max-w-2xl">
+                {banner.subtitle}
+              </p>
+              <Link
+                href={banner.href}
+                className="pointer-events-auto px-8 md:px-12 py-3 md:py-4 bg-white/95 text-elegant-charcoal rounded-full font-bold uppercase tracking-[0.2em] text-xs md:text-sm hover:bg-elegant-charcoal hover:text-white transition-all duration-300 shadow-xl hover:scale-105"
+              >
+                {banner.cta}
+              </Link>
+            </div>
           </div>
         ))}
-
-        {/* Shop Now Button (Bottom Center) */}
-        <div className="absolute bottom-16 left-0 right-0 flex justify-center z-20">
-          <Link
-            href="/collections/all"
-            className="px-10 py-4 bg-white/90 backdrop-blur-md text-elegant-charcoal rounded-full font-bold uppercase tracking-[0.2em] text-sm hover:bg-elegant-charcoal hover:text-white transition-all duration-300 shadow-lg hover:scale-105"
-          >
-            Shop Now
-          </Link>
-        </div>
 
         {/* Minimal Dot Indicators (Bottom Center) */}
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
