@@ -236,7 +236,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                     {products.slice(0, 16).map((product) => (
                       <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
                         <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
-                          <div className="relative aspect-square overflow-hidden bg-surface-container-low">
+                          <div className="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
                             {product.image ? (
                               /* eslint-disable-next-line @next/next/no-img-element */
                               <img 
@@ -287,7 +287,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
               filteredProducts.map((product) => (
                 <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
                   <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
-                    <div className="relative aspect-square overflow-hidden bg-surface-container-low">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
                       {product.image ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img 

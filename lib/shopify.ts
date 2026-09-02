@@ -125,7 +125,7 @@ const PRODUCT_FIELDS = `
 
 const PRODUCTS_QUERY = `
   query GetProducts($first: Int!, $query: String) {
-    products(first: $first, query: $query) {
+    products(first: $first, query: $query, sortKey: CREATED_AT, reverse: true) {
       edges {
         node {
           ${PRODUCT_FIELDS}
