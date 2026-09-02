@@ -82,6 +82,8 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
 
   let filteredProducts = products.filter((p: any) => {
     const matchesCategory = activeCategory === 'All' || 
+      activeCategory.toLowerCase() === 'new' ||
+      activeCategory.toLowerCase() === 'new in' ||
       p.category.toLowerCase() === activeCategory.toLowerCase() || 
       p.productType.toLowerCase().includes(activeCategory.toLowerCase()) ||
       (p.tags && p.tags.some((t: string) => t.toLowerCase() === activeCategory.toLowerCase()));
@@ -209,7 +211,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
       {/* Product Grid / List view */}
       <section className="py-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
         {viewMode === 'grid' ? (
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 md:gap-4">
             {filteredProducts.length === 0 ? (
               <div className="col-span-full pb-16">
                 <div className="py-16 text-center">
@@ -232,7 +234,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                     <h2 className="text-2xl md:text-3xl font-display-lg text-elegant-charcoal uppercase tracking-widest font-extrabold">YOU MAY ALSO LIKE</h2>
                     <p className="text-on-surface-variant mt-2">Explore our selection of items curated just for you.</p>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 md:gap-4">
                     {products.slice(0, 16).map((product) => (
                       <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
                         <Link href={`/products/${product.handle}`} className="flex flex-col h-full">

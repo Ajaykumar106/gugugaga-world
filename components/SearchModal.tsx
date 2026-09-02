@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { fetchAllProducts } from '@/app/actions/products';
+import { fetchAllProducts, searchProducts } from '@/app/actions/products';
 import { StarRating } from '@/components/home/ProductSlider';
 
 interface SearchModalProps {
@@ -14,19 +14,24 @@ interface SearchModalProps {
 export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const [products, setProducts] = useState<any[]>([]);
+  const [trendingProducts, setTrendingProducts] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Fetch trending products on open
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && trendingProducts.length === 0) {
       setIsLoading(true);
       fetchAllProducts().then((res) => {
         if (res.success) {
-          setProducts(res.products);
+          setTrendingProducts(res.products.slice(0, 12));
+          setProducts(res.products.slice(0, 12));
         }
         setIsLoading(false);
       });
-      // Focus input when modal opens
+    }
+    
+    if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 100);
       document.body.style.overflow = 'hidden';
     } else {
@@ -36,22 +41,31 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     return () => {
       document.body.style.overflow = 'auto';
     };
-  }, [isOpen]);
+  }, [isOpen, trendingProducts.length]);
+
+  // Debounced real-time Shopify Search
+  useEffect(() => {
+    if (!isOpen) return;
+    const trimmedQuery = query.trim();
+    if (trimmedQuery === '') {
+      setProducts(trendingProducts);
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setIsLoading(true);
+      searchProducts(trimmedQuery).then((res) => {
+        if (res.success) {
+          setProducts(res.products);
+        }
+        setIsLoading(false);
+      });
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [query, isOpen, trendingProducts]);
 
   if (!isOpen) return null;
-
-  // If query is empty, show a mix of latest/trending products (up to 12) to encourage discovery
-  const searchTerms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const filteredProducts = query.trim() === '' 
-    ? products.slice(0, 12) 
-    : products.filter(p => {
-        const title = (p.title || '').toLowerCase();
-        const desc = (p.description || '').toLowerCase();
-        const type = (p.productType || '').toLowerCase();
-        const tags = (p.tags || []).join(' ').toLowerCase();
-        const combined = `${title} ${desc} ${type} ${tags}`;
-        return searchTerms.every(term => combined.includes(term));
-      }).slice(0, 24);
 
   return (
     <div className="fixed inset-0 z-[110] flex flex-col animate-fade-in">
@@ -78,13 +92,12 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
         </div>
 
         {/* Search Results */}
-        {(query.trim() !== '' || true) && (
-          <div className="bg-white rounded-3xl p-6 shadow-2xl overflow-y-auto custom-scrollbar flex-1 animate-fade-in-up">
-            {isLoading ? (
+        <div className={`bg-white rounded-3xl p-6 shadow-2xl overflow-y-auto custom-scrollbar flex-1 animate-fade-in-up transition-all duration-300 ${(query.trim() === '' && trendingProducts.length === 0 && isLoading) ? 'opacity-0' : 'opacity-100'}`}>
+            {isLoading && products.length === 0 ? (
               <div className="flex justify-center py-12">
                 <div className="w-8 h-8 border-4 border-digital-lavender border-t-transparent rounded-full animate-spin"></div>
               </div>
-            ) : filteredProducts.length > 0 ? (
+            ) : products.length > 0 ? (
               <>
                 {query.trim() === '' && (
                   <h3 className="text-xl font-bold text-elegant-charcoal mb-4 flex items-center gap-2">
@@ -92,8 +105,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     Trending Now
                   </h3>
                 )}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-12">
-                  {filteredProducts.map((product) => {
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4 pb-12">
+                  {products.map((product) => {
                     const imageSrc = product.featuredImage?.url || product.images?.[0]?.url || '/images/penguin_premium_plush_hero.png';
                     return (
                       <Link 
@@ -140,7 +153,6 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </div>
             )}
           </div>
-        )}
       </div>
     </div>
   );
