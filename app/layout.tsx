@@ -15,42 +15,47 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gugugagaworld.com'),
-  title: "Gugu Gaga World — Cute Penguin Mascot Toys & Collectibles",
+  metadataBase: new URL('https://www.gugugagaworld.com'),
+  title: {
+    default: "Gugu Gaga World — Cute Penguin Plushies & Kawaii Collectibles",
+    template: "%s | Gugu Gaga World",
+  },
   description:
-    "Welcome to Gugu Gaga World — a magical arctic universe of cute penguin mascot toys, plush companions, collectibles, apparel, and digital art. Premium quality, worldwide shipping. gugugaa~",
+    "Welcome to Gugu Gaga World — Shop premium kawaii plushies, penguin toys, collectibles, apparel, and cute gifts. Worldwide shipping. Free returns.",
   keywords: [
     "Gugu Gaga",
-    "penguin mascot",
+    "penguin plushie",
+    "kawaii plushies",
     "cute toys",
-    "plush toys",
     "collectibles",
-    "kawaii",
-    "mascot brand",
-    "arctic toys",
+    "kawaii gifts",
+    "plush toys India",
   ],
+  alternates: {
+    canonical: 'https://www.gugugagaworld.com',
+  },
   openGraph: {
-    title: "Gugu Gaga World | Premium Penguin Mascot Collectibles",
+    title: "Gugu Gaga World | Premium Kawaii Plushies & Collectibles",
     description:
-      "A premium universe of adorable penguin mascot collectibles, plushies, and art. Bring Gugu home today.",
-    url: "https://gugugagaworld.com",
+      "Shop adorable penguin plushies, kawaii collectibles & gifts. Fast shipping worldwide.",
+    url: "https://www.gugugagaworld.com",
     type: "website",
     locale: "en_US",
     siteName: "Gugu Gaga World",
     images: [
       {
-        url: "https://gugugagaworld.com/og-image.jpg",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Gugu Gaga World Premium Collectibles",
+        alt: "Gugu Gaga World Premium Kawaii Collectibles",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gugu Gaga World | Collectibles",
-    description: "Shop premium penguin mascot toys & collectibles from Gugu Gaga World.",
-    images: ["https://gugugagaworld.com/og-image.jpg"],
+    title: "Gugu Gaga World | Kawaii Plushies & Collectibles",
+    description: "Shop premium penguin plushies & kawaii collectibles from Gugu Gaga World.",
+    images: ["/opengraph-image.png"],
   },
   robots: {
     index: true,

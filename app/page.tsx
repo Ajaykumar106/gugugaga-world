@@ -19,9 +19,19 @@ import { getProducts } from "@/lib/shopify";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Gugu Gaga World | Premium Penguin Mascot Plushies & Home Decor",
-  description: "Welcome to Gugu Gaga World. Shop our premium penguin plushies, exclusive collectibles, apparel, and cute gifts.",
-  keywords: ["Gugu Gaga", "Gugu Gaga World", "penguin plushie", "cute toys", "kawaii plushies", "collectibles", "penguin gifts"],
+  title: "Gugu Gaga World | Premium Kawaii Plushies & Collectibles",
+  description: "Shop premium penguin plushies, kawaii collectibles, and cute gifts. Worldwide shipping. Free returns. Gugu Gaga World.",
+  keywords: ["Gugu Gaga", "Gugu Gaga World", "penguin plushie", "kawaii plushies", "cute toys", "plush gifts India", "collectibles"],
+  alternates: {
+    canonical: 'https://www.gugugagaworld.com',
+  },
+  openGraph: {
+    title: "Gugu Gaga World | Premium Kawaii Plushies & Collectibles",
+    description: "Shop premium penguin plushies, kawaii collectibles & cute gifts. Worldwide shipping.",
+    url: "https://www.gugugagaworld.com",
+    type: "website",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Gugu Gaga World" }],
+  },
 };
 
 export default async function Home() {

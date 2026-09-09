@@ -5,11 +5,23 @@ import CollectionsClient from '@/components/collections/CollectionsClient';
 import { getProducts } from '@/lib/shopify';
 import RelatedProducts from '@/components/product/RelatedProducts';
 
+import { Metadata } from 'next';
+
 export const revalidate = 30;
 
-export const metadata = {
-  title: "Premium Plushie Sanctuary | Collections - Gugu Gaga World",
-  description: "Browse our premium emotional support companions, custom styled for your sanctuary. Grade-A cloud softness.",
+export const metadata: Metadata = {
+  title: "Shop All | Kawaii Plushies & Collectibles",
+  description: "Browse our premium kawaii plushies, penguin toys, and cute collectibles. Grade-A cloud softness, worldwide shipping.",
+  alternates: {
+    canonical: 'https://www.gugugagaworld.com/collections',
+  },
+  openGraph: {
+    title: "Shop All | Kawaii Plushies & Collectibles | Gugu Gaga World",
+    description: "Browse our premium kawaii plushies, penguin toys, and cute collectibles.",
+    url: "https://www.gugugagaworld.com/collections",
+    type: "website",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Gugu Gaga World Collections" }],
+  },
 };
 
 export default async function CollectionsPage(props: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {

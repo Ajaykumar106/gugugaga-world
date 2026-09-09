@@ -11,26 +11,50 @@ import { getProducts } from '@/lib/shopify';
 
 export const revalidate = 60;
 
+// Helper: truncate long product titles for <title> and meta tags only
+function truncateTitle(title: string, maxLength = 60): string {
+  if (!title || title.length <= maxLength) return title;
+  return title.substring(0, maxLength - 1).trimEnd() + '…';
+}
+
 export async function generateMetadata(props: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await props.params;
   const product = await getProductByHandle(handle);
   
   if (!product) {
-    return { title: 'Product Not Found - Gugu Gaga World' };
+    return { title: 'Product Not Found' };
   }
 
+  const shortTitle = truncateTitle(product.title);
+  const description = product.description
+    ? product.description.substring(0, 155).trimEnd() + (product.description.length > 155 ? '…' : '')
+    : `Buy ${shortTitle} at Gugu Gaga World. Premium kawaii plushies & collectibles.`;
+  const canonicalUrl = `https://www.gugugagaworld.com/products/${handle}`;
+  const imageUrl = product.images[0]?.url || '/opengraph-image.png';
+
   return {
-    title: `${product.title} - Gugu Gaga World`,
-    description: product.description || `Buy ${product.title} at Gugu Gaga World`,
+    title: shortTitle,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
-      images: [
-        {
-          url: product.images[0]?.url || '',
-          width: 800,
-          height: 800,
-          alt: product.title,
-        },
-      ],
+      title: `${shortTitle} | Gugu Gaga World`,
+      description,
+      url: canonicalUrl,
+      type: 'website',
+      siteName: 'Gugu Gaga World',
+      images: [{ url: imageUrl, width: 800, height: 800, alt: shortTitle }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${shortTitle} | Gugu Gaga World`,
+      description,
+      images: [imageUrl],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }

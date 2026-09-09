@@ -112,9 +112,15 @@ export default function HomeHeroCarousel() {
             
             {/* Text Overlay for Advertisements */}
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-20 pointer-events-none">
-              <h2 className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-white mb-2 md:mb-4 tracking-tight drop-shadow-lg" style={{ fontFamily: 'var(--font-fredoka), "Fredoka One", cursive' }}>
-                {banner.title}
-              </h2>
+              {index === 0 ? (
+                <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-white mb-2 md:mb-4 tracking-tight drop-shadow-lg" style={{ fontFamily: 'var(--font-fredoka), "Fredoka One", cursive' }}>
+                  {banner.title}
+                </h1>
+              ) : (
+                <p className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-white mb-2 md:mb-4 tracking-tight drop-shadow-lg" style={{ fontFamily: 'var(--font-fredoka), "Fredoka One", cursive' }}>
+                  {banner.title}
+                </p>
+              )}
               <p className="text-sm md:text-xl lg:text-2xl font-bold text-white mb-6 md:mb-10 drop-shadow-md max-w-2xl">
                 {banner.subtitle}
               </p>

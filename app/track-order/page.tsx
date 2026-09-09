@@ -5,6 +5,7 @@ import ProductFooter from '@/components/product/ProductFooter';
 export const metadata = {
   title: "Track Your Order - Gugu Gaga World",
   description: "Track your premium plushie or accessory order.",
+  robots: { index: false, follow: false },
 };
 
 export default function TrackOrderPage() {

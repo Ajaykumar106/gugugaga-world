@@ -1,13 +1,22 @@
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gugugagaworld.com';
-
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: [
+          '/api/',
+          '/cart',
+          '/checkout',
+          '/account',
+          '/orders',
+          '/wishlist',
+          '/track-order',
+        ],
+      },
+    ],
+    sitemap: 'https://www.gugugagaworld.com/sitemap.xml',
   };
 }

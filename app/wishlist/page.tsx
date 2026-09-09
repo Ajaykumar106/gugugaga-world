@@ -7,6 +7,7 @@ import WishlistGrid from '@/components/wishlist/WishlistGrid';
 export const metadata: Metadata = {
   title: "Your Wishlist | Gugu Gaga World",
   description: "View your saved plushies and cute collectibles at Gugu Gaga World.",
+  robots: { index: false, follow: false },
 };
 
 export default function WishlistPage() {

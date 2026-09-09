@@ -8,7 +8,7 @@ import { submitNewsletter } from '@/app/actions/newsletter';
 
 const SHOP_LINKS = [
   { label: 'Shop All', href: '/collections/all' },
-  { label: 'New In!', href: '/collections/all' },
+  { label: 'New In!', href: '/collections/new' },
 ];
 
 const MORE_LINKS = [
