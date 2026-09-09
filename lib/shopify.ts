@@ -124,8 +124,20 @@ const PRODUCT_FIELDS = `
 `;
 
 const PRODUCTS_QUERY = `
-  query GetProducts($first: Int!, $query: String) {
-    products(first: $first, query: $query, sortKey: CREATED_AT, reverse: true) {
+  query GetProducts($first: Int!) {
+    products(first: $first, sortKey: CREATED_AT, reverse: true) {
+      edges {
+        node {
+          ${PRODUCT_FIELDS}
+        }
+      }
+    }
+  }
+`;
+
+const SEARCH_PRODUCTS_QUERY = `
+  query SearchProducts($first: Int!, $query: String!) {
+    products(first: $first, query: $query, sortKey: RELEVANCE) {
       edges {
         node {
           ${PRODUCT_FIELDS}
@@ -409,23 +421,25 @@ export async function getProducts(first = 250, query?: string) {
     const variables: any = { first };
     if (query) variables.query = query;
     const strategy: CacheStrategy = query ? 'search' : 'collection';
-    const data = await shopifyFetch(PRODUCTS_QUERY, variables, strategy);
+    
+    // Use SEARCH_PRODUCTS_QUERY if query is provided, to ensure RELEVANCE sort instead of CREATED_AT
+    const gqlQuery = query ? SEARCH_PRODUCTS_QUERY : PRODUCTS_QUERY;
+    
+    const data = await shopifyFetch(gqlQuery, variables, strategy);
     let results = data.products.edges.map((e: any) => normalizeProduct(e.node));
     
     // Filter out 0-price or unavailable products
     results = results.filter((p: any) => p.availableForSale && parseFloat(p.price.amount) > 0);
 
-    if (results.length === 0 && query) {
-      // If shopify query yielded 0 results, check mock fallbacks
-      const q = query.toLowerCase();
-      return MOCK_FALLBACK_PRODUCTS.filter(
-        p => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)
-      ).filter(p => parseFloat(p.price.amount) > 0);
-    }
+    // REMOVED: Mock fallback when results.length === 0. 
+    // If a store has real credentials but 0 results, we should return 0 results!
+    
     return results;
   } catch (err) {
     console.error('getProducts fetch error:', err);
-    return MOCK_FALLBACK_PRODUCTS;
+    // On error, return empty array instead of mock data for live stores,
+    // to avoid showing "Cartoon Penguin" mock products when API fails.
+    return [];
   }
 }
 
@@ -441,9 +455,7 @@ export async function getProductByHandle(handle: string) {
     return normalizeProduct(data.productByHandle);
   } catch (error) {
     console.error(`getProductByHandle(${handle}) failed:`, error);
-    // Fallback to mock on error too
-    const mockProduct = MOCK_FALLBACK_PRODUCTS.find(p => p.handle === handle);
-    return mockProduct || null;
+    return null;
   }
 }
 
