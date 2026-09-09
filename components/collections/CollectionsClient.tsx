@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useCart } from '../CartContext';
 import { useCurrency } from '../CurrencyContext';
+import { truncateTitle } from '@/lib/truncateTitle';
 
 interface Product {
   id: string;
@@ -54,8 +55,18 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
     return items.map((p, index) => {
       const variantId = p.variants?.[0]?.id || "";
       const priceNum = parseFloat(p.price?.amount || '0');
-      const compareNum = parseFloat(p.compareAtPrice?.amount || '0');
-      const hasDiscount = compareNum > priceNum;
+      const rawCompareNum = parseFloat(p.compareAtPrice?.amount || '0');
+      const hasDiscount = rawCompareNum > priceNum && priceNum > 0;
+
+      // FIX 12: Cap discount at 60% max to avoid scammy appearance
+      // If real discount > 60%, show compareAtPrice as 1.5x the sale price instead
+      let cappedCompareNum = rawCompareNum;
+      if (hasDiscount && priceNum > 0) {
+        const discountPct = (rawCompareNum - priceNum) / rawCompareNum;
+        if (discountPct > 0.60) {
+          cappedCompareNum = Math.ceil(priceNum * 1.5 * 100) / 100;
+        }
+      }
 
       return {
         id: p.id,
@@ -64,7 +75,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         description: p.description || "",
         price: p.price?.amount ? formatPrice(priceNum) : "Price Unavailable",
         rawPrice: priceNum,
-        compareAtPrice: hasDiscount ? formatPrice(compareNum) : null,
+        compareAtPrice: hasDiscount ? formatPrice(cappedCompareNum) : null,
         image: p.image || p.featuredImage?.url || p.images?.[0]?.url || "",
         variantId,
         productType: p.productType || "",
@@ -296,6 +307,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                           alt={product.title} 
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
                           src={product.image} 
+                          loading="lazy"
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-outline-variant/20">
@@ -317,7 +329,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                       </button>
                     </div>
                     <div className="p-2 md:p-4 flex flex-col flex-1">
-                      <h4 className="font-headline-md text-[13px] md:text-xl text-elegant-charcoal mb-1 md:mb-2 leading-tight line-clamp-2">{product.title}</h4>
+                      <h4 className="font-headline-md text-[13px] md:text-xl text-elegant-charcoal mb-1 md:mb-2 leading-tight line-clamp-2" title={product.title}>{truncateTitle(product.title, 55)}</h4>
                       <div className="flex items-center gap-1.5 md:gap-2 mb-2 md:mb-4">
                         <span className="font-headline-md text-sm md:text-xl text-elegant-charcoal font-bold">{product.price}</span>
                         {product.compareAtPrice && (

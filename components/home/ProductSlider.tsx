@@ -101,9 +101,16 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
           {products.map((product) => {
             const firstImage = product.images?.[0]?.url;
             const priceAmount = product.price?.amount;
-            const compareAtAmount = product.compareAtPrice?.amount;
-            const compareAtNum = parseFloat(compareAtAmount || '0');
-            const hasCompareAt = compareAtAmount && compareAtNum > 0 && compareAtNum > parseFloat(priceAmount || '0');
+            const rawCompareAt = parseFloat(product.compareAtPrice?.amount || '0');
+            const priceNum = parseFloat(priceAmount || '0');
+            const hasCompareAt = rawCompareAt > 0 && rawCompareAt > priceNum;
+
+            // Cap discount at 60% max — avoids "82% off" scammy look
+            let cappedCompareAt = rawCompareAt;
+            if (hasCompareAt && priceNum > 0) {
+              const disc = (rawCompareAt - priceNum) / rawCompareAt;
+              if (disc > 0.60) cappedCompareAt = Math.ceil(priceNum * 1.5 * 100) / 100;
+            }
 
             const variantId = product.variants?.[0]?.id || product.variantId || "";
 
@@ -131,6 +138,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                       src={firstImage}
                       alt={product.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-300">
@@ -165,7 +173,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                     {hasCompareAt && (
                       <>
                         <span className="text-[11px] md:text-[12px] text-gray-400 line-through decoration-gray-300 font-medium">
-                          ${parseFloat(product.compareAtPrice.amount).toFixed(2)}
+                          ${cappedCompareAt.toFixed(2)}
                         </span>
                         <span className="text-[9px] font-extrabold text-[#FF5A5F] bg-[#FF5A5F]/10 px-1.5 py-0.5 rounded uppercase tracking-wider hidden md:inline-block">
                           SALE

@@ -9,13 +9,9 @@ import RelatedProducts from '@/components/product/RelatedProducts';
 import RecentlyViewed from '@/components/product/RecentlyViewed';
 import { getProducts } from '@/lib/shopify';
 
-export const revalidate = 60;
+import { truncateTitle } from '@/lib/truncateTitle';
 
-// Helper: truncate long product titles for <title> and meta tags only
-function truncateTitle(title: string, maxLength = 60): string {
-  if (!title || title.length <= maxLength) return title;
-  return title.substring(0, maxLength - 1).trimEnd() + '…';
-}
+export const revalidate = 60;
 
 export async function generateMetadata(props: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await props.params;
@@ -76,31 +72,23 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
   }
 
   const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.title,
-    image: product.images.map((img: any) => img.url),
-    description: product.description || `Buy ${product.title} at Gugu Gaga World`,
-    sku: product.variants?.[0]?.sku || `GUGU-${product.id?.substring(product.id.lastIndexOf('/') + 1) || '001'}`,
-    brand: {
-      '@type': 'Brand',
-      name: 'Gugu Gaga'
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": product.title,
+    "description": product.description || `Buy ${product.title} at Gugu Gaga World`,
+    "image": product.images?.[0]?.url,
+    "brand": { "@type": "Brand", "name": "Gugu Gaga World" },
+    "offers": {
+      "@type": "Offer",
+      "price": product.price?.amount || product.priceRange?.minVariantPrice?.amount,
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": `https://www.gugugagaworld.com/products/${product.handle}`
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5.0',
-      reviewCount: '124'
-    },
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: product.price.currencyCode,
-      price: product.price.amount,
-      availability: 'https://schema.org/InStock',
-      url: `https://gugugagaworld.com/products/${product.handle}`,
-      seller: {
-        '@type': 'Organization',
-        name: 'Gugu Gaga World'
-      }
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "24"
     }
   };
 

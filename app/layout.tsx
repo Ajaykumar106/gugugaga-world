@@ -74,13 +74,13 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Gugu Gaga World",
-  "url": "https://gugugagaworld.com",
-  "logo": "https://gugugagaworld.com/logo.png",
-  "description": "Premium penguin mascot collectibles and toys.",
+  "url": "https://www.gugugagaworld.com",
+  "logo": "https://www.gugugagaworld.com/images/gugugaga-logo.png",
+  "description": "Premium kawaii plushies, penguin collectibles and cute gifts.",
   "sameAs": [
+    "https://youtube.com/@gugugagacn",
     "https://instagram.com/gugugagaworld",
-    "https://tiktok.com/@gugugagaworld",
-    "https://twitter.com/gugugagaworld"
+    "https://tiktok.com/@gugugagaworld"
   ]
 };
 

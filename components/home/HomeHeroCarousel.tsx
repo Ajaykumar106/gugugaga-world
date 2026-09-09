@@ -104,7 +104,8 @@ export default function HomeHeroCarousel() {
               fill
               className="object-cover object-center"
               priority={index === 0}
-              sizes="100vw"
+              fetchPriority={index === 0 ? "high" : "auto"}
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
             />
             
             {/* Subtle overlay for text readability */}
@@ -113,6 +114,7 @@ export default function HomeHeroCarousel() {
             {/* Text Overlay for Advertisements */}
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-20 pointer-events-none">
               {index === 0 ? (
+                /* ONE H1 ONLY */
                 <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-white mb-2 md:mb-4 tracking-tight drop-shadow-lg" style={{ fontFamily: 'var(--font-fredoka), "Fredoka One", cursive' }}>
                   {banner.title}
                 </h1>
