@@ -90,6 +90,35 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+        {/* Shipping & International Sales */}
+        <section className="py-16 bg-[#00A896] text-white">
+          <div className="max-w-4xl mx-auto px-4 text-center">
+            <h2 className="font-display-lg text-3xl md:text-5xl font-black uppercase tracking-widest mb-6">
+              Global Shipping Available
+            </h2>
+            <p className="text-lg md:text-xl font-medium mb-8">
+              We proudly ship to the USA, UK, Canada, Australia, and all across Europe. Fast, reliable, and trackable shipping so your cute companions reach you safely, no matter where you live!
+            </p>
+            <a href="/collections/all" className="inline-block bg-white text-[#00A896] font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:bg-gray-100 transition-colors shadow-lg">
+              Start Shopping
+            </a>
+          </div>
+        </section>
+
+        {/* Blog Section */}
+        <section className="py-20 bg-gray-50 border-y border-elegant-charcoal/5">
+          <div className="max-w-4xl mx-auto px-4 text-center">
+            <h2 className="font-display-lg text-3xl md:text-4xl text-elegant-charcoal font-black uppercase tracking-wide mb-6">
+              Explore Our Blog
+            </h2>
+            <p className="text-lg text-elegant-charcoal/70 mb-8 max-w-2xl mx-auto">
+              Dive deep into the kawaii lifestyle. Read about our latest collections, room decor tips, and behind-the-scenes stories on our official blog.
+            </p>
+            <a href="/blog" className="inline-block bg-digital-lavender text-white font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:opacity-90 transition-opacity shadow-md">
+              Read The Journal
+            </a>
+          </div>
+        </section>
 
         {/* Payment Methods */}
         <section className="py-16 max-w-container-max-width mx-auto px-4 md:px-margin-desktop">

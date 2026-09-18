@@ -90,17 +90,8 @@ export default async function Home() {
         {/* 7.5 Plushies Slider */}
         <ProductSlider title="PLUSHIES" products={displayPlushies} badgeText="BEST SELLER" linkUrl="/collections?category=plushies" />
 
-        {/* 8. Uniseoul Journey Section */}
-        <OurJourney />
-
-        {/* 12. Uniseoul Reels */}
-        <ReviewReels />
-
         {/* 12.5 Customers Choice Slider */}
         <ProductSlider title="CUSTOMERS CHOICE" products={trendingProducts} badgeText="LOVED" linkUrl="/collections?category=loved" />
-
-        {/* 13. Our Community */}
-        <OurCommunity />
 
         {/* 15. Mini Hero Banner */}
         <MiniHeroBanner products={trendingProducts} />

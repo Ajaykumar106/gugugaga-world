@@ -18,10 +18,10 @@ const BANNERS = [
     cta: "SHOP THE SALE",
   },
   { 
-    id: 3, src: "/images/hero_ad_new.png", alt: "New Kawaii Arrivals", href: "/collections/new",
-    title: "NEW ARRIVALS",
-    subtitle: "Premium Aesthetic Room Decor & Plushies",
-    cta: "EXPLORE NOW",
+    id: 3, src: "/images/penguin_lifestyle_hero.png", alt: "Premium Plushies Collection", href: "/collections/plushies",
+    title: "PREMIUM PLUSHIES",
+    subtitle: "Discover our best-selling companions for your bedroom",
+    cta: "SHOP PLUSHIES",
   }
 ];
 

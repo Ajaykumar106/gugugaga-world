@@ -26,8 +26,8 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
         title: product.title,
         handle: product.handle,
         image: product.featuredImage?.url || '',
-        price: product.priceRange?.minVariantPrice?.amount || '0',
-        currencyCode: product.priceRange?.minVariantPrice?.currencyCode || 'USD',
+        price: product.price?.amount || '0',
+        currencyCode: product.price?.currencyCode || 'USD',
       });
     }
   }, [product?.id]);

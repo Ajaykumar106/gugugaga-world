@@ -25,12 +25,12 @@ export default function ReviewReels() {
         </p>
       </div>
 
-      {/* Video Cards — Horizontal Scroll, 16:9 ratio */}
-      <div className="flex gap-4 md:gap-6 overflow-x-auto pl-6 pr-4 md:px-margin-desktop md:justify-center pb-6 hide-scrollbar snap-x snap-mandatory scroll-pl-6 md:scroll-pl-margin-desktop">
+      {/* Video Cards — Grid layout */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 px-4 md:px-margin-desktop max-w-container-max-width mx-auto">
         {REELS.map((reel) => (
           <div
             key={reel.id}
-            className="relative w-[300px] md:w-[400px] lg:w-[480px] flex-none aspect-video rounded-2xl md:rounded-[2rem] overflow-hidden snap-start cursor-pointer group bg-gray-100 shadow-md hover:shadow-xl transition-shadow border-[4px] border-white"
+            className="relative w-full aspect-video rounded-2xl overflow-hidden cursor-pointer group bg-gray-100 shadow-md hover:shadow-xl transition-shadow border-[4px] border-white"
           >
             {playingId === reel.id ? (
               <iframe
