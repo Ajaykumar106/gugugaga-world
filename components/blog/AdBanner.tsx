@@ -7,12 +7,12 @@ export default function AdBanner() {
         <p className="font-bold uppercase tracking-widest text-xs mb-2">Advertisement</p>
         <p className="text-sm">
           {/* AdSense Code Goes Here */}
-          &lt;ins className="adsbygoogle"
+          <ins className="adsbygoogle"
                style={{ display: 'block' }}
                data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                data-ad-slot="XXXXXXXXXX"
                data-ad-format="auto"
-               data-full-width-responsive="true"&gt;&lt;/ins&gt;
+               data-full-width-responsive="true"></ins>
         </p>
         <p className="text-xs mt-2 italic text-gray-400">Replace with your real Google AdSense code in components/blog/AdBanner.tsx</p>
       </div>
