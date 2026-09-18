@@ -80,7 +80,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
     "brand": { "@type": "Brand", "name": "Gugu Gaga World" },
     "offers": {
       "@type": "Offer",
-      "price": product.price?.amount || product.priceRange?.minVariantPrice?.amount,
+      "price": product.price?.amount || "0",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
       "url": `https://www.gugugagaworld.com/products/${product.handle}`
