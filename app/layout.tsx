@@ -57,6 +57,9 @@ export const metadata: Metadata = {
     description: "Shop premium penguin plushies & kawaii collectibles from Gugu Gaga World.",
     images: ["/opengraph-image.png"],
   },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
+  },
   robots: {
     index: true,
     follow: true,
