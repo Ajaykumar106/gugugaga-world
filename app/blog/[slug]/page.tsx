@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
+import AdBanner from '@/components/blog/AdBanner';
 import { BLOG_POSTS } from '../data';
 
 export function generateStaticParams() {
@@ -58,11 +59,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           />
         </div>
 
+        <AdBanner />
+
         {/* Article Content */}
         <article 
           className="prose prose-lg prose-stone max-w-none prose-headings:font-serif prose-headings:font-medium prose-a:text-digital-lavender hover:prose-a:text-stone-900 transition-colors"
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
+
+        <AdBanner />
 
         {/* Back to Blog */}
         <div className="mt-16 pt-8 border-t border-stone-200 text-center">

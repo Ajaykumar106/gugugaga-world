@@ -222,7 +222,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
       {/* Product Grid / List view */}
       <section className="py-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
         {viewMode === 'grid' ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 md:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-3 md:gap-5">
             {filteredProducts.length === 0 ? (
               <div className="col-span-full pb-16">
                 <div className="py-16 text-center">
@@ -245,9 +245,9 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                     <h2 className="text-2xl md:text-3xl font-display-lg text-elegant-charcoal uppercase tracking-widest font-extrabold">YOU MAY ALSO LIKE</h2>
                     <p className="text-on-surface-variant mt-2">Explore our selection of items curated just for you.</p>
                   </div>
-                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 md:gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-3 md:gap-5">
                     {products.slice(0, 16).map((product) => (
-                      <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+                      <div key={product.id} className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                         <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
                           <div className="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
                             {product.image ? (
@@ -298,9 +298,9 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
               </div>
             ) : (
               filteredProducts.map((product) => (
-                <div key={product.id} className="group bg-white border border-outline-variant/30 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+                <div key={product.id} className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                   <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-[#F8F7F9]">
                       {product.image ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img 
@@ -310,30 +310,30 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                           loading="lazy"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-outline-variant/20">
-                          <span className="material-symbols-outlined text-4xl text-on-surface-variant">image</span>
+                        <div className="w-full h-full flex items-center justify-center bg-gray-100">
+                          <span className="material-symbols-outlined text-4xl text-gray-300">image</span>
                         </div>
                       )}
                       {(() => {
                         const isTrending = activeCategory.toLowerCase() === 'trending' || product.tags?.some((t: string) => t.toLowerCase() === 'trending');
                         const isNew = activeCategory.toLowerCase() === 'new' || product.tags?.some((t: string) => t.toLowerCase() === 'new');
-                        if (isTrending) return <span className="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs z-10 tracking-widest">TRENDING</span>;
-                        if (isNew) return <span className="absolute top-2 left-2 bg-blue-500 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs z-10 tracking-widest">NEW</span>;
+                        if (isTrending) return <span className="absolute top-2 left-2 bg-red-500 text-white text-[9px] font-extrabold uppercase px-2 py-1 rounded shadow-xs z-10 tracking-widest">TRENDING</span>;
+                        if (isNew) return <span className="absolute top-2 left-2 bg-blue-500 text-white text-[9px] font-extrabold uppercase px-2 py-1 rounded shadow-xs z-10 tracking-widest">NEW</span>;
                         return null;
                       })()}
                       <button 
                         onClick={(e) => handleAddToCart(e, product.id)}
-                        className="absolute bottom-4 right-4 w-12 h-12 bg-digital-lavender text-white rounded-full shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:scale-110"
+                        className="absolute bottom-2 right-2 w-10 h-10 bg-white/95 backdrop-blur text-gray-900 rounded-full shadow-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:scale-110 hover:text-[#00A896]"
                       >
-                        <span className="material-symbols-outlined">{addingId === product.id ? 'check' : 'shopping_bag'}</span>
+                        <span className="material-symbols-outlined text-lg">{addingId === product.id ? 'check' : 'shopping_bag'}</span>
                       </button>
                     </div>
-                    <div className="p-2 md:p-4 flex flex-col flex-1">
-                      <h4 className="font-headline-md text-[13px] md:text-xl text-elegant-charcoal mb-1 md:mb-2 leading-tight line-clamp-2" title={product.title}>{truncateTitle(product.title, 55)}</h4>
-                      <div className="flex items-center gap-1.5 md:gap-2 mb-2 md:mb-4">
-                        <span className="font-headline-md text-sm md:text-xl text-elegant-charcoal font-bold">{product.price}</span>
+                    <div className="p-2 md:p-3 flex flex-col flex-1">
+                      <h4 className="font-bold text-[11px] md:text-sm text-elegant-charcoal mb-1 leading-tight line-clamp-2 hover:text-[#00A896] transition-colors" title={product.title}>{truncateTitle(product.title, 40)}</h4>
+                      <div className="flex items-center gap-1.5 md:gap-2 mt-auto">
+                        <span className="text-[13px] md:text-base text-elegant-charcoal font-extrabold">{product.price}</span>
                         {product.compareAtPrice && (
-                          <span className="text-sm text-on-surface-variant line-through">{product.compareAtPrice}</span>
+                          <span className="text-[10px] md:text-xs text-gray-400 line-through font-medium">{product.compareAtPrice}</span>
                         )}
                       </div>
                     </div>

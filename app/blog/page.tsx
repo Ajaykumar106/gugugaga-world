@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
+import AdBanner from '@/components/blog/AdBanner';
 import { BLOG_POSTS } from './data';
 
 export const metadata = {
@@ -28,7 +29,9 @@ export default function BlogPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <AdBanner />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-8">
           {BLOG_POSTS.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col bg-white rounded-[2rem] overflow-hidden shadow-sm border border-stone-100 hover:shadow-xl transition-all duration-300">
               <article className="flex flex-col h-full">

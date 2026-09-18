@@ -160,14 +160,14 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                   </div>
                 </a>
 
-                <div className="flex flex-col gap-1 px-1 mb-3 flex-grow">
+                <div className="flex flex-col gap-1 px-1 mb-2 flex-grow">
                   <StarRating />
-                  <a href={`/products/${product.handle}`} className="font-bold text-[13px] md:text-[15px] text-elegant-charcoal line-clamp-2 hover:text-[#00A896] transition-colors min-h-[38px] md:min-h-[44px] leading-tight mt-1">
-                    {product.title}
+                  <a href={`/products/${product.handle}`} className="font-bold text-[11px] md:text-sm text-elegant-charcoal line-clamp-2 hover:text-[#00A896] transition-colors leading-tight mt-1" title={product.title}>
+                    {product.title.length > 40 ? product.title.substring(0, 40) + '...' : product.title}
                   </a>
                   
-                  <div className="flex items-center gap-2 mt-1 flex-wrap">
-                    <span className="text-[14px] md:text-[16px] font-extrabold text-[#00A896]">
+                  <div className="flex items-center gap-1.5 md:gap-2 mt-auto">
+                    <span className="text-[13px] md:text-base font-extrabold text-elegant-charcoal">
                       ${parseFloat(product.price?.amount || '0').toFixed(2)}
                     </span>
                     {hasCompareAt && (

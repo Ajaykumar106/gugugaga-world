@@ -64,7 +64,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
   const [product, policies, allProducts] = await Promise.all([
     getProductByHandle(handle),
     getShopPolicies(),
-    getProducts(10)
+    getProducts(24)
   ]);
 
   if (!product) {
