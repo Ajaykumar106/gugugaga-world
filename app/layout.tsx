@@ -60,6 +60,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
+    other: {
+      "google-adsense-account": "ca-pub-6601132231357684",
+    },
   },
   robots: {
     index: true,
