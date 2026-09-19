@@ -71,47 +71,42 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
             return (
               <div
                 key={product.id}
-                className={`group relative min-w-[120px] w-[120px] md:min-w-[260px] md:w-[260px] aspect-[3/4] rounded-3xl md:rounded-[2.5rem] ${bgColor} overflow-visible snap-start shrink-0 flex items-center justify-center`}
+                className="group relative min-w-[140px] w-[140px] md:min-w-[220px] md:w-[220px] snap-start shrink-0 flex flex-col"
               >
                 {/* Product Image */}
-                <Link href={`/products/${product.handle}`} className="absolute inset-0 z-10">
+                <Link href={`/products/${product.handle}`} className={`relative aspect-[4/5] rounded-xl overflow-hidden mb-3 ${bgColor} block`}>
                   <Image
                     src={imgUrl}
                     alt={product.title}
                     fill
-                    className="object-contain p-4 md:p-8 group-hover:scale-105 transition-transform duration-700 drop-shadow-xl"
-                    sizes="(max-width: 600px) 160px, 260px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    sizes="(max-width: 600px) 140px, 220px"
                   />
+                  {/* NEW Badge */}
+                  <div className="absolute top-2 left-2 z-10 bg-white text-[#00A896] text-[8px] md:text-[10px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider shadow-sm">
+                    NEW
+                  </div>
                 </Link>
 
-                {/* NEW Badge */}
-                <div className="absolute top-3 left-3 md:top-6 md:left-6 z-20 w-8 h-8 md:w-12 md:h-12 bg-white text-[#00A896] rounded-full flex items-center justify-center shadow-lg pointer-events-none transform -rotate-12 border border-dashed border-[#00A896] md:border-2">
-                  <span className="font-bold text-[8px] md:text-xs uppercase tracking-widest leading-none text-center">NEW</span>
-                </div>
-
-                {/* Big 3D Category Text Bottom Left */}
-                <div className="absolute bottom-3 left-3 md:bottom-6 md:left-6 z-20 pointer-events-none">
-                  <span 
-                    className="font-display-lg text-xl md:text-4xl text-white font-black tracking-widest uppercase"
-                    style={{ WebkitTextStroke: '1px #005C53', textShadow: '2px 2px 0px rgba(0,0,0,0.15)' }}
-                  >
-                    {categoryLabel}
-                  </span>
-                </div>
-
-                {/* Arrow Icon Button Bottom Right */}
-                <div className="absolute bottom-3 right-3 md:bottom-6 md:right-6 z-20 w-8 h-8 md:w-10 md:h-10 bg-white rounded-full flex items-center justify-center shadow-md group-hover:scale-0 transition-transform duration-300">
-                  <span className="material-symbols-outlined text-sm md:text-base text-[#00A896]">north_east</span>
-                </div>
-
-                {/* Hover Pop-up White Box Bottom Right */}
-                <div className="absolute -bottom-6 -right-2 md:-right-6 z-30 bg-white p-4 rounded-2xl shadow-xl w-[260px] opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 flex items-center gap-4">
-                  <div className="w-12 h-12 relative bg-gray-50 rounded-lg shrink-0 overflow-hidden">
-                    <Image src={imgUrl} alt={product.title} fill className="object-cover" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-xs text-elegant-charcoal truncate">{product.title}</h4>
-                    <p className="text-xs font-bold text-elegant-charcoal/70 mt-1">{price}</p>
+                {/* Product Info */}
+                <div className="flex flex-col px-1">
+                  <h3 className="font-bold text-xs md:text-sm text-elegant-charcoal line-clamp-2 mb-1 group-hover:text-[#00A896] transition-colors">
+                    {product.title}
+                  </h3>
+                  <div className="flex flex-col mt-auto pt-1">
+                    <div className="flex items-center gap-1.5">
+                      {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
+                        <span className="text-[10px] md:text-xs font-black text-[#CC0C39] bg-[#CC0C39]/10 px-1 py-0.5 rounded">
+                          -{Math.round(((parseFloat(product.compareAtPrice.amount) - parseFloat(product.price?.amount || '0')) / parseFloat(product.compareAtPrice.amount)) * 100)}%
+                        </span>
+                      )}
+                      <span className="text-[14px] md:text-lg font-extrabold text-elegant-charcoal leading-none">{price}</span>
+                    </div>
+                    {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
+                      <span className="text-[10px] md:text-xs text-gray-500 line-through mt-0.5">
+                        M.R.P: {formatPrice(product.compareAtPrice.amount, product.compareAtPrice.currencyCode)}
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>

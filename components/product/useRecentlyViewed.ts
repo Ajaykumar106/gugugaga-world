@@ -8,6 +8,7 @@ export interface ViewedProduct {
   handle: string;
   image: string;
   price: string;
+  compareAtPrice?: string;
   currencyCode: string;
 }
 

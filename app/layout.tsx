@@ -4,6 +4,7 @@ import { CartProvider } from "@/components/CartContext";
 import { CurrencyProvider } from "@/components/CurrencyContext";
 import CartDrawer from "@/components/CartDrawer";
 import NewsletterPopup from "@/components/home/NewsletterPopup";
+import SalesPopup from "@/components/SalesPopup";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -116,6 +117,7 @@ export default function RootLayout({
               {children}
               <CartDrawer />
               <NewsletterPopup />
+              <SalesPopup />
             </SoundProvider>
           </CartProvider>
         </CurrencyProvider>

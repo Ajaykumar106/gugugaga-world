@@ -59,11 +59,8 @@ export default function RecentlyViewed() {
         >
           {viewedItems.map((product) => {
             const imgUrl = product.image || '/products/plush.png';
-            const priceNum = parseFloat(product.price);
-            
-            // If currency is USD, we format directly. Otherwise formatPrice from context assumes USD input.
-            // Wait, we are storing the RAW shopify price which is usually USD if store is USD.
-            const displayPrice = contextFormatPrice(priceNum);
+            const priceNum = parseFloat(product.price || '0');
+            const displayPrice = (isNaN(priceNum) || priceNum <= 0) ? "..." : contextFormatPrice(priceNum);
             
             return (
               <Link
@@ -87,7 +84,14 @@ export default function RecentlyViewed() {
                   </div>
                 </div>
                 <h3 className="font-bold text-elegant-charcoal text-[11px] md:text-sm leading-tight line-clamp-2 mb-1 group-hover:text-[#00A896] transition-colors">{product.title}</h3>
-                <p className="font-bold text-elegant-charcoal/70 text-xs md:text-sm">{displayPrice}</p>
+                <div className="flex items-center gap-2">
+                  <p className="font-extrabold text-elegant-charcoal/80 text-xs md:text-sm">{displayPrice}</p>
+                  {product.compareAtPrice && parseFloat(product.compareAtPrice) > priceNum && (
+                    <p className="text-[10px] md:text-xs text-gray-400 line-through">
+                      {contextFormatPrice(parseFloat(product.compareAtPrice))}
+                    </p>
+                  )}
+                </div>
               </Link>
             );
           })}

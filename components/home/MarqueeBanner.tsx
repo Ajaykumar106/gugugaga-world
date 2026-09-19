@@ -3,13 +3,12 @@
 import React from 'react';
 
 const CATEGORIES = [
-  "PLUSHIES",
-  "KAWAII",
+  "FREE WORLDWIDE SHIPPING 🌍",
   "NEW IN",
-  "TRENDING",
+  "TRENDING NOW",
+  "50% OFF FLASH SALE 🔥",
   "GUGU GAGA WORLD",
-  "GUGU GAGA @GuguGagaCN",
-  "HOME DECOR",
+  "OVER 10,000 HAPPY CUSTOMERS ⭐",
   "CUTE GIFTS",
 ];
 

@@ -48,8 +48,13 @@ export default function RelatedProducts({ products, title = "YOU MAY ALSO LIKE",
                 <h3 className="font-bold text-[11px] md:text-sm text-elegant-charcoal leading-tight line-clamp-2 mb-1 group-hover:text-[#00A896] transition-colors" title={product.title}>
                   {product.title.length > 40 ? product.title.substring(0, 40) + '...' : product.title}
                 </h3>
-                <div className="mt-auto">
+                <div className="mt-auto flex items-center gap-2">
                   <p className="font-extrabold text-[13px] md:text-base text-elegant-charcoal">{price}</p>
+                  {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
+                    <p className="text-[11px] md:text-xs text-gray-400 line-through">
+                      {formatPrice(product.compareAtPrice.amount, product.compareAtPrice.currencyCode)}
+                    </p>
+                  )}
                 </div>
               </div>
             </Link>

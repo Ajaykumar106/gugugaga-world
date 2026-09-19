@@ -148,7 +148,7 @@ export default function ProductNav() {
           {/* Center — Logo */}
           <Link
             href="/"
-            className="font-display-lg text-xl font-bold text-elegant-charcoal tracking-tight absolute left-1/2 -translate-x-1/2"
+            className="font-display-lg text-lg md:text-xl font-bold text-elegant-charcoal tracking-tight flex-1 text-center truncate px-2"
           >
             Gugu Gaga World
           </Link>

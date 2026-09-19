@@ -265,8 +265,8 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                             {(() => {
                               const isTrending = product.tags?.some((t: string) => t.toLowerCase() === 'trending');
                               const isNew = product.tags?.some((t: string) => t.toLowerCase() === 'new');
-                              if (isTrending) return <span className="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs z-10 tracking-widest">TRENDING</span>;
-                              if (isNew) return <span className="absolute top-2 left-2 bg-blue-500 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs z-10 tracking-widest">NEW</span>;
+                              if (isTrending) return <span className="absolute top-2 left-2 bg-red-500 text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full shadow-xs z-10 tracking-wider">TRENDING</span>;
+                              if (isNew) return <span className="absolute top-2 left-2 bg-blue-500 text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full shadow-xs z-10 tracking-wider">NEW</span>;
                               return null;
                             })()}
                             <button 
@@ -281,12 +281,17 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                             <h3 className="font-body-md font-semibold text-elegant-charcoal text-sm md:text-base line-clamp-2 mb-1 group-hover:text-digital-lavender transition-colors">
                               {product.title}
                             </h3>
-                            <div className="mt-auto flex items-center gap-2">
-                              <span className="font-bold text-digital-lavender text-sm md:text-base">{product.price}</span>
+                            <div className="flex flex-col mt-auto pt-1">
+                              <div className="flex items-center gap-1.5">
+                                {product.compareAtPrice && (
+                                  <span className="text-[10px] md:text-xs font-black text-[#CC0C39] bg-[#CC0C39]/10 px-1 py-0.5 rounded">
+                                    SALE
+                                  </span>
+                                )}
+                                <span className="text-[13px] md:text-base text-elegant-charcoal font-extrabold leading-none">{product.price}</span>
+                              </div>
                               {product.compareAtPrice && (
-                                <span className="text-xs md:text-sm text-on-surface-variant line-through decoration-on-surface-variant/50">
-                                  {product.compareAtPrice}
-                                </span>
+                                <span className="text-[10px] md:text-xs text-gray-500 line-through mt-0.5 font-medium">M.R.P: {product.compareAtPrice}</span>
                               )}
                             </div>
                           </div>
@@ -317,8 +322,8 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                       {(() => {
                         const isTrending = activeCategory.toLowerCase() === 'trending' || product.tags?.some((t: string) => t.toLowerCase() === 'trending');
                         const isNew = activeCategory.toLowerCase() === 'new' || product.tags?.some((t: string) => t.toLowerCase() === 'new');
-                        if (isTrending) return <span className="absolute top-2 left-2 bg-red-500 text-white text-[9px] font-extrabold uppercase px-2 py-1 rounded shadow-xs z-10 tracking-widest">TRENDING</span>;
-                        if (isNew) return <span className="absolute top-2 left-2 bg-blue-500 text-white text-[9px] font-extrabold uppercase px-2 py-1 rounded shadow-xs z-10 tracking-widest">NEW</span>;
+                        if (isTrending) return <span className="absolute top-2 left-2 bg-red-500 text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-xs z-10 tracking-wider">TRENDING</span>;
+                        if (isNew) return <span className="absolute top-2 left-2 bg-blue-500 text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-xs z-10 tracking-wider">NEW</span>;
                         return null;
                       })()}
                       <button 
@@ -330,10 +335,17 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                     </div>
                     <div className="p-2 md:p-3 flex flex-col flex-1">
                       <h4 className="font-bold text-[11px] md:text-sm text-elegant-charcoal mb-1 leading-tight line-clamp-2 hover:text-[#00A896] transition-colors" title={product.title}>{truncateTitle(product.title, 40)}</h4>
-                      <div className="flex items-center gap-1.5 md:gap-2 mt-auto">
-                        <span className="text-[13px] md:text-base text-elegant-charcoal font-extrabold">{product.price}</span>
+                      <div className="flex flex-col mt-auto pt-1">
+                        <div className="flex items-center gap-1.5">
+                          {product.compareAtPrice && (
+                            <span className="text-[10px] md:text-xs font-black text-[#CC0C39] bg-[#CC0C39]/10 px-1 py-0.5 rounded">
+                              SALE
+                            </span>
+                          )}
+                          <span className="text-[13px] md:text-base text-elegant-charcoal font-extrabold leading-none">{product.price}</span>
+                        </div>
                         {product.compareAtPrice && (
-                          <span className="text-[10px] md:text-xs text-gray-400 line-through font-medium">{product.compareAtPrice}</span>
+                          <span className="text-[10px] md:text-xs text-gray-500 line-through mt-0.5 font-medium">M.R.P: {product.compareAtPrice}</span>
                         )}
                       </div>
                     </div>

@@ -4,18 +4,15 @@ import React, { useRef, useState } from 'react';
 
 import { useCart } from '../CartContext';
 import WishlistButton from '../wishlist/WishlistButton';
+import Link from 'next/link';
+
+import { formatPrice } from '@/lib/shopify';
 
 interface ProductSliderProps {
   title: string;
   products: any[];
   badgeText?: string;
   linkUrl?: string;
-}
-
-function formatPrice(amount: string | number): string {
-  const num = typeof amount === 'string' ? parseFloat(amount) : amount;
-  if (isNaN(num)) return '$0.00';
-  return `$${num.toFixed(2)}`;
 }
 
 export function StarRating() {
@@ -131,7 +128,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                 key={product.id}
                 className="flex flex-col min-w-[140px] md:min-w-[200px] lg:min-w-[220px] w-[140px] md:w-[200px] lg:w-[220px] snap-start group bg-transparent transition-all duration-500"
               >
-                <a href={`/products/${product.handle}`} className="block relative aspect-[4/5] bg-[#F8F7F9] rounded-3xl overflow-hidden mb-4 shadow-sm group-hover:shadow-xl active:scale-95 transition-all duration-300">
+                <Link href={`/products/${product.handle}`} className="block relative aspect-[4/5] bg-[#F8F7F9] rounded-xl overflow-hidden mb-4 shadow-sm group-hover:shadow-xl active:scale-95 transition-all duration-300">
                   {firstImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -148,37 +145,39 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                   
                   {badgeText && (
                     <div className="absolute top-2 left-2 md:top-3 md:left-3 z-10 flex flex-col gap-1">
-                      <span className="bg-digital-lavender text-white text-[9px] md:text-[10px] font-extrabold px-2 py-1 md:px-2.5 md:py-1 rounded shadow-sm uppercase tracking-widest leading-none">
+                      <span className="bg-digital-lavender text-white text-[8px] md:text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow-sm uppercase tracking-wider leading-none">
                         {badgeText}
                       </span>
                     </div>
                   )}
 
                   {/* Wishlist Button */}
-                  <div className="absolute top-2 right-2 md:top-3 md:right-3 z-20">
+                  <div className="absolute top-2 right-2 md:top-3 md:right-3 z-20" onClick={(e) => e.preventDefault()}>
                     <WishlistButton productId={product.id} className="w-8 h-8 md:w-9 md:h-9 bg-white/95 backdrop-blur text-gray-300 hover:text-red-500 rounded-full shadow-sm flex items-center justify-center transition-colors" iconClassName="text-[16px] md:text-[18px]" />
                   </div>
-                </a>
+                </Link>
 
                 <div className="flex flex-col gap-1 px-1 mb-2 flex-grow">
                   <StarRating />
-                  <a href={`/products/${product.handle}`} className="font-bold text-[11px] md:text-sm text-elegant-charcoal line-clamp-2 hover:text-[#00A896] transition-colors leading-tight mt-1" title={product.title}>
+                  <Link href={`/products/${product.handle}`} className="font-bold text-[11px] md:text-sm text-elegant-charcoal line-clamp-2 hover:text-[#00A896] transition-colors leading-tight mt-1" title={product.title}>
                     {product.title.length > 40 ? product.title.substring(0, 40) + '...' : product.title}
-                  </a>
+                  </Link>
                   
-                  <div className="flex items-center gap-1.5 md:gap-2 mt-auto">
-                    <span className="text-[13px] md:text-base font-extrabold text-elegant-charcoal">
-                      ${parseFloat(product.price?.amount || '0').toFixed(2)}
-                    </span>
+                  <div className="flex flex-col mt-auto pt-1">
+                    <div className="flex items-center gap-1.5">
+                      {hasCompareAt && (
+                        <span className="text-[10px] md:text-xs font-black text-[#CC0C39] bg-[#CC0C39]/10 px-1 py-0.5 rounded">
+                          -{Math.round(((cappedCompareAt - parseFloat(product.price?.amount || '0')) / cappedCompareAt) * 100)}%
+                        </span>
+                      )}
+                      <span className="text-[14px] md:text-lg font-extrabold text-elegant-charcoal leading-none">
+                        {product.price ? formatPrice(product.price.amount, product.price.currencyCode) : '$0.00'}
+                      </span>
+                    </div>
                     {hasCompareAt && (
-                      <>
-                        <span className="text-[11px] md:text-[12px] text-gray-400 line-through decoration-gray-300 font-medium">
-                          ${cappedCompareAt.toFixed(2)}
-                        </span>
-                        <span className="text-[9px] font-extrabold text-[#FF5A5F] bg-[#FF5A5F]/10 px-1.5 py-0.5 rounded uppercase tracking-wider hidden md:inline-block">
-                          SALE
-                        </span>
-                      </>
+                      <span className="text-[10px] md:text-xs text-gray-500 line-through mt-0.5">
+                        M.R.P: {formatPrice(cappedCompareAt.toString(), product.price?.currencyCode || 'USD')}
+                      </span>
                     )}
                   </div>
                 </div>
