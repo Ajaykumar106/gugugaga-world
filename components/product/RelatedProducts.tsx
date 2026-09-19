@@ -32,7 +32,7 @@ export default function RelatedProducts({ products, title = "YOU MAY ALSO LIKE",
             <Link
               key={product.id}
               href={`/products/${product.handle}`}
-              className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full"
+              className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full"
             >
               <div className="aspect-square relative bg-[#F8F7F9] overflow-hidden">
                 <Image

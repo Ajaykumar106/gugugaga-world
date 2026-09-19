@@ -74,7 +74,7 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
                 className="group relative min-w-[130px] w-[130px] md:min-w-[180px] md:w-[180px] snap-start shrink-0 flex flex-col"
               >
                 {/* Product Image */}
-                <Link href={`/products/${product.handle}`} className={`relative aspect-square rounded-sm overflow-hidden mb-3 ${bgColor} block shadow-sm`}>
+                <Link href={`/products/${product.handle}`} className={`relative aspect-square rounded-2xl overflow-hidden mb-3 ${bgColor} block shadow-sm`}>
                   <Image
                     src={imgUrl}
                     alt={product.title}
@@ -82,10 +82,18 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                     sizes="(max-width: 600px) 140px, 220px"
                   />
-                  {/* NEW Badge */}
-                  <div className="absolute top-2 left-2 z-10 bg-white text-[#00A896] text-[8px] md:text-[10px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider shadow-sm">
-                    NEW
-                  </div>
+                  {(() => {
+                    let displayBadge = '';
+                    if (product.tags?.some((t: string) => t.toLowerCase() === 'trending')) displayBadge = 'TRENDING';
+                    else if (product.tags?.some((t: string) => t.toLowerCase() === 'new')) displayBadge = 'NEW';
+                    else displayBadge = 'NEW'; // default for this slider
+                    
+                    return (
+                      <div className="absolute top-2 left-2 z-10 bg-elegant-charcoal text-white text-[8px] md:text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow-sm uppercase tracking-wider">
+                        {displayBadge}
+                      </div>
+                    );
+                  })()}
                 </Link>
 
                 {/* Product Info */}

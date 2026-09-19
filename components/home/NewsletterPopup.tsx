@@ -36,7 +36,6 @@ export default function NewsletterPopup() {
       formData.append('email', email);
       await submitNewsletter(formData);
       setIsSubmitted(true);
-      alert('Thank you for registering! Use code GUGU10 for 10% off your first order.');
       setTimeout(() => {
         closePopup();
       }, 3000);
@@ -80,21 +79,21 @@ export default function NewsletterPopup() {
         {/* Right Side: Content */}
         <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
           {isSubmitted ? (
-            <div className="text-center animate-fade-in">
+            <div className="text-center animate-fade-in py-8">
               <span className="material-symbols-outlined text-6xl text-[#00A896] mb-4">check_circle</span>
-              <h2 className="font-display-lg text-3xl text-elegant-charcoal font-black uppercase mb-2">Welcome!</h2>
+              <h2 className="font-display-lg text-3xl text-elegant-charcoal font-black uppercase mb-2">You're Subscribed!</h2>
               <p className="font-body-md text-elegant-charcoal/70">
-                Keep an eye on your inbox for your exclusive discount.
+                Welcome to the VIP club. Keep an eye on your inbox for our latest cute drops!
               </p>
             </div>
           ) : (
             <>
-              <p className="text-xs font-bold tracking-widest text-[#00A896] uppercase mb-2">Exclusive Offer</p>
+              <p className="text-xs font-bold tracking-widest text-[#00A896] uppercase mb-2">Join the VIP Club</p>
               <h2 className="font-display-lg text-3xl md:text-4xl text-elegant-charcoal font-black uppercase mb-4 leading-tight">
-                Unlock 10% Off Your First Order
+                Unlock Secret Offers & Updates
               </h2>
               <p className="font-body-md text-elegant-charcoal/70 mb-8 leading-relaxed">
-                Join the Gugu Gaga World family! Get early access to new drops, cute giveaways, and exclusive discounts.
+                Join the Gugu Gaga World family! Get early access to new drops, cute giveaways, and exclusive VIP events.
               </p>
 
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -108,14 +107,15 @@ export default function NewsletterPopup() {
                 />
                 <button
                   type="submit"
-                  className="w-full bg-elegant-charcoal text-white rounded-xl py-4 font-bold text-sm uppercase tracking-widest hover:bg-black transition-all active:scale-95"
+                  disabled={isLoading}
+                  className="w-full bg-elegant-charcoal text-white rounded-xl py-4 font-bold text-sm uppercase tracking-widest hover:bg-black transition-all active:scale-95 disabled:opacity-70"
                 >
-                  GET MY 10% OFF
+                  {isLoading ? 'SUBSCRIBING...' : 'JOIN NOW'}
                 </button>
               </form>
               
               <button onClick={closePopup} className="mt-6 text-xs text-elegant-charcoal/50 hover:text-elegant-charcoal uppercase tracking-widest underline decoration-1 underline-offset-4 transition-colors text-center w-full">
-                No thanks, I prefer paying full price
+                No thanks, maybe later
               </button>
             </>
           )}

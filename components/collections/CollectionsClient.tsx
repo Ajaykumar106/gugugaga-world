@@ -296,7 +296,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
               </div>
             ) : (
               filteredProducts.map((product) => (
-                <div key={product.id} className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div key={product.id} className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                   <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
                     <div className="relative aspect-square overflow-hidden bg-[#F8F7F9]">
                       {product.image ? (
@@ -313,11 +313,16 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                         </div>
                       )}
                       {(() => {
-                        const isTrending = activeCategory.toLowerCase() === 'trending' || product.tags?.some((t: string) => t.toLowerCase() === 'trending');
-                        const isNew = activeCategory.toLowerCase() === 'new' || product.tags?.some((t: string) => t.toLowerCase() === 'new');
-                        if (isTrending) return <span className="absolute top-2 left-2 bg-red-500 text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-xs z-10 tracking-wider">TRENDING</span>;
-                        if (isNew) return <span className="absolute top-2 left-2 bg-blue-500 text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-xs z-10 tracking-wider">NEW</span>;
-                        return null;
+                        let displayBadge = '';
+                        if (activeCategory.toLowerCase() === 'trending' || product.tags?.some((t: string) => t.toLowerCase() === 'trending')) displayBadge = 'TRENDING';
+                        else if (activeCategory.toLowerCase() === 'new' || product.tags?.some((t: string) => t.toLowerCase() === 'new')) displayBadge = 'NEW';
+                        
+                        if (!displayBadge) return null;
+                        return (
+                          <span className="absolute top-2 left-2 bg-elegant-charcoal text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm z-10 tracking-wider">
+                            {displayBadge}
+                          </span>
+                        );
                       })()}
                       <button 
                         onClick={(e) => handleAddToCart(e, product.id)}

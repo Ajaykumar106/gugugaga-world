@@ -128,7 +128,7 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                 key={product.id}
                 className="flex flex-col min-w-[130px] md:min-w-[180px] lg:min-w-[200px] w-[130px] md:w-[180px] lg:w-[200px] snap-start group bg-transparent transition-all duration-500"
               >
-                <Link href={`/products/${product.handle}`} className="block relative aspect-square bg-[#F8F7F9] rounded-sm overflow-hidden mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
+                <Link href={`/products/${product.handle}`} className="block relative aspect-square bg-[#F8F7F9] rounded-2xl overflow-hidden mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
                   {firstImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -143,13 +143,22 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                     </div>
                   )}
                   
-                  {badgeText && (
-                    <div className="absolute top-2 left-2 md:top-3 md:left-3 z-10 flex flex-col gap-1">
-                      <span className="bg-digital-lavender text-white text-[8px] md:text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow-sm uppercase tracking-wider leading-none">
-                        {badgeText}
-                      </span>
-                    </div>
-                  )}
+                  
+                  {(() => {
+                    let displayBadge = badgeText;
+                    if (!displayBadge && product.tags) {
+                      if (product.tags.some((t: string) => t.toLowerCase() === 'trending')) displayBadge = 'TRENDING';
+                      else if (product.tags.some((t: string) => t.toLowerCase() === 'new')) displayBadge = 'NEW';
+                    }
+                    if (!displayBadge) return null;
+                    return (
+                      <div className="absolute top-2 left-2 md:top-3 md:left-3 z-10 flex flex-col gap-1">
+                        <span className="bg-elegant-charcoal text-white text-[8px] md:text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow-sm uppercase tracking-wider leading-none">
+                          {displayBadge}
+                        </span>
+                      </div>
+                    );
+                  })()}
 
                   {/* Wishlist Button */}
                   <div className="absolute top-2 right-2 md:top-3 md:right-3 z-20" onClick={(e) => e.preventDefault()}>

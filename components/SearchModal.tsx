@@ -115,7 +115,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         onClick={onClose}
                         className="group flex flex-col snap-start bg-transparent transition-all duration-300"
                       >
-                        <div className="block relative aspect-square bg-[#F8F7F9] rounded-sm overflow-hidden mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
+                        <div className="block relative aspect-square bg-[#F8F7F9] rounded-2xl overflow-hidden mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
                           {imageSrc ? (
                             <Image src={imageSrc} alt={product.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                           ) : (
@@ -166,7 +166,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           onClick={onClose}
                           className="group flex flex-col snap-start bg-transparent transition-all duration-300"
                         >
-                          <div className="block relative aspect-square bg-[#F8F7F9] rounded-sm overflow-hidden mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
+                          <div className="block relative aspect-square bg-[#F8F7F9] rounded-2xl overflow-hidden mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
                             {imageSrc ? (
                               <Image src={imageSrc} alt={product.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                             ) : (

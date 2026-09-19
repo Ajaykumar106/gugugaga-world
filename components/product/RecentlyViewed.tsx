@@ -68,7 +68,7 @@ export default function RecentlyViewed() {
                 href={`/products/${product.handle}`}
                 className="group w-[140px] md:w-[200px] shrink-0 snap-start block"
               >
-                <div className="aspect-square relative bg-gray-100 rounded-sm overflow-hidden mb-3 md:mb-4 shadow-sm">
+                <div className="aspect-square relative bg-gray-100 rounded-2xl overflow-hidden mb-3 md:mb-4 shadow-sm">
                   <Image
                     src={imgUrl}
                     alt={product.title}
