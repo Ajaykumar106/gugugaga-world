@@ -18,10 +18,10 @@ const BANNERS = [
     cta: "SHOP THE SALE",
   },
   { 
-    id: 3, src: "/images/penguin_lifestyle_hero.png", alt: "Premium Plushies Collection", href: "/collections/plushies",
-    title: "PREMIUM PLUSHIES",
-    subtitle: "Discover our best-selling companions for your bedroom",
-    cta: "SHOP PLUSHIES",
+    id: 3, src: "/images/penguin_apparel_hero.png", alt: "Trending Now Flash Sale", href: "/collections/trending",
+    title: "FLAT 40% OFF - TRENDING NOW",
+    subtitle: "Grab the most viral Kawaii products before they sell out!",
+    cta: "GRAB THE DEAL",
   }
 ];
 
