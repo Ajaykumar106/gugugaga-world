@@ -32,9 +32,9 @@ export default function RelatedProducts({ products, title = "YOU MAY ALSO LIKE",
             <Link
               key={product.id}
               href={`/products/${product.handle}`}
-              className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full"
+              className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full"
             >
-              <div className="aspect-[4/5] relative bg-[#F8F7F9] overflow-hidden">
+              <div className="aspect-square relative bg-[#F8F7F9] overflow-hidden">
                 <Image
                   src={imgUrl}
                   alt={product.title}
@@ -48,12 +48,12 @@ export default function RelatedProducts({ products, title = "YOU MAY ALSO LIKE",
                 <h3 className="font-bold text-[11px] md:text-sm text-elegant-charcoal leading-tight line-clamp-2 mb-1 group-hover:text-[#00A896] transition-colors" title={product.title}>
                   {product.title.length > 40 ? product.title.substring(0, 40) + '...' : product.title}
                 </h3>
-                <div className="mt-auto flex items-center gap-2">
-                  <p className="font-extrabold text-[13px] md:text-base text-elegant-charcoal">{price}</p>
+                <div className="flex items-center gap-1.5 mt-auto pt-1">
+                  <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">{price}</span>
                   {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
-                    <p className="text-[11px] md:text-xs text-gray-400 line-through">
+                    <span className="text-[11px] md:text-xs text-gray-500 line-through">
                       {formatPrice(product.compareAtPrice.amount, product.compareAtPrice.currencyCode)}
-                    </p>
+                    </span>
                   )}
                 </div>
               </div>

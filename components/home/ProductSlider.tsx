@@ -126,9 +126,9 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
             return (
               <div 
                 key={product.id}
-                className="flex flex-col min-w-[140px] md:min-w-[200px] lg:min-w-[220px] w-[140px] md:w-[200px] lg:w-[220px] snap-start group bg-transparent transition-all duration-500"
+                className="flex flex-col min-w-[130px] md:min-w-[180px] lg:min-w-[200px] w-[130px] md:w-[180px] lg:w-[200px] snap-start group bg-transparent transition-all duration-500"
               >
-                <Link href={`/products/${product.handle}`} className="block relative aspect-[4/5] bg-[#F8F7F9] rounded-xl overflow-hidden mb-4 shadow-sm group-hover:shadow-xl active:scale-95 transition-all duration-300">
+                <Link href={`/products/${product.handle}`} className="block relative aspect-square bg-[#F8F7F9] rounded-sm overflow-hidden mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
                   {firstImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -163,20 +163,13 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                     {product.title.length > 40 ? product.title.substring(0, 40) + '...' : product.title}
                   </Link>
                   
-                  <div className="flex flex-col mt-auto pt-1">
-                    <div className="flex items-center gap-1.5">
-                      {hasCompareAt && (
-                        <span className="text-[10px] md:text-xs font-black text-[#CC0C39] bg-[#CC0C39]/10 px-1 py-0.5 rounded">
-                          -{Math.round(((cappedCompareAt - parseFloat(product.price?.amount || '0')) / cappedCompareAt) * 100)}%
-                        </span>
-                      )}
-                      <span className="text-[14px] md:text-lg font-extrabold text-elegant-charcoal leading-none">
-                        {product.price ? formatPrice(product.price.amount, product.price.currencyCode) : '$0.00'}
-                      </span>
-                    </div>
+                  <div className="flex items-center gap-1.5 mt-auto pt-1">
+                    <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">
+                      {product.price ? formatPrice(product.price.amount, product.price.currencyCode) : '$0.00'}
+                    </span>
                     {hasCompareAt && (
-                      <span className="text-[10px] md:text-xs text-gray-500 line-through mt-0.5">
-                        M.R.P: {formatPrice(cappedCompareAt.toString(), product.price?.currencyCode || 'USD')}
+                      <span className="text-[11px] md:text-xs text-gray-500 line-through">
+                        {formatPrice(cappedCompareAt.toString(), product.price?.currencyCode || 'USD')}
                       </span>
                     )}
                   </div>

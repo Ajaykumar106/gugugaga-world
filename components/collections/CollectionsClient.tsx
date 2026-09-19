@@ -281,17 +281,10 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                             <h3 className="font-body-md font-semibold text-elegant-charcoal text-sm md:text-base line-clamp-2 mb-1 group-hover:text-digital-lavender transition-colors">
                               {product.title}
                             </h3>
-                            <div className="flex flex-col mt-auto pt-1">
-                              <div className="flex items-center gap-1.5">
-                                {product.compareAtPrice && (
-                                  <span className="text-[10px] md:text-xs font-black text-[#CC0C39] bg-[#CC0C39]/10 px-1 py-0.5 rounded">
-                                    SALE
-                                  </span>
-                                )}
-                                <span className="text-[13px] md:text-base text-elegant-charcoal font-extrabold leading-none">{product.price}</span>
-                              </div>
+                            <div className="flex items-center gap-1.5 mt-auto pt-1">
+                              <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">{product.price}</span>
                               {product.compareAtPrice && (
-                                <span className="text-[10px] md:text-xs text-gray-500 line-through mt-0.5 font-medium">M.R.P: {product.compareAtPrice}</span>
+                                <span className="text-[11px] md:text-xs text-gray-500 line-through">{product.compareAtPrice}</span>
                               )}
                             </div>
                           </div>
@@ -303,9 +296,9 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
               </div>
             ) : (
               filteredProducts.map((product) => (
-                <div key={product.id} className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div key={product.id} className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                   <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-[#F8F7F9]">
+                    <div className="relative aspect-square overflow-hidden bg-[#F8F7F9]">
                       {product.image ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img 
@@ -335,17 +328,10 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
                     </div>
                     <div className="p-2 md:p-3 flex flex-col flex-1">
                       <h4 className="font-bold text-[11px] md:text-sm text-elegant-charcoal mb-1 leading-tight line-clamp-2 hover:text-[#00A896] transition-colors" title={product.title}>{truncateTitle(product.title, 40)}</h4>
-                      <div className="flex flex-col mt-auto pt-1">
-                        <div className="flex items-center gap-1.5">
-                          {product.compareAtPrice && (
-                            <span className="text-[10px] md:text-xs font-black text-[#CC0C39] bg-[#CC0C39]/10 px-1 py-0.5 rounded">
-                              SALE
-                            </span>
-                          )}
-                          <span className="text-[13px] md:text-base text-elegant-charcoal font-extrabold leading-none">{product.price}</span>
-                        </div>
+                      <div className="flex items-center gap-1.5 mt-auto pt-1">
+                        <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">{product.price}</span>
                         {product.compareAtPrice && (
-                          <span className="text-[10px] md:text-xs text-gray-500 line-through mt-0.5 font-medium">M.R.P: {product.compareAtPrice}</span>
+                          <span className="text-[11px] md:text-xs text-gray-500 line-through">{product.compareAtPrice}</span>
                         )}
                       </div>
                     </div>

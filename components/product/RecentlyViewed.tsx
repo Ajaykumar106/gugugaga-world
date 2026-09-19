@@ -68,7 +68,7 @@ export default function RecentlyViewed() {
                 href={`/products/${product.handle}`}
                 className="group w-[140px] md:w-[200px] shrink-0 snap-start block"
               >
-                <div className="aspect-[4/5] relative bg-gray-100 rounded-2xl md:rounded-3xl overflow-hidden mb-3 md:mb-4">
+                <div className="aspect-square relative bg-gray-100 rounded-sm overflow-hidden mb-3 md:mb-4 shadow-sm">
                   <Image
                     src={imgUrl}
                     alt={product.title}
@@ -78,18 +78,18 @@ export default function RecentlyViewed() {
                   />
                   {/* Quick Add overlay */}
                   <div className="absolute inset-x-2 md:inset-x-4 bottom-2 md:bottom-4 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                    <div className="bg-white/90 backdrop-blur text-elegant-charcoal text-center py-2 md:py-3 rounded-lg md:rounded-xl font-bold text-[10px] md:text-sm uppercase shadow-lg">
+                    <div className="bg-white/90 backdrop-blur text-elegant-charcoal text-center py-2 md:py-3 rounded-sm font-bold text-[10px] md:text-sm uppercase shadow-lg">
                       View
                     </div>
                   </div>
                 </div>
                 <h3 className="font-bold text-elegant-charcoal text-[11px] md:text-sm leading-tight line-clamp-2 mb-1 group-hover:text-[#00A896] transition-colors">{product.title}</h3>
-                <div className="flex items-center gap-2">
-                  <p className="font-extrabold text-elegant-charcoal/80 text-xs md:text-sm">{displayPrice}</p>
+                <div className="flex items-center gap-1.5 mt-auto pt-1">
+                  <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">{displayPrice}</span>
                   {product.compareAtPrice && parseFloat(product.compareAtPrice) > priceNum && (
-                    <p className="text-[10px] md:text-xs text-gray-400 line-through">
+                    <span className="text-[11px] md:text-xs text-gray-500 line-through">
                       {contextFormatPrice(parseFloat(product.compareAtPrice))}
-                    </p>
+                    </span>
                   )}
                 </div>
               </Link>

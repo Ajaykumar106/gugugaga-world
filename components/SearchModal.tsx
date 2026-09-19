@@ -115,7 +115,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         onClick={onClose}
                         className="group flex flex-col snap-start bg-transparent transition-all duration-300"
                       >
-                        <div className="block relative aspect-[4/5] bg-[#F8F7F9] rounded-xl overflow-hidden mb-3 shadow-sm group-hover:shadow-xl active:scale-95 transition-all duration-300">
+                        <div className="block relative aspect-square bg-[#F8F7F9] rounded-sm overflow-hidden mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
                           {imageSrc ? (
                             <Image src={imageSrc} alt={product.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                           ) : (
@@ -129,12 +129,12 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           <p className="font-bold text-[12px] md:text-sm text-elegant-charcoal line-clamp-2 min-h-[34px] md:min-h-[40px] leading-tight">
                             {product.title}
                           </p>
-                          <div className="flex items-center gap-2 mt-1">
-                            <span className="text-[14px] md:text-lg font-bold text-digital-lavender">
+                          <div className="flex items-center gap-1.5 mt-auto pt-1">
+                            <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">
                               ${parseFloat(product.price?.amount || '0').toFixed(2)}
                             </span>
                             {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
-                              <span className="text-[10px] md:text-xs text-gray-400 line-through">
+                              <span className="text-[11px] md:text-xs text-gray-500 line-through">
                                 ${parseFloat(product.compareAtPrice.amount).toFixed(2)}
                               </span>
                             )}
@@ -146,10 +146,56 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </div>
               </>
             ) : (
-              <div className="text-center py-16">
-                <span className="material-symbols-outlined text-6xl text-outline-variant/50 mb-4">search_off</span>
-                <p className="font-bold text-xl text-elegant-charcoal mb-2">No cute finds for "{query}"</p>
-                <p className="text-on-surface-variant font-medium">Try searching for "penguin", "plushie", or "pin".</p>
+              <div className="flex flex-col items-center py-8">
+                <span className="material-symbols-outlined text-4xl text-outline-variant/50 mb-2">search_off</span>
+                <p className="font-bold text-lg text-elegant-charcoal mb-1">No cute finds for "{query}"</p>
+                <p className="text-on-surface-variant font-medium text-sm mb-8">But here are some trending products you might like!</p>
+                
+                <div className="w-full text-left">
+                  <h3 className="text-xl font-bold text-elegant-charcoal mb-4 flex items-center gap-2">
+                    <span className="material-symbols-outlined text-digital-lavender">trending_up</span>
+                    Trending Now
+                  </h3>
+                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4 pb-12">
+                    {trendingProducts.map((product) => {
+                      const imageSrc = product.featuredImage?.url || product.images?.[0]?.url || '/images/penguin_premium_plush_hero.png';
+                      return (
+                        <Link 
+                          key={`trending-empty-${product.id}`} 
+                          href={`/products/${product.handle}`}
+                          onClick={onClose}
+                          className="group flex flex-col snap-start bg-transparent transition-all duration-300"
+                        >
+                          <div className="block relative aspect-square bg-[#F8F7F9] rounded-sm overflow-hidden mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
+                            {imageSrc ? (
+                              <Image src={imageSrc} alt={product.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center text-gray-300">
+                                <span className="material-symbols-outlined text-4xl">image</span>
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex flex-col gap-1 px-1 flex-grow">
+                            <StarRating />
+                            <p className="font-bold text-[12px] md:text-sm text-elegant-charcoal line-clamp-2 min-h-[34px] md:min-h-[40px] leading-tight">
+                              {product.title}
+                            </p>
+                            <div className="flex items-center gap-1.5 mt-auto pt-1">
+                              <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">
+                                ${parseFloat(product.price?.amount || '0').toFixed(2)}
+                              </span>
+                              {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
+                                <span className="text-[11px] md:text-xs text-gray-500 line-through">
+                                  ${parseFloat(product.compareAtPrice.amount).toFixed(2)}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             )}
           </div>

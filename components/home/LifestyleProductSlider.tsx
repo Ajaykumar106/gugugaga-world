@@ -71,10 +71,10 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
             return (
               <div
                 key={product.id}
-                className="group relative min-w-[140px] w-[140px] md:min-w-[220px] md:w-[220px] snap-start shrink-0 flex flex-col"
+                className="group relative min-w-[130px] w-[130px] md:min-w-[180px] md:w-[180px] snap-start shrink-0 flex flex-col"
               >
                 {/* Product Image */}
-                <Link href={`/products/${product.handle}`} className={`relative aspect-[4/5] rounded-xl overflow-hidden mb-3 ${bgColor} block`}>
+                <Link href={`/products/${product.handle}`} className={`relative aspect-square rounded-sm overflow-hidden mb-3 ${bgColor} block shadow-sm`}>
                   <Image
                     src={imgUrl}
                     alt={product.title}
@@ -93,18 +93,11 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
                   <h3 className="font-bold text-xs md:text-sm text-elegant-charcoal line-clamp-2 mb-1 group-hover:text-[#00A896] transition-colors">
                     {product.title}
                   </h3>
-                  <div className="flex flex-col mt-auto pt-1">
-                    <div className="flex items-center gap-1.5">
-                      {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
-                        <span className="text-[10px] md:text-xs font-black text-[#CC0C39] bg-[#CC0C39]/10 px-1 py-0.5 rounded">
-                          -{Math.round(((parseFloat(product.compareAtPrice.amount) - parseFloat(product.price?.amount || '0')) / parseFloat(product.compareAtPrice.amount)) * 100)}%
-                        </span>
-                      )}
-                      <span className="text-[14px] md:text-lg font-extrabold text-elegant-charcoal leading-none">{price}</span>
-                    </div>
+                  <div className="flex items-center gap-1.5 mt-auto pt-1">
+                    <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">{price}</span>
                     {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
-                      <span className="text-[10px] md:text-xs text-gray-500 line-through mt-0.5">
-                        M.R.P: {formatPrice(product.compareAtPrice.amount, product.compareAtPrice.currencyCode)}
+                      <span className="text-[11px] md:text-xs text-gray-500 line-through">
+                        {formatPrice(product.compareAtPrice.amount, product.compareAtPrice.currencyCode)}
                       </span>
                     )}
                   </div>

@@ -9,7 +9,6 @@ import { useRecentlyViewed } from './useRecentlyViewed';
 import ProductAccordions from '../ProductAccordions';
 import StickyCartBar from '../StickyCartBar';
 import TrustBadges from '../TrustBadges';
-import CountdownTimer from './CountdownTimer';
 
 export default function ProductInfo({ product, policies, onVariantChange }: { product?: any, policies?: any, onVariantChange?: (variant: any) => void }) {
   const { addItem } = useCart();
@@ -204,7 +203,6 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
           <span className="text-sm text-elegant-charcoal/50 font-medium">* Inclusive Of All Taxes</span>
         </div>
         
-        {savePercent > 0 && <CountdownTimer />}
         {/* Low Stock Indicator FOMO */}
         <div className="flex items-center gap-2 mt-1">
           <div className="flex items-center">
