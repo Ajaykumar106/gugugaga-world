@@ -68,79 +68,84 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[110] flex flex-col animate-fade-in">
-      <div className="absolute inset-0 bg-elegant-charcoal/80 backdrop-blur-md" onClick={onClose} />
+    <div className="fixed inset-0 z-[120] flex flex-col md:p-8 animate-fade-in bg-white md:bg-elegant-charcoal/80 md:backdrop-blur-md">
+      {/* Desktop Background Click handler */}
+      <div className="hidden md:block absolute inset-0 cursor-pointer" onClick={onClose} />
       
-      <div className="relative w-full max-w-4xl mx-auto mt-20 md:mt-32 p-4 flex flex-col z-10 h-full max-h-[80vh]">
+      <div className="relative w-full h-full md:h-auto md:max-w-5xl mx-auto flex flex-col bg-white md:rounded-3xl md:shadow-2xl overflow-hidden flex-1 md:max-h-[85vh]">
+        
         {/* Search Input Bar */}
-        <div className="relative bg-white rounded-2xl shadow-2xl flex items-center p-2 mb-6">
-          <span className="material-symbols-outlined text-outline-variant ml-4 text-2xl">search</span>
+        <div className="flex items-center p-3 md:p-6 border-b border-gray-100 shrink-0">
+          <span className="material-symbols-outlined text-outline-variant ml-2 text-2xl hidden md:block">search</span>
+          <button onClick={onClose} className="md:hidden p-2 mr-2">
+             <span className="material-symbols-outlined text-elegant-charcoal">arrow_back</span>
+          </button>
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search for cute plushies, pins, apparel..."
-            className="flex-1 bg-transparent border-none outline-none px-4 py-4 text-xl font-bold text-elegant-charcoal placeholder:text-outline-variant/50 placeholder:font-medium"
+            placeholder="Search for cute plushies..."
+            className="flex-1 bg-transparent border-none outline-none px-2 py-2 text-lg md:text-2xl font-bold text-elegant-charcoal placeholder:text-outline-variant/60"
           />
           <button 
             onClick={onClose}
-            className="w-10 h-10 flex items-center justify-center bg-surface-container-low rounded-full hover:bg-outline-variant/20 mr-2 transition-colors"
+            className="hidden md:flex w-10 h-10 items-center justify-center bg-gray-100 rounded-full hover:bg-gray-200 transition-colors ml-4"
           >
-            <span className="material-symbols-outlined text-elegant-charcoal">close</span>
+            <span className="material-symbols-outlined text-elegant-charcoal text-lg">close</span>
           </button>
         </div>
 
-        {/* Search Results */}
-        <div className={`bg-white rounded-3xl p-6 shadow-2xl overflow-y-auto custom-scrollbar flex-1 animate-fade-in-up transition-all duration-300 ${(query.trim() === '' && trendingProducts.length === 0 && isLoading) ? 'opacity-0' : 'opacity-100'}`}>
-            {isLoading && products.length === 0 ? (
-              <div className="flex justify-center py-12">
-                <div className="w-8 h-8 border-4 border-digital-lavender border-t-transparent rounded-full animate-spin"></div>
-              </div>
-            ) : products.length > 0 ? (
-              <>
-                {query.trim() === '' && (
-                  <h3 className="text-xl font-bold text-elegant-charcoal mb-4 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-digital-lavender">trending_up</span>
-                    Trending Now
-                  </h3>
-                )}
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4 pb-12">
-                  {products.map((product) => {
-                    const imageSrc = product.featuredImage?.url || product.images?.[0]?.url || '/images/penguin_premium_plush_hero.png';
-                    return (
-                      <Link 
-                        key={product.id} 
-                        href={`/products/${product.handle}`}
-                        onClick={onClose}
-                        className="group flex flex-col snap-start bg-transparent transition-all duration-300"
-                      >
-                        <div className="block relative aspect-square bg-[#F8F7F9] rounded-2xl overflow-hidden mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
-                          {imageSrc ? (
-                            <Image src={imageSrc} alt={product.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center text-gray-300">
-                              <span className="material-symbols-outlined text-4xl">image</span>
-                            </div>
+        {/* Search Results Area */}
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-4 md:p-6 bg-white">
+          {isLoading && products.length === 0 ? (
+            <div className="flex justify-center py-12">
+              <div className="w-8 h-8 border-4 border-digital-lavender border-t-transparent rounded-full animate-spin"></div>
+            </div>
+          ) : products.length > 0 ? (
+            <>
+              {query.trim() === '' && (
+                <h3 className="text-base md:text-xl font-bold text-elegant-charcoal mb-4 flex items-center gap-2">
+                  <span className="material-symbols-outlined text-digital-lavender">trending_up</span>
+                  Trending Now
+                </h3>
+              )}
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-5 pb-20">
+                {products.map((product) => {
+                  const imageSrc = product.featuredImage?.url || product.images?.[0]?.url || '/images/penguin_premium_plush_hero.png';
+                  return (
+                    <Link 
+                      key={product.id} 
+                      href={`/products/${product.handle}`}
+                      onClick={onClose}
+                      className="group flex flex-col bg-transparent transition-all duration-300"
+                    >
+                      <div className="block relative aspect-square bg-[#F8F7F9] rounded-2xl overflow-hidden mb-2 md:mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
+                        {imageSrc ? (
+                          <Image src={imageSrc} alt={product.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-gray-300">
+                            <span className="material-symbols-outlined text-4xl">image</span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex flex-col gap-0.5 px-1 flex-grow">
+                        <div className="hidden md:block"><StarRating /></div>
+                        <p className="font-bold text-[12px] md:text-sm text-elegant-charcoal line-clamp-2 min-h-[34px] leading-tight">
+                          {product.title}
+                        </p>
+                        <div className="flex items-center gap-1.5 mt-auto pt-1">
+                          <span className="text-[13px] md:text-lg font-bold text-elegant-charcoal leading-none">
+                            ${parseFloat(product.price?.amount || '0').toFixed(2)}
+                          </span>
+                          {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
+                            <span className="text-[10px] md:text-xs text-gray-500 line-through">
+                              ${parseFloat(product.compareAtPrice.amount).toFixed(2)}
+                            </span>
                           )}
                         </div>
-                        <div className="flex flex-col gap-1 px-1 flex-grow">
-                          <StarRating />
-                          <p className="font-bold text-[12px] md:text-sm text-elegant-charcoal line-clamp-2 min-h-[34px] md:min-h-[40px] leading-tight">
-                            {product.title}
-                          </p>
-                          <div className="flex items-center gap-1.5 mt-auto pt-1">
-                            <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">
-                              ${parseFloat(product.price?.amount || '0').toFixed(2)}
-                            </span>
-                            {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
-                              <span className="text-[11px] md:text-xs text-gray-500 line-through">
-                                ${parseFloat(product.compareAtPrice.amount).toFixed(2)}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      </Link>
+                      </div>
+                    </Link>
                   );
                 })}
               </div>
@@ -156,17 +161,17 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     <span className="material-symbols-outlined text-digital-lavender">trending_up</span>
                     Trending Now
                   </h3>
-                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4 pb-12">
+                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-5 pb-20">
                     {trendingProducts.map((product) => {
                       const imageSrc = product.featuredImage?.url || product.images?.[0]?.url || '/images/penguin_premium_plush_hero.png';
                       return (
                         <Link 
-                          key={`trending-empty-${product.id}`} 
+                          key={product.id} 
                           href={`/products/${product.handle}`}
                           onClick={onClose}
-                          className="group flex flex-col snap-start bg-transparent transition-all duration-300"
+                          className="group flex flex-col bg-transparent transition-all duration-300"
                         >
-                          <div className="block relative aspect-square bg-[#F8F7F9] rounded-2xl overflow-hidden mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
+                          <div className="block relative aspect-square bg-[#F8F7F9] rounded-2xl overflow-hidden mb-2 md:mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
                             {imageSrc ? (
                               <Image src={imageSrc} alt={product.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                             ) : (
@@ -175,17 +180,17 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                               </div>
                             )}
                           </div>
-                          <div className="flex flex-col gap-1 px-1 flex-grow">
-                            <StarRating />
-                            <p className="font-bold text-[12px] md:text-sm text-elegant-charcoal line-clamp-2 min-h-[34px] md:min-h-[40px] leading-tight">
+                          <div className="flex flex-col gap-0.5 px-1 flex-grow">
+                            <div className="hidden md:block"><StarRating /></div>
+                            <p className="font-bold text-[12px] md:text-sm text-elegant-charcoal line-clamp-2 min-h-[34px] leading-tight">
                               {product.title}
                             </p>
                             <div className="flex items-center gap-1.5 mt-auto pt-1">
-                              <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">
+                              <span className="text-[13px] md:text-lg font-bold text-elegant-charcoal leading-none">
                                 ${parseFloat(product.price?.amount || '0').toFixed(2)}
                               </span>
                               {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
-                                <span className="text-[11px] md:text-xs text-gray-500 line-through">
+                                <span className="text-[10px] md:text-xs text-gray-500 line-through">
                                   ${parseFloat(product.compareAtPrice.amount).toFixed(2)}
                                 </span>
                               )}

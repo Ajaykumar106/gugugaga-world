@@ -25,9 +25,9 @@ const NAV_LINKS = [
 ];
 
 export default function ProductNav() {
-  const storeDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || 'gugugaga-world.myshopify.com';
-  // Route the User icon to the Track Order page since Shopify handles auth at checkout
-  const accountUrl = '/track-order';
+  const storeDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || 'puffy-penguin.myshopify.com';
+  // Point the User icon to Shopify's native Customer Accounts login
+  const accountUrl = `https://${storeDomain}/account/login`;
   
   const router = useRouter();
   const { openCart, itemCount } = useCart();
