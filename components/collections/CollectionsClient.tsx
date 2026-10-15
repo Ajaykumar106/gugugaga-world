@@ -142,265 +142,166 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
 
 
   return (
-    <div className="min-h-screen bg-background font-body-md text-elegant-charcoal">
-      {/* Hero Context */}
-      <section className="relative pt-12 pb-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto text-center">
-        <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight mb-2 uppercase text-[#00A896]">
-          {activeCategory === 'All' 
-            ? (sortOption === 'best-selling' || sortOption === 'Featured' && typeof window !== 'undefined' && window.location.search.includes('sort=best-selling') ? 'TRENDING' 
-                : sortOption === 'newest' ? 'NEW IN' 
-                : (collectionTitle || 'ALL PRODUCTS')) 
-            : activeCategory}
-        </h1>
-        <p className="font-body-md text-on-surface-variant max-w-2xl mx-auto">
-          {collectionDescription || "Explore our selection of items curated just for you."}
-        </p>
-      </section>
+    <div className="min-h-screen bg-white font-body-md text-elegant-charcoal">
 
-      {/* Controls Row */}
-      <section className="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto mb-8">
-        <div className="flex justify-between items-center py-4 border-b border-outline-variant/30">
-          <div className="relative">
-            <button 
-              onClick={() => setIsFilterOpen(!isFilterOpen)}
-              className="flex items-center gap-2 font-headline-md text-elegant-charcoal hover:text-digital-lavender transition-colors"
-            >
-              <span className="material-symbols-outlined">tune</span>
-              <span>Filter</span>
-            </button>
-            
-            {isFilterOpen && (
-              <>
-                <div className="fixed inset-0 z-0" onClick={() => setIsFilterOpen(false)} />
-                <div className="absolute top-full left-0 mt-2 w-48 bg-white border border-outline-variant/30 rounded-xl shadow-lg z-10 py-2">
-                  {dynamicCategories.map(cat => (
-                    <button 
-                      key={cat}
-                      onClick={() => { setActiveCategory(cat); setIsFilterOpen(false); }}
-                      className={`block w-full text-left px-4 py-2 text-sm hover:bg-surface-container-lowest hover:text-digital-lavender ${activeCategory === cat ? 'text-digital-lavender font-bold' : 'text-elegant-charcoal'}`}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-          
-          <div className="flex items-center gap-4">
-              <div className="relative">
-                <button 
-                  onClick={() => setIsSortOpen(!isSortOpen)}
-                  className="flex items-center gap-2 font-headline-md text-elegant-charcoal hover:text-digital-lavender transition-colors"
-                >
-                  <span>Sort by</span>
-                  <span className="material-symbols-outlined">expand_more</span>
-                </button>
-                {isSortOpen && (
-                  <>
-                    <div className="fixed inset-0 z-0" onClick={() => setIsSortOpen(false)} />
-                    <div className="absolute top-full right-0 mt-2 w-52 bg-white border border-outline-variant/30 rounded-xl shadow-lg z-10 py-2">
-                      {['Featured', 'Price: Low to High', 'Price: High to Low', 'Alphabetical A-Z', 'Newest'].map(opt => (
-                        <button
-                          key={opt}
-                          onClick={() => { setSortOption(opt); setIsSortOpen(false); }}
-                          className={`block w-full text-left px-4 py-2 text-sm hover:bg-surface-container-lowest hover:text-digital-lavender ${sortOption === opt ? 'text-digital-lavender font-bold' : 'text-elegant-charcoal'}`}
-                        >
-                          {opt}
-                        </button>
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
-            
+      {/* ── Sticky Category Chips Bar ── */}
+      <section className="sticky top-[72px] z-30 bg-white border-b border-gray-100 shadow-sm">
+        <div className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+          <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar py-3">
+            {dynamicCategories.map(cat => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+                  activeCategory === cat
+                    ? 'bg-elegant-charcoal text-white shadow-sm'
+                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
 
+            {/* Sort — right side */}
+            <div className="ml-auto shrink-0 relative">
+              <button
+                onClick={() => setIsSortOpen(!isSortOpen)}
+                className="flex items-center gap-1 text-xs font-bold text-gray-600 hover:text-elegant-charcoal uppercase tracking-wider"
+              >
+                <span className="material-symbols-outlined text-base">sort</span>
+                {sortOption}
+              </button>
+              {isSortOpen && (
+                <>
+                  <div className="fixed inset-0 z-0" onClick={() => setIsSortOpen(false)} />
+                  <div className="absolute top-full right-0 mt-2 w-52 bg-white border border-gray-200 rounded-xl shadow-xl z-10 py-2">
+                    {['Featured', 'Price: Low to High', 'Price: High to Low', 'Alphabetical A-Z', 'Newest'].map(opt => (
+                      <button
+                        key={opt}
+                        onClick={() => { setSortOption(opt); setIsSortOpen(false); }}
+                        className={`block w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 ${sortOption === opt ? 'text-[#00A896] font-bold' : 'text-elegant-charcoal'}`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Product Grid / List view */}
-      <section className="py-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
-        {viewMode === 'grid' ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-3 md:gap-5">
-            {filteredProducts.length === 0 ? (
-              <div className="col-span-full pb-16">
-                <div className="py-16 text-center">
-                  <p className="font-body-lg text-on-surface-variant text-lg md:text-xl mb-4">
-                    {initialSearchQuery 
-                      ? `No products found for "${initialSearchQuery}".` 
-                      : `No products found in this category.`}
-                  </p>
-                  <button 
-                    onClick={() => setActiveCategory('All')} 
-                    className="text-digital-lavender font-bold uppercase underline hover:opacity-80 transition-opacity mb-8"
-                  >
-                    View All Products
-                  </button>
-                </div>
-                
-                {/* Fallback Products */}
-                <div className="mt-8">
-                  <div className="text-left mb-6">
-                    <h2 className="text-2xl md:text-3xl font-display-lg text-elegant-charcoal uppercase tracking-widest font-extrabold">YOU MAY ALSO LIKE</h2>
-                    <p className="text-on-surface-variant mt-2">Explore our selection of items curated just for you.</p>
-                  </div>
-                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7 gap-3 md:gap-5">
-                    {products.slice(0, 16).map((product) => (
-                      <div key={product.id} className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-                        <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
-                          <div className="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
-                            {product.image ? (
-                              /* eslint-disable-next-line @next/next/no-img-element */
-                              <img 
-                                alt={product.title} 
-                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-                                src={product.image} 
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center bg-outline-variant/20">
-                                <span className="material-symbols-outlined text-4xl text-on-surface-variant">image</span>
-                              </div>
-                            )}
-                            {(() => {
-                              const isTrending = product.tags?.some((t: string) => t.toLowerCase() === 'trending');
-                              const isNew = product.tags?.some((t: string) => t.toLowerCase() === 'new');
-                              if (isTrending) return <span className="absolute top-2 left-2 bg-red-500 text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full shadow-xs z-10 tracking-wider">TRENDING</span>;
-                              if (isNew) return <span className="absolute top-2 left-2 bg-blue-500 text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full shadow-xs z-10 tracking-wider">NEW</span>;
-                              return null;
-                            })()}
-                            <button 
-                              onClick={(e) => handleAddToCart(e, product.id)}
-                              className="absolute bottom-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-md text-elegant-charcoal hover:bg-digital-lavender hover:text-white transition-all transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 z-10"
-                              aria-label="Add to cart"
-                            >
-                              <span className="material-symbols-outlined text-xl">shopping_bag</span>
-                            </button>
-                          </div>
-                          <div className="p-3 md:p-4 flex flex-col flex-grow">
-                            <h3 className="font-body-md font-semibold text-elegant-charcoal text-sm md:text-base line-clamp-2 mb-1 group-hover:text-digital-lavender transition-colors">
-                              {product.title}
-                            </h3>
-                            <div className="flex items-center gap-1.5 mt-auto pt-1">
-                              <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">{product.price}</span>
-                              {product.compareAtPrice && (
-                                <span className="text-[11px] md:text-xs text-gray-500 line-through">{product.compareAtPrice}</span>
-                              )}
-                            </div>
-                          </div>
-                        </Link>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ) : (
-              filteredProducts.map((product) => (
-                <div key={product.id} className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-                  <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
-                    <div className="relative aspect-square overflow-hidden bg-[#F8F7F9]">
-                      {product.image ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img 
-                          alt={product.title} 
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-                          src={product.image} 
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gray-100">
-                          <span className="material-symbols-outlined text-4xl text-gray-300">image</span>
-                        </div>
-                      )}
-                      {(() => {
-                        let displayBadge = '';
-                        if (activeCategory.toLowerCase() === 'trending' || product.tags?.some((t: string) => t.toLowerCase() === 'trending')) displayBadge = 'TRENDING';
-                        else if (activeCategory.toLowerCase() === 'new' || product.tags?.some((t: string) => t.toLowerCase() === 'new')) displayBadge = 'NEW';
-                        
-                        if (!displayBadge) return null;
-                        return (
-                          <span className="absolute top-2 left-2 bg-elegant-charcoal text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm z-10 tracking-wider">
-                            {displayBadge}
-                          </span>
-                        );
-                      })()}
-                      <button 
-                        onClick={(e) => handleAddToCart(e, product.id)}
-                        className="absolute bottom-2 right-2 w-10 h-10 bg-white/95 backdrop-blur text-gray-900 rounded-full shadow-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:scale-110 hover:text-[#00A896]"
-                      >
-                        <span className="material-symbols-outlined text-lg">{addingId === product.id ? 'check' : 'shopping_bag'}</span>
-                      </button>
-                    </div>
-                    <div className="p-2 md:p-3 flex flex-col flex-1">
-                      <h4 className="font-bold text-[11px] md:text-sm text-elegant-charcoal mb-1 leading-tight line-clamp-2 hover:text-[#00A896] transition-colors" title={product.title}>{truncateTitle(product.title, 40)}</h4>
-                      <div className="flex items-center gap-1.5 mt-auto pt-1">
-                        <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">{product.price}</span>
-                        {product.compareAtPrice && (
-                          <span className="text-[11px] md:text-xs text-gray-500 line-through">{product.compareAtPrice}</span>
-                        )}
-                      </div>
-                    </div>
-                  </Link>
-                </div>
-              ))
-            )}
-          </div>
-        ) : (
-          /* List View */
-          <div className="space-y-6">
-            {filteredProducts.length === 0 ? (
-              <div className="py-20 text-center">
-                <p className="font-body-lg text-on-surface-variant text-xl mb-4">No products found for this category.</p>
-                <button onClick={() => setActiveCategory('All')} className="text-digital-lavender font-bold uppercase underline">View All Products</button>
-              </div>
-            ) : (
-              filteredProducts.map((product) => (
-                <div key={product.id} className="group bg-white border border-outline-variant/30 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
-                  <Link href={`/products/${product.handle}`} className="flex flex-col md:flex-row items-stretch">
-                    <div className="w-full md:w-64 h-64 md:h-auto relative overflow-hidden bg-surface-container-low shrink-0">
-                      {product.image ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img 
-                          alt={product.title} 
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-                          src={product.image} 
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-outline-variant/20">
-                          <span className="material-symbols-outlined text-4xl text-on-surface-variant">image</span>
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex-1 p-6 md:p-8 flex flex-col justify-between">
-                      <div>
-                        <h3 className="font-headline-md text-xl md:text-2xl text-elegant-charcoal mb-3">{product.title}</h3>
-                        <p className="text-on-surface-variant font-body-md text-base line-clamp-3 mb-6">{product.description}</p>
-                      </div>
-                      <div className="flex items-center justify-between mt-auto">
-                        <div className="flex items-center gap-3">
-                          <span className="font-headline-md text-2xl text-elegant-charcoal font-bold">{product.price}</span>
-                          {product.compareAtPrice && (
-                            <span className="text-lg text-on-surface-variant line-through">{product.compareAtPrice}</span>
-                          )}
-                        </div>
-                        <button 
-                          onClick={(e) => handleAddToCart(e, product.id)}
-                          className="px-8 py-3 rounded-full bg-digital-lavender text-white font-headline-md text-sm tracking-wider hover:opacity-90 transition-all shadow-md flex items-center gap-2"
-                        >
-                          <span className="material-symbols-outlined text-sm">{addingId === product.id ? 'check' : 'shopping_bag'}</span>
-                          {addingId === product.id ? 'Added' : 'Add to Cart'}
-                        </button>
-                      </div>
-                    </div>
-                  </Link>
-                </div>
-              ))
-            )}
-          </div>
-        )}
+      {/* ── Product Count Row ── */}
+      <section className="px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto pt-4 pb-2">
+        <p className="text-xs text-gray-400 font-medium">
+          {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}{activeCategory !== 'All' ? ` in ${activeCategory}` : ''}
+        </p>
       </section>
 
+      {/* ── Product Grid ── */}
+      <section className="py-4 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 md:gap-5">
+          {filteredProducts.length === 0 ? (
+            <div className="col-span-full pb-16">
+              <div className="py-16 text-center">
+                <span className="material-symbols-outlined text-5xl text-gray-300 mb-4 block">search_off</span>
+                <p className="font-body-lg text-on-surface-variant text-lg md:text-xl mb-4">
+                  {initialSearchQuery
+                    ? `No products found for "${initialSearchQuery}".`
+                    : `No products in ${activeCategory} yet.`}
+                </p>
+                <button
+                  onClick={() => setActiveCategory('All')}
+                  className="text-[#00A896] font-bold uppercase underline hover:opacity-80 transition-opacity"
+                >
+                  View All Products
+                </button>
+              </div>
 
+              {/* Fallback Products */}
+              <div className="mt-4">
+                <h2 className="text-xl md:text-2xl font-extrabold text-elegant-charcoal uppercase tracking-widest mb-4">YOU MAY ALSO LIKE</h2>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-5">
+                  {products.slice(0, 12).map((product) => (
+                    <div key={product.id} className="group bg-white border border-gray-100 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+                      <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
+                        <div className="relative aspect-square overflow-hidden bg-[#F8F7F9]">
+                          {product.image ? (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img alt={product.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src={product.image} loading="lazy" />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center bg-gray-100">
+                              <span className="material-symbols-outlined text-4xl text-gray-300">image</span>
+                            </div>
+                          )}
+                        </div>
+                        <div className="p-2.5 md:p-3 flex flex-col flex-grow">
+                          <h3 className="font-bold text-[11px] md:text-xs text-elegant-charcoal mb-1.5 leading-tight line-clamp-2">{truncateTitle(product.title, 40)}</h3>
+                          <div className="flex items-center gap-1.5 mt-auto">
+                            <span className="text-sm md:text-base font-bold text-elegant-charcoal">{product.price}</span>
+                            {product.compareAtPrice && <span className="text-[10px] text-gray-400 line-through">{product.compareAtPrice}</span>}
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            filteredProducts.map((product) => (
+              <div key={product.id} className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+                <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
+                  <div className="relative aspect-square overflow-hidden bg-[#F8F7F9]">
+                    {product.image ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        alt={product.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        src={product.image}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-gray-100">
+                        <span className="material-symbols-outlined text-4xl text-gray-300">image</span>
+                      </div>
+                    )}
+                    {(() => {
+                      let displayBadge = '';
+                      if (activeCategory.toLowerCase() === 'trending' || product.tags?.some((t: string) => t.toLowerCase() === 'trending')) displayBadge = 'TRENDING';
+                      else if (activeCategory.toLowerCase() === 'new' || product.tags?.some((t: string) => t.toLowerCase() === 'new')) displayBadge = 'NEW';
+                      if (!displayBadge) return null;
+                      return (
+                        <span className="absolute top-2 left-2 bg-elegant-charcoal text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm z-10 tracking-wider">
+                          {displayBadge}
+                        </span>
+                      );
+                    })()}
+                    <button
+                      onClick={(e) => handleAddToCart(e, product.id)}
+                      className="absolute bottom-2 right-2 w-9 h-9 bg-white/95 backdrop-blur text-gray-900 rounded-full shadow-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:scale-110 hover:text-[#00A896]"
+                    >
+                      <span className="material-symbols-outlined text-base">{addingId === product.id ? 'check' : 'shopping_bag'}</span>
+                    </button>
+                  </div>
+                  <div className="p-2.5 md:p-3 flex flex-col flex-1">
+                    <h4 className="font-bold text-[11px] md:text-xs text-elegant-charcoal mb-1.5 leading-tight line-clamp-2" title={product.title}>
+                      {truncateTitle(product.title, 40)}
+                    </h4>
+                    <div className="flex items-center gap-1.5 mt-auto">
+                      <span className="text-sm md:text-base font-bold text-elegant-charcoal">{product.price}</span>
+                      {product.compareAtPrice && (
+                        <span className="text-[10px] text-gray-400 line-through">{product.compareAtPrice}</span>
+                      )}
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            ))
+          )}
+        </div>
+      </section>
     </div>
   );
 }

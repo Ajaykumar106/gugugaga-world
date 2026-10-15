@@ -13,10 +13,12 @@ export default function NewsletterPopup() {
   useEffect(() => {
     // Check if the user has already seen the popup
     const hasSeenPopup = localStorage.getItem('gugugaga_newsletter_seen');
-    if (!hasSeenPopup) {
+    // Don't show on collections page (that's where 51% bounce is happening)
+    const isCollectionsPage = typeof window !== 'undefined' && window.location.pathname.startsWith('/collections');
+    if (!hasSeenPopup && !isCollectionsPage) {
       const timer = setTimeout(() => {
         setIsOpen(true);
-      }, 5000); // Show after 5 seconds
+      }, 20000); // Increased to 20s — only show to engaged users
 
       return () => clearTimeout(timer);
     }
