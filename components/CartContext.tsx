@@ -26,7 +26,7 @@ function forceMyshopifyCheckoutUrl(checkoutUrl: string | null): string | null {
   // HARDCODE: The .myshopify.com domain where Shopify serves checkout.
   // process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN may be empty on the client if
   // Vercel env var uses a non-NEXT_PUBLIC name, so we hardcode it here.
-  const MYSHOPIFY_HOST = 'puffy-penguin.myshopify.com';
+  const MYSHOPIFY_HOST = 'hnx15w-m0.myshopify.com';
 
   try {
     // If Shopify returns a relative URL (e.g. /cart/c/...)

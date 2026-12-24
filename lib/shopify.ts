@@ -6,7 +6,7 @@ const cleanDomain = (domain: string | undefined) => {
 
 // ── Canonical env var names ─────────────────────────────────────────────────
 // In Vercel, set EXACTLY these two variable names:
-//   NEXT_PUBLIC_SHOPIFY_DOMAIN              = gugugaga-world.myshopify.com
+//   NEXT_PUBLIC_SHOPIFY_DOMAIN                  = hnx15w-m0.myshopify.com
 //   NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN = your-token
 
 const SHOPIFY_DOMAIN = cleanDomain(

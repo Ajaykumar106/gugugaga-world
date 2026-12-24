@@ -99,7 +99,7 @@ export async function GET() {
     fix_instructions: {
       step1: 'Vercel → Settings → Environment Variables → Add:',
       vars: {
-        'NEXT_PUBLIC_SHOPIFY_DOMAIN': 'puffy-penguin.myshopify.com',
+        'NEXT_PUBLIC_SHOPIFY_DOMAIN': 'hnx15w-m0.myshopify.com',
         'NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN': 'your-storefront-api-token',
       },
       step2: 'Vercel → Deployments → Redeploy after saving vars',

@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
         // so checkout URLs point to Vercel instead of Shopify.
         // This server-side redirect catches them and sends users to the real Shopify checkout.
         source: '/cart/c/:path*',
-        destination: 'https://puffy-penguin.myshopify.com/cart/c/:path*',
+        destination: 'https://hnx15w-m0.myshopify.com/cart/c/:path*',
         permanent: false,
       },
     ];

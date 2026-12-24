@@ -141,7 +141,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
         if (cart && cart.checkoutUrl) {
           // Rewrite checkout URL to myshopify.com domain
           let checkoutUrl = cart.checkoutUrl;
-          const MYSHOPIFY_HOST = 'puffy-penguin.myshopify.com';
+          const MYSHOPIFY_HOST = 'hnx15w-m0.myshopify.com';
           try {
             if (checkoutUrl.startsWith('/')) {
               checkoutUrl = `https://${MYSHOPIFY_HOST}${checkoutUrl}`;
