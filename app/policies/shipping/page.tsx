@@ -1,37 +1,108 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import ProductNav from '@/components/product/ProductNav';
+import ProductFooter from '@/components/product/ProductFooter';
+
+export const metadata: Metadata = {
+  title: 'Shipping Policy',
+  description:
+    'Check Gugu Gaga World processing times, worldwide delivery estimates, and order tracking details.',
+  alternates: {
+    canonical: 'https://www.gugugagaworld.com/policies/shipping',
+  },
+};
 
 export default function ShippingPolicyPage() {
   return (
-    <div className="bg-white min-h-screen py-16 px-4 md:px-margin-desktop">
-      <div className="max-w-3xl mx-auto prose prose-blue">
-        <Link href="/" className="text-sm font-bold text-blue-500 mb-8 inline-block hover:underline">
+    <div className="min-h-screen flex flex-col bg-white text-elegant-charcoal">
+      <ProductNav />
+      <main className="flex-grow max-w-3xl mx-auto px-4 md:px-margin-desktop py-12 md:py-20 w-full">
+        <Link
+          href="/"
+          className="text-sm font-bold text-[#00A896] mb-6 inline-block hover:underline"
+        >
           &larr; Back to Home
         </Link>
-        <h1 className="text-3xl font-black mb-8 uppercase">Shipping Policy</h1>
-        <p className="text-gray-600 mb-6">
-          Thank you for shopping with us! Please read our shipping details carefully to understand processing times, delivery schedules, and tracking information.
-        </p>
+        <h1 className="font-display-lg text-3xl md:text-5xl font-black uppercase tracking-wide mb-3">
+          Shipping Policy
+        </h1>
+        <p className="text-sm text-gray-500 mb-8">Last updated: December 2026</p>
 
-        <h2 className="text-xl font-bold mt-8 mb-4">Processing Time</h2>
-        <p className="text-gray-600 mb-4">
-          All orders are processed within <strong>1 to 3 business days</strong> (excluding weekends and holidays) after receiving your order confirmation email. You will receive another notification when your order has shipped.
-        </p>
+        <div className="space-y-6 text-gray-700 leading-relaxed">
+          <p>
+            Thank you for shopping at <strong>Gugu Gaga World</strong>. We ship our plushies,
+            toys, and collectibles worldwide with full tracking so you always know where your
+            order is.
+          </p>
 
-        <h2 className="text-xl font-bold mt-8 mb-4">Shipping Estimates</h2>
-        <p className="text-gray-600 mb-4">
-          Standard shipping delivery typically takes between <strong>7 to 15 business days</strong> from the dispatch date, depending on your location and regional postal services.
-        </p>
+          <section>
+            <h2 className="text-xl font-bold text-elegant-charcoal mb-2">
+              1. Processing Time
+            </h2>
+            <p>
+              Orders are verified, packed, and processed within{' '}
+              <strong>1 to 3 business days</strong> (excluding weekends and holidays) after order
+              confirmation. You will receive an email notification once your package ships.
+            </p>
+          </section>
 
-        <h2 className="text-xl font-bold mt-8 mb-4">Order Tracking</h2>
-        <p className="text-gray-600 mb-4">
-          Once your order has shipped, a tracking number will be provided via email. You can use this tracking number to follow your shipment's journey online. Please allow up to 48 hours for tracking information to become active.
-        </p>
+          <section>
+            <h2 className="text-xl font-bold text-elegant-charcoal mb-2">
+              2. Estimated Delivery Times
+            </h2>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>
+                <strong>Standard Worldwide Shipping:</strong> 7 to 15 business days from dispatch,
+                depending on destination and customs clearance.
+              </li>
+              <li>
+                Shipping rates (and free shipping eligibility) are clearly displayed at checkout
+                before you pay.
+              </li>
+            </ul>
+          </section>
 
-        <h2 className="text-xl font-bold mt-8 mb-4">Delays & Inquiries</h2>
-        <p className="text-gray-600 mb-4">
-          While we do our best to ensure timely delivery, unexpected shipping carrier delays may occasionally occur. If you have not received your shipment within 20 business days of receiving your tracking link, please contact our support team.
-        </p>
-      </div>
+          <section>
+            <h2 className="text-xl font-bold text-elegant-charcoal mb-2">3. Order Tracking</h2>
+            <p>
+              As soon as your order ships, you will receive a tracking number by email. Please
+              allow up to 48 hours for tracking scans to appear. You can also check your status on
+              our{' '}
+              <Link href="/track-order" className="text-[#00A896] font-semibold hover:underline">
+                Track Order page
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-elegant-charcoal mb-2">
+              4. Customs, Duties &amp; Delays
+            </h2>
+            <p>
+              International orders may occasionally be subject to local import duties or customs
+              inspection delays outside our control. If your tracking has not updated or your
+              package has not arrived within 20 business days of dispatch, please contact us so we
+              can investigate.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-elegant-charcoal mb-2">5. Need Help?</h2>
+            <p>
+              Reach our support team anytime at{' '}
+              <a
+                href="mailto:gugugagaworld.support@gmail.com"
+                className="text-[#00A896] font-semibold hover:underline"
+              >
+                gugugagaworld.support@gmail.com
+              </a>
+              .
+            </p>
+          </section>
+        </div>
+      </main>
+      <ProductFooter />
     </div>
   );
 }

@@ -84,6 +84,11 @@ const organizationSchema = {
   "url": "https://www.gugugagaworld.com",
   "logo": "https://www.gugugagaworld.com/images/gugugaga-logo.png",
   "description": "Premium kawaii plushies, penguin collectibles and cute gifts.",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "gugugagaworld.support@gmail.com",
+    "contactType": "customer support"
+  },
   "sameAs": [
     "https://youtube.com/@gugugagacn",
     "https://instagram.com/gugugagaworld",

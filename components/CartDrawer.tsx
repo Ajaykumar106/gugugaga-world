@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useCart } from './CartContext';
 import { useCurrency } from './CurrencyContext';
 import { fetchAllProducts } from '@/app/actions/products';
@@ -139,14 +140,14 @@ export default function CartDrawer() {
                   const variantId = product.variants?.[0]?.id || product.variantId || "";
                   return (
                     <div key={product.id} className="min-w-[140px] bg-white rounded-xl overflow-hidden shadow-sm border border-outline-variant/10 snap-start flex flex-col group">
-                      <a href={`/products/${product.handle}`} className="block relative aspect-square bg-[#F9F7FB] overflow-hidden">
+                      <Link href={`/products/${product.handle}`} onClick={closeCart} className="block relative aspect-square bg-[#F9F7FB] overflow-hidden">
                         {imageSrc && <img src={imageSrc} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />}
-                      </a>
+                      </Link>
                       <div className="p-3 flex flex-col flex-grow">
-                        <a href={`/products/${product.handle}`} className="block">
+                        <Link href={`/products/${product.handle}`} onClick={closeCart} className="block">
                           <p className="font-bold text-xs text-elegant-charcoal line-clamp-2 mb-1 group-hover:text-digital-lavender transition-colors">{product.title}</p>
-                          <p className="text-sm font-black text-elegant-charcoal">${price}</p>
-                        </a>
+                          <p className="text-sm font-black text-elegant-charcoal">{globalFormatPrice(parseFloat(price))}</p>
+                        </Link>
                         <button 
                           onClick={async (e) => {
                             e.preventDefault();

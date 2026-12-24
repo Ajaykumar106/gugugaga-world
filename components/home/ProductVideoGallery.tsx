@@ -4,12 +4,11 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 
 const VIDEOS = [
-  { id: 1, ytid: 'ZEHuoq6i-vs' },
-  { id: 2, ytid: 'fs-W5jsPJ48' },
-  { id: 3, ytid: '31jw3lyb_MI' },
-  { id: 4, ytid: 'ZLqkKXaynIY' },
-  { id: 5, ytid: 'vwUDl5P1v_4' },
-  { id: 6, ytid: 'fApS53kxGQc' },
+  { id: 1, ytid: 'fApS53kxGQc', title: 'Gugu Gaga Cute Mobile Surprise' },
+  { id: 2, ytid: '2MtKJ8shJiU', title: 'Gugu Gaga Funny Cute Emotion' },
+  { id: 3, ytid: 'v6uhOQKiQNY', title: 'Gugu Gaga Hand Bath' },
+  { id: 4, ytid: 'XDEN3jkJPfQ', title: 'Gugu Gaga Runs From Duck' },
+  { id: 5, ytid: '6EhKa8W0vl8', title: 'Gugu Gaga Cry in Mud' },
 ];
 
 export default function ProductVideoGallery() {
@@ -27,27 +26,27 @@ export default function ProductVideoGallery() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-5 px-4 md:px-margin-desktop max-w-container-max-width mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-6 px-4 md:px-margin-desktop max-w-container-max-width mx-auto">
           {VIDEOS.map((video) => (
             <div key={video.id} className="group relative w-full aspect-[9/16] bg-black rounded-2xl overflow-hidden shadow-lg border-[2px] md:border-[4px] border-white">
               {playingId === video.id ? (
                 <iframe
                   className="absolute inset-0 w-full h-full pointer-events-auto"
                   src={`https://www.youtube.com/embed/${video.ytid}?autoplay=1&loop=1&playlist=${video.ytid}&controls=1&mute=0&rel=0&modestbranding=1`}
-                  title="YouTube Shorts"
+                  title={video.title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                 ></iframe>
               ) : (
                 <button
                   type="button"
-                  aria-label="Play video"
+                  aria-label={`Play ${video.title}`}
                   onClick={() => setPlayingId(video.id)}
                   className="absolute inset-0 w-full h-full"
                 >
                   <Image
                     src={`https://img.youtube.com/vi/${video.ytid}/hqdefault.jpg`}
-                    alt="YouTube Shorts thumbnail"
+                    alt={video.title}
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 260px, 320px"
