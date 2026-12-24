@@ -10,11 +10,11 @@ export const metadata = {
 const FAQS = [
   {
     question: "How long does shipping take?",
-    answer: "We typically process orders within 1-2 business days. Standard shipping takes 5-7 business days depending on your location. Premium shipping options are available at checkout."
+    answer: "We process orders within 1-3 business days. Standard worldwide tracked shipping typically takes 7-15 business days from dispatch depending on your location and customs clearance."
   },
   {
     question: "Do you ship internationally?",
-    answer: "Yes! We ship our kawaii plushies worldwide. International shipping times vary between 10-15 business days."
+    answer: "Yes! We ship our kawaii plushies, toys, and collectibles worldwide with full tracking. Delivery typically takes 7-15 business days after dispatch."
   },
   {
     question: "What is your return policy?",
@@ -31,8 +31,25 @@ const FAQS = [
 ];
 
 export default function FAQPage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": FAQS.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <ProductNav />
       
       <main className="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">

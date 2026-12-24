@@ -79,21 +79,48 @@ export const metadata: Metadata = {
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "OnlineStore",
   "name": "Gugu Gaga World",
   "url": "https://www.gugugagaworld.com",
   "logo": "https://www.gugugagaworld.com/images/gugugaga-logo.png",
-  "description": "Premium kawaii plushies, penguin collectibles and cute gifts.",
+  "description": "Global online store for kawaii penguin plushies, collectibles, keychains, apparel, and cute gifts with worldwide shipping.",
+  "email": "gugugagaworld.support@gmail.com",
+  "areaServed": "Worldwide",
+  "currenciesAccepted": "USD, EUR, GBP, CAD, AUD, INR, IDR, BRL",
   "contactPoint": {
     "@type": "ContactPoint",
     "email": "gugugagaworld.support@gmail.com",
-    "contactType": "customer support"
+    "contactType": "customer support",
+    "availableLanguage": ["English"]
+  },
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": ["US", "IN", "GB", "CA", "AU"],
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 30,
+    "returnMethod": "https://schema.org/ReturnByMail"
   },
   "sameAs": [
     "https://youtube.com/@gugugagacn",
     "https://instagram.com/gugugagaworld",
     "https://tiktok.com/@gugugagaworld"
   ]
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Gugu Gaga World",
+  "url": "https://www.gugugagaworld.com",
+  "inLanguage": "en",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://www.gugugagaworld.com/collections?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
 };
 
 export default function RootLayout({
@@ -119,6 +146,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
         <CurrencyProvider>
           <CartProvider>

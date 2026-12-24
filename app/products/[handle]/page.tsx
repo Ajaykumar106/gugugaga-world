@@ -71,25 +71,52 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
     notFound();
   }
 
+  const productUrl = `https://www.gugugagaworld.com/products/${product.handle}`;
+  const productImages = (product.images || []).map((img: any) => img?.url).filter(Boolean);
+  const currencyCode = product.price?.currencyCode || "USD";
+  const isAvailable = (product as { availableForSale?: boolean }).availableForSale !== false;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": product.title,
     "description": product.description || `Buy ${product.title} at Gugu Gaga World`,
-    "image": product.images?.[0]?.url,
+    "image": productImages.length > 0 ? productImages : undefined,
+    "sku": product.variants?.[0]?.id || product.handle,
     "brand": { "@type": "Brand", "name": "Gugu Gaga World" },
     "offers": {
       "@type": "Offer",
       "price": product.price?.amount || "0",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": `https://www.gugugagaworld.com/products/${product.handle}`
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "24"
+      "priceCurrency": currencyCode,
+      "availability": isAvailable ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "url": productUrl,
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": ["US", "IN", "GB", "CA", "AU"],
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY" },
+          "transitTime": { "@type": "QuantitativeValue", "minValue": 7, "maxValue": 15, "unitCode": "DAY" }
+        }
+      }
     }
+  };
+
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gugugagaworld.com" },
+      { "@type": "ListItem", "position": 2, "name": "Collections", "item": "https://www.gugugagaworld.com/collections" },
+      { "@type": "ListItem", "position": 3, "name": product.title, "item": productUrl }
+    ]
   };
 
   return (
@@ -97,6 +124,10 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
       <ProductNav />
       <div className="w-full bg-white min-h-screen">
