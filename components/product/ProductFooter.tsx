@@ -183,12 +183,23 @@ export default function ProductFooter() {
                   />
                   <button
                     type="submit"
-                    className="absolute right-1 top-1 bottom-1 w-11 flex items-center justify-center text-[#00A896] hover:text-[#008f80] transition-colors bg-white rounded-full"
+                    disabled={footerStatus === 'loading'}
+                    className="absolute right-1 top-1 bottom-1 w-11 flex items-center justify-center text-[#00A896] hover:text-[#008f80] transition-colors bg-white rounded-full disabled:opacity-60"
                     aria-label="Subscribe"
                   >
-                    <span className="material-symbols-outlined text-2xl font-bold">chevron_right</span>
+                    {footerStatus === 'loading' ? (
+                      <span className="w-4 h-4 border-2 border-[#00A896]/30 border-t-[#00A896] rounded-full animate-spin" />
+                    ) : (
+                      <span className="material-symbols-outlined text-2xl font-bold">chevron_right</span>
+                    )}
                   </button>
                 </form>
+                {footerStatus === 'success' && (
+                  <p role="status" className="mt-3 text-xs font-bold text-[#00A896] animate-fade-in flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-sm">check_circle</span>
+                    Subscribed! Use code GUGU10 for 10% OFF.
+                  </p>
+                )}
               </div>
             </div>
           </div>

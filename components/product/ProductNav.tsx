@@ -264,10 +264,9 @@ export default function ProductNav() {
               <button
                 onClick={() => {
                   if (navigator.share) {
-                    navigator.share({ title: 'Gugu Gaga World', url: window.location.origin });
+                    navigator.share({ title: 'Gugu Gaga World', url: window.location.origin }).catch(() => {});
                   } else {
-                    navigator.clipboard.writeText(window.location.origin);
-                    alert('Link copied!');
+                    navigator.clipboard?.writeText(window.location.origin).catch(() => {});
                   }
                   setMobileMenuOpen(false);
                 }}

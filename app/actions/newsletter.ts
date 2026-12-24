@@ -28,31 +28,32 @@ export async function submitNewsletter(formData: FormData) {
       });
 
       const mailOptions = {
-        from: `"Gugugaga World" <${userEmail}>`,
+        from: `"Gugu Gaga World" <${userEmail}>`,
         to: email,
-        subject: 'Welcome to Gugugaga World! Here is your 10% OFF code 🎉',
+        subject: 'Christmas Offer: 10% OFF Your First Order at Gugu Gaga World!',
         html: `
           <div style="font-family: 'Poppins', sans-serif; max-width: 600px; margin: 0 auto; background-color: #FFFDF8; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-            <div style="background-color: #00A896; padding: 40px 20px; text-align: center;">
-              <h1 style="color: white; margin: 0; font-size: 28px; letter-spacing: 2px; text-transform: uppercase;">Welcome to the Family!</h1>
+            <div style="background-color: #00A896; padding: 36px 20px; text-align: center;">
+              <p style="color: #E6FFFA; margin: 0 0 8px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;">Christmas Special Offer</p>
+              <h1 style="color: white; margin: 0; font-size: 28px; letter-spacing: 1px; text-transform: uppercase;">Welcome to Gugu Gaga World!</h1>
             </div>
-            <div style="padding: 40px 30px; text-align: center;">
-              <p style="color: #2D3748; font-size: 16px; line-height: 1.6; margin-bottom: 24px;">
-                Gugugaga is sending his warmest regards! Thank you for joining our community of kawaii lovers and plushie collectors.
+            <div style="padding: 36px 28px; text-align: center;">
+              <p style="color: #2D3748; font-size: 16px; line-height: 1.6; margin-bottom: 20px;">
+                Thank you for signing up! Enjoy <strong>10% OFF your very first order</strong> as part of our Christmas Offer.
               </p>
-              <p style="color: #2D3748; font-size: 16px; line-height: 1.6; margin-bottom: 32px;">
-                As a token of our appreciation, please enjoy <strong>10% OFF</strong> your very first order with us. Use the code below at checkout:
+              <p style="color: #4A5568; font-size: 14px; line-height: 1.6; margin-bottom: 24px;">
+                Apply the coupon code below at checkout:
               </p>
               
-              <div style="background-color: #F7FAFC; border: 2px dashed #00A896; border-radius: 8px; padding: 20px; margin-bottom: 32px;">
+              <div style="background-color: #F7FAFC; border: 2px dashed #00A896; border-radius: 12px; padding: 20px; margin-bottom: 28px;">
                 <h2 style="color: #00A896; font-size: 32px; letter-spacing: 4px; margin: 0;">GUGU10</h2>
               </div>
               
-              <a href="https://gugugagaworld.com" style="display: inline-block; background-color: #2D3748; color: white; text-decoration: none; padding: 16px 32px; border-radius: 50px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">Shop Now</a>
+              <a href="https://www.gugugagaworld.com/collections/all" style="display: inline-block; background-color: #2B514D; color: white; text-decoration: none; padding: 14px 32px; border-radius: 50px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">Shop Now &amp; Save 10%</a>
             </div>
             <div style="background-color: #EDF2F7; padding: 20px; text-align: center; color: #718096; font-size: 12px;">
-              <p>You received this email because you subscribed to Gugugaga World.</p>
-              <p>&copy; ${new Date().getFullYear()} Gugugaga World. All rights reserved.</p>
+              <p style="margin: 0 0 4px;">You received this email because you subscribed at Gugu Gaga World.</p>
+              <p style="margin: 0;">&copy; ${new Date().getFullYear()} Gugu Gaga World. All rights reserved.</p>
             </div>
           </div>
         `,

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useCurrency } from '../CurrencyContext';
 
 interface MiniHeroBannerProps {
   title?: string;
@@ -22,6 +23,7 @@ export default function MiniHeroBanner({
   bgColor = "#F3EFFB"
 }: MiniHeroBannerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { formatPrice } = useCurrency();
 
   // Auto-slide logic
   useEffect(() => {
@@ -41,7 +43,7 @@ export default function MiniHeroBanner({
   const displayTitle = currentProduct?.title || title;
   const productLink = currentProduct?.handle ? `/products/${currentProduct.handle}` : ctaLink;
   const productImage = currentProduct?.featuredImage?.url || currentProduct?.images?.[0]?.url || "/images/penguin_premium_plush_hero.png";
-  const displayPrice = currentProduct?.price?.amount ? `$${parseFloat(currentProduct.price.amount).toFixed(2)}` : '';
+  const displayPrice = currentProduct?.price?.amount ? formatPrice(parseFloat(currentProduct.price.amount)) : '';
   const displayCtaText = currentProduct ? `BUY NOW ${displayPrice ? `- ${displayPrice}` : ''}` : ctaText;
 
   const goNext = (e: React.MouseEvent) => {
@@ -116,6 +118,7 @@ export default function MiniHeroBanner({
                       src={imgSrc} 
                       alt={product.title || title} 
                       fill 
+                      sizes="(max-width: 768px) 90vw, 50vw"
                       priority={idx === 0}
                       className="object-cover object-center" 
                     />
@@ -144,14 +147,14 @@ export default function MiniHeroBanner({
 
             {/* Dot Indicators */}
             {products.length > 1 && (
-              <div className="absolute bottom-0 md:bottom-2 left-1/2 -translate-x-1/2 flex gap-2 z-20 bg-white/50 px-3 py-1.5 rounded-full backdrop-blur-md border border-white/60">
-                {products.map((_, idx) => (
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20 bg-white/80 px-3 py-1.5 rounded-full backdrop-blur-md shadow-sm border border-white/80">
+                {products.slice(0, 6).map((_, idx) => (
                   <button
                     key={idx}
                     onClick={() => setCurrentIndex(idx)}
                     aria-label={`Go to product ${idx + 1}`}
                     className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === currentIndex ? 'w-6 bg-elegant-charcoal' : 'w-2 bg-elegant-charcoal/30 hover:bg-elegant-charcoal/50'
+                      idx === (currentIndex % Math.min(products.length, 6)) ? 'w-6 bg-elegant-charcoal' : 'w-2 bg-elegant-charcoal/30 hover:bg-elegant-charcoal/60'
                     }`}
                   />
                 ))}

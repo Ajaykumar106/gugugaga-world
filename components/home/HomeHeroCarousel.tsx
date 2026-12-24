@@ -22,6 +22,12 @@ const BANNERS = [
     title: "FLAT 40% OFF - TRENDING NOW",
     subtitle: "Grab the most viral Kawaii products before they sell out!",
     cta: "GRAB THE DEAL",
+  },
+  {
+    id: 4, src: "/images/penguin_gifts_hero.png", alt: "Christmas Gift Special", href: "/collections/all",
+    title: "CHRISTMAS GIFT SPECIAL",
+    subtitle: "First Order 10% OFF — Use Code GUGU10",
+    cta: "SHOP GIFTS",
   }
 ];
 
@@ -137,13 +143,13 @@ export default function HomeHeroCarousel() {
         ))}
 
         {/* Minimal Dot Indicators (Bottom Center) */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20 bg-black/25 backdrop-blur-sm px-3.5 py-2 rounded-full">
           {BANNERS.map((_, index) => (
             <button
               key={index}
               onClick={() => goTo(index)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                index === currentIndex ? "bg-white w-8" : "bg-white/60 hover:bg-white/90 w-2"
+              className={`h-2 rounded-full transition-all duration-300 ${
+                index === currentIndex ? "bg-white w-7 shadow-sm" : "bg-white/60 hover:bg-white/90 w-2"
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />

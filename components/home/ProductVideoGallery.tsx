@@ -9,6 +9,7 @@ const VIDEOS = [
   { id: 3, ytid: 'v6uhOQKiQNY', title: 'Gugu Gaga Hand Bath' },
   { id: 4, ytid: 'XDEN3jkJPfQ', title: 'Gugu Gaga Runs From Duck' },
   { id: 5, ytid: '6EhKa8W0vl8', title: 'Gugu Gaga Cry in Mud' },
+  { id: 6, ytid: '31jw3lyb_MI', title: 'Gugu Gaga Cute Boating' },
 ];
 
 export default function ProductVideoGallery() {
@@ -26,7 +27,7 @@ export default function ProductVideoGallery() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-6 px-4 md:px-margin-desktop max-w-container-max-width mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-5 px-4 md:px-margin-desktop max-w-container-max-width mx-auto">
           {VIDEOS.map((video) => (
             <div key={video.id} className="group relative w-full aspect-[9/16] bg-black rounded-2xl overflow-hidden shadow-lg border-[2px] md:border-[4px] border-white">
               {playingId === video.id ? (

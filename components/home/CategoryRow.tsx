@@ -71,6 +71,8 @@ export default function CategoryRow() {
                 <img 
                   src={category.image} 
                   alt={category.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
                 />
               </div>

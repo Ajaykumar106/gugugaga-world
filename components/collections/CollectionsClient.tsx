@@ -92,12 +92,14 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const dynamicCategories = Array.from(new Set(['All', 'Plushies', 'Accessories', activeCategory, ...products.map((p: any) => p.category)])).filter(Boolean);
 
   let filteredProducts = products.filter((p: any) => {
+    const catLower = activeCategory.toLowerCase();
     const matchesCategory = activeCategory === 'All' || 
-      activeCategory.toLowerCase() === 'new' ||
-      activeCategory.toLowerCase() === 'new in' ||
-      p.category.toLowerCase() === activeCategory.toLowerCase() || 
-      p.productType.toLowerCase().includes(activeCategory.toLowerCase()) ||
-      (p.tags && p.tags.some((t: string) => t.toLowerCase() === activeCategory.toLowerCase()));
+      catLower === 'new' ||
+      catLower === 'new in' ||
+      (catLower === 'sale' && Boolean(p.compareAtPrice)) ||
+      p.category.toLowerCase() === catLower || 
+      p.productType.toLowerCase().includes(catLower) ||
+      (p.tags && p.tags.some((t: string) => t.toLowerCase() === catLower));
     const matchesSearch = !initialSearchQuery || 
       p.title.toLowerCase().includes(initialSearchQuery.toLowerCase()) || 
       p.description.toLowerCase().includes(initialSearchQuery.toLowerCase()) ||
@@ -147,39 +149,45 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
       {/* ── Sticky Category Chips Bar ── */}
       <section className="sticky top-[72px] z-30 bg-white border-b border-gray-100 shadow-sm">
         <div className="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
-          <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar py-3">
-            {dynamicCategories.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
-                  activeCategory === cat
-                    ? 'bg-elegant-charcoal text-white shadow-sm'
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          <div className="flex items-center gap-3 py-3">
+            {/* Scrollable Category Chips */}
+            <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar flex-1 min-w-0 pr-2">
+              {dynamicCategories.map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+                    activeCategory === cat
+                      ? 'bg-elegant-charcoal text-white shadow-sm'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
 
-            {/* Sort — right side */}
-            <div className="ml-auto shrink-0 relative">
+            {/* Sort — pinned outside scroll container so it is always visible and dropdown never clips */}
+            <div className="shrink-0 relative pl-2 border-l border-gray-200">
               <button
                 onClick={() => setIsSortOpen(!isSortOpen)}
-                className="flex items-center gap-1 text-xs font-bold text-gray-600 hover:text-elegant-charcoal uppercase tracking-wider"
+                className="flex items-center gap-1 text-xs font-bold text-gray-700 hover:text-[#00A896] uppercase tracking-wider whitespace-nowrap py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors"
+                aria-label="Sort products"
+                aria-expanded={isSortOpen}
               >
                 <span className="material-symbols-outlined text-base">sort</span>
-                {sortOption}
+                <span className="hidden sm:inline">{sortOption}</span>
+                <span className="material-symbols-outlined text-sm">expand_more</span>
               </button>
               {isSortOpen && (
                 <>
-                  <div className="fixed inset-0 z-0" onClick={() => setIsSortOpen(false)} />
-                  <div className="absolute top-full right-0 mt-2 w-52 bg-white border border-gray-200 rounded-xl shadow-xl z-10 py-2">
+                  <div className="fixed inset-0 z-20" onClick={() => setIsSortOpen(false)} />
+                  <div className="absolute top-full right-0 mt-2 w-52 bg-white border border-gray-200 rounded-xl shadow-xl z-30 py-2">
                     {['Featured', 'Price: Low to High', 'Price: High to Low', 'Alphabetical A-Z', 'Newest'].map(opt => (
                       <button
                         key={opt}
                         onClick={() => { setSortOption(opt); setIsSortOpen(false); }}
-                        className={`block w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 ${sortOption === opt ? 'text-[#00A896] font-bold' : 'text-elegant-charcoal'}`}
+                        className={`block w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 transition-colors ${sortOption === opt ? 'text-[#00A896] font-bold' : 'text-elegant-charcoal'}`}
                       >
                         {opt}
                       </button>

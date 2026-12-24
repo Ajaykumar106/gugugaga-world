@@ -8,23 +8,36 @@ import { fetchAllProducts } from '@/app/actions/products';
 import './CartDrawer.css';
 
 const FREE_SHIPPING_THRESHOLD = 150;
+const CHRISTMAS_COUPON = 'GUGU10';
 
 export default function CartDrawer() {
   const { lines, totalAmount, isOpen, closeCart, loading, updateItem, removeItem, goToCheckout, itemCount, checkoutUrl, addItem } = useCart();
   const { formatPrice: globalFormatPrice } = useCurrency();
   const [upsellProducts, setUpsellProducts] = useState<any[]>([]);
+  const [upsellLoading, setUpsellLoading] = useState(false);
+  const [addedUpsellId, setAddedUpsellId] = useState<string | null>(null);
+  const [couponCopied, setCouponCopied] = useState(false);
   
   useEffect(() => {
     if (isOpen && upsellProducts.length === 0) {
-      fetchAllProducts().then(res => {
-        if (res.success && res.products.length > 0) {
-          // Shuffle and pick 4
-          const shuffled = res.products.sort(() => 0.5 - Math.random());
-          setUpsellProducts(shuffled.slice(0, 4));
-        }
-      });
+      setUpsellLoading(true);
+      fetchAllProducts()
+        .then(res => {
+          if (res.success && res.products.length > 0) {
+            const shuffled = [...res.products].sort(() => 0.5 - Math.random());
+            setUpsellProducts(shuffled.slice(0, 6));
+          }
+        })
+        .catch(() => {})
+        .finally(() => setUpsellLoading(false));
     }
   }, [isOpen, upsellProducts.length]);
+
+  const handleCopyCoupon = () => {
+    navigator.clipboard?.writeText(CHRISTMAS_COUPON).catch(() => {});
+    setCouponCopied(true);
+    setTimeout(() => setCouponCopied(false), 2000);
+  };
 
   const currentTotal = totalAmount?.amount ? parseFloat(totalAmount.amount) : 0;
   const progressPercent = Math.min(100, (currentTotal / FREE_SHIPPING_THRESHOLD) * 100);
@@ -129,39 +142,101 @@ export default function CartDrawer() {
             </ul>
           )}
 
-          {/* Upsells Section */}
-          {lines.length > 0 && upsellProducts.length > 0 && (
-            <div className="border-t border-outline-variant/20 p-6 bg-surface-container-low">
-              <h3 className="font-display-lg text-lg text-elegant-charcoal font-bold mb-4 uppercase tracking-widest text-center">You May Also Like</h3>
-              <div className="flex gap-4 overflow-x-auto hide-scrollbar pb-2 snap-x">
-                {upsellProducts.map(product => {
-                  const imageSrc = product.featuredImage?.url || product.images?.[0]?.url;
-                  const price = parseFloat(product.price?.amount || '0').toFixed(2);
-                  const variantId = product.variants?.[0]?.id || product.variantId || "";
-                  return (
-                    <div key={product.id} className="min-w-[140px] bg-white rounded-xl overflow-hidden shadow-sm border border-outline-variant/10 snap-start flex flex-col group">
-                      <Link href={`/products/${product.handle}`} onClick={closeCart} className="block relative aspect-square bg-[#F9F7FB] overflow-hidden">
-                        {imageSrc && <img src={imageSrc} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />}
-                      </Link>
-                      <div className="p-3 flex flex-col flex-grow">
-                        <Link href={`/products/${product.handle}`} onClick={closeCart} className="block">
-                          <p className="font-bold text-xs text-elegant-charcoal line-clamp-2 mb-1 group-hover:text-digital-lavender transition-colors">{product.title}</p>
-                          <p className="text-sm font-black text-elegant-charcoal">{globalFormatPrice(parseFloat(price))}</p>
-                        </Link>
-                        <button 
-                          onClick={async (e) => {
-                            e.preventDefault();
-                            if(variantId) await addItem(variantId, 1);
-                          }}
-                          className="w-full py-2 bg-elegant-charcoal text-white rounded-lg font-bold text-[10px] uppercase mt-auto hover:bg-[#00A896] transition-colors"
-                        >
-                          + Add
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
+          {/* Christmas Offer Strip */}
+          {lines.length > 0 && (
+            <div className="mx-4 mt-4 mb-1 rounded-xl border border-dashed border-[#00A896]/60 bg-[#00A896]/5 px-3.5 py-2.5 flex items-center justify-between gap-2 animate-fade-in">
+              <div className="min-w-0">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#00A896]">
+                  Christmas Offer &bull; 10% Off
+                </p>
+                <p className="text-xs text-elegant-charcoal/80 truncate">
+                  First order code: <strong>{CHRISTMAS_COUPON}</strong>
+                </p>
               </div>
+              <button
+                type="button"
+                onClick={handleCopyCoupon}
+                className="shrink-0 px-3 py-1.5 rounded-lg bg-white border border-[#00A896]/30 text-[11px] font-bold uppercase tracking-wider text-[#00A896] hover:bg-[#00A896] hover:text-white transition-colors"
+              >
+                {couponCopied ? 'Copied!' : 'Copy'}
+              </button>
+            </div>
+          )}
+
+          {/* Upsells Section */}
+          {lines.length > 0 && (upsellLoading || upsellProducts.length > 0) && (
+            <div className="border-t border-outline-variant/20 mt-4 px-4 py-5 bg-surface-container-low">
+              <h3 className="font-display-lg text-sm md:text-base text-elegant-charcoal font-bold mb-3.5 uppercase tracking-widest text-center">
+                You May Also Like
+              </h3>
+              {upsellLoading ? (
+                <div className="flex gap-3 overflow-hidden">
+                  {[1, 2, 3].map((i) => (
+                    <div key={i} className="min-w-[140px] rounded-xl bg-white p-2 border border-gray-100 animate-pulse">
+                      <div className="aspect-square rounded-lg bg-gray-200 mb-2" />
+                      <div className="h-3 bg-gray-200 rounded w-4/5 mb-1.5" />
+                      <div className="h-3 bg-gray-200 rounded w-2/5 mb-2" />
+                      <div className="h-7 bg-gray-200 rounded-lg w-full" />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex gap-3 overflow-x-auto hide-scrollbar pb-2 snap-x snap-mandatory scroll-smooth">
+                  {upsellProducts.map(product => {
+                    const imageSrc = product.featuredImage?.url || product.images?.[0]?.url;
+                    const price = parseFloat(product.price?.amount || '0');
+                    const variantId = product.variants?.[0]?.id || product.variantId || "";
+                    const isAdded = addedUpsellId === product.id;
+                    return (
+                      <div
+                        key={product.id}
+                        className="min-w-[142px] max-w-[142px] bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-gray-100 snap-start flex flex-col group transition-all duration-300 hover:-translate-y-0.5"
+                      >
+                        <Link
+                          href={`/products/${product.handle}`}
+                          onClick={closeCart}
+                          className="block relative aspect-square bg-[#F9F7FB] overflow-hidden"
+                        >
+                          {imageSrc && (
+                            <img
+                              src={imageSrc}
+                              alt={product.title}
+                              loading="lazy"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                            />
+                          )}
+                        </Link>
+                        <div className="p-2.5 flex flex-col flex-grow">
+                          <Link href={`/products/${product.handle}`} onClick={closeCart} className="block mb-2">
+                            <p className="font-bold text-[11px] leading-snug text-elegant-charcoal line-clamp-2 mb-1 group-hover:text-[#00A896] transition-colors">
+                              {product.title}
+                            </p>
+                            <p className="text-xs font-black text-elegant-charcoal">
+                              {globalFormatPrice(price)}
+                            </p>
+                          </Link>
+                          <button
+                            onClick={async (e) => {
+                              e.preventDefault();
+                              if (!variantId) return;
+                              await addItem(variantId, 1);
+                              setAddedUpsellId(product.id);
+                              setTimeout(() => setAddedUpsellId(null), 1200);
+                            }}
+                            className={`w-full py-1.5 rounded-lg font-bold text-[10px] uppercase tracking-wider mt-auto transition-all active:scale-95 ${
+                              isAdded
+                                ? 'bg-[#00A896] text-white'
+                                : 'bg-elegant-charcoal text-white hover:bg-[#00A896]'
+                            }`}
+                          >
+                            {isAdded ? 'Added!' : '+ Add'}
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
         </div>
