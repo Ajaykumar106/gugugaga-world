@@ -67,11 +67,11 @@ export default function RelatedProducts({
                 </h3>
                 <div className="flex items-center gap-1.5 mt-auto pt-1">
                   <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">
-                    {formatPrice(priceNum)}
+                    {formatPrice(priceNum, product.price?.currencyCode)}
                   </span>
                   {compareAtNum > priceNum && (
                     <span className="text-[11px] md:text-xs text-gray-500 line-through">
-                      {formatPrice(compareAtNum)}
+                      {formatPrice(compareAtNum, product.compareAtPrice?.currencyCode || product.price?.currencyCode)}
                     </span>
                   )}
                 </div>

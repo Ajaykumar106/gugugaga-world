@@ -113,6 +113,7 @@ export default function ProductInfo({
 
   const title = product?.title || "";
   
+  const priceCurrency = currentVariant?.price?.currencyCode || product?.price?.currencyCode || 'USD';
   const rawPrice = currentVariant?.price ? parseFloat(currentVariant.price.amount) : (product?.price ? parseFloat(product.price.amount) : 0);
   
   // Fallback to show comparison price
@@ -189,9 +190,9 @@ export default function ProductInfo({
           {product?.id && <WishlistButton productId={product.id} className="w-10 h-10 border border-outline-variant/30" />}
         </div>
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 mt-2">
-          <span className="text-4xl md:text-5xl font-display-lg text-elegant-charcoal font-bold">{formatPrice(rawPrice * quantity)}</span>
+          <span className="text-4xl md:text-5xl font-display-lg text-elegant-charcoal font-bold">{formatPrice(rawPrice * quantity, priceCurrency)}</span>
           {rawOriginalPrice && rawOriginalPrice > rawPrice && (
-            <span className="text-xl text-elegant-charcoal/40 line-through">{formatPrice(rawOriginalPrice * quantity)}</span>
+            <span className="text-xl text-elegant-charcoal/40 line-through">{formatPrice(rawOriginalPrice * quantity, priceCurrency)}</span>
           )}
           {savePercent > 0 && (
             <span className="text-sm font-bold text-[#22c55e]">Save {savePercent}%</span>
@@ -357,7 +358,7 @@ export default function ProductInfo({
       {/* Sticky Cart on Mobile */}
       <StickyCartBar 
         title={title}
-        price={formatPrice(rawPrice)}
+        price={formatPrice(rawPrice, priceCurrency)}
         onAdd={handleAddToCart}
         isAdding={cartState === 'adding'}
       />

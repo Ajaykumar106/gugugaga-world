@@ -142,11 +142,11 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         </p>
                         <div className="flex items-center gap-1.5 mt-auto pt-1">
                           <span className="text-[13px] md:text-lg font-bold text-elegant-charcoal leading-none">
-                            {formatPrice(parseFloat(product.price?.amount || '0'))}
+                            {formatPrice(parseFloat(product.price?.amount || '0'), product.price?.currencyCode)}
                           </span>
                           {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
                             <span className="text-[10px] md:text-xs text-gray-500 line-through">
-                              {formatPrice(parseFloat(product.compareAtPrice.amount))}
+                              {formatPrice(parseFloat(product.compareAtPrice.amount), product.compareAtPrice?.currencyCode || product.price?.currencyCode)}
                             </span>
                           )}
                         </div>

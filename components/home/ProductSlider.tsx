@@ -204,11 +204,11 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
 
                   <div className="flex items-center gap-1.5 mt-auto pt-1">
                     <span className="text-[14px] md:text-lg font-bold text-elegant-charcoal leading-none">
-                      {formatPrice(priceNum)}
+                      {formatPrice(priceNum, product.price?.currencyCode)}
                     </span>
                     {hasCompareAt && (
                       <span className="text-[11px] md:text-xs text-gray-500 line-through">
-                        {formatPrice(cappedCompareAt)}
+                        {formatPrice(cappedCompareAt, product.compareAtPrice?.currencyCode || product.price?.currencyCode)}
                       </span>
                     )}
                   </div>

@@ -61,8 +61,10 @@ export default function CartDrawer() {
   };
 
   const currentTotal = totalAmount?.amount ? parseFloat(totalAmount.amount) : 0;
-  const progressPercent = Math.min(100, (currentTotal / FREE_SHIPPING_THRESHOLD) * 100);
-  const amountNeeded = Math.max(0, FREE_SHIPPING_THRESHOLD - currentTotal);
+  const cartCurrency = totalAmount?.currencyCode || 'USD';
+  const thresholdInCartCurrency = cartCurrency === 'INR' ? FREE_SHIPPING_THRESHOLD * 84 : FREE_SHIPPING_THRESHOLD;
+  const progressPercent = Math.min(100, (currentTotal / thresholdInCartCurrency) * 100);
+  const amountNeeded = Math.max(0, thresholdInCartCurrency - currentTotal);
 
   if (!isOpen) return null;
 
@@ -101,7 +103,7 @@ export default function CartDrawer() {
         {/* Gamification: Free Shipping Bar */}
         {lines.length > 0 && (
           <div className="bg-surface-container-low px-6 py-4 border-b border-outline-variant/20">
-            {currentTotal >= FREE_SHIPPING_THRESHOLD ? (
+            {currentTotal >= thresholdInCartCurrency ? (
               <div className="flex items-center justify-center gap-2">
                 <span className="material-symbols-outlined text-[#00A896]">flight_takeoff</span>
                 <p className="text-center text-sm font-bold text-elegant-charcoal">
@@ -112,7 +114,7 @@ export default function CartDrawer() {
             ) : (
               <div className="flex flex-col items-center gap-2">
                 <p className="text-center text-sm font-bold text-elegant-charcoal">
-                  Add <span className="text-[#00A896]">{globalFormatPrice(amountNeeded)}</span> more for{' '}
+                  Add <span className="text-[#00A896]">{globalFormatPrice(amountNeeded, cartCurrency)}</span> more for{' '}
                   <span className="text-[#00A896]">FREE Shipping!</span>
                 </p>
                 <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
@@ -152,7 +154,7 @@ export default function CartDrawer() {
                 const { title: variantTitle, price, product, image } = merchandise;
                 const imgUrl =
                   image?.url || product?.featuredImage?.url || '/images/gugugaga-logo.png';
-                const lineTotal = globalFormatPrice(parseFloat(price.amount) * quantity);
+                const lineTotal = globalFormatPrice(parseFloat(price.amount) * quantity, price.currencyCode);
 
                 return (
                   <li key={id} className="cart-drawer__item animate-fade-in">
@@ -283,7 +285,7 @@ export default function CartDrawer() {
                               {product.title}
                             </p>
                             <p className="text-xs font-black text-elegant-charcoal">
-                              {globalFormatPrice(price)}
+                              {globalFormatPrice(price, product.price?.currencyCode)}
                             </p>
                           </Link>
                           <button
@@ -317,7 +319,7 @@ export default function CartDrawer() {
             <div className="flex justify-between items-center mb-4">
               <span className="font-bold text-on-surface-variant">Subtotal</span>
               <strong className="text-xl text-elegant-charcoal">
-                {globalFormatPrice(currentTotal)}
+                {globalFormatPrice(currentTotal, cartCurrency)}
               </strong>
             </div>
 

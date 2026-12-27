@@ -7,7 +7,7 @@ export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'CAD' | 'AUD' | 'INR' | 'IDR'
 interface CurrencyContextType {
   currency: CurrencyCode;
   setCurrency: (code: CurrencyCode) => void;
-  formatPrice: (amountInUsd: number) => string;
+  formatPrice: (amount: number, sourceCurrencyCode?: string) => string;
 }
 
 const EXCHANGE_RATES: Record<CurrencyCode, { rate: number; symbol: string; locale: string }> = {
@@ -16,8 +16,8 @@ const EXCHANGE_RATES: Record<CurrencyCode, { rate: number; symbol: string; local
   GBP: { rate: 0.79, symbol: '£', locale: 'en-GB' },
   CAD: { rate: 1.36, symbol: 'CA$', locale: 'en-CA' },
   AUD: { rate: 1.53, symbol: 'A$', locale: 'en-AU' },
-  INR: { rate: 83.12, symbol: '₹', locale: 'en-IN' },
-  IDR: { rate: 16200.00, symbol: 'Rp', locale: 'id-ID' },
+  INR: { rate: 84.0, symbol: '₹', locale: 'en-IN' },
+  IDR: { rate: 16200.0, symbol: 'Rp', locale: 'id-ID' },
   BRL: { rate: 5.15, symbol: 'R$', locale: 'pt-BR' },
 };
 
@@ -35,7 +35,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
         if (stored && EXCHANGE_RATES[stored]) {
           setCurrencyState(stored);
         }
-      } catch (e) {
+      } catch {
         console.warn('Currency load failed');
       }
     }, 0);
@@ -47,16 +47,21 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     localStorage.setItem('gugugaga_currency', code);
   };
 
-  const formatPrice = (amountInUsd: number) => {
-    // During SSR, always return USD to avoid hydration mismatch, then flip on mount
-    const code = mounted ? currency : 'USD';
-    const { rate, locale } = EXCHANGE_RATES[code];
-    const converted = amountInUsd * rate;
-    
+  const formatPrice = (amount: number, sourceCurrencyCode = 'USD') => {
+    const safeAmount = Number.isFinite(amount) ? amount : 0;
+    const normalizedSource = (sourceCurrencyCode || 'USD').toUpperCase() as CurrencyCode;
+    const sourceRate = EXCHANGE_RATES[normalizedSource]?.rate ?? 1;
+    const amountInUsd = safeAmount / sourceRate;
+
+    // During SSR, render in USD to avoid hydration mismatch, then flip to chosen currency on mount
+    const targetCode = mounted ? currency : 'USD';
+    const { rate, locale } = EXCHANGE_RATES[targetCode];
+    const converted = targetCode === normalizedSource ? safeAmount : amountInUsd * rate;
+
     return new Intl.NumberFormat(locale, {
       style: 'currency',
-      currency: code,
-      minimumFractionDigits: code === 'INR' ? 0 : 2,
+      currency: targetCode,
+      minimumFractionDigits: targetCode === 'INR' || targetCode === 'IDR' ? 0 : 2,
     }).format(converted);
   };
 

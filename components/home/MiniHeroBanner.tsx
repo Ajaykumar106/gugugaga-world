@@ -43,7 +43,7 @@ export default function MiniHeroBanner({
   const displayTitle = currentProduct?.title || title;
   const productLink = currentProduct?.handle ? `/products/${currentProduct.handle}` : ctaLink;
   const productImage = currentProduct?.featuredImage?.url || currentProduct?.images?.[0]?.url || "/images/penguin_premium_plush_hero.png";
-  const displayPrice = currentProduct?.price?.amount ? formatPrice(parseFloat(currentProduct.price.amount)) : '';
+  const displayPrice = currentProduct?.price?.amount ? formatPrice(parseFloat(currentProduct.price.amount), currentProduct.price?.currencyCode) : '';
   const displayCtaText = currentProduct ? `BUY NOW ${displayPrice ? `- ${displayPrice}` : ''}` : ctaText;
 
   const goNext = (e: React.MouseEvent) => {
