@@ -56,14 +56,14 @@ export default function ProductFooter() {
       <footer className="bg-[#FFFDF8] mt-8">
         {/* Main Footer Grid */}
         <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop py-12 md:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8">
             {/* Column 1: Logo & Social */}
-            <div className="lg:col-span-1">
+            <div className="md:col-span-2 lg:col-span-3">
               <Link
                 href="/"
-                className="flex items-center gap-3 group mb-4"
+                className="flex items-center gap-2.5 group mb-4"
               >
-                <div className="relative w-10 h-10 overflow-hidden rounded-full shadow-sm">
+                <div className="relative w-10 h-10 shrink-0 overflow-hidden rounded-full shadow-sm">
                   <Image 
                     src="/images/gugugaga-logo.png" 
                     alt="Gugu Gaga Logo" 
@@ -72,31 +72,32 @@ export default function ProductFooter() {
                     sizes="40px"
                   />
                 </div>
-                <span className="text-2xl md:text-3xl font-bold text-elegant-charcoal group-hover:text-digital-lavender transition-colors" style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif' }}>
+                <span className="text-xl font-bold text-elegant-charcoal whitespace-nowrap group-hover:text-digital-lavender transition-colors" style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif' }}>
                   Gugu Gaga World
                 </span>
               </Link>
               <p className="font-body-md text-sm text-elegant-charcoal/70 mb-6 leading-relaxed">
                 Premium kawaii plushies, collectibles &amp; gifts. Bringing joy one cuddle at a time.
               </p>
-              <div className="flex items-center gap-3">
-              </div>
             </div>
 
             {/* Accordion Columns for Mobile / Grid for Desktop */}
-            <div className="lg:col-span-4 flex flex-col md:grid md:grid-cols-4 gap-4 md:gap-8 w-full mt-8 md:mt-0">
+            <div className="md:col-span-2 lg:col-span-9 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 w-full mt-4 md:mt-0">
               
               {/* SHOP Accordion */}
-              <div className="border-b border-elegant-charcoal/10 md:border-none pb-4 md:pb-0">
+              <div className="md:col-span-3 border-b border-elegant-charcoal/10 md:border-none pb-4 md:pb-0">
                 <button 
+                  type="button"
                   onClick={() => setOpenSection(openSection === 'shop' ? null : 'shop')}
                   className="w-full flex justify-between items-center md:cursor-default md:pointer-events-none"
                 >
                   <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider">
                     Shop
                   </h4>
-                  <span className="material-symbols-outlined text-digital-lavender bg-[#E5E9F4] rounded-full w-6 h-6 flex items-center justify-center text-sm md:hidden">
-                    {openSection === 'shop' ? 'remove' : 'add'}
+                  <span className="md:hidden bg-[#E5E9F4] text-digital-lavender rounded-full w-6 h-6 flex items-center justify-center">
+                    <span className="material-symbols-outlined text-sm leading-none">
+                      {openSection === 'shop' ? 'remove' : 'add'}
+                    </span>
                   </span>
                 </button>
                 <div className={`mt-4 overflow-hidden transition-all duration-300 md:max-h-full md:opacity-100 ${openSection === 'shop' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
@@ -113,16 +114,19 @@ export default function ProductFooter() {
               </div>
 
               {/* MORE Accordion */}
-              <div className="border-b border-elegant-charcoal/10 md:border-none pb-4 md:pb-0">
+              <div className="md:col-span-3 border-b border-elegant-charcoal/10 md:border-none pb-4 md:pb-0">
                 <button 
+                  type="button"
                   onClick={() => setOpenSection(openSection === 'more' ? null : 'more')}
                   className="w-full flex justify-between items-center md:cursor-default md:pointer-events-none"
                 >
                   <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider">
                     More
                   </h4>
-                  <span className="material-symbols-outlined text-digital-lavender bg-[#E5E9F4] rounded-full w-6 h-6 flex items-center justify-center text-sm md:hidden">
-                    {openSection === 'more' ? 'remove' : 'add'}
+                  <span className="md:hidden bg-[#E5E9F4] text-digital-lavender rounded-full w-6 h-6 flex items-center justify-center">
+                    <span className="material-symbols-outlined text-sm leading-none">
+                      {openSection === 'more' ? 'remove' : 'add'}
+                    </span>
                   </span>
                 </button>
                 <div className={`mt-4 overflow-hidden transition-all duration-300 md:max-h-full md:opacity-100 ${openSection === 'more' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
@@ -139,16 +143,19 @@ export default function ProductFooter() {
               </div>
 
               {/* SUPPORT Accordion */}
-              <div className="border-b border-elegant-charcoal/10 md:border-none pb-4 md:pb-0">
+              <div className="md:col-span-3 border-b border-elegant-charcoal/10 md:border-none pb-4 md:pb-0">
                 <button 
+                  type="button"
                   onClick={() => setOpenSection(openSection === 'support' ? null : 'support')}
                   className="w-full flex justify-between items-center md:cursor-default md:pointer-events-none"
                 >
                   <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider">
                     Support
                   </h4>
-                  <span className="material-symbols-outlined text-digital-lavender bg-[#E5E9F4] rounded-full w-6 h-6 flex items-center justify-center text-sm md:hidden">
-                    {openSection === 'support' ? 'remove' : 'add'}
+                  <span className="md:hidden bg-[#E5E9F4] text-digital-lavender rounded-full w-6 h-6 flex items-center justify-center">
+                    <span className="material-symbols-outlined text-sm leading-none">
+                      {openSection === 'support' ? 'remove' : 'add'}
+                    </span>
                   </span>
                 </button>
                 <div className={`mt-4 overflow-hidden transition-all duration-300 md:max-h-full md:opacity-100 ${openSection === 'support' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
@@ -165,7 +172,7 @@ export default function ProductFooter() {
               </div>
 
               {/* NEWSLETTER Section */}
-              <div className="col-span-1 md:col-span-1 mt-8 md:mt-0 border-t border-elegant-charcoal/10 md:border-none pt-8 md:pt-0">
+              <div className="md:col-span-3 mt-8 md:mt-0 border-t border-elegant-charcoal/10 md:border-none pt-8 md:pt-0">
                 <h4 className="font-bold text-sm text-elegant-charcoal uppercase tracking-wider mb-5">
                   Sign Up to Our Newsletter
                 </h4>
@@ -212,6 +219,7 @@ export default function ProductFooter() {
               src="/images/sleeping_penguin_mascot.png"
               alt="Sleeping Penguin Mascot"
               fill
+              unoptimized
               className="object-contain drop-shadow-sm"
               sizes="128px"
             />

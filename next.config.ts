@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
+const shopifyHost = (
+  process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN ||
+  process.env.SHOPIFY_DOMAIN ||
+  'hnx15w-m0.myshopify.com'
+).replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+
 const nextConfig: NextConfig = {
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',
@@ -31,7 +38,7 @@ const nextConfig: NextConfig = {
         // so checkout URLs point to Vercel instead of Shopify.
         // This server-side redirect catches them and sends users to the real Shopify checkout.
         source: '/cart/c/:path*',
-        destination: 'https://hnx15w-m0.myshopify.com/cart/c/:path*',
+        destination: `https://${shopifyHost}/cart/c/:path*`,
         permanent: false,
       },
     ];

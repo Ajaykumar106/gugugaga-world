@@ -2,24 +2,14 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useCart } from '../CartContext';
 import { useCurrency } from '../CurrencyContext';
 import { truncateTitle } from '@/lib/truncateTitle';
+import type { ShopifyProduct } from '@/lib/shopify-types';
 
-interface Product {
-  id: string;
-  handle: string;
-  title: string;
-  description: string;
-  price: string;
-  image: string;
-  variantId?: string;
-  productType?: string;
-}
-
-export default function CollectionsClient({ initialProducts, collectionTitle, collectionDescription, initialCategory = 'All', initialSearchQuery = '', initialSort = 'Featured' }: { initialProducts?: any[], collectionTitle?: string, collectionDescription?: string, initialCategory?: string, initialSearchQuery?: string, initialSort?: string }) {
+export default function CollectionsClient({ initialProducts, initialCategory = 'All', initialSearchQuery = '', initialSort = 'Featured' }: { initialProducts?: ShopifyProduct[], collectionTitle?: string, collectionDescription?: string, initialCategory?: string, initialSearchQuery?: string, initialSort?: string }) {
   const { addItem } = useCart();
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [addingId, setAddingId] = useState<string | null>(null);
   
   // Map URL sort params to internal state
@@ -30,7 +20,6 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   };
   
   const [activeCategory, setActiveCategory] = useState<string>(initialCategory);
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [sortOption, setSortOption] = useState(mapInitialSort(initialSort));
   const [isSortOpen, setIsSortOpen] = useState(false);
 
@@ -51,15 +40,14 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
 
   const { formatPrice } = useCurrency();
 
-  const mapShopifyProducts = (items: any[]) => {
-    return items.map((p, index) => {
+  const mapShopifyProducts = (items: ShopifyProduct[]) => {
+    return items.map((p) => {
       const variantId = p.variants?.[0]?.id || "";
       const priceNum = parseFloat(p.price?.amount || '0');
       const rawCompareNum = parseFloat(p.compareAtPrice?.amount || '0');
       const hasDiscount = rawCompareNum > priceNum && priceNum > 0;
 
-      // FIX 12: Cap discount at 60% max to avoid scammy appearance
-      // If real discount > 60%, show compareAtPrice as 1.5x the sale price instead
+      // Cap discount at 60% max to avoid scammy appearance
       let cappedCompareNum = rawCompareNum;
       if (hasDiscount && priceNum > 0) {
         const discountPct = (rawCompareNum - priceNum) / rawCompareNum;
@@ -76,7 +64,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
         price: p.price?.amount ? formatPrice(priceNum) : "Price Unavailable",
         rawPrice: priceNum,
         compareAtPrice: hasDiscount ? formatPrice(cappedCompareNum) : null,
-        image: p.image || p.featuredImage?.url || p.images?.[0]?.url || "",
+        image: p.featuredImage?.url || p.images?.[0]?.url || "",
         variantId,
         productType: p.productType || "",
         category: getProductCategory(p.title, p.productType || "", p.tags || []),
@@ -89,9 +77,9 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
   const products = initialProducts && initialProducts.length > 0 ? mapShopifyProducts(initialProducts) : [];
   
   // Extract unique categories from products, plus the requested one
-  const dynamicCategories = Array.from(new Set(['All', 'Plushies', 'Accessories', activeCategory, ...products.map((p: any) => p.category)])).filter(Boolean);
+  const dynamicCategories = Array.from(new Set(['All', 'Plushies', 'Accessories', activeCategory, ...products.map((p) => p.category)])).filter(Boolean);
 
-  let filteredProducts = products.filter((p: any) => {
+  let filteredProducts = products.filter((p) => {
     const catLower = activeCategory.toLowerCase();
     const matchesCategory = activeCategory === 'All' || 
       catLower === 'new' ||
@@ -109,7 +97,7 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
     return matchesCategory && matchesSearch;
   });
   
-  filteredProducts = filteredProducts.sort((a: any, b: any) => {
+  filteredProducts = filteredProducts.sort((a, b) => {
     switch (sortOption) {
       case 'Price: Low to High': return a.rawPrice - b.rawPrice;
       case 'Price: High to Low': return b.rawPrice - a.rawPrice;
@@ -213,62 +201,69 @@ export default function CollectionsClient({ initialProducts, collectionTitle, co
           {filteredProducts.length === 0 ? (
             <div className="col-span-full pb-16">
               <div className="py-16 text-center">
-                <span className="material-symbols-outlined text-5xl text-gray-300 mb-4 block">search_off</span>
+                <span className="material-symbols-outlined text-5xl text-gray-300 mb-4 block">
+                  {products.length === 0 ? 'inventory_2' : 'search_off'}
+                </span>
                 <p className="font-body-lg text-on-surface-variant text-lg md:text-xl mb-4">
-                  {initialSearchQuery
+                  {products.length === 0
+                    ? 'Fresh kawaii products are dropping soon! Check back shortly.'
+                    : initialSearchQuery
                     ? `No products found for "${initialSearchQuery}".`
                     : `No products in ${activeCategory} yet.`}
                 </p>
-                <button
-                  onClick={() => setActiveCategory('All')}
-                  className="text-[#00A896] font-bold uppercase underline hover:opacity-80 transition-opacity"
-                >
-                  View All Products
-                </button>
+                {products.length > 0 && activeCategory !== 'All' && (
+                  <button
+                    onClick={() => setActiveCategory('All')}
+                    className="text-[#00A896] font-bold uppercase underline hover:opacity-80 transition-opacity"
+                  >
+                    View All Products
+                  </button>
+                )}
               </div>
 
-              {/* Fallback Products */}
-              <div className="mt-4">
-                <h2 className="text-xl md:text-2xl font-extrabold text-elegant-charcoal uppercase tracking-widest mb-4">YOU MAY ALSO LIKE</h2>
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-5">
-                  {products.slice(0, 12).map((product) => (
-                    <div key={product.id} className="group bg-white border border-gray-100 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
-                      <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
-                        <div className="relative aspect-square overflow-hidden bg-[#F8F7F9]">
-                          {product.image ? (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img alt={product.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src={product.image} loading="lazy" />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-gray-100">
-                              <span className="material-symbols-outlined text-4xl text-gray-300">image</span>
-                            </div>
-                          )}
-                        </div>
-                        <div className="p-2.5 md:p-3 flex flex-col flex-grow">
-                          <h3 className="font-bold text-[11px] md:text-xs text-elegant-charcoal mb-1.5 leading-tight line-clamp-2">{truncateTitle(product.title, 40)}</h3>
-                          <div className="flex items-center gap-1.5 mt-auto">
-                            <span className="text-sm md:text-base font-bold text-elegant-charcoal">{product.price}</span>
-                            {product.compareAtPrice && <span className="text-[10px] text-gray-400 line-through">{product.compareAtPrice}</span>}
+              {/* Fallback Products — only show when store actually has products */}
+              {products.length > 0 && (
+                <div className="mt-4">
+                  <h2 className="text-xl md:text-2xl font-extrabold text-elegant-charcoal uppercase tracking-widest mb-4">YOU MAY ALSO LIKE</h2>
+                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-5">
+                    {products.slice(0, 12).map((product) => (
+                      <div key={product.id} className="group bg-white border border-gray-100 overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-[transform,box-shadow] duration-300 hover:-translate-y-1 flex flex-col">
+                        <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
+                          <div className="relative aspect-square overflow-hidden bg-[#F8F7F9]">
+                            {product.image ? (
+                              <Image alt={product.title} fill sizes="(max-width: 768px) 50vw, 20vw" className="object-cover transition-transform duration-500 group-hover:scale-105" src={product.image} />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center bg-gray-100">
+                                <span className="material-symbols-outlined text-4xl text-gray-300">image</span>
+                              </div>
+                            )}
                           </div>
-                        </div>
-                      </Link>
-                    </div>
-                  ))}
+                          <div className="p-2.5 md:p-3 flex flex-col flex-grow">
+                            <h3 className="font-bold text-[11px] md:text-xs text-elegant-charcoal mb-1.5 leading-tight line-clamp-2">{truncateTitle(product.title, 40)}</h3>
+                            <div className="flex items-center gap-1.5 mt-auto">
+                              <span className="text-sm md:text-base font-bold text-elegant-charcoal">{product.price}</span>
+                              {product.compareAtPrice && <span className="text-[10px] text-gray-400 line-through">{product.compareAtPrice}</span>}
+                            </div>
+                          </div>
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           ) : (
             filteredProducts.map((product) => (
-              <div key={product.id} className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+              <div key={product.id} className="group bg-white border border-transparent hover:border-gray-100 overflow-hidden rounded-2xl shadow-sm hover:shadow-lg transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 flex flex-col">
                 <Link href={`/products/${product.handle}`} className="flex flex-col h-full">
                   <div className="relative aspect-square overflow-hidden bg-[#F8F7F9]">
                     {product.image ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
+                      <Image
                         alt={product.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        fill
+                        sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 17vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                         src={product.image}
-                        loading="lazy"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-gray-100">

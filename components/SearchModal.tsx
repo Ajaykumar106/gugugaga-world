@@ -5,6 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { fetchAllProducts, searchProducts } from '@/app/actions/products';
 import { StarRating } from '@/components/home/ProductSlider';
+import { useCurrency } from './CurrencyContext';
+import type { ShopifyProduct } from '@/lib/shopify-types';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -12,23 +14,27 @@ interface SearchModalProps {
 }
 
 export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
+  const { formatPrice } = useCurrency();
   const [query, setQuery] = useState('');
-  const [products, setProducts] = useState<any[]>([]);
-  const [trendingProducts, setTrendingProducts] = useState<any[]>([]);
+  const [products, setProducts] = useState<ShopifyProduct[]>([]);
+  const [trendingProducts, setTrendingProducts] = useState<ShopifyProduct[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Fetch trending products on open
   useEffect(() => {
+    let active = true;
     if (isOpen && trendingProducts.length === 0) {
-      setIsLoading(true);
-      fetchAllProducts().then((res) => {
-        if (res.success) {
+      const load = async () => {
+        setIsLoading(true);
+        const res = await fetchAllProducts();
+        if (active && res.success) {
           setTrendingProducts(res.products.slice(0, 12));
           setProducts(res.products.slice(0, 12));
         }
-        setIsLoading(false);
-      });
+        if (active) setIsLoading(false);
+      };
+      load();
     }
     
     if (isOpen) {
@@ -36,9 +42,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'auto';
-      setQuery('');
     }
     return () => {
+      active = false;
       document.body.style.overflow = 'auto';
     };
   }, [isOpen, trendingProducts.length]);
@@ -48,8 +54,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     if (!isOpen) return;
     const trimmedQuery = query.trim();
     if (trimmedQuery === '') {
-      setProducts(trendingProducts);
-      return;
+      const id = requestAnimationFrame(() => setProducts(trendingProducts));
+      return () => cancelAnimationFrame(id);
     }
 
     const timer = setTimeout(() => {
@@ -60,7 +66,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
         }
         setIsLoading(false);
       });
-    }, 400);
+    }, 350);
 
     return () => clearTimeout(timer);
   }, [query, isOpen, trendingProducts]);
@@ -136,11 +142,11 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         </p>
                         <div className="flex items-center gap-1.5 mt-auto pt-1">
                           <span className="text-[13px] md:text-lg font-bold text-elegant-charcoal leading-none">
-                            ${parseFloat(product.price?.amount || '0').toFixed(2)}
+                            {formatPrice(parseFloat(product.price?.amount || '0'))}
                           </span>
                           {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
                             <span className="text-[10px] md:text-xs text-gray-500 line-through">
-                              ${parseFloat(product.compareAtPrice.amount).toFixed(2)}
+                              {formatPrice(parseFloat(product.compareAtPrice.amount))}
                             </span>
                           )}
                         </div>
@@ -153,54 +159,60 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             ) : (
               <div className="flex flex-col items-center py-8">
                 <span className="material-symbols-outlined text-4xl text-outline-variant/50 mb-2">search_off</span>
-                <p className="font-bold text-lg text-elegant-charcoal mb-1">No cute finds for "{query}"</p>
-                <p className="text-on-surface-variant font-medium text-sm mb-8">But here are some trending products you might like!</p>
-                
-                <div className="w-full text-left">
-                  <h3 className="text-xl font-bold text-elegant-charcoal mb-4 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-digital-lavender">trending_up</span>
-                    Trending Now
-                  </h3>
-                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-5 pb-20">
-                    {trendingProducts.map((product) => {
-                      const imageSrc = product.featuredImage?.url || product.images?.[0]?.url || '/images/penguin_premium_plush_hero.png';
-                      return (
-                        <Link 
-                          key={product.id} 
-                          href={`/products/${product.handle}`}
-                          onClick={onClose}
-                          className="group flex flex-col bg-transparent transition-all duration-300"
-                        >
-                          <div className="block relative aspect-square bg-[#F8F7F9] rounded-2xl overflow-hidden mb-2 md:mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
-                            {imageSrc ? (
-                              <Image src={imageSrc} alt={product.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center text-gray-300">
-                                <span className="material-symbols-outlined text-4xl">image</span>
+                <p className="font-bold text-lg text-elegant-charcoal mb-1">
+                  {query.trim() ? `No cute finds for "${query}"` : 'Fresh products arriving soon!'}
+                </p>
+                {trendingProducts.length > 0 && (
+                  <>
+                    <p className="text-on-surface-variant font-medium text-sm mb-8">But here are some trending products you might like!</p>
+                    
+                    <div className="w-full text-left">
+                      <h3 className="text-xl font-bold text-elegant-charcoal mb-4 flex items-center gap-2">
+                        <span className="material-symbols-outlined text-digital-lavender">trending_up</span>
+                        Trending Now
+                      </h3>
+                      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-5 pb-20">
+                        {trendingProducts.map((product) => {
+                          const imageSrc = product.featuredImage?.url || product.images?.[0]?.url || '/images/gugugaga-logo.png';
+                          return (
+                            <Link 
+                              key={product.id} 
+                              href={`/products/${product.handle}`}
+                              onClick={onClose}
+                              className="group flex flex-col bg-transparent transition-all duration-300"
+                            >
+                              <div className="block relative aspect-square bg-[#F8F7F9] rounded-2xl overflow-hidden mb-2 md:mb-3 shadow-sm group-hover:shadow-md active:scale-95 transition-all duration-300">
+                                {imageSrc ? (
+                                  <Image src={imageSrc} alt={product.title} fill sizes="(max-width: 768px) 50vw, 20vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                                ) : (
+                                  <div className="w-full h-full flex items-center justify-center text-gray-300">
+                                    <span className="material-symbols-outlined text-4xl">image</span>
+                                  </div>
+                                )}
                               </div>
-                            )}
-                          </div>
-                          <div className="flex flex-col gap-0.5 px-1 flex-grow">
-                            <div className="hidden md:block"><StarRating /></div>
-                            <p className="font-bold text-[12px] md:text-sm text-elegant-charcoal line-clamp-2 min-h-[34px] leading-tight">
-                              {product.title}
-                            </p>
-                            <div className="flex items-center gap-1.5 mt-auto pt-1">
-                              <span className="text-[13px] md:text-lg font-bold text-elegant-charcoal leading-none">
-                                ${parseFloat(product.price?.amount || '0').toFixed(2)}
-                              </span>
-                              {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
-                                <span className="text-[10px] md:text-xs text-gray-500 line-through">
-                                  ${parseFloat(product.compareAtPrice.amount).toFixed(2)}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
+                              <div className="flex flex-col gap-0.5 px-1 flex-grow">
+                                <div className="hidden md:block"><StarRating /></div>
+                                <p className="font-bold text-[12px] md:text-sm text-elegant-charcoal line-clamp-2 min-h-[34px] leading-tight">
+                                  {product.title}
+                                </p>
+                                <div className="flex items-center gap-1.5 mt-auto pt-1">
+                                  <span className="text-[13px] md:text-lg font-bold text-elegant-charcoal leading-none">
+                                    {formatPrice(parseFloat(product.price?.amount || '0'))}
+                                  </span>
+                                  {product.compareAtPrice && parseFloat(product.compareAtPrice.amount) > parseFloat(product.price?.amount || '0') && (
+                                    <span className="text-[10px] md:text-xs text-gray-500 line-through">
+                                      {formatPrice(parseFloat(product.compareAtPrice.amount))}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </div>

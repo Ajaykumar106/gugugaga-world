@@ -1,31 +1,34 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 export function useWishlist() {
   const [wishlistItems, setWishlistItems] = useState<string[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    try {
-      const items = localStorage.getItem('gugugaga_wishlist');
-      if (items) {
-        setWishlistItems(JSON.parse(items));
+    const id = requestAnimationFrame(() => {
+      try {
+        const items = localStorage.getItem('gugugaga_wishlist');
+        if (items) {
+          setWishlistItems(JSON.parse(items));
+        }
+      } catch {
+        console.warn("Failed to load wishlist");
       }
-    } catch (e) {
-      console.warn("Failed to load wishlist");
-    }
-    setIsLoaded(true);
+      setIsLoaded(true);
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const toggleWishlist = (productId: string) => {
     const newItems = wishlistItems.includes(productId)
-      ? wishlistItems.filter(id => id !== productId)
+      ? wishlistItems.filter((id) => id !== productId)
       : [...wishlistItems, productId];
-    
+
     setWishlistItems(newItems);
     localStorage.setItem('gugugaga_wishlist', JSON.stringify(newItems));
-    
+
     // Dispatch custom event for cross-component sync
     window.dispatchEvent(new Event('wishlist-updated'));
   };

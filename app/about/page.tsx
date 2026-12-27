@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 
@@ -99,9 +100,9 @@ export default function AboutPage() {
             <p className="text-lg md:text-xl font-medium mb-8">
               We proudly ship to the USA, UK, Canada, Australia, and all across Europe. Fast, reliable, and trackable shipping so your cute companions reach you safely, no matter where you live!
             </p>
-            <a href="/collections/all" className="inline-block bg-white text-[#00A896] font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:bg-gray-100 transition-colors shadow-lg">
+            <Link href="/collections/all" className="inline-block bg-white text-[#00A896] font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:bg-gray-100 transition-colors shadow-lg">
               Start Shopping
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -114,9 +115,9 @@ export default function AboutPage() {
             <p className="text-lg text-elegant-charcoal/70 mb-8 max-w-2xl mx-auto">
               Dive deep into the kawaii lifestyle. Read about our latest collections, room decor tips, and behind-the-scenes stories on our official blog.
             </p>
-            <a href="/blog" className="inline-block bg-digital-lavender text-white font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:opacity-90 transition-opacity shadow-md">
+            <Link href="/blog" className="inline-block bg-digital-lavender text-white font-bold uppercase tracking-widest px-8 py-4 rounded-full hover:opacity-90 transition-opacity shadow-md">
               Read The Journal
-            </a>
+            </Link>
           </div>
         </section>
 

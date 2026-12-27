@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { useCart } from '../CartContext';
 import { useCurrency, CurrencyCode } from '../CurrencyContext';
 import { SearchIcon, ShoppingBagIcon, MenuIcon, CloseIcon, ArrowForwardIosIcon } from '../Icons';
@@ -29,78 +28,84 @@ export default function ProductNav() {
   // Point the User icon to Shopify's native Customer Accounts login
   const accountUrl = `https://${storeDomain}/account/login`;
   
-  const router = useRouter();
   const { openCart, itemCount } = useCart();
   const { currency, setCurrency } = useCurrency();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      router.push(`/collections?q=${encodeURIComponent(searchQuery)}`);
-      setMobileMenuOpen(false);
-      setSearchOpen(false);
-    }
-  };
 
   return (
     <>
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex max-w-[1600px] mx-auto h-[72px] items-center justify-between px-6 xl:px-12">
+        <nav className="hidden lg:flex max-w-[1600px] mx-auto h-[72px] items-center justify-between gap-4 xl:gap-8 px-4 xl:px-10">
           {/* Left — Logo */}
-          <div className="flex-1 flex justify-start">
+          <div className="shrink-0 flex items-center">
             <Link
               href="/"
-              className="flex items-center gap-3 group"
+              className="flex items-center gap-2.5 group"
             >
-              <div className="relative w-11 h-11 overflow-hidden rounded-full border-2 border-[#00A896]/20 group-hover:border-[#00A896] transition-all shadow-sm">
+              <div className="relative w-10 h-10 shrink-0 overflow-hidden rounded-full border-2 border-[#00A896]/20 group-hover:border-[#00A896] transition-colors shadow-sm">
                 <Image 
                   src="/images/gugugaga-logo.png" 
                   alt="Gugu Gaga Logo" 
                   fill 
                   className="object-cover group-hover:scale-110 transition-transform duration-300"
-                  sizes="44px"
+                  sizes="40px"
                 />
               </div>
-              <span className="font-display-lg text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight whitespace-nowrap group-hover:text-[#00A896] transition-colors">
+              <span className="font-display-lg text-lg xl:text-2xl font-extrabold text-gray-900 tracking-tight whitespace-nowrap group-hover:text-[#00A896] transition-colors">
                 Gugu Gaga World
               </span>
             </Link>
           </div>
 
           {/* Center — Nav Links */}
-          <div className="flex-1 flex justify-center items-center gap-6 xl:gap-8">
+          <div className="flex-1 min-w-0 flex justify-center items-center gap-4 xl:gap-7">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="relative text-[14px] font-extrabold tracking-[0.12em] text-gray-800 hover:text-[#00A896] transition-colors duration-200 uppercase py-1 group whitespace-nowrap"
+                className="relative text-[12px] xl:text-[13px] font-extrabold tracking-[0.1em] text-gray-800 hover:text-[#00A896] transition-colors duration-200 uppercase py-1 group whitespace-nowrap"
               >
                 {link.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00A896] transition-all duration-300 group-hover:w-full rounded-full" />
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00A896] transition-[width] duration-300 group-hover:w-full rounded-full" />
               </Link>
             ))}
           </div>
 
-          {/* Right — Icons */}
-          <div className="flex-1 flex justify-end items-center gap-4">
+          {/* Right — Icons & Currency */}
+          <div className="shrink-0 flex items-center gap-2 xl:gap-3">
             {/* Search Toggle */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 hover:text-[#00A896] transition-colors font-bold text-xs tracking-wider uppercase"
+              className="flex items-center gap-1.5 px-3 xl:px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 hover:text-[#00A896] transition-colors font-bold text-xs tracking-wider uppercase"
               aria-label="Search"
             >
-              <SearchIcon className="w-5 h-5" />
-              <span>SEARCH</span>
+              <SearchIcon className="w-4 h-4 xl:w-5 xl:h-5" />
+              <span className="hidden xl:inline">SEARCH</span>
             </button>
+
+            {/* Desktop Currency Selector */}
+            <select
+              aria-label="Select currency"
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+              className="bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold rounded-full px-2.5 py-2 outline-none cursor-pointer transition-colors"
+            >
+              <option value="USD">USD $</option>
+              <option value="EUR">EUR €</option>
+              <option value="GBP">GBP £</option>
+              <option value="CAD">CAD C$</option>
+              <option value="AUD">AUD A$</option>
+              <option value="INR">INR ₹</option>
+              <option value="IDR">IDR Rp</option>
+              <option value="BRL">BRL R$</option>
+            </select>
 
             {/* Wishlist */}
             <Link
               href="/wishlist"
-              className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-red-50 text-gray-700 hover:text-red-500 transition-colors"
+              className="relative w-9 h-9 xl:w-10 xl:h-10 flex items-center justify-center rounded-full hover:bg-red-50 text-gray-700 hover:text-red-500 transition-colors"
               aria-label="Wishlist"
             >
               <span className="material-symbols-outlined text-[20px]">favorite</span>
@@ -109,7 +114,7 @@ export default function ProductNav() {
             {/* User / Account */}
             <Link
               href={accountUrl}
-              className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#00A896] transition-colors"
+              className="relative w-9 h-9 xl:w-10 xl:h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#00A896] transition-colors"
               aria-label="Account"
             >
               <UserIcon className="w-5 h-5" />
@@ -118,12 +123,12 @@ export default function ProductNav() {
             {/* Cart */}
             <button
               onClick={openCart}
-              className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#00A896] transition-colors"
+              className="relative w-9 h-9 xl:w-10 xl:h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#00A896] transition-colors"
               aria-label="Cart"
             >
               <ShoppingBagIcon className="w-5 h-5" />
               {itemCount > 0 && (
-                <span className="absolute top-0 right-0 bg-[#00A896] text-white text-[10px] min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center font-extrabold shadow-sm animate-pulse">
+                <span className="absolute top-0 right-0 bg-[#00A896] text-white text-[10px] min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center font-extrabold shadow-sm animate-pop-in">
                   {itemCount}
                 </span>
               )}

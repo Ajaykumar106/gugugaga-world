@@ -96,51 +96,60 @@ export default function HomeHeroCarousel() {
       onTouchEnd={handleTouchEnd}
     >
       <div className="relative w-full h-full">
-        {BANNERS.map((banner, index) => (
-          <div
-            key={banner.id}
-            className={`absolute inset-0 transition-opacity duration-[800ms] ease-in-out ${
-              index === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-            }`}
-            aria-hidden={index !== currentIndex}
-          >
-            <Image
-              src={banner.src}
-              alt={banner.alt}
-              fill
-              className="object-cover object-center"
-              priority={index === 0}
-              fetchPriority={index === 0 ? "high" : "auto"}
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
-            />
-            
-            {/* Subtle overlay for text readability */}
-            <div className="absolute inset-0 bg-black/20 pointer-events-none" />
-            
-            {/* Text Overlay for Advertisements */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-20 pointer-events-none">
-              {index === 0 ? (
-                /* ONE H1 ONLY */
-                <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-white mb-2 md:mb-4 tracking-tight drop-shadow-lg" style={{ fontFamily: 'var(--font-fredoka), "Fredoka One", cursive' }}>
-                  {banner.title}
-                </h1>
-              ) : (
-                <p className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-white mb-2 md:mb-4 tracking-tight drop-shadow-lg" style={{ fontFamily: 'var(--font-fredoka), "Fredoka One", cursive' }}>
-                  {banner.title}
-                </p>
-              )}
-              <p className="text-sm md:text-xl lg:text-2xl font-bold text-white mb-6 md:mb-10 drop-shadow-md max-w-2xl">
-                {banner.subtitle}
-              </p>
-              <Link
-                href={banner.href}
-                className="pointer-events-auto px-8 md:px-12 py-3 md:py-4 bg-white/95 text-elegant-charcoal rounded-full font-bold uppercase tracking-[0.2em] text-xs md:text-sm hover:bg-elegant-charcoal hover:text-white transition-all duration-300 shadow-xl hover:scale-105"
+        {BANNERS.map((banner, index) => {
+          const isActive = index === currentIndex;
+          return (
+            <div
+              key={banner.id}
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+              }`}
+              aria-hidden={!isActive}
+            >
+              <div className={`relative w-full h-full ${isActive ? "animate-ken-burns" : ""}`}>
+                <Image
+                  src={banner.src}
+                  alt={banner.alt}
+                  fill
+                  className="object-cover object-center"
+                  priority={index === 0}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  sizes="100vw"
+                />
+              </div>
+              
+              {/* Subtle gradient overlay for crisp text readability */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/20 to-black/10 pointer-events-none" />
+              
+              {/* Text Overlay with staggered entrance */}
+              <div
+                key={isActive ? `active-${banner.id}` : `idle-${banner.id}`}
+                className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-20 pointer-events-none"
               >
-                {banner.cta}
-              </Link>
+                {index === 0 ? (
+                  <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-white mb-2 md:mb-4 tracking-tight drop-shadow-lg animate-fade-in-up" style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif' }}>
+                    {banner.title}
+                  </h1>
+                ) : (
+                  <p className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-white mb-2 md:mb-4 tracking-tight drop-shadow-lg animate-fade-in-up" style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif' }}>
+                    {banner.title}
+                  </p>
+                )}
+                <p className="text-sm md:text-xl lg:text-2xl font-bold text-white mb-6 md:mb-10 drop-shadow-md max-w-2xl animate-fade-in-up" style={{ animationDelay: "90ms" }}>
+                  {banner.subtitle}
+                </p>
+                <Link
+                  href={banner.href}
+                  style={{ animationDelay: "180ms" }}
+                  className="pointer-events-auto animate-fade-in-up px-8 md:px-12 py-3 md:py-4 bg-white/95 text-elegant-charcoal rounded-full font-bold uppercase tracking-[0.2em] text-xs md:text-sm hover:bg-elegant-charcoal hover:text-white transition-[background-color,color,transform] duration-300 shadow-xl hover:scale-105 active:scale-95"
+                >
+                  {banner.cta}
+                </Link>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
 
         {/* Minimal Dot Indicators (Bottom Center) */}
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20 bg-black/25 backdrop-blur-sm px-3.5 py-2 rounded-full">

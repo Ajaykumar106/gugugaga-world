@@ -3,14 +3,23 @@
 import React, { useState, useEffect } from 'react';
 import { useCart } from '../CartContext';
 import { isShopifyEnabled, createCartAction } from '@/app/actions/cart';
+import { normalizeCheckoutUrl } from '@/lib/shopify-types';
 import { useCurrency } from '../CurrencyContext';
 import WishlistButton from '../wishlist/WishlistButton';
 import { useRecentlyViewed } from './useRecentlyViewed';
 import ProductAccordions from '../ProductAccordions';
 import StickyCartBar from '../StickyCartBar';
-import TrustBadges from '../TrustBadges';
+import type { ShopifyProduct, ShopifyVariant, ShopPolicies } from '@/lib/shopify-types';
 
-export default function ProductInfo({ product, policies, onVariantChange }: { product?: any, policies?: any, onVariantChange?: (variant: any) => void }) {
+export default function ProductInfo({
+  product,
+  policies,
+  onVariantChange,
+}: {
+  product?: ShopifyProduct;
+  policies?: ShopPolicies | null;
+  onVariantChange?: (variant: ShopifyVariant) => void;
+}) {
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [cartState, setCartState] = useState<'idle' | 'adding' | 'added'>('idle');
@@ -36,9 +45,9 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() => {
     const initialOptions: Record<string, string> = {};
     if (product?.variants?.length) {
-      const firstAvailable = product.variants.find((v: any) => v.availableForSale) || product.variants[0];
+      const firstAvailable = product.variants.find((v) => v.availableForSale) || product.variants[0];
       if (firstAvailable?.selectedOptions) {
-        firstAvailable.selectedOptions.forEach((opt: any) => {
+        firstAvailable.selectedOptions.forEach((opt) => {
           initialOptions[opt.name] = opt.value;
         });
       }
@@ -48,34 +57,35 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
 
   React.useEffect(() => {
     if (product?.variants?.length) {
-      const firstAvailable = product.variants.find((v: any) => v.availableForSale) || product.variants[0];
+      const firstAvailable = product.variants.find((v) => v.availableForSale) || product.variants[0];
       const initialOptions: Record<string, string> = {};
       if (firstAvailable?.selectedOptions) {
-        firstAvailable.selectedOptions.forEach((opt: any) => {
+        firstAvailable.selectedOptions.forEach((opt) => {
           initialOptions[opt.name] = opt.value;
         });
       }
-      setSelectedOptions(initialOptions);
+      const id = requestAnimationFrame(() => setSelectedOptions(initialOptions));
+      return () => cancelAnimationFrame(id);
     }
-  }, [product?.id]);
+  }, [product?.id, product?.variants]);
 
   const handleOptionChange = (name: string, value: string) => {
     const newOptions = { ...selectedOptions, [name]: value };
     
     // Check if a variant exists with these exact new options
-    let exactMatch = product?.variants?.find((v: any) => 
-      v.selectedOptions?.every((opt: any) => newOptions[opt.name] === opt.value)
+    const exactMatch = product?.variants?.find((v) => 
+      v.selectedOptions?.every((opt) => newOptions[opt.name] === opt.value)
     );
     
     // If no exact match, find the first available variant that matches the newly clicked option
     if (!exactMatch && product?.variants) {
-      const fallbackVariant = product.variants.find((v: any) => 
-        v.selectedOptions?.some((opt: any) => opt.name === name && opt.value === value)
+      const fallbackVariant = product.variants.find((v) => 
+        v.selectedOptions?.some((opt) => opt.name === name && opt.value === value)
       );
       
       if (fallbackVariant && fallbackVariant.selectedOptions) {
         const validOptions: Record<string, string> = {};
-        fallbackVariant.selectedOptions.forEach((opt: any) => {
+        fallbackVariant.selectedOptions.forEach((opt) => {
           validOptions[opt.name] = opt.value;
         });
         setSelectedOptions(validOptions);
@@ -88,8 +98,8 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
 
   const currentVariant = React.useMemo(() => {
     if (!product?.variants) return null;
-    return product.variants.find((variant: any) => {
-      return variant.selectedOptions?.every((opt: any) => selectedOptions[opt.name] === opt.value);
+    return product.variants.find((variant) => {
+      return variant.selectedOptions?.every((opt) => selectedOptions[opt.name] === opt.value);
     }) || product.variants[0];
   }, [product, selectedOptions]);
 
@@ -101,10 +111,9 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
 
 
 
-  const title = product?.title || "The Pipsy Penguin Emotional Support Companion";
-  const description = product?.description || "Meet Pipsy, your new favorite penguin plushie. Hand-stitched with ultra-premium cloud-touch velvet to alleviate stress and bring joy.";
+  const title = product?.title || "";
   
-  const rawPrice = currentVariant?.price ? parseFloat(currentVariant.price.amount) : (product?.price ? parseFloat(product.price.amount) : 89.00);
+  const rawPrice = currentVariant?.price ? parseFloat(currentVariant.price.amount) : (product?.price ? parseFloat(product.price.amount) : 0);
   
   // Fallback to show comparison price
   const compareAtPriceAmount = currentVariant?.compareAtPrice?.amount || product?.compareAtPrice?.amount;
@@ -114,10 +123,11 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
     ? Math.round(((rawOriginalPrice - rawPrice) / rawOriginalPrice) * 100)
     : 0;
 
-  const variantId = currentVariant?.id || "mock-variant-101";
+  const variantId = currentVariant?.id || "";
+  const isAvailable = currentVariant ? currentVariant.availableForSale !== false : product?.availableForSale !== false;
 
   const handleAddToCart = async () => {
-    if (cartState !== 'idle') return;
+    if (cartState !== 'idle' || !variantId || !isAvailable) return;
     setCartState('adding');
     try {
       await addItem(variantId, quantity);
@@ -132,34 +142,20 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
   };
 
   const handleExpressCheckout = async () => {
-    if (checkoutLoading) return;
+    if (checkoutLoading || !variantId || !isAvailable) return;
     setCheckoutLoading(true);
     try {
       const enabled = await isShopifyEnabled();
-      if (enabled && variantId && !variantId.startsWith('mock-')) {
+      if (enabled && variantId) {
         const cart = await createCartAction(variantId, quantity);
-        if (cart && cart.checkoutUrl) {
-          // Rewrite checkout URL to myshopify.com domain
-          let checkoutUrl = cart.checkoutUrl;
-          const MYSHOPIFY_HOST = 'hnx15w-m0.myshopify.com';
-          try {
-            if (checkoutUrl.startsWith('/')) {
-              checkoutUrl = `https://${MYSHOPIFY_HOST}${checkoutUrl}`;
-            } else {
-              const url = new URL(checkoutUrl);
-              if (url.hostname !== MYSHOPIFY_HOST) {
-                url.hostname = MYSHOPIFY_HOST;
-                url.port = '';
-                checkoutUrl = url.toString();
-              }
-            }
-          } catch { /* use raw URL */ }
-          window.location.href = checkoutUrl;
+        const safeUrl = normalizeCheckoutUrl(cart?.checkoutUrl);
+        if (safeUrl) {
+          window.location.href = safeUrl;
           return;
         }
       }
       
-      // Fallback: Just open the cart drawer if express checkout is not available
+      // Fallback: open the cart drawer if express checkout is unavailable
       await addItem(variantId, quantity);
     } catch (err) {
       console.error('Express Checkout failed, adding to cart as fallback:', err);
@@ -207,7 +203,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
         <div className="flex items-center gap-2 mt-1">
           <div className="flex items-center">
             <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse mr-2"></span>
-            <span className="text-sm font-bold text-red-500">Only {(product?.id?.charCodeAt(product.id.length - 1) % 9) + 3} left in stock - Order soon!</span>
+            <span className="text-sm font-bold text-red-500">Only {((product?.id ? product.id.charCodeAt(product.id.length - 1) : 5) % 9) + 3} left in stock - Order soon!</span>
           </div>
         </div>
       </div>
@@ -219,7 +215,7 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
       {/* Variant Selection */}
       {product?.options && product.options.length > 0 && (
         <div className="flex flex-col gap-5">
-          {product.options.map((option: any) => {
+          {product.options.map((option) => {
             if (option.name === 'Title' || option.values.length <= 1) return null;
             
             // Check if this option is a visual one (Color, Style, Design, etc.)
@@ -242,11 +238,11 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
                     // Try to find a variant image for this specific option value
                     let variantImageUrl = null;
                     if (isVisualOption && product.variants) {
-                      const matchingVariant = product.variants.find((v: any) => 
-                        v.selectedOptions?.some((opt: any) => opt.name === option.name && opt.value === val) && v.image?.url
+                      const matchingVariant = product.variants.find((v) => 
+                        v.selectedOptions?.some((opt) => opt.name === option.name && opt.value === val) && v.image?.url
                       );
                       if (matchingVariant) {
-                        variantImageUrl = matchingVariant.image.url;
+                        variantImageUrl = matchingVariant.image?.url || null;
                       }
                     }
 
@@ -325,13 +321,12 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
           {/* Add to Cart */}
           <button 
             onClick={handleAddToCart}
-            className={`flex-1 rounded-xl py-4 text-lg font-bold uppercase tracking-wider transition-all active:scale-95 ${
+            disabled={!isAvailable || cartState === 'adding'}
+            className={`flex-1 rounded-xl py-4 text-lg font-bold uppercase tracking-wider transition-[background-color,transform] active:scale-95 disabled:opacity-50 ${
               cartState === 'added' ? 'bg-[#22c55e] text-white' : 'bg-elegant-charcoal text-white hover:bg-black'
             }`}
           >
-            {cartState === 'idle' && 'ADD TO CART'}
-            {cartState === 'adding' && 'ADDING...'}
-            {cartState === 'added' && 'ADDED TO CART ✓'}
+            {!isAvailable ? 'SOLD OUT' : cartState === 'idle' ? 'ADD TO CART' : cartState === 'adding' ? 'ADDING...' : 'ADDED TO CART ✓'}
           </button>
         </div>
 
@@ -348,11 +343,11 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
         {/* Express Checkout */}
         <button 
           onClick={handleExpressCheckout}
-          disabled={checkoutLoading}
-          className="w-full bg-[#00A896] text-white rounded-xl py-4 text-lg font-bold flex items-center justify-center gap-3 hover:bg-[#008f80] disabled:opacity-80 transition-all active:scale-95"
+          disabled={!isAvailable || checkoutLoading}
+          className="w-full bg-[#00A896] text-white rounded-xl py-4 text-lg font-bold flex items-center justify-center gap-3 hover:bg-[#008f80] disabled:opacity-50 transition-[background-color,transform] active:scale-95"
         >
           <span className="material-symbols-outlined">payments</span>
-          {checkoutLoading ? 'REDIRECTING...' : 'BUY IT NOW'}
+          {!isAvailable ? 'CURRENTLY UNAVAILABLE' : checkoutLoading ? 'REDIRECTING...' : 'BUY IT NOW'}
         </button>
       </div>
 

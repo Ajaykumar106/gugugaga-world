@@ -37,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const products = await getProducts(250);
     if (Array.isArray(products)) {
-      productPaths = products.map((product: any) => ({
+      productPaths = products.map((product) => ({
         url: `${BASE_URL}/products/${product.handle}`,
         lastModified: new Date(),
         changeFrequency: 'weekly' as const,

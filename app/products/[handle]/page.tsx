@@ -1,14 +1,13 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getProductByHandle, getShopPolicies } from '@/lib/shopify';
+import { getProductByHandle, getShopPolicies, getProducts } from '@/lib/shopify';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 import ProductClientLayout from '@/components/product/ProductClientLayout';
 import CustomerReviews from "@/components/product/CustomerReviews";
 import RelatedProducts from '@/components/product/RelatedProducts';
 import RecentlyViewed from '@/components/product/RecentlyViewed';
-import { getProducts } from '@/lib/shopify';
-
+import MiniHeroBanner from '@/components/home/MiniHeroBanner';
 import { truncateTitle } from '@/lib/truncateTitle';
 
 export const revalidate = 60;
@@ -55,10 +54,6 @@ export async function generateMetadata(props: { params: Promise<{ handle: string
   };
 }
 
-import HappyCuties from '@/components/product/HappyCuties';
-import ReviewsSection from '@/components/product/ReviewsSection';
-import MiniHeroBanner from '@/components/home/MiniHeroBanner';
-
 export default async function ProductPage(props: { params: Promise<{ handle: string }> }) {
   const { handle } = await props.params;
   const [product, policies, allProducts] = await Promise.all([
@@ -72,7 +67,7 @@ export default async function ProductPage(props: { params: Promise<{ handle: str
   }
 
   const productUrl = `https://www.gugugagaworld.com/products/${product.handle}`;
-  const productImages = (product.images || []).map((img: any) => img?.url).filter(Boolean);
+  const productImages = (product.images || []).map((img) => img?.url).filter(Boolean);
   const currencyCode = product.price?.currencyCode || "USD";
   const isAvailable = (product as { availableForSale?: boolean }).availableForSale !== false;
 

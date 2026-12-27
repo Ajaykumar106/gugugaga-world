@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 
@@ -85,13 +86,13 @@ export default function FAQPage() {
         
         <div className="mt-16 text-center bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-stone-100">
           <h2 className="text-2xl font-serif font-medium text-stone-900 mb-4">Still have questions?</h2>
-          <p className="text-stone-500 mb-8">We're always here to help you out.</p>
-          <a 
+          <p className="text-stone-500 mb-8">We&apos;re always here to help you out.</p>
+          <Link 
             href="/contact" 
             className="inline-block bg-stone-900 text-white px-8 py-4 rounded-full text-sm uppercase tracking-widest hover:bg-stone-800 transition-colors"
           >
             Contact Support
-          </a>
+          </Link>
         </div>
       </main>
 

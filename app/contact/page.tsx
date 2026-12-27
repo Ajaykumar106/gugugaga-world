@@ -10,7 +10,7 @@ export default function ContactPage() {
       <div className="w-full bg-white min-h-screen">
         <main className="max-w-4xl mx-auto px-4 md:px-margin-desktop py-20 md:py-32">
           <h1 className="font-display-lg text-4xl md:text-6xl text-elegant-charcoal font-black uppercase tracking-wider text-center mb-4">Contact Us</h1>
-          <p className="font-body-md text-elegant-charcoal/70 text-center mb-16 text-lg">We'd love to hear from you! Reach out to the Gugu Gaga team.</p>
+          <p className="font-body-md text-elegant-charcoal/70 text-center mb-16 text-lg">We&apos;d love to hear from you! Reach out to the Gugu Gaga team.</p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20">
             {/* Contact Info */}

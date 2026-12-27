@@ -2,7 +2,7 @@ import React from 'react';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 import CollectionsClient from '@/components/collections/CollectionsClient';
-import { getProducts } from '@/lib/shopify';
+import { getProducts, type ShopifyProduct } from '@/lib/shopify';
 import RelatedProducts from '@/components/product/RelatedProducts';
 
 import { Metadata } from 'next';
@@ -33,7 +33,7 @@ export default async function CollectionsPage(props: { searchParams: Promise<{ [
   // Format query for Shopify Storefront API
   const shopifyQuery = searchQuery ? searchQuery : undefined;
   
-  let products: any[] = [];
+  let products: ShopifyProduct[] = [];
   try {
     products = await getProducts(250, shopifyQuery);
   } catch (error) {

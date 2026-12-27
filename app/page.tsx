@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import ProductNav from "@/components/product/ProductNav";
 import ProductFooter from "@/components/product/ProductFooter";
 import HomeHeroCarousel from "@/components/home/HomeHeroCarousel";
@@ -6,98 +7,184 @@ import CategoryRow from "@/components/home/CategoryRow";
 import ProductSlider from "@/components/home/ProductSlider";
 import LifestyleProductSlider from "@/components/home/LifestyleProductSlider";
 import ProductVideoGallery from "@/components/home/ProductVideoGallery";
-import OurJourney from "@/components/home/OurJourney";
-import ReviewReels from "@/components/product/ReviewReels";
 import NewsletterSection from "@/components/home/NewsletterSection";
 import MarqueeBanner from "@/components/home/MarqueeBanner";
-import OurCommunity from "@/components/home/OurCommunity";
 import MiniHeroBanner from "@/components/home/MiniHeroBanner";
+import ScrollReveal from "@/components/ScrollReveal";
 import { getProducts } from "@/lib/shopify";
 
 // Use ISR (Incremental Static Regeneration) — cache the page and revalidate every 60s
-// This allows serving 1000+ concurrent users from the edge cache
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Gugu Gaga World | Premium Kawaii Plushies & Collectibles",
-  description: "Shop premium penguin plushies, kawaii collectibles, and cute gifts. Worldwide shipping. Free returns. Gugu Gaga World.",
-  keywords: ["Gugu Gaga", "Gugu Gaga World", "penguin plushie", "kawaii plushies", "cute toys", "plush gifts India", "collectibles"],
+  description:
+    "Shop premium penguin plushies, kawaii collectibles, and cute gifts. Worldwide shipping. Free returns. Gugu Gaga World.",
+  keywords: [
+    "Gugu Gaga",
+    "Gugu Gaga World",
+    "penguin plushie",
+    "kawaii plushies",
+    "cute toys",
+    "plush gifts India",
+    "collectibles",
+  ],
   alternates: {
-    canonical: 'https://www.gugugagaworld.com',
+    canonical: "https://www.gugugagaworld.com",
   },
   openGraph: {
     title: "Gugu Gaga World | Premium Kawaii Plushies & Collectibles",
-    description: "Shop premium penguin plushies, kawaii collectibles & cute gifts. Worldwide shipping.",
+    description:
+      "Shop premium penguin plushies, kawaii collectibles & cute gifts. Worldwide shipping.",
     url: "https://www.gugugagaworld.com",
     type: "website",
-    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Gugu Gaga World" }],
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Gugu Gaga World",
+      },
+    ],
   },
 };
 
 export default async function Home() {
-  const products = await getProducts(50); // Fetch top 50 products for filtering
+  const products = await getProducts(50);
 
-  // Filter products intelligently based on title or product type
-  const plushies = products.filter((p: any) => 
-    p.title.toLowerCase().includes('plush') || 
-    p.title.toLowerCase().includes('penguin') ||
-    p.productType?.toLowerCase().includes('plush')
+  // Filter live Shopify products by tags/type/title
+  const plushies = products.filter(
+    (p) =>
+      p.title.toLowerCase().includes("plush") ||
+      p.title.toLowerCase().includes("penguin") ||
+      p.productType?.toLowerCase().includes("plush") ||
+      p.tags?.some((t) => t.toLowerCase() === "plushie")
   );
-  
-  // If we don't have enough plushies, just use the products we have
   const displayPlushies = plushies.length > 0 ? plushies : products.slice(0, 10);
-  
-  // Trending: Prioritize the specific products requested by the user
-  const targetKeywords = ['elephant penguin panda', 'bedroom bedside', 'cute rose penguin', 'colorful lights cute penguin'];
-  const trendingProducts = [...products].sort((a, b) => {
-    const aTitle = a.title.toLowerCase();
-    const bTitle = b.title.toLowerCase();
-    const aIsTarget = targetKeywords.some(kw => aTitle.includes(kw));
-    const bIsTarget = targetKeywords.some(kw => bTitle.includes(kw));
-    if (aIsTarget && !bIsTarget) return -1;
-    if (!aIsTarget && bIsTarget) return 1;
-    return 0;
-  }).slice(0, 8);
-  
-  // New arrivals: Shuffle the products array so it looks completely different
-  const shuffled = [...products].sort(() => 0.5 - Math.random());
-  const newArrivals = products.length > 8 ? products.slice(8, 16) : shuffled;
+
+  // Trending: prioritize Shopify items tagged "trending" or "best-seller"
+  const trendingProducts = [...products]
+    .sort((a, b) => {
+      const aTagged = a.tags?.some((t) =>
+        ["trending", "best-seller", "bestseller"].includes(t.toLowerCase())
+      )
+        ? 1
+        : 0;
+      const bTagged = b.tags?.some((t) =>
+        ["trending", "best-seller", "bestseller"].includes(t.toLowerCase())
+      )
+        ? 1
+        : 0;
+      return bTagged - aTagged;
+    })
+    .slice(0, 8);
+
+  // New arrivals: deterministic newest-first order (Shopify query already sorts CREATED_AT DESC)
+  const newArrivals =
+    products.length > 8 ? products.slice(0, 10) : [...products].reverse();
 
   return (
     <>
-      {/* 1. Header Navigation */}
       <ProductNav />
 
       <main>
-        {/* 2. Full-Width Hero Carousel */}
+        {/* 1. Full-Width Hero Carousel */}
         <HomeHeroCarousel />
 
-        {/* 3. Scrolling Marquee Announcement */}
+        {/* 2. Scrolling Marquee Announcement */}
         <MarqueeBanner />
 
-        {/* 4. Circular Category Grid */}
-        <CategoryRow />
+        {/* 3. Circular Category Grid */}
+        <ScrollReveal>
+          <CategoryRow />
+        </ScrollReveal>
 
-        {/* 5. Trending Product Slider */}
-        <ProductSlider title="TRENDING NOW" products={trendingProducts} badgeText="NEW TRENDING" linkUrl="/collections?category=Trending" />
+        {products.length > 0 ? (
+          <>
+            {/* 4. Trending Product Slider */}
+            <ScrollReveal>
+              <ProductSlider
+                title="TRENDING NOW"
+                products={trendingProducts}
+                badgeText="TRENDING"
+                linkUrl="/collections?category=Trending"
+              />
+            </ScrollReveal>
 
-        {/* 6. New Lifestyle Slider (Perfume Screenshot Layout) */}
-        <LifestyleProductSlider title="NEW IN" products={newArrivals} />
+            {/* 5. New Arrivals Slider */}
+            <ScrollReveal>
+              <LifestyleProductSlider title="NEW IN" products={newArrivals} />
+            </ScrollReveal>
 
-        {/* 7. Product Video Showcase */}
-        <ProductVideoGallery />
+            {/* 6. Product Video Showcase */}
+            <ScrollReveal>
+              <ProductVideoGallery />
+            </ScrollReveal>
 
-        {/* 7.5 Plushies Slider */}
-        <ProductSlider title="PLUSHIES" products={displayPlushies} badgeText="BEST SELLER" linkUrl="/collections?category=plushies" />
+            {/* 7. Plushies Slider */}
+            <ScrollReveal>
+              <ProductSlider
+                title="PLUSHIES"
+                products={displayPlushies}
+                badgeText="BEST SELLER"
+                linkUrl="/collections?category=plushies"
+              />
+            </ScrollReveal>
 
-        {/* 12.5 Customers Choice Slider */}
-        <ProductSlider title="CUSTOMERS CHOICE" products={trendingProducts} badgeText="LOVED" linkUrl="/collections?category=loved" />
+            {/* 8. Customers Choice Slider */}
+            <ScrollReveal>
+              <ProductSlider
+                title="CUSTOMERS CHOICE"
+                products={trendingProducts}
+                badgeText="LOVED"
+                linkUrl="/collections?category=loved"
+              />
+            </ScrollReveal>
 
-        {/* 15. Mini Hero Banner */}
-        <MiniHeroBanner products={trendingProducts} />
+            {/* 9. Mini Hero Spotlight */}
+            <ScrollReveal>
+              <MiniHeroBanner products={trendingProducts} />
+            </ScrollReveal>
+          </>
+        ) : (
+          <>
+            {/* Clean branded state while new Shopify drops are being published */}
+            <ScrollReveal>
+              <section className="py-16 md:py-24 bg-white">
+                <div className="max-w-3xl mx-auto px-4 text-center">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00A896]/10 text-[#00A896] text-xs font-extrabold uppercase tracking-widest mb-5">
+                    <span className="w-2 h-2 rounded-full bg-[#00A896] animate-pulse" />
+                    New Collection Dropping Soon
+                  </div>
+                  <h2 className="font-display-lg text-3xl md:text-5xl text-elegant-charcoal font-black uppercase tracking-tight mb-4">
+                    Fresh Kawaii Drops Arriving!
+                  </h2>
+                  <p className="font-body-md text-elegant-charcoal/70 text-base md:text-lg mb-8 max-w-xl mx-auto">
+                    We&apos;re stocking our newest penguin plushies, collectibles, and cozy gifts with worldwide delivery. Join the newsletter below for 10% OFF your first order with code{" "}
+                    <strong className="text-[#00A896]">GUGU10</strong>.
+                  </p>
+                  <Link
+                    href="/collections"
+                    className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-elegant-charcoal text-white hover:bg-[#00A896] transition-colors font-bold text-xs md:text-sm uppercase tracking-widest shadow-md"
+                  >
+                    Explore Storefront
+                    <span className="material-symbols-outlined text-base">arrow_forward</span>
+                  </Link>
+                </div>
+              </section>
+            </ScrollReveal>
 
-        {/* 9. Newsletter & Footer */}
-        <NewsletterSection />
+            {/* Viral Video Showcase */}
+            <ScrollReveal>
+              <ProductVideoGallery />
+            </ScrollReveal>
+          </>
+        )}
+
+        {/* 10. Newsletter */}
+        <ScrollReveal>
+          <NewsletterSection />
+        </ScrollReveal>
       </main>
 
       <ProductFooter />
