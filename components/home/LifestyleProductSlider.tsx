@@ -17,6 +17,8 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
 
   if (!products || products.length === 0) return null;
 
+  if (!products || products.length === 0) return null;
+
   const scrollBy = (direction: 'left' | 'right') => {
     const el = scrollContainerRef.current;
     if (!el) return;
