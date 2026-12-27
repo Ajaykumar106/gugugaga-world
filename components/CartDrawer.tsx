@@ -253,7 +253,7 @@ export default function CartDrawer() {
             <p className="text-xs text-center text-on-surface-variant mb-4">Taxes and shipping calculated at checkout</p>
             
             {(() => {
-              const validCheckoutUrl = checkoutUrl && checkoutUrl !== '#mock-checkout' ? checkoutUrl : null;
+              const validCheckoutUrl = checkoutUrl || null;
               return validCheckoutUrl ? (
                 <a
                   href={validCheckoutUrl}

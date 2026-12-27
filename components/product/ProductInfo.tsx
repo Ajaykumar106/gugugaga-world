@@ -114,10 +114,10 @@ export default function ProductInfo({ product, policies, onVariantChange }: { pr
     ? Math.round(((rawOriginalPrice - rawPrice) / rawOriginalPrice) * 100)
     : 0;
 
-  const variantId = currentVariant?.id || "mock-variant-101";
+  const variantId = currentVariant?.id || "";
 
   const handleAddToCart = async () => {
-    if (cartState !== 'idle') return;
+    if (cartState !== 'idle' || !variantId) return;
     setCartState('adding');
     try {
       await addItem(variantId, quantity);

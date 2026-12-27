@@ -13,36 +13,23 @@ import {
 
 // ─── Checkout URL Helper ────────────────────────────────────────────────────
 
-/**
- * CRITICAL: Shopify generates checkoutUrl using the store's PRIMARY domain.
- * In a headless setup that primary domain (gugugagaworld.com) points to Vercel,
- * so checkout lands on Vercel and returns 404.
- * We rewrite the URL hostname to the myshopify.com domain where Shopify
- * actually serves the checkout pages.
- */
 function forceMyshopifyCheckoutUrl(checkoutUrl: string | null): string | null {
-  if (!checkoutUrl || checkoutUrl === '#mock-checkout') return checkoutUrl;
-  
-  // HARDCODE: The .myshopify.com domain where Shopify serves checkout.
-  // process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN may be empty on the client if
-  // Vercel env var uses a non-NEXT_PUBLIC name, so we hardcode it here.
+  if (!checkoutUrl) return checkoutUrl;
+
   const MYSHOPIFY_HOST = 'hnx15w-m0.myshopify.com';
 
   try {
-    // If Shopify returns a relative URL (e.g. /cart/c/...)
     if (checkoutUrl.startsWith('/')) {
       return `https://${MYSHOPIFY_HOST}${checkoutUrl}`;
     }
 
     const url = new URL(checkoutUrl);
-    // Always rewrite to the myshopify domain
     if (url.hostname !== MYSHOPIFY_HOST) {
       url.hostname = MYSHOPIFY_HOST;
       url.port = '';
     }
     return url.toString();
   } catch {
-    // Last resort: prefix the raw string
     return `https://${MYSHOPIFY_HOST}${checkoutUrl.startsWith('/') ? '' : '/'}${checkoutUrl}`;
   }
 }
@@ -67,63 +54,6 @@ interface CartContextType {
 
 const CART_STORAGE_KEY = 'gg_cart_id';
 
-// ─── Mock helpers (used when Shopify is not configured) ─────────────────────
-
-const simulateAddMockItem = (currentCart: any, variantId: string, quantity = 1) => {
-  let edges = currentCart?.lines?.edges ? [...currentCart.lines.edges] : [];
-  const existingIndex = edges.findIndex((e: any) => e.node.merchandise.id === variantId);
-  if (existingIndex > -1) {
-    edges[existingIndex] = {
-      ...edges[existingIndex],
-      node: { ...edges[existingIndex].node, quantity: edges[existingIndex].node.quantity + quantity },
-    };
-  } else {
-    edges.push({
-      node: {
-        id: `mock-line-${Date.now()}`,
-        quantity,
-        merchandise: {
-          id: variantId,
-          title: 'Default Variant',
-          price: { amount: '89.00', currencyCode: 'USD' },
-          image: { url: '/images/hero.png' },
-          product: { title: 'Demo Product', featuredImage: { url: '/images/hero.png' } },
-        },
-      },
-    });
-  }
-  const total = edges.reduce(
-    (sum: number, e: any) => sum + parseFloat(e.node.merchandise.price.amount) * e.node.quantity,
-    0
-  );
-  return {
-    id: 'mock-cart-id',
-    checkoutUrl: '#mock-checkout',
-    lines: { edges },
-    cost: { totalAmount: { amount: total.toFixed(2), currencyCode: 'USD' } },
-  };
-};
-
-const simulateUpdateMockItem = (currentCart: any, lineId: string, quantity: number) => {
-  let edges = currentCart?.lines?.edges ? [...currentCart.lines.edges] : [];
-  const idx = edges.findIndex((e: any) => e.node.id === lineId);
-  if (idx > -1) edges[idx] = { ...edges[idx], node: { ...edges[idx].node, quantity } };
-  const total = edges.reduce(
-    (sum: number, e: any) => sum + parseFloat(e.node.merchandise.price.amount) * e.node.quantity,
-    0
-  );
-  return { ...currentCart, lines: { edges }, cost: { totalAmount: { amount: total.toFixed(2), currencyCode: 'USD' } } };
-};
-
-const simulateRemoveMockItem = (currentCart: any, lineId: string) => {
-  const edges = (currentCart?.lines?.edges || []).filter((e: any) => e.node.id !== lineId);
-  const total = edges.reduce(
-    (sum: number, e: any) => sum + parseFloat(e.node.merchandise.price.amount) * e.node.quantity,
-    0
-  );
-  return { ...currentCart, lines: { edges }, cost: { totalAmount: { amount: total.toFixed(2), currencyCode: 'USD' } } };
-};
-
 // ─── Context ─────────────────────────────────────────────────────────────────
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -147,12 +77,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
         const savedCartId = localStorage.getItem(CART_STORAGE_KEY);
 
-        if (enabled && savedCartId && savedCartId !== 'mock-cart-id') {
-          // Recover the real Shopify cart — this is what keeps cart alive after page refresh
+        if (enabled && savedCartId) {
           const recovered = await getCartAction(savedCartId);
           if (active && recovered) {
             recovered.checkoutUrl = forceMyshopifyCheckoutUrl(recovered.checkoutUrl);
             setCart(recovered);
+          } else if (active) {
+            localStorage.removeItem(CART_STORAGE_KEY);
           }
         }
       } catch (err) {
@@ -169,9 +100,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // ── Persist cart ID to localStorage whenever cart changes ────────────────
   useEffect(() => {
     if (!initialized) return;
-    if (cart?.id && cart.id !== 'mock-cart-id') {
+    if (cart?.id) {
       localStorage.setItem(CART_STORAGE_KEY, cart.id);
-    } else if (!cart) {
+    } else {
       localStorage.removeItem(CART_STORAGE_KEY);
     }
   }, [cart, initialized]);
@@ -185,23 +116,19 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const addItem = useCallback(
     async (variantId: string, quantity = 1) => {
+      if (!useShopify || !variantId) {
+        openCart();
+        return;
+      }
       setLoading(true);
       openCart();
       try {
-        if (useShopify) {
-          let newCart: any;
-          if (!cart || cart.id === 'mock-cart-id') {
-            newCart = await createCartAction(variantId, quantity);
-          } else {
-            newCart = await addToCartAction(cart.id, variantId, quantity);
-          }
-          if (newCart) {
-            newCart.checkoutUrl = forceMyshopifyCheckoutUrl(newCart.checkoutUrl);
-            setCart(newCart);
-          }
-        } else {
-          const mockCart = simulateAddMockItem(cart, variantId, quantity);
-          setCart(mockCart);
+        const newCart = !cart
+          ? await createCartAction(variantId, quantity)
+          : await addToCartAction(cart.id, variantId, quantity);
+        if (newCart) {
+          newCart.checkoutUrl = forceMyshopifyCheckoutUrl(newCart.checkoutUrl);
+          setCart(newCart);
         }
       } catch (e) {
         console.error('addItem error:', e);
@@ -214,17 +141,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const updateItem = useCallback(
     async (lineId: string, quantity: number) => {
-      if (!cart) return;
+      if (!cart || !useShopify) return;
       setLoading(true);
       try {
-        if (useShopify && cart.id !== 'mock-cart-id') {
-          const updated = await updateCartLineAction(cart.id, lineId, quantity);
-          if (updated) {
-            updated.checkoutUrl = forceMyshopifyCheckoutUrl(updated.checkoutUrl);
-            setCart(updated);
-          }
-        } else {
-          setCart(simulateUpdateMockItem(cart, lineId, quantity));
+        const updated = await updateCartLineAction(cart.id, lineId, quantity);
+        if (updated) {
+          updated.checkoutUrl = forceMyshopifyCheckoutUrl(updated.checkoutUrl);
+          setCart(updated);
         }
       } catch (e) {
         console.error('updateItem error:', e);
@@ -237,17 +160,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const removeItem = useCallback(
     async (lineId: string) => {
-      if (!cart) return;
+      if (!cart || !useShopify) return;
       setLoading(true);
       try {
-        if (useShopify && cart.id !== 'mock-cart-id') {
-          const updated = await removeCartLineAction(cart.id, lineId);
-          if (updated) {
-            updated.checkoutUrl = forceMyshopifyCheckoutUrl(updated.checkoutUrl);
-            setCart(updated);
-          }
-        } else {
-          setCart(simulateRemoveMockItem(cart, lineId));
+        const updated = await removeCartLineAction(cart.id, lineId);
+        if (updated) {
+          updated.checkoutUrl = forceMyshopifyCheckoutUrl(updated.checkoutUrl);
+          setCart(updated);
         }
       } catch (e) {
         console.error('removeItem error:', e);
@@ -260,10 +179,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const goToCheckout = useCallback(() => {
     const url = forceMyshopifyCheckoutUrl(checkoutUrl);
-    if (!url || url === '#mock-checkout') {
-      alert('Checkout requires valid Shopify credentials. Please check your Vercel environment variables.');
-      return;
-    }
+    if (!url) return;
     window.location.href = url;
   }, [checkoutUrl]);
 

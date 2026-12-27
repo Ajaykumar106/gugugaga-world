@@ -67,8 +67,8 @@ export default function ProductClientLayout({ product, policies }: { product: an
             <img src="/images/penguin_lifestyle_hero.png" alt="Lifestyle" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-white p-6 text-center bg-black/20">
               <span className="material-symbols-outlined text-4xl mb-2 text-white/90">volunteer_activism</span>
-              <h4 className="font-display-lg text-2xl font-bold tracking-wider">LOVED BY 10,000+</h4>
-              <p className="font-body-md text-sm font-medium mt-1">Happy Customers Worldwide</p>
+              <h4 className="font-display-lg text-2xl font-bold tracking-wider">CRAFTED FOR CUDDLES</h4>
+              <p className="font-body-md text-sm font-medium mt-1">Tracked Worldwide Shipping &amp; 30-Day Returns</p>
             </div>
           </div>
         </div>

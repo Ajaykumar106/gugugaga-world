@@ -26,7 +26,7 @@ const SHOPIFY_TOKEN =
 // Log connection status at startup (visible in Vercel Function logs)
 if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
   console.warn(
-    '[Shopify] ⚠️ MISSING CREDENTIALS (Using Mock Data)\n' +
+    '[Shopify] ⚠️ MISSING CREDENTIALS (Returning empty catalog)\n' +
     `  DOMAIN: ${SHOPIFY_DOMAIN ? SHOPIFY_DOMAIN : 'NOT FOUND - check NEXT_PUBLIC_SHOPIFY_DOMAIN'}\n` +
     `  TOKEN:  ${SHOPIFY_TOKEN ? '[SET]' : 'NOT FOUND - check NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN'}`
   );
@@ -329,93 +329,9 @@ export function normalizeProduct(node: any) {
 
 // ─── Public API Functions ───────────────────────────────────────────────────
 
-const MOCK_FALLBACK_PRODUCTS = [
-  {
-    id: 'gid://shopify/Product/1',
-    handle: 'classic-emperor-penguin-plush',
-    title: 'Classic Emperor Penguin Plushie',
-    description: 'Ultra-soft grade-A cloud plushie companion with adorable blushing cheeks.',
-    descriptionHtml: '<p>Ultra-soft grade-A cloud plushie companion with adorable blushing cheeks.</p>',
-    featuredImage: { url: '/images/penguin_premium_plush_hero.png', altText: 'Classic Emperor Penguin Plushie' },
-    images: [{ url: '/images/penguin_premium_plush_hero.png', altText: 'Classic Emperor Penguin Plushie' }],
-    price: { amount: '29.99', currencyCode: 'USD' },
-    compareAtPrice: { amount: '39.99', currencyCode: 'USD' },
-    variants: [{ id: 'mock-variant-1', title: 'Default', availableForSale: true, price: { amount: '29.99', currencyCode: 'USD' }, compareAtPrice: { amount: '39.99', currencyCode: 'USD' }, selectedOptions: [{ name: 'Size', value: 'Medium' }], image: null }],
-    options: [{ name: 'Size', values: ['Medium', 'Large'] }],
-    productType: 'Plushies',
-    tags: ['plushie', 'penguin', 'trending', 'best-seller'],
-  },
-  {
-    id: 'gid://shopify/Product/2',
-    handle: 'baby-penguin-keychain-charm',
-    title: 'Baby Penguin Kawaii Keychain Charm',
-    description: 'Cute mini plushie keychain companion to clip onto your backpack or bag.',
-    descriptionHtml: '<p>Cute mini plushie keychain companion to clip onto your backpack or bag.</p>',
-    featuredImage: { url: '/images/penguin_keychain_hero.png', altText: 'Baby Penguin Kawaii Keychain' },
-    images: [{ url: '/images/penguin_keychain_hero.png', altText: 'Baby Penguin Kawaii Keychain' }],
-    price: { amount: '14.99', currencyCode: 'USD' },
-    compareAtPrice: null,
-    variants: [{ id: 'mock-variant-2', title: 'Default', availableForSale: true, price: { amount: '14.99', currencyCode: 'USD' }, compareAtPrice: null, selectedOptions: [{ name: 'Color', value: 'Blue' }], image: null }],
-    options: [{ name: 'Color', values: ['Blue', 'Pink'] }],
-    productType: 'Keychains',
-    tags: ['keychain', 'kawaii', 'new'],
-  },
-  {
-    id: 'gid://shopify/Product/3',
-    handle: 'cozy-penguin-oversized-hoodie',
-    title: 'Cozy Gugu Gaga Penguin Hoodie',
-    description: 'Premium heavyweight fleece hoodie featuring embroidery of Gugu Gaga penguin.',
-    descriptionHtml: '<p>Premium heavyweight fleece hoodie featuring embroidery of Gugu Gaga penguin.</p>',
-    featuredImage: { url: '/images/penguin_apparel_hero.png', altText: 'Cozy Penguin Hoodie' },
-    images: [{ url: '/images/penguin_apparel_hero.png', altText: 'Cozy Penguin Hoodie' }],
-    price: { amount: '54.99', currencyCode: 'USD' },
-    compareAtPrice: { amount: '69.99', currencyCode: 'USD' },
-    variants: [{ id: 'mock-variant-3', title: 'Large', availableForSale: true, price: { amount: '54.99', currencyCode: 'USD' }, compareAtPrice: { amount: '69.99', currencyCode: 'USD' }, selectedOptions: [{ name: 'Size', value: 'L' }], image: null }],
-    options: [{ name: 'Size', values: ['S', 'M', 'L', 'XL'] }],
-    productType: 'Apparel',
-    tags: ['apparel', 'hoodie', 'trending'],
-  },
-  {
-    id: 'gid://shopify/Product/4',
-    handle: 'giant-squishy-sleeping-penguin',
-    title: 'Giant Squishy Sleeping Penguin Body Pillow',
-    description: '50cm mega body pillow filled with high-density marshmallow memory plush filling.',
-    descriptionHtml: '<p>50cm mega body pillow filled with high-density marshmallow memory plush filling.</p>',
-    featuredImage: { url: '/images/sleeping_penguin_mascot.png', altText: 'Giant Sleeping Penguin' },
-    images: [{ url: '/images/sleeping_penguin_mascot.png', altText: 'Giant Sleeping Penguin' }],
-    price: { amount: '49.99', currencyCode: 'USD' },
-    compareAtPrice: { amount: '64.99', currencyCode: 'USD' },
-    variants: [{ id: 'mock-variant-4', title: '50cm', availableForSale: true, price: { amount: '49.99', currencyCode: 'USD' }, compareAtPrice: { amount: '64.99', currencyCode: 'USD' }, selectedOptions: [{ name: 'Size', value: '50cm' }], image: null }],
-    options: [{ name: 'Size', values: ['50cm', '80cm'] }],
-    productType: 'Plushies',
-    tags: ['plushie', 'pillow', 'best-seller'],
-  },
-  {
-    id: 'gid://shopify/Product/5',
-    handle: 'penguin-fluffy-fuzzy-slippers',
-    title: 'Kawaii Fluffy Penguin Plush Slippers',
-    description: 'Keep your feet warm with memory foam anti-slip cute penguin plush slippers.',
-    descriptionHtml: '<p>Keep your feet warm with memory foam anti-slip cute penguin plush slippers.</p>',
-    featuredImage: { url: '/images/penguin_gifts_hero.png', altText: 'Fluffy Slippers' },
-    images: [{ url: '/images/penguin_gifts_hero.png', altText: 'Fluffy Slippers' }],
-    price: { amount: '24.99', currencyCode: 'USD' },
-    compareAtPrice: null,
-    variants: [{ id: 'mock-variant-5', title: 'Medium', availableForSale: true, price: { amount: '24.99', currencyCode: 'USD' }, compareAtPrice: null, selectedOptions: [{ name: 'Size', value: 'S/M' }], image: null }],
-    options: [{ name: 'Size', values: ['S/M', 'L/XL'] }],
-    productType: 'Accessories',
-    tags: ['slippers', 'kawaii', 'accessories'],
-  }
-];
-
 export async function getProducts(first = 250, query?: string) {
   if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
-    if (query) {
-      const q = query.toLowerCase();
-      return MOCK_FALLBACK_PRODUCTS.filter(
-        p => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.productType.toLowerCase().includes(q)
-      );
-    }
-    return MOCK_FALLBACK_PRODUCTS;
+    return [];
   }
   try {
     const variables: any = { first };
@@ -446,9 +362,7 @@ export async function getProducts(first = 250, query?: string) {
 export async function getProductByHandle(handle: string) {
   try {
     if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
-      // Return matching mock product directly (already in normalized format)
-      const mockProduct = MOCK_FALLBACK_PRODUCTS.find(p => p.handle === handle);
-      return mockProduct || null;
+      return null;
     }
     const data = await shopifyFetch(PRODUCT_BY_HANDLE_QUERY, { handle }, 'product-page');
     if (!data?.productByHandle) return null;

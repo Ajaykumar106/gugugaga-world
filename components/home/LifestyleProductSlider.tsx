@@ -13,6 +13,8 @@ interface LifestyleProductSliderProps {
 export default function LifestyleProductSlider({ title, products }: LifestyleProductSliderProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
+  if (!products || products.length === 0) return null;
+
   const scrollBy = (direction: 'left' | 'right') => {
     const el = scrollContainerRef.current;
     if (!el) return;
