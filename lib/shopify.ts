@@ -91,7 +91,7 @@ async function shopifyFetch<T = Record<string, unknown>>(
 
 // ─── GraphQL Queries ────────────────────────────────────────────────────────
 
-const PRODUCT_FIELDS = `
+const buildProductFields = (variantLimit = 30, imageLimit = 10) => `
   id
   handle
   title
@@ -100,10 +100,10 @@ const PRODUCT_FIELDS = `
   availableForSale
   createdAt
   featuredImage { url altText }
-  images(first: 10) { edges { node { url altText } } }
+  images(first: ${imageLimit}) { edges { node { url altText } } }
   priceRange { minVariantPrice { amount currencyCode } }
   compareAtPriceRange { maxVariantPrice { amount currencyCode } }
-  variants(first: 30) {
+  variants(first: ${variantLimit}) {
     edges {
       node {
         id
@@ -120,6 +120,9 @@ const PRODUCT_FIELDS = `
   productType
   tags
 `;
+
+const PRODUCT_FIELDS = buildProductFields(30, 10);
+const PRODUCT_DETAIL_FIELDS = buildProductFields(250, 25);
 
 const PRODUCTS_QUERY = `
   query GetProducts($first: Int!) {
@@ -148,7 +151,7 @@ const SEARCH_PRODUCTS_QUERY = `
 const PRODUCT_BY_HANDLE_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
-      ${PRODUCT_FIELDS}
+      ${PRODUCT_DETAIL_FIELDS}
     }
   }
 `;
