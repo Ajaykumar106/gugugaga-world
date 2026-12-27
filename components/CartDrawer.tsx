@@ -9,7 +9,7 @@ import { fetchAllProducts } from '@/app/actions/products';
 import type { ShopifyProduct } from '@/lib/shopify-types';
 import './CartDrawer.css';
 
-const FREE_SHIPPING_THRESHOLD = 150;
+const FREE_SHIPPING_THRESHOLD = 50;
 const CHRISTMAS_COUPON = 'GUGU10';
 
 export default function CartDrawer() {
