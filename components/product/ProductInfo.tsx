@@ -200,12 +200,12 @@ export default function ProductInfo({
           <span className="text-sm text-elegant-charcoal/50 font-medium">* Inclusive Of All Taxes</span>
         </div>
         
-        {/* Low Stock Indicator FOMO */}
+        {/* Real Stock Status Indicator */}
         <div className="flex items-center gap-2 mt-1">
-          <div className="flex items-center">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse mr-2"></span>
-            <span className="text-sm font-bold text-red-500">Only {((product?.id ? product.id.charCodeAt(product.id.length - 1) : 5) % 9) + 3} left in stock - Order soon!</span>
-          </div>
+          <span className={`w-2 h-2 rounded-full ${isAvailable ? 'bg-[#22c55e]' : 'bg-red-500'}`} />
+          <span className={`text-sm font-bold ${isAvailable ? 'text-[#16a34a]' : 'text-red-500'}`}>
+            {isAvailable ? 'In Stock — Ships Worldwide with Tracking' : 'Currently Out of Stock'}
+          </span>
         </div>
       </div>
 
