@@ -128,11 +128,11 @@ export default function HomeHeroCarousel() {
                 className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-20 pointer-events-none"
               >
                 {index === 0 ? (
-                  <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-white mb-2 md:mb-4 tracking-tight drop-shadow-lg animate-fade-in-up" style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif' }}>
+                  <h1 className="font-chibi text-4xl md:text-6xl lg:text-7xl text-white mb-2 md:mb-4 tracking-wide drop-shadow-lg animate-fade-in-up">
                     {banner.title}
                   </h1>
                 ) : (
-                  <p className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-white mb-2 md:mb-4 tracking-tight drop-shadow-lg animate-fade-in-up" style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif' }}>
+                  <p className="font-chibi text-3xl md:text-5xl lg:text-7xl text-white mb-2 md:mb-4 tracking-wide drop-shadow-lg animate-fade-in-up">
                     {banner.title}
                   </p>
                 )}
@@ -142,7 +142,7 @@ export default function HomeHeroCarousel() {
                 <Link
                   href={banner.href}
                   style={{ animationDelay: "180ms" }}
-                  className="pointer-events-auto animate-fade-in-up px-8 md:px-12 py-3 md:py-4 bg-white/95 text-elegant-charcoal rounded-full font-bold uppercase tracking-[0.2em] text-xs md:text-sm hover:bg-elegant-charcoal hover:text-white transition-[background-color,color,transform] duration-300 shadow-xl hover:scale-105 active:scale-95"
+                  className="pointer-events-auto animate-fade-in-up font-bubble px-8 md:px-12 py-3 md:py-4 bg-white/95 text-elegant-charcoal rounded-full font-semibold uppercase tracking-[0.14em] text-xs md:text-sm hover:bg-elegant-charcoal hover:text-white transition-[background-color,color,transform] duration-300 shadow-xl hover:scale-105 active:scale-95"
                 >
                   {banner.cta}
                 </Link>

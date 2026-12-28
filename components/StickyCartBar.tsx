@@ -37,7 +37,7 @@ export default function StickyCartBar({ title, price, onAdd, isAdding }: StickyC
         </div>
         <div className="sticky-cart-actions">
           <button
-            className={`sticky-cart-btn ${isAdding ? 'loading' : ''}`}
+            className={`sticky-cart-btn font-bubble ${isAdding ? 'loading' : ''}`}
             onClick={onAdd}
             disabled={isAdding}
             id="sticky-add-to-cart"

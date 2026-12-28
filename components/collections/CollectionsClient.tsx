@@ -270,17 +270,6 @@ export default function CollectionsClient({ initialProducts, initialCategory = '
                         <span className="material-symbols-outlined text-4xl text-gray-300">image</span>
                       </div>
                     )}
-                    {(() => {
-                      let displayBadge = '';
-                      if (activeCategory.toLowerCase() === 'trending' || product.tags?.some((t: string) => t.toLowerCase() === 'trending')) displayBadge = 'TRENDING';
-                      else if (activeCategory.toLowerCase() === 'new' || product.tags?.some((t: string) => t.toLowerCase() === 'new')) displayBadge = 'NEW';
-                      if (!displayBadge) return null;
-                      return (
-                        <span className="absolute top-2 left-2 bg-elegant-charcoal text-white text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded shadow-sm z-10 tracking-wider">
-                          {displayBadge}
-                        </span>
-                      );
-                    })()}
                     <button
                       onClick={(e) => handleAddToCart(e, product.id)}
                       className="absolute bottom-2 right-2 w-9 h-9 bg-white/95 backdrop-blur text-gray-900 rounded-full shadow-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:scale-110 hover:text-[#00A896]"

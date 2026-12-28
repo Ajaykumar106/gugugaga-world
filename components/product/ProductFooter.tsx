@@ -65,14 +65,14 @@ export default function ProductFooter() {
               >
                 <div className="relative w-10 h-10 shrink-0 overflow-hidden rounded-full shadow-sm">
                   <Image 
-                    src="/images/gugugaga-logo.png" 
-                    alt="Gugu Gaga Logo" 
+                    src="/images/gugugaga-butterfly-logo.png" 
+                    alt="Gugu Gaga World Logo" 
                     fill 
                     className="object-cover"
                     sizes="40px"
                   />
                 </div>
-                <span className="text-xl font-bold text-elegant-charcoal whitespace-nowrap group-hover:text-digital-lavender transition-colors" style={{ fontFamily: 'var(--font-fredoka), Fredoka, sans-serif' }}>
+                <span className="font-chibi text-xl text-elegant-charcoal whitespace-nowrap group-hover:text-digital-lavender transition-colors pt-0.5">
                   Gugu Gaga World
                 </span>
               </Link>

@@ -78,14 +78,17 @@ const config: Config = {
         "unit": "8px"
       },
       fontFamily: {
+        "chibi": ["var(--font-chibi)", "var(--font-fredoka)", "cursive"],
+        "bubble": ["var(--font-fredoka)", "cursive"],
+        "poppins": ["var(--font-poppins)", "Poppins", "sans-serif"],
         "body-md": ["var(--font-poppins)", "Poppins", "sans-serif"],
         "label-sm": ["var(--font-poppins)", "Poppins", "sans-serif"],
-        "display-lg": ["var(--font-fredoka)", "Fredoka", "sans-serif"],
-        "display-lg-mobile": ["var(--font-fredoka)", "Fredoka", "sans-serif"],
-        "headline-md": ["var(--font-fredoka)", "Fredoka", "sans-serif"],
+        "display-lg": ["var(--font-fredoka)", "cursive"],
+        "display-lg-mobile": ["var(--font-fredoka)", "cursive"],
+        "headline-md": ["var(--font-fredoka)", "cursive"],
         "body-lg": ["var(--font-poppins)", "Poppins", "sans-serif"],
         "label-lg": ["var(--font-poppins)", "Poppins", "sans-serif"],
-        "headline-lg": ["var(--font-fredoka)", "Fredoka", "sans-serif"]
+        "headline-lg": ["var(--font-fredoka)", "cursive"]
       },
       fontSize: {
         "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],

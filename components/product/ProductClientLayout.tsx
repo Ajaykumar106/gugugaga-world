@@ -1,81 +1,157 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import HeroGallery from './HeroGallery';
 import ProductInfo from './ProductInfo';
+import type { ShopifyProduct, ShopifyVariant, ShopPolicies } from '@/lib/shopify-types';
 
-export default function ProductClientLayout({ product, policies }: { product: any, policies: any }) {
+export default function ProductClientLayout({
+  product,
+  policies,
+}: {
+  product: ShopifyProduct;
+  policies: ShopPolicies | null;
+}) {
   const [activeImage, setActiveImage] = useState<string | null>(null);
+  const leftColumnRef = useRef<HTMLDivElement>(null);
+  const [stickyTop, setStickyTop] = useState<number>(88);
 
-  const handleVariantChange = (variant: any) => {
+  const handleVariantChange = (variant: ShopifyVariant) => {
     if (variant?.image?.url) {
       setActiveImage(variant.image.url);
     }
   };
 
-  const allImages = [...(product.images || [])];
+  // Dynamically compute bottom-locked sticky `top` offset for the Left Column on desktop:
+  // - When the left column is taller than the viewport, `stickyTop` becomes negative
+  //   (`viewportHeight - leftHeight - bottomMargin`), so the left column scrolls normally
+  //   until the horizontal `chasing-butterflies` banner reaches the bottom of the screen,
+  //   then LOCKS right there with zero blank white space while the right column scrolls
+  //   through Product Overview & Specifications, and finally unlocks together into Reviews!
+  // - When the left column fits inside the viewport, it locks cleanly at `88px` below the navbar.
+  useEffect(() => {
+    const el = leftColumnRef.current;
+    if (!el || typeof window === 'undefined') return;
 
-  // Update product object with cleaned description (skip modifying description to keep original images intact inside HTML, just don't add to gallery)
-  const cleanProduct = {
-    ...product
-  };
+    const NAV_OFFSET = 88;
+    const BOTTOM_CLEARANCE = 76; // Leaves clean breathing room above the sticky bottom cart bar
+
+    const recomputeStickyOffset = () => {
+      if (!leftColumnRef.current) return;
+      const vh = window.innerHeight;
+      const leftHeight = leftColumnRef.current.offsetHeight;
+      const nextTop = Math.min(NAV_OFFSET, vh - leftHeight - BOTTOM_CLEARANCE);
+      setStickyTop(nextTop);
+    };
+
+    recomputeStickyOffset();
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(recomputeStickyOffset)
+        : null;
+    ro?.observe(el);
+    window.addEventListener('resize', recomputeStickyOffset);
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', recomputeStickyOffset);
+    };
+  }, []);
+
+  const allImages = (product.images || []).map((img) => ({
+    url: img.url,
+    altText: img.altText ?? undefined,
+  }));
 
   return (
-    <div className="flex flex-col lg:flex-row gap-10 md:gap-16 items-start relative">
-      <div className="w-full lg:w-3/5 lg:sticky lg:top-24 self-start">
+    <div className="flex flex-col lg:flex-row gap-10 xl:gap-14 items-start relative">
+      {/* Left Column — Bottom-locked sticky sync with right column */}
+      <div
+        ref={leftColumnRef}
+        style={{ top: `${stickyTop}px` }}
+        className="w-full lg:w-[56%] lg:sticky self-start"
+      >
         <HeroGallery images={allImages} activeImage={activeImage} />
-        
-        {/* Left Side Content to fill blank space */}
-        <div className="hidden lg:flex flex-col gap-6 mt-12 px-4 py-8 bg-surface-container-lowest rounded-3xl border border-outline-variant/20">
-          <h3 className="font-headline-md text-xl font-bold text-elegant-charcoal">Why Shop Gugu Gaga?</h3>
+
+        {/* Why Shop Gugu Gaga */}
+        <div className="hidden lg:flex flex-col gap-6 mt-10 px-6 py-7 bg-surface-container-lowest rounded-3xl border border-outline-variant/20 shadow-sm">
+          <h3 className="font-bubble text-xl font-bold text-elegant-charcoal">
+            Why Shop Gugu Gaga?
+          </h3>
           <div className="grid grid-cols-2 gap-6">
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               <div className="w-10 h-10 rounded-full bg-digital-lavender/10 flex items-center justify-center">
-                <span className="material-symbols-outlined text-digital-lavender">local_shipping</span>
+                <span className="material-symbols-outlined text-digital-lavender">
+                  local_shipping
+                </span>
               </div>
-              <span className="font-bold text-sm">Free Worldwide Shipping</span>
-              <span className="text-xs text-on-surface-variant">On all orders, no minimums.</span>
+              <span className="font-bold text-sm text-elegant-charcoal">
+                Worldwide Tracked Shipping
+              </span>
+              <span className="text-xs text-on-surface-variant">
+                Free on orders over $50 USD.
+              </span>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               <div className="w-10 h-10 rounded-full bg-[#00A896]/10 flex items-center justify-center">
                 <span className="material-symbols-outlined text-[#00A896]">verified</span>
               </div>
-              <span className="font-bold text-sm">Premium Quality</span>
-              <span className="text-xs text-on-surface-variant">Cloud-touch velvet & durable stitching.</span>
+              <span className="font-bold text-sm text-elegant-charcoal">Premium Quality</span>
+              <span className="text-xs text-on-surface-variant">
+                Cloud-touch materials &amp; durable craft.
+              </span>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               <div className="w-10 h-10 rounded-full bg-[#FF6B6B]/10 flex items-center justify-center">
                 <span className="material-symbols-outlined text-[#FF6B6B]">favorite</span>
               </div>
-              <span className="font-bold text-sm">100% Satisfaction</span>
-              <span className="text-xs text-on-surface-variant">Love it or return it within 30 days.</span>
+              <span className="font-bold text-sm text-elegant-charcoal">100% Satisfaction</span>
+              <span className="text-xs text-on-surface-variant">
+                Love it or return it within 30 days.
+              </span>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               <div className="w-10 h-10 rounded-full bg-[#F59E0B]/10 flex items-center justify-center">
                 <span className="material-symbols-outlined text-[#F59E0B]">support_agent</span>
               </div>
-              <span className="font-bold text-sm">24/7 Support</span>
+              <span className="font-bold text-sm text-elegant-charcoal">24/7 Support</span>
               <span className="text-xs text-on-surface-variant">Always here to help you out.</span>
             </div>
           </div>
         </div>
 
-        {/* Dynamic Social Proof / Visuals to fill left space */}
-        <div className="hidden lg:flex flex-col gap-4 mt-8">
-          <div className="relative w-full h-48 rounded-3xl overflow-hidden group">
-            <div className="absolute inset-0 bg-digital-lavender/20 group-hover:bg-digital-lavender/30 transition-colors z-10 mix-blend-multiply" />
-            <img src="/images/penguin_lifestyle_hero.png" alt="Lifestyle" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-white p-6 text-center bg-black/20">
-              <span className="material-symbols-outlined text-4xl mb-2 text-white/90">volunteer_activism</span>
-              <h4 className="font-display-lg text-2xl font-bold tracking-wider">CRAFTED FOR CUDDLES</h4>
-              <p className="font-body-md text-sm font-medium mt-1">Tracked Worldwide Shipping &amp; 30-Day Returns</p>
+        {/* Horizontal Chasing-Butterflies Banner (#10) */}
+        <div className="hidden lg:flex flex-col gap-4 mt-6">
+          <div className="relative w-full h-56 rounded-3xl overflow-hidden group shadow-md">
+            <Image
+              src="/images/chasing-butterflies.webp"
+              alt="Gugu Gaga Chasing Butterflies"
+              fill
+              sizes="(max-width: 1024px) 100vw, 56vw"
+              className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent z-10 pointer-events-none" />
+            <div className="absolute inset-0 z-20 flex flex-col items-center justify-end text-white p-6 text-center pointer-events-none">
+              <h4 className="font-chibi text-2xl tracking-wide drop-shadow-md">
+                CRAFTED FOR CUDDLES
+              </h4>
+              <p className="font-body-md text-xs sm:text-sm font-medium mt-1 text-white/95 drop-shadow">
+                Tracked Worldwide Shipping &amp; 30-Day Returns
+              </p>
             </div>
           </div>
         </div>
-
       </div>
-      <div className="w-full lg:w-2/5">
-        <ProductInfo product={cleanProduct} policies={policies} onVariantChange={handleVariantChange} />
+
+      {/* Right Column — Buy Box + Long Product Overview & Specifications */}
+      <div className="w-full lg:w-[44%]">
+        <ProductInfo
+          product={product}
+          policies={policies}
+          onVariantChange={handleVariantChange}
+        />
       </div>
     </div>
   );

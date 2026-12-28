@@ -94,9 +94,9 @@ export default async function Home() {
         {/* 2. Scrolling Marquee Announcement */}
         <MarqueeBanner />
 
-        {/* 3. Circular Category Grid */}
+        {/* 3. Circular Category Grid — dynamically uses live product images */}
         <ScrollReveal>
-          <CategoryRow />
+          <CategoryRow products={products} />
         </ScrollReveal>
 
         {products.length > 0 ? (
@@ -106,7 +106,6 @@ export default async function Home() {
               <ProductSlider
                 title="TRENDING NOW"
                 products={trendingProducts}
-                badgeText="TRENDING"
                 linkUrl="/collections?category=Trending"
               />
             </ScrollReveal>
@@ -126,8 +125,7 @@ export default async function Home() {
               <ProductSlider
                 title="PLUSHIES"
                 products={displayPlushies}
-                badgeText="BEST SELLER"
-                linkUrl="/collections?category=plushies"
+                linkUrl="/collections?category=Plushies"
               />
             </ScrollReveal>
 
@@ -136,8 +134,7 @@ export default async function Home() {
               <ProductSlider
                 title="CUSTOMERS CHOICE"
                 products={trendingProducts}
-                badgeText="LOVED"
-                linkUrl="/collections?category=loved"
+                linkUrl="/collections?category=Trending"
               />
             </ScrollReveal>
 

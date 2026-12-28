@@ -44,16 +44,16 @@ export default function ProductNav() {
               href="/"
               className="flex items-center gap-2.5 group"
             >
-              <div className="relative w-10 h-10 shrink-0 overflow-hidden rounded-full border-2 border-[#00A896]/20 group-hover:border-[#00A896] transition-colors shadow-sm">
+              <div className="relative w-10 h-10 shrink-0 overflow-hidden rounded-full border-2 border-[#00A896]/25 group-hover:border-[#00A896] transition-colors shadow-sm">
                 <Image 
-                  src="/images/gugugaga-logo.png" 
-                  alt="Gugu Gaga Logo" 
+                  src="/images/gugugaga-butterfly-logo.png" 
+                  alt="Gugu Gaga World Logo" 
                   fill 
                   className="object-cover group-hover:scale-110 transition-transform duration-300"
                   sizes="40px"
                 />
               </div>
-              <span className="font-display-lg text-lg xl:text-2xl font-extrabold text-gray-900 tracking-tight whitespace-nowrap group-hover:text-[#00A896] transition-colors">
+              <span className="font-chibi text-xl xl:text-[26px] text-elegant-charcoal tracking-normal whitespace-nowrap group-hover:text-[#00A896] transition-colors leading-none pt-0.5">
                 Gugu Gaga World
               </span>
             </Link>
@@ -65,7 +65,7 @@ export default function ProductNav() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="relative text-[12px] xl:text-[13px] font-extrabold tracking-[0.1em] text-gray-800 hover:text-[#00A896] transition-colors duration-200 uppercase py-1 group whitespace-nowrap"
+                className="relative font-bubble text-[13px] xl:text-[14px] font-semibold tracking-[0.06em] text-gray-800 hover:text-[#00A896] transition-colors duration-200 uppercase py-1 group whitespace-nowrap"
               >
                 {link.label}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00A896] transition-[width] duration-300 group-hover:w-full rounded-full" />
@@ -78,7 +78,7 @@ export default function ProductNav() {
             {/* Search Toggle */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="flex items-center gap-1.5 px-3 xl:px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 hover:text-[#00A896] transition-colors font-bold text-xs tracking-wider uppercase"
+              className="flex items-center gap-1.5 px-3.5 xl:px-4 py-2 rounded-full bg-gray-100 hover:bg-[#00A896]/10 text-gray-700 hover:text-[#00A896] transition-colors font-bubble font-semibold text-xs tracking-wider uppercase"
               aria-label="Search"
             >
               <SearchIcon className="w-4 h-4 xl:w-5 xl:h-5" />
@@ -90,7 +90,7 @@ export default function ProductNav() {
               aria-label="Select currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              className="bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold rounded-full px-2.5 py-2 outline-none cursor-pointer transition-colors"
+              className="bg-gray-100 hover:bg-[#00A896]/10 text-gray-800 font-bubble text-xs font-semibold rounded-full px-2.5 py-2 outline-none cursor-pointer transition-colors"
             >
               <option value="USD">USD $</option>
               <option value="EUR">EUR €</option>
@@ -153,9 +153,20 @@ export default function ProductNav() {
           {/* Center — Logo */}
           <Link
             href="/"
-            className="font-display-lg text-lg md:text-xl font-bold text-elegant-charcoal tracking-tight flex-1 text-center truncate px-2"
+            className="flex items-center justify-center gap-2 flex-1 min-w-0 px-2"
           >
-            Gugu Gaga World
+            <div className="relative w-8 h-8 shrink-0 overflow-hidden rounded-full border border-[#00A896]/30 shadow-sm">
+              <Image
+                src="/images/gugugaga-butterfly-logo.png"
+                alt="Gugu Gaga World Logo"
+                fill
+                className="object-cover"
+                sizes="32px"
+              />
+            </div>
+            <span className="font-chibi text-lg md:text-xl text-elegant-charcoal tracking-normal truncate pt-0.5">
+              Gugu Gaga World
+            </span>
           </Link>
 
           {/* Right — Search, Wishlist & Cart */}
@@ -206,9 +217,18 @@ export default function ProductNav() {
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="font-display-lg text-xl font-bold text-elegant-charcoal"
+                className="flex items-center gap-2.5 font-chibi text-xl text-elegant-charcoal"
               >
-                Gugu Gaga World
+                <div className="relative w-8 h-8 shrink-0 overflow-hidden rounded-full border border-[#00A896]/30">
+                  <Image
+                    src="/images/gugugaga-butterfly-logo.png"
+                    alt="Gugu Gaga World Logo"
+                    fill
+                    className="object-cover"
+                    sizes="32px"
+                  />
+                </div>
+                <span className="pt-0.5">Gugu Gaga World</span>
               </Link>
               <button
                 onClick={() => setMobileMenuOpen(false)}
@@ -243,7 +263,7 @@ export default function ProductNav() {
                   href={link.href}
                   className="flex items-center justify-between py-3.5 px-3 rounded-xl text-elegant-charcoal hover:bg-gray-50 transition-colors group"
                 >
-                  <span className="text-[15px] font-semibold tracking-wide">{link.label}</span>
+                  <span className="font-bubble text-[15px] font-semibold tracking-wide">{link.label}</span>
                   <ArrowForwardIosIcon className="w-4 h-4 text-gray-300 group-hover:text-digital-lavender group-hover:translate-x-0.5 transition-all" />
                 </Link>
               ))}

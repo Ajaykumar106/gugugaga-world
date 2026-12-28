@@ -141,7 +141,7 @@ export default function CartDrawer() {
                 </p>
               </div>
               <button
-                className="bg-digital-lavender text-white px-8 py-4 rounded-full font-bold text-base shadow-lg shadow-digital-lavender/30 hover:scale-105 active:scale-95 transition-transform mt-2 uppercase tracking-widest"
+                className="font-bubble bg-digital-lavender text-white px-8 py-4 rounded-full font-semibold text-base shadow-lg shadow-digital-lavender/30 hover:scale-105 active:scale-95 transition-transform mt-2 uppercase tracking-wider"
                 onClick={closeCart}
               >
                 Start Shopping
@@ -331,7 +331,7 @@ export default function CartDrawer() {
               type="button"
               onClick={goToCheckout}
               disabled={loading}
-              className="w-full bg-[#00A896] text-white rounded-full py-4 font-bold text-lg hover:bg-[#008f80] disabled:opacity-60 transition-[background-color,transform] active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4 uppercase tracking-widest"
+              className="font-bubble w-full bg-[#00A896] text-white rounded-full py-4 font-semibold text-lg hover:bg-[#008f80] disabled:opacity-60 transition-[background-color,transform] active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4 uppercase tracking-wider"
             >
               <span className="material-symbols-outlined">lock</span>
               {loading ? 'UPDATING CART...' : 'SECURE CHECKOUT'}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { useCart } from '../CartContext';
 import { isShopifyEnabled, createCartAction } from '@/app/actions/cart';
 import { normalizeCheckoutUrl } from '@/lib/shopify-types';
@@ -10,6 +11,65 @@ import { useRecentlyViewed } from './useRecentlyViewed';
 import ProductAccordions from '../ProductAccordions';
 import StickyCartBar from '../StickyCartBar';
 import type { ShopifyProduct, ShopifyVariant, ShopPolicies } from '@/lib/shopify-types';
+
+/**
+ * Formats raw supplier option values (e.g. `SBD300x700x2mm`, `z4`, `68PCS`)
+ * into clean, customer-friendly labels while preserving the raw value for cart/SKU lookup.
+ */
+function formatOptionDisplayValue(
+  optionName: string,
+  rawValue: string,
+  index: number,
+  isVisualOption: boolean
+): string {
+  const trimmed = (rawValue || '').trim();
+  if (!trimmed) return `Option ${index + 1}`;
+
+  // 1. Leading factory SKU code glued onto 2D/3D dimensions (e.g. "SBD300x700x2mm", "MP-150x200cm")
+  const leadingSkuDim = trimmed.match(
+    /^[A-Za-z]{1,6}[-_\s]*(\d+(?:\.\d+)?\s*(?:mm|cm|m|in)?\s*[xX×*]\s*\d+(?:\.\d+)?(?:\s*[xX×*]\s*\d+(?:\.\d+)?)?\s*(?:mm|cm|m|in|inch|inches)?)$/i
+  );
+  if (leadingSkuDim) {
+    return leadingSkuDim[1].replace(/\s*[xX×*]\s*/g, ' × ').trim();
+  }
+
+  // 2. Trailing factory SKU code glued onto dimensions (e.g. "300x700x2mm-SBD")
+  const trailingSkuDim = trimmed.match(
+    /^(\d+(?:\.\d+)?\s*[xX×*]\s*\d+(?:\.\d+)?(?:\s*[xX×*]\s*\d+(?:\.\d+)?)?\s*(?:mm|cm|m|in)?)[-_\s]+[A-Za-z]{1,6}\d{0,3}$/i
+  );
+  if (trailingSkuDim) {
+    return trailingSkuDim[1].replace(/\s*[xX×*]\s*/g, ' × ').trim();
+  }
+
+  // 3. Pure dimensions without SKU prefix (e.g. "300x700x2mm", "150*200cm") — format clean multiplication sign
+  if (/^\d+(?:\.\d+)?\s*[xX×*]\s*\d+/.test(trimmed)) {
+    return trimmed.replace(/\s*[xX×*]\s*/g, ' × ');
+  }
+
+  // 4. Short cryptic color/style codes (e.g. "z1", "z4", "A2", "#03", "01")
+  if (isVisualOption) {
+    const shortCode = trimmed.match(/^(?:[a-zA-Z]{1,2}[-_#]?|#)0*(\d{1,2})$/);
+    if (shortCode) {
+      return `Style ${shortCode[1]}`;
+    }
+    if (/^0*(\d{1,2})$/.test(trimmed)) {
+      return `Style ${parseInt(trimmed, 10)}`;
+    }
+  }
+
+  // 5. Piece counts like "68PCS" -> "68 Pcs"
+  const pcsMatch = trimmed.match(/^(\d+)\s*pcs$/i);
+  if (pcsMatch) {
+    return `${pcsMatch[1]} Pcs`;
+  }
+
+  // 6. Long opaque uppercase/hex SKU hashes -> clean numbered label
+  if (/^[A-Z0-9]{7,}$/.test(trimmed)) {
+    return `${isVisualOption ? 'Style' : optionName} ${index + 1}`;
+  }
+
+  return trimmed;
+}
 
 export default function ProductInfo({
   product,
@@ -23,6 +83,7 @@ export default function ProductInfo({
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [cartState, setCartState] = useState<'idle' | 'adding' | 'added'>('idle');
+  const [copiedShare, setCopiedShare] = useState(false);
   const { formatPrice } = useCurrency();
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const { addViewedItem } = useRecentlyViewed();
@@ -40,12 +101,14 @@ export default function ProductInfo({
         currencyCode: product.price?.currencyCode || 'USD',
       });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product?.id]);
 
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() => {
     const initialOptions: Record<string, string> = {};
     if (product?.variants?.length) {
-      const firstAvailable = product.variants.find((v) => v.availableForSale) || product.variants[0];
+      const firstAvailable =
+        product.variants.find((v) => v.availableForSale) || product.variants[0];
       if (firstAvailable?.selectedOptions) {
         firstAvailable.selectedOptions.forEach((opt) => {
           initialOptions[opt.name] = opt.value;
@@ -55,9 +118,10 @@ export default function ProductInfo({
     return initialOptions;
   });
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (product?.variants?.length) {
-      const firstAvailable = product.variants.find((v) => v.availableForSale) || product.variants[0];
+      const firstAvailable =
+        product.variants.find((v) => v.availableForSale) || product.variants[0];
       const initialOptions: Record<string, string> = {};
       if (firstAvailable?.selectedOptions) {
         firstAvailable.selectedOptions.forEach((opt) => {
@@ -71,19 +135,17 @@ export default function ProductInfo({
 
   const handleOptionChange = (name: string, value: string) => {
     const newOptions = { ...selectedOptions, [name]: value };
-    
-    // Check if a variant exists with these exact new options
-    const exactMatch = product?.variants?.find((v) => 
+
+    const exactMatch = product?.variants?.find((v) =>
       v.selectedOptions?.every((opt) => newOptions[opt.name] === opt.value)
     );
-    
-    // If no exact match, find the first available variant that matches the newly clicked option
+
     if (!exactMatch && product?.variants) {
-      const fallbackVariant = product.variants.find((v) => 
+      const fallbackVariant = product.variants.find((v) =>
         v.selectedOptions?.some((opt) => opt.name === name && opt.value === value)
       );
-      
-      if (fallbackVariant && fallbackVariant.selectedOptions) {
+
+      if (fallbackVariant?.selectedOptions) {
         const validOptions: Record<string, string> = {};
         fallbackVariant.selectedOptions.forEach((opt) => {
           validOptions[opt.name] = opt.value;
@@ -98,34 +160,52 @@ export default function ProductInfo({
 
   const currentVariant = React.useMemo(() => {
     if (!product?.variants) return null;
-    return product.variants.find((variant) => {
-      return variant.selectedOptions?.every((opt) => selectedOptions[opt.name] === opt.value);
-    }) || product.variants[0];
+    return (
+      product.variants.find((variant) =>
+        variant.selectedOptions?.every((opt) => selectedOptions[opt.name] === opt.value)
+      ) || product.variants[0]
+    );
   }, [product, selectedOptions]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (onVariantChange && currentVariant) {
       onVariantChange(currentVariant);
     }
   }, [currentVariant, onVariantChange]);
 
-
-
-  const title = product?.title || "";
-  
-  const priceCurrency = currentVariant?.price?.currencyCode || product?.price?.currencyCode || 'USD';
-  const rawPrice = currentVariant?.price ? parseFloat(currentVariant.price.amount) : (product?.price ? parseFloat(product.price.amount) : 0);
-  
-  // Fallback to show comparison price
-  const compareAtPriceAmount = currentVariant?.compareAtPrice?.amount || product?.compareAtPrice?.amount;
-  const rawOriginalPrice = compareAtPriceAmount ? parseFloat(compareAtPriceAmount) : null;
-  
-  const savePercent = rawOriginalPrice && rawPrice
-    ? Math.round(((rawOriginalPrice - rawPrice) / rawOriginalPrice) * 100)
+  const title = product?.title || '';
+  const priceCurrency =
+    currentVariant?.price?.currencyCode || product?.price?.currencyCode || 'USD';
+  const rawPrice = currentVariant?.price
+    ? parseFloat(currentVariant.price.amount)
+    : product?.price
+    ? parseFloat(product.price.amount)
     : 0;
 
-  const variantId = currentVariant?.id || "";
-  const isAvailable = currentVariant ? currentVariant.availableForSale !== false : product?.availableForSale !== false;
+  const compareAtPriceAmount =
+    currentVariant?.compareAtPrice?.amount || product?.compareAtPrice?.amount;
+  const rawOriginalPrice = compareAtPriceAmount ? parseFloat(compareAtPriceAmount) : null;
+
+  const savePercent =
+    rawOriginalPrice && rawPrice && rawOriginalPrice > rawPrice
+      ? Math.round(((rawOriginalPrice - rawPrice) / rawOriginalPrice) * 100)
+      : 0;
+
+  const variantId = currentVariant?.id || '';
+  const isAvailable = currentVariant
+    ? currentVariant.availableForSale !== false
+    : product?.availableForSale !== false;
+
+  const handleShare = () => {
+    if (typeof window === 'undefined') return;
+    if (navigator.share && /mobile|android|iphone/i.test(navigator.userAgent)) {
+      navigator.share({ title, url: window.location.href }).catch(() => {});
+    } else {
+      navigator.clipboard?.writeText(window.location.href).catch(() => {});
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2000);
+    }
+  };
 
   const handleAddToCart = async () => {
     if (cartState !== 'idle' || !variantId || !isAvailable) return;
@@ -155,8 +235,6 @@ export default function ProductInfo({
           return;
         }
       }
-      
-      // Fallback: open the cart drawer if express checkout is unavailable
       await addItem(variantId, quantity);
     } catch (err) {
       console.error('Express Checkout failed, adding to cart as fallback:', err);
@@ -167,196 +245,295 @@ export default function ProductInfo({
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* 1. Title and Price First */}
-      <div className="flex flex-col gap-2">
-        <div className="flex justify-between items-start gap-4">
-          <h1 className="font-display-lg text-4xl md:text-5xl leading-tight text-elegant-charcoal font-bold">{title}</h1>
-          <button 
-            onClick={() => {
-              if (navigator.share && /mobile|android|iphone/i.test(navigator.userAgent)) {
-                navigator.share({ title, url: window.location.href }).catch(console.error);
-              } else {
-                navigator.clipboard.writeText(window.location.href);
-                alert('Link copied to clipboard! You can now paste it to share.');
-              }
-            }}
-            className="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center hover:bg-surface-container-high transition-colors shrink-0 border border-outline-variant/30 text-elegant-charcoal"
-            aria-label="Share product"
-            title="Share"
-          >
-            <span className="material-symbols-outlined text-[20px]">share</span>
-          </button>
-          {product?.id && <WishlistButton productId={product.id} className="w-10 h-10 border border-outline-variant/30" />}
+    <div className="flex flex-col gap-5">
+      {/* 1. Balanced Headline + Cohesive Wishlist & Share Action Pills */}
+      <div className="flex flex-col gap-2.5 border-b border-gray-100 pb-4">
+        <div className="flex justify-between items-start gap-3">
+          <h1 className="font-poppins text-xl sm:text-2xl lg:text-[26px] leading-snug tracking-tight text-elegant-charcoal font-bold flex-1 min-w-0">
+            {title}
+          </h1>
+
+          <div className="flex items-center gap-2 shrink-0 pt-0.5">
+            {product?.id && (
+              <WishlistButton
+                productId={product.id}
+                className="w-10 h-10 border border-gray-200 !bg-gray-50/90 hover:!bg-white hover:border-red-200"
+                iconClassName="text-[20px] leading-none"
+              />
+            )}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={handleShare}
+                className="w-10 h-10 rounded-full bg-gray-50/90 hover:bg-white flex items-center justify-center transition-all border border-gray-200 hover:border-[#00A896]/40 text-gray-500 hover:text-[#00A896] shadow-sm"
+                aria-label="Share product"
+                title="Share link"
+              >
+                <span className="material-symbols-outlined text-[19px] leading-none">
+                  {copiedShare ? 'check' : 'share'}
+                </span>
+              </button>
+              {copiedShare && (
+                <span className="absolute -bottom-8 right-0 bg-elegant-charcoal text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow whitespace-nowrap animate-fade-in">
+                  Copied!
+                </span>
+              )}
+            </div>
+          </div>
         </div>
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 mt-2">
-          <span className="text-4xl md:text-5xl font-display-lg text-elegant-charcoal font-bold">{formatPrice(rawPrice * quantity, priceCurrency)}</span>
+
+        {/* Price & Savings Hierarchy */}
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5 mt-1">
+          <span className="text-2xl sm:text-3xl font-extrabold text-elegant-charcoal tracking-tight">
+            {formatPrice(rawPrice * quantity, priceCurrency)}
+          </span>
           {rawOriginalPrice && rawOriginalPrice > rawPrice && (
-            <span className="text-xl text-elegant-charcoal/40 line-through">{formatPrice(rawOriginalPrice * quantity, priceCurrency)}</span>
+            <span className="text-base sm:text-lg text-gray-400 line-through font-medium">
+              {formatPrice(rawOriginalPrice * quantity, priceCurrency)}
+            </span>
           )}
           {savePercent > 0 && (
-            <span className="text-sm font-bold text-[#22c55e]">Save {savePercent}%</span>
+            <span className="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60 px-2.5 py-0.5 rounded-full">
+              Save {savePercent}%
+            </span>
           )}
-          <span className="text-sm text-elegant-charcoal/50 font-medium">* Inclusive Of All Taxes</span>
+          <span className="text-xs text-gray-400 font-medium">Inclusive of all taxes</span>
         </div>
-        
-        {/* Real Stock Status Indicator */}
-        <div className="flex items-center gap-2 mt-1">
-          <span className={`w-2 h-2 rounded-full ${isAvailable ? 'bg-[#22c55e]' : 'bg-red-500'}`} />
-          <span className={`text-sm font-bold ${isAvailable ? 'text-[#16a34a]' : 'text-red-500'}`}>
+
+        {/* Real Stock Status */}
+        <div className="flex items-center gap-2 mt-0.5">
+          <span
+            className={`w-2 h-2 rounded-full ${
+              isAvailable ? 'bg-[#22c55e]' : 'bg-red-500'
+            }`}
+          />
+          <span
+            className={`text-xs sm:text-sm font-semibold ${
+              isAvailable ? 'text-[#16a34a]' : 'text-red-500'
+            }`}
+          >
             {isAvailable ? 'In Stock — Ships Worldwide with Tracking' : 'Currently Out of Stock'}
           </span>
         </div>
       </div>
 
-      {/* Description moved to Accordions */}
-
-
-
-      {/* Variant Selection */}
+      {/* 2. Redesigned Variant Selectors (Uniform Visual Swatches + Clean Metric Size Grid) */}
       {product?.options && product.options.length > 0 && (
         <div className="flex flex-col gap-5">
           {product.options.map((option) => {
             if (option.name === 'Title' || option.values.length <= 1) return null;
-            
-            // Check if this option is a visual one (Color, Style, Design, etc.)
-            const isVisualOption = ['Color', 'Style', 'Design', 'Pattern'].includes(option.name);
+
+            const optLower = option.name.toLowerCase();
+            const isVisualOption = ['color', 'colour', 'style', 'design', 'pattern', 'model'].some(
+              (k) => optLower.includes(k)
+            );
+            const selectedRaw = selectedOptions[option.name] || option.values[0];
+            const selectedIdx = Math.max(0, option.values.indexOf(selectedRaw));
+            const selectedClean = formatOptionDisplayValue(
+              option.name,
+              selectedRaw,
+              selectedIdx,
+              isVisualOption
+            );
+
+            // Check if ANY option value has an associated variant image
+            const optionImages = option.values.map((val) => {
+              if (!isVisualOption || !product.variants) return null;
+              const match = product.variants.find(
+                (v) =>
+                  v.selectedOptions?.some((o) => o.name === option.name && o.value === val) &&
+                  v.image?.url
+              );
+              return match?.image?.url || null;
+            });
+            const hasAnyVisualSwatch = isVisualOption && optionImages.some(Boolean);
+            const useCompactGrid = !hasAnyVisualSwatch && option.values.length >= 4;
 
             return (
-              <div key={option.name}>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="font-bold text-label-sm uppercase tracking-wider text-elegant-charcoal/80 block">{option.name}</span>
-                  {/* Only show the value text if it's not a generic CJ SKU code or if we just want to be cleaner */}
-                  {!selectedOptions[option.name]?.match(/^[A-Z0-9]{5,}$/) && (
-                    <span className="font-semibold text-elegant-charcoal text-sm">: {selectedOptions[option.name]}</span>
-                  )}
+              <div key={option.name} className="flex flex-col gap-2.5">
+                {/* Option Header Row */}
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-xs uppercase tracking-wider text-gray-500">
+                    {option.name}
+                  </span>
+                  <span className="text-xs font-bold text-elegant-charcoal bg-gray-100 px-2.5 py-1 rounded-full">
+                    {selectedClean}
+                  </span>
                 </div>
-                
-                <div className="flex flex-wrap gap-3">
-                  {option.values.map((val: string) => {
-                    const isSelected = selectedOptions[option.name] === val;
-                    
-                    // Try to find a variant image for this specific option value
-                    let variantImageUrl = null;
-                    if (isVisualOption && product.variants) {
-                      const matchingVariant = product.variants.find((v) => 
-                        v.selectedOptions?.some((opt) => opt.name === option.name && opt.value === val) && v.image?.url
-                      );
-                      if (matchingVariant) {
-                        variantImageUrl = matchingVariant.image?.url || null;
-                      }
-                    }
 
-                    if (variantImageUrl) {
-                      // Render Amazon-style image swatch
+                {hasAnyVisualSwatch ? (
+                  /* Uniform Rounded-2xl Swatch Tiles (never mixes circle photos with random oval pills) */
+                  <div className="flex flex-wrap gap-2.5">
+                    {option.values.map((val, idx) => {
+                      const isSelected = selectedOptions[option.name] === val;
+                      const cleanLabel = formatOptionDisplayValue(
+                        option.name,
+                        val,
+                        idx,
+                        isVisualOption
+                      );
+                      const swatchUrl = optionImages[idx];
+
                       return (
                         <button
                           key={val}
+                          type="button"
                           onClick={() => handleOptionChange(option.name, val)}
-                          title={val}
-                          className={`relative w-14 h-14 rounded-full overflow-hidden border-2 transition-all duration-200 ${
-                            isSelected 
-                              ? 'border-elegant-charcoal shadow-md scale-110 ring-2 ring-offset-2 ring-elegant-charcoal' 
-                              : 'border-outline-variant/30 hover:border-elegant-charcoal/50 hover:scale-105 opacity-80 hover:opacity-100'
+                          title={cleanLabel}
+                          aria-label={`${option.name}: ${cleanLabel}`}
+                          className={`group relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 transition-all duration-200 flex items-center justify-center bg-[#F8F7F9] ${
+                            isSelected
+                              ? 'border-[#00A896] ring-2 ring-[#00A896]/30 shadow-md scale-[1.03]'
+                              : 'border-gray-200 hover:border-[#00A896]/60 opacity-85 hover:opacity-100'
                           }`}
                         >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img 
-                            src={variantImageUrl} 
-                            alt={val} 
-                            className="w-full h-full object-cover"
-                          />
+                          {swatchUrl ? (
+                            <Image
+                              src={swatchUrl}
+                              alt={cleanLabel}
+                              fill
+                              sizes="64px"
+                              className="object-cover"
+                            />
+                          ) : (
+                            <span className="text-[11px] font-bold text-elegant-charcoal px-1.5 text-center leading-tight line-clamp-2">
+                              {cleanLabel}
+                            </span>
+                          )}
+                          {isSelected && (
+                            <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#00A896] text-white flex items-center justify-center shadow">
+                              <span className="material-symbols-outlined text-[11px] leading-none">
+                                check
+                              </span>
+                            </span>
+                          )}
                         </button>
                       );
+                    })}
+                  </div>
+                ) : (
+                  /* Clean Meaningful Metric Pill Grid (e.g. 300 × 700 × 2mm instead of SBD300x700x2mm) */
+                  <div
+                    className={
+                      useCompactGrid
+                        ? 'grid grid-cols-2 sm:grid-cols-3 gap-2'
+                        : 'flex flex-wrap gap-2'
                     }
+                  >
+                    {option.values.map((val, idx) => {
+                      const isSelected = selectedOptions[option.name] === val;
+                      const cleanLabel = formatOptionDisplayValue(
+                        option.name,
+                        val,
+                        idx,
+                        isVisualOption
+                      );
 
-                    // Fallback to text button
-                    return (
-                      <button
-                        key={val}
-                        onClick={() => handleOptionChange(option.name, val)}
-                        className={`flex items-center px-5 py-2.5 rounded-xl font-bold border-2 transition-all ${
-                          isSelected 
-                            ? 'border-elegant-charcoal bg-elegant-charcoal text-white shadow-md' 
-                            : 'border-outline-variant/30 bg-surface-container-low hover:border-elegant-charcoal/50 text-elegant-charcoal'
-                        }`}
-                      >
-                        {val}
-                      </button>
-                    )
-                  })}
-                </div>
+                      return (
+                        <button
+                          key={val}
+                          type="button"
+                          onClick={() => handleOptionChange(option.name, val)}
+                          className={`px-3 py-2.5 rounded-xl text-xs sm:text-[13px] transition-all text-center leading-snug ${
+                            isSelected
+                              ? 'border-2 border-[#00A896] bg-[#00A896]/10 text-[#007a6d] font-bold shadow-sm'
+                              : 'border border-gray-200 bg-gray-50/70 hover:bg-white hover:border-[#00A896]/50 text-elegant-charcoal font-semibold'
+                          }`}
+                        >
+                          {cleanLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
-            )
+            );
           })}
         </div>
       )}
 
-      {/* 3. The Buy Box — Uniseoul Style */}
-      <div className="flex flex-col gap-5 mt-4">
-        
-        {/* Quantity + Add to Cart row */}
-        <div className="flex items-center gap-4">
-          {/* Quantity Selector with teal buttons */}
-          <div className="flex items-center gap-0">
-            <button 
-              onClick={() => setQuantity(Math.max(1, quantity - 1))} 
-              className="w-12 h-12 bg-digital-lavender text-white rounded-full flex items-center justify-center text-2xl font-bold hover:opacity-90 transition-all"
+      {/* 3. The Buy Box */}
+      <div className="flex flex-col gap-4 mt-2">
+        <div className="flex items-center gap-3">
+          {/* Compact Quantity Stepper */}
+          <div className="flex items-center border border-gray-200 rounded-xl bg-gray-50/80 p-1">
+            <button
+              type="button"
+              onClick={() => setQuantity(Math.max(1, quantity - 1))}
+              className="w-10 h-10 rounded-lg bg-white text-elegant-charcoal shadow-sm flex items-center justify-center text-xl font-bold hover:text-[#00A896] transition-colors"
+              aria-label="Decrease quantity"
             >
               −
             </button>
-            <input 
-              className="w-12 text-center border-none focus:ring-0 bg-transparent font-bold text-xl p-0" 
-              type="number" 
-              value={quantity} 
+            <input
+              className="w-10 text-center border-none focus:ring-0 bg-transparent font-bold text-base p-0 text-elegant-charcoal"
+              type="number"
+              value={quantity}
               readOnly
+              aria-label="Quantity"
             />
-            <button 
-              onClick={() => setQuantity(quantity + 1)} 
-              className="w-12 h-12 bg-digital-lavender text-white rounded-full flex items-center justify-center text-2xl font-bold hover:opacity-90 transition-all"
+            <button
+              type="button"
+              onClick={() => setQuantity(quantity + 1)}
+              className="w-10 h-10 rounded-lg bg-white text-elegant-charcoal shadow-sm flex items-center justify-center text-xl font-bold hover:text-[#00A896] transition-colors"
+              aria-label="Increase quantity"
             >
               +
             </button>
           </div>
 
-          {/* Add to Cart */}
-          <button 
+          {/* Add to Cart Bubble CTA */}
+          <button
+            type="button"
             onClick={handleAddToCart}
             disabled={!isAvailable || cartState === 'adding'}
-            className={`flex-1 rounded-xl py-4 text-lg font-bold uppercase tracking-wider transition-[background-color,transform] active:scale-95 disabled:opacity-50 ${
-              cartState === 'added' ? 'bg-[#22c55e] text-white' : 'bg-elegant-charcoal text-white hover:bg-black'
+            className={`font-bubble flex-1 rounded-xl py-3.5 px-5 text-sm sm:text-base font-semibold uppercase tracking-wider transition-[background-color,transform] active:scale-95 disabled:opacity-50 shadow-md ${
+              cartState === 'added'
+                ? 'bg-[#22c55e] text-white'
+                : 'bg-elegant-charcoal text-white hover:bg-black'
             }`}
           >
-            {!isAvailable ? 'SOLD OUT' : cartState === 'idle' ? 'ADD TO CART' : cartState === 'adding' ? 'ADDING...' : 'ADDED TO CART ✓'}
+            {!isAvailable
+              ? 'SOLD OUT'
+              : cartState === 'idle'
+              ? 'ADD TO CART'
+              : cartState === 'adding'
+              ? 'ADDING...'
+              : 'ADDED TO CART ✓'}
           </button>
         </div>
 
-        {/* Trust signals under cart */}
-        <div className="flex items-center justify-center gap-6 text-sm text-elegant-charcoal/70">
-          <span className="flex items-center gap-1.5">
-            <span className="text-[#22c55e]">✓</span> Superfast Delivery
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="text-[#22c55e]">✓</span> Secure Payments
-          </span>
-        </div>
-        
-        {/* Express Checkout */}
-        <button 
+        {/* Express Checkout Bubble CTA */}
+        <button
+          type="button"
           onClick={handleExpressCheckout}
           disabled={!isAvailable || checkoutLoading}
-          className="w-full bg-[#00A896] text-white rounded-xl py-4 text-lg font-bold flex items-center justify-center gap-3 hover:bg-[#008f80] disabled:opacity-50 transition-[background-color,transform] active:scale-95"
+          className="font-bubble w-full bg-[#00A896] text-white rounded-xl py-3.5 text-sm sm:text-base font-semibold uppercase tracking-wider flex items-center justify-center gap-2.5 hover:bg-[#008f80] disabled:opacity-50 transition-[background-color,transform] active:scale-95 shadow-md"
         >
-          <span className="material-symbols-outlined">payments</span>
-          {!isAvailable ? 'CURRENTLY UNAVAILABLE' : checkoutLoading ? 'REDIRECTING...' : 'BUY IT NOW'}
+          <span className="material-symbols-outlined text-xl">payments</span>
+          {!isAvailable
+            ? 'CURRENTLY UNAVAILABLE'
+            : checkoutLoading
+            ? 'REDIRECTING...'
+            : 'BUY IT NOW'}
         </button>
+
+        {/* Trust signals */}
+        <div className="flex items-center justify-center gap-6 text-xs text-elegant-charcoal/70 font-medium">
+          <span className="flex items-center gap-1.5">
+            <span className="text-[#22c55e] font-bold">✓</span> Free Shipping Over $50
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="text-[#22c55e] font-bold">✓</span> 30-Day Easy Returns
+          </span>
+        </div>
       </div>
 
-      {/* Trust & Policy Details */}
+      {/* 4. Product Overview, Specifications & Shopify Policies */}
       <ProductAccordions descriptionHtml={product?.descriptionHtml || null} policies={policies} />
 
-      {/* Sticky Cart on Mobile */}
-      <StickyCartBar 
+      {/* Sticky Mobile Cart Bar */}
+      <StickyCartBar
         title={title}
         price={formatPrice(rawPrice, priceCurrency)}
         onAdd={handleAddToCart}

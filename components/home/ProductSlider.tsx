@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useCart } from '../CartContext';
@@ -11,7 +11,6 @@ import type { ShopifyProduct } from '@/lib/shopify-types';
 interface ProductSliderProps {
   title: string;
   products: ShopifyProduct[];
-  badgeText?: string;
   linkUrl?: string;
 }
 
@@ -19,23 +18,29 @@ export function StarRating() {
   return null;
 }
 
-export default function ProductSlider({ title, products, badgeText, linkUrl }: ProductSliderProps) {
+export default function ProductSlider({ title, products, linkUrl }: ProductSliderProps) {
   const { addItem } = useCart();
   const { formatPrice } = useCurrency();
   const [addingId, setAddingId] = useState<string | null>(null);
   const [addedId, setAddedId] = useState<string | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
-  if (!products || products.length === 0) return null;
-
-  const checkScroll = () => {
+  const checkScroll = useCallback(() => {
     const el = scrollContainerRef.current;
     if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 0);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 1);
-  };
+    setCanScrollLeft(el.scrollLeft > 2);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 2);
+  }, []);
+
+  useEffect(() => {
+    checkScroll();
+    window.addEventListener('resize', checkScroll);
+    return () => window.removeEventListener('resize', checkScroll);
+  }, [checkScroll, products.length]);
+
+  if (!products || products.length === 0) return null;
 
   const scrollBy = (direction: 'left' | 'right') => {
     const el = scrollContainerRef.current;
@@ -50,12 +55,12 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
     <section className="py-12 md:py-16 bg-white overflow-hidden">
       <div className="max-w-container-max-width mx-auto px-4 md:px-margin-desktop mb-8">
         <div className="flex justify-between items-end border-b border-gray-100 pb-4">
-          <h2 className="font-headline-md text-2xl md:text-4xl text-elegant-charcoal font-bold tracking-tight uppercase text-left">
+          <h2 className="font-bubble text-2xl md:text-4xl text-elegant-charcoal font-bold tracking-wide uppercase text-left">
             {title}
           </h2>
           <Link
             href={linkUrl || '/collections'}
-            className="text-sm font-bold text-digital-lavender hover:text-elegant-charcoal uppercase tracking-widest transition-colors flex items-center gap-1"
+            className="font-bubble text-sm font-semibold text-digital-lavender hover:text-elegant-charcoal uppercase tracking-wider transition-colors flex items-center gap-1"
           >
             VIEW ALL <span className="material-symbols-outlined text-sm">arrow_forward_ios</span>
           </Link>
@@ -63,10 +68,11 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
       </div>
 
       <div className="relative w-full group">
-        {/* Left Arrow */}
+        {/* Left Floating Arrow — auto appears/disappears */}
         <button
+          type="button"
           onClick={() => scrollBy('left')}
-          className={`hidden md:flex absolute left-4 md:left-8 top-1/3 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-[opacity,background-color,color] ${
+          className={`hidden md:flex absolute left-4 md:left-8 top-1/3 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border border-gray-200 shadow-md items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-[opacity,background-color,color] duration-200 ${
             !canScrollLeft ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
           aria-label="Scroll left"
@@ -74,10 +80,11 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
           <span className="material-symbols-outlined text-2xl">chevron_left</span>
         </button>
 
-        {/* Right Arrow */}
+        {/* Right Floating Arrow — auto appears/disappears */}
         <button
+          type="button"
           onClick={() => scrollBy('right')}
-          className={`hidden md:flex absolute right-4 md:right-8 top-1/3 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-[opacity,background-color,color] ${
+          className={`hidden md:flex absolute right-4 md:right-8 top-1/3 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border border-gray-200 shadow-md items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-[opacity,background-color,color] duration-200 ${
             !canScrollRight ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
           aria-label="Scroll right"
@@ -97,7 +104,6 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
             const rawCompareAt = parseFloat(product.compareAtPrice?.amount || '0');
             const hasCompareAt = rawCompareAt > 0 && rawCompareAt > priceNum;
 
-            // Cap discount at 60% max
             let cappedCompareAt = rawCompareAt;
             if (hasCompareAt && priceNum > 0) {
               const disc = (rawCompareAt - priceNum) / rawCompareAt;
@@ -119,12 +125,6 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                 setAddingId(null);
               }
             };
-
-            let displayBadge = badgeText;
-            if (!displayBadge && product.tags) {
-              if (product.tags.some((t) => t.toLowerCase() === 'trending')) displayBadge = 'TRENDING';
-              else if (product.tags.some((t) => t.toLowerCase() === 'new')) displayBadge = 'NEW';
-            }
 
             return (
               <div
@@ -162,14 +162,6 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                     </div>
                   )}
 
-                  {displayBadge && (
-                    <div className="absolute top-2 left-2 md:top-3 md:left-3 z-10 flex flex-col gap-1">
-                      <span className="bg-elegant-charcoal text-white text-[8px] md:text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow-sm uppercase tracking-wider leading-none">
-                        {displayBadge}
-                      </span>
-                    </div>
-                  )}
-
                   {/* Wishlist Button */}
                   <div
                     className="absolute top-2 right-2 md:top-3 md:right-3 z-20"
@@ -184,13 +176,12 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                 </Link>
 
                 <div className="flex flex-col gap-1 px-1 mb-2 flex-grow">
-                  <StarRating />
                   <Link
                     href={`/products/${product.handle}`}
-                    className="font-bold text-[11px] md:text-sm text-elegant-charcoal line-clamp-2 hover:text-[#00A896] transition-colors leading-tight mt-1"
+                    className="font-bold text-[11px] md:text-sm text-elegant-charcoal line-clamp-2 hover:text-[#00A896] transition-colors leading-tight mt-0.5"
                     title={product.title}
                   >
-                    {product.title.length > 40 ? product.title.substring(0, 40) + '...' : product.title}
+                    {product.title.length > 44 ? product.title.substring(0, 44) + '...' : product.title}
                   </Link>
 
                   <div className="flex items-center gap-1.5 mt-auto pt-1">
@@ -199,16 +190,20 @@ export default function ProductSlider({ title, products, badgeText, linkUrl }: P
                     </span>
                     {hasCompareAt && (
                       <span className="text-[11px] md:text-xs text-gray-500 line-through">
-                        {formatPrice(cappedCompareAt, product.compareAtPrice?.currencyCode || product.price?.currencyCode)}
+                        {formatPrice(
+                          cappedCompareAt,
+                          product.compareAtPrice?.currencyCode || product.price?.currencyCode
+                        )}
                       </span>
                     )}
                   </div>
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleQuickAdd}
                   disabled={addingId === product.id || !variantId}
-                  className={`mt-2 md:mt-3 w-full py-2.5 md:py-3.5 rounded-xl md:rounded-2xl font-bold text-[10px] md:text-sm uppercase tracking-widest text-center transition-[background-color,transform,box-shadow] active:scale-95 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 md:gap-2 ${
+                  className={`font-bubble mt-2 md:mt-3 w-full py-2.5 md:py-3 rounded-xl md:rounded-2xl font-semibold text-[11px] md:text-xs uppercase tracking-wider text-center transition-[background-color,transform,box-shadow] active:scale-95 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 md:gap-2 ${
                     addedId === product.id
                       ? 'bg-[#22c55e] text-white'
                       : 'bg-elegant-charcoal text-white hover:bg-[#00A896]'
