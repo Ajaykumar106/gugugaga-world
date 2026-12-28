@@ -41,11 +41,12 @@ export default function ProductClientLayout({
       if (!leftColumnRef.current) return;
       const vh = window.innerHeight;
       const leftHeight = leftColumnRef.current.offsetHeight;
-      const nextTop = Math.min(NAV_OFFSET, vh - leftHeight - BOTTOM_CLEARANCE);
+      const nextTop = Math.min(NAV_OFFSET, Math.round(vh - leftHeight - BOTTOM_CLEARANCE));
       setStickyTop(nextTop);
     };
 
     recomputeStickyOffset();
+    const settleTimer = setTimeout(recomputeStickyOffset, 250);
 
     const ro =
       typeof ResizeObserver !== 'undefined'
@@ -55,6 +56,7 @@ export default function ProductClientLayout({
     window.addEventListener('resize', recomputeStickyOffset);
 
     return () => {
+      clearTimeout(settleTimer);
       ro?.disconnect();
       window.removeEventListener('resize', recomputeStickyOffset);
     };
@@ -66,13 +68,15 @@ export default function ProductClientLayout({
   }));
 
   return (
-    <div className="flex flex-col lg:flex-row gap-10 xl:gap-14 items-start relative">
-      {/* Left Column — Bottom-locked sticky sync with right column */}
-      <div
-        ref={leftColumnRef}
-        style={{ top: `${stickyTop}px` }}
-        className="w-full lg:w-[56%] lg:sticky self-start"
-      >
+    <div className="flex flex-col lg:flex-row gap-10 xl:gap-14 items-stretch relative">
+      {/* Left Column Outer Track (stretches to match Right Column height) */}
+      <div className="w-full lg:w-[56%]">
+        {/* Inner Sticky Box — locks once chasing-butterflies banner reaches viewport bottom */}
+        <div
+          ref={leftColumnRef}
+          style={{ top: `${stickyTop}px` }}
+          className="lg:sticky"
+        >
         <HeroGallery images={allImages} activeImage={activeImage} />
 
         {/* Why Shop Gugu Gaga */}
@@ -142,6 +146,7 @@ export default function ProductClientLayout({
               </p>
             </div>
           </div>
+        </div>
         </div>
       </div>
 
