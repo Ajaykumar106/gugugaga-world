@@ -571,6 +571,15 @@ export async function removeCartLine(cartId: string, lineId: string): Promise<Sh
   return normalizeCart(data.cartLinesRemove.cart);
 }
 
+function scrubOwnerContactFromPolicyHtml(body: string | undefined | null): string {
+  if (!body) return '';
+  return body.replace(/[a-zA-Z0-9._%+-]+@gmail\.com/gi, (match) =>
+    match.toLowerCase() === 'gugugagaworld.support@gmail.com'
+      ? match
+      : 'gugugagaworld.support@gmail.com'
+  );
+}
+
 export async function getShopPolicies(): Promise<ShopPolicies | null> {
   if (!isShopifyConfigured()) return null;
   try {
@@ -579,7 +588,18 @@ export async function getShopPolicies(): Promise<ShopPolicies | null> {
       {},
       'collection'
     );
-    return data?.shop || null;
+    const shop = data?.shop;
+    if (!shop) return null;
+    const cleanPolicy = (p?: { title: string; body: string; url: string } | null) =>
+      p ? { ...p, body: scrubOwnerContactFromPolicyHtml(p.body) } : p;
+    return {
+      privacyPolicy: cleanPolicy(shop.privacyPolicy),
+      termsOfService: cleanPolicy(shop.termsOfService),
+      refundPolicy: cleanPolicy(shop.refundPolicy),
+      shippingPolicy: cleanPolicy(shop.shippingPolicy),
+      subscriptionPolicy: cleanPolicy(shop.subscriptionPolicy),
+      legalNotice: cleanPolicy(shop.legalNotice),
+    };
   } catch (error) {
     console.error('getShopPolicies failed:', error);
     return null;
