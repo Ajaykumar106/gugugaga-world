@@ -24,10 +24,18 @@ export async function lookupOrderAction(
   const host = SHOPIFY_DOMAIN || 'hnx15w-m0.myshopify.com';
   const portalUrl = `https://${host}/account`;
 
-  const orderNum = rawOrderNumber.trim().replace(/^#/, '');
+  const orderNum = rawOrderNumber
+    .trim()
+    .replace(/^#/, '')
+    .replace(/[^a-zA-Z0-9-]/g, '')
+    .slice(0, 32);
   const email = rawEmail.trim().toLowerCase();
+  const isValidEmail =
+    email.length > 3 &&
+    email.length <= 254 &&
+    /^[^\s@"'\\<>]+@[^\s@"'\\<>]+\.[^\s@"'\\<>]+$/.test(email);
 
-  if (!orderNum || !email || !email.includes('@')) {
+  if (!orderNum || !isValidEmail) {
     return {
       found: false,
       portalUrl,

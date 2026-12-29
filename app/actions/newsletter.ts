@@ -4,9 +4,15 @@ import { subscribeNewsletter } from '@/lib/shopify';
 import nodemailer from 'nodemailer';
 
 export async function submitNewsletter(formData: FormData) {
-  const email = formData.get('email') as string;
-  
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  const rawEmail = (formData.get('email') as string) || '';
+  const email = rawEmail.trim();
+
+  if (
+    !email ||
+    email.length > 254 ||
+    /[\r\n<>]/.test(email) ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  ) {
     return { error: 'Please enter a valid email address.' };
   }
 

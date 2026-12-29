@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useCart } from './CartContext';
 import { useSound } from './SoundContext';
-import { formatPrice } from '../lib/shopify';
+import { formatPrice } from '../lib/shopify-types';
 import StickyCartBar from './StickyCartBar';
 import './ProductForm.css';
 

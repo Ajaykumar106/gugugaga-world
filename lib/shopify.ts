@@ -24,11 +24,12 @@ export const SHOPIFY_DOMAIN = cleanShopifyDomain(
     process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_DOMAIN
 );
 
+// Prefer server-only env vars first, with NEXT_PUBLIC_* fallback for compatibility
 const SHOPIFY_TOKEN =
-  process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN ||
-  process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN ||
   process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN ||
   process.env.SHOPIFY_STOREFRONT_TOKEN ||
+  process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN ||
+  process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN ||
   '';
 
 export function isShopifyConfigured(): boolean {
@@ -279,13 +280,6 @@ const CUSTOMER_CREATE_MUTATION = `
 `;
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
-
-export function formatPrice(amount: string | number, currencyCode = 'USD'): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: currencyCode,
-  }).format(typeof amount === 'string' ? parseFloat(amount) : amount);
-}
 
 interface RawProductNode {
   id: string;

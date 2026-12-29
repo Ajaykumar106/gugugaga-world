@@ -97,6 +97,13 @@ export interface ShopPolicies {
 
 export const DEFAULT_SHOPIFY_DOMAIN = 'hnx15w-m0.myshopify.com';
 
+export function formatPrice(amount: string | number, currencyCode = 'USD'): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currencyCode,
+  }).format(typeof amount === 'string' ? parseFloat(amount) : amount);
+}
+
 export function cleanShopifyDomain(domain: string | undefined | null): string {
   if (!domain) return '';
   return domain.replace(/^https?:\/\//i, '').replace(/\/+$/, '').trim();
