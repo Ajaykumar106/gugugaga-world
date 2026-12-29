@@ -3,10 +3,10 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { useCart } from '../CartContext';
 import { useCurrency, CurrencyCode } from '../CurrencyContext';
 import { SearchIcon, ShoppingBagIcon, MenuIcon, CloseIcon, ArrowForwardIosIcon } from '../Icons';
-import SearchModal from '../SearchModal';
 
 const UserIcon = ({ className = "w-6 h-6" }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
@@ -15,40 +15,47 @@ const UserIcon = ({ className = "w-6 h-6" }: { className?: string }) => (
 );
 
 const NAV_LINKS = [
-  { label: 'PLUSHIES', href: '/collections?category=plushies' },
+  { label: 'PLUSHIES', href: '/collections?category=Plushies' },
   { label: 'TRENDING', href: '/collections?sort=best-selling' },
-  { label: 'KAWAII', href: '/collections?category=kawaii' },
+  { label: 'KAWAII', href: '/collections?category=Kawaii' },
   { label: 'NEW IN', href: '/collections?sort=newest' },
   { label: 'TRACK ORDER', href: '/track-order' },
   { label: 'ABOUT', href: '/about' },
 ];
 
 export default function ProductNav() {
-  const storeDomain = process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || 'hnx15w-m0.myshopify.com';
-  // Point the User icon to Shopify's native Customer Accounts login
+  const storeDomain =
+    process.env.NEXT_PUBLIC_SHOPIFY_DOMAIN ||
+    process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN ||
+    'hnx15w-m0.myshopify.com';
   const accountUrl = `https://${storeDomain}/account/login`;
-  
+
+  const router = useRouter();
   const { openCart, itemCount } = useCart();
   const { currency, setCurrency } = useCurrency();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [drawerSearch, setDrawerSearch] = useState('');
+
+  const handleDrawerSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = drawerSearch.trim();
+    setMobileMenuOpen(false);
+    router.push(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
+  };
 
   return (
     <>
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all">
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation (Unchanged Layout, Search Opens /search Page) */}
         <nav className="hidden lg:flex max-w-[1600px] mx-auto h-[72px] items-center justify-between gap-4 xl:gap-8 px-4 xl:px-10">
           {/* Left — Logo */}
           <div className="shrink-0 flex items-center">
-            <Link
-              href="/"
-              className="flex items-center gap-2.5 group"
-            >
+            <Link href="/" className="flex items-center gap-2.5 group">
               <div className="relative w-10 h-10 shrink-0 overflow-hidden rounded-full border-2 border-[#00A896]/25 group-hover:border-[#00A896] transition-colors shadow-sm">
-                <Image 
-                  src="/images/gugugaga-butterfly-logo.png" 
-                  alt="Gugu Gaga World Logo" 
-                  fill 
+                <Image
+                  src="/images/gugugaga-butterfly-logo.png"
+                  alt="Gugu Gaga World Logo"
+                  fill
                   className="object-cover group-hover:scale-110 transition-transform duration-300"
                   sizes="40px"
                 />
@@ -73,19 +80,17 @@ export default function ProductNav() {
             ))}
           </div>
 
-          {/* Right — Icons & Currency */}
+          {/* Right — Search Page Link, Currency & Icons */}
           <div className="shrink-0 flex items-center gap-2 xl:gap-3">
-            {/* Search Toggle */}
-            <button
-              onClick={() => setSearchOpen(!searchOpen)}
+            <Link
+              href="/search"
               className="flex items-center gap-1.5 px-3.5 xl:px-4 py-2 rounded-full bg-gray-100 hover:bg-[#00A896]/10 text-gray-700 hover:text-[#00A896] transition-colors font-bubble font-semibold text-xs tracking-wider uppercase"
-              aria-label="Search"
+              aria-label="Search products"
             >
               <SearchIcon className="w-4 h-4 xl:w-5 xl:h-5" />
               <span className="hidden xl:inline">SEARCH</span>
-            </button>
+            </Link>
 
-            {/* Desktop Currency Selector */}
             <select
               aria-label="Select currency"
               value={currency}
@@ -102,7 +107,6 @@ export default function ProductNav() {
               <option value="BRL">BRL R$</option>
             </select>
 
-            {/* Wishlist */}
             <Link
               href="/wishlist"
               className="relative w-9 h-9 xl:w-10 xl:h-10 flex items-center justify-center rounded-full hover:bg-red-50 text-gray-700 hover:text-red-500 transition-colors"
@@ -111,7 +115,6 @@ export default function ProductNav() {
               <span className="material-symbols-outlined text-[20px]">favorite</span>
             </Link>
 
-            {/* User / Account */}
             <Link
               href={accountUrl}
               className="relative w-9 h-9 xl:w-10 xl:h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#00A896] transition-colors"
@@ -120,7 +123,6 @@ export default function ProductNav() {
               <UserIcon className="w-5 h-5" />
             </Link>
 
-            {/* Cart */}
             <button
               onClick={openCart}
               className="relative w-9 h-9 xl:w-10 xl:h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 hover:text-[#00A896] transition-colors"
@@ -136,26 +138,23 @@ export default function ProductNav() {
           </div>
         </nav>
 
-        {/* Desktop Search Modal */}
-        <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-
-        {/* Mobile Navigation */}
-        <nav className="flex lg:hidden items-center justify-between w-full px-4 py-3">
+        {/* Mobile Navigation — Full "Gugu Gaga World" Title (No Truncation, Search Lives Inside Menu) */}
+        <nav className="flex lg:hidden items-center justify-between w-full px-3 py-2.5 gap-1">
           {/* Left — Hamburger */}
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="flex items-center justify-center w-10 h-10 -ml-1 hover:bg-gray-100 rounded-full transition-colors"
+            className="shrink-0 flex items-center justify-center w-9 h-9 -ml-1 hover:bg-gray-100 rounded-full transition-colors"
             aria-label="Open menu"
           >
             <MenuIcon className="w-6 h-6 text-elegant-charcoal" />
           </button>
 
-          {/* Center — Logo */}
+          {/* Center — Full Brand Logo + Full Name (No "..." Ellipsis) */}
           <Link
             href="/"
-            className="flex items-center justify-center gap-2 flex-1 min-w-0 px-2"
+            className="flex items-center justify-center gap-1.5 sm:gap-2 flex-1 min-w-0"
           >
-            <div className="relative w-8 h-8 shrink-0 overflow-hidden rounded-full border border-[#00A896]/30 shadow-sm">
+            <div className="relative w-7 h-7 sm:w-8 sm:h-8 shrink-0 overflow-hidden rounded-full border border-[#00A896]/30 shadow-sm">
               <Image
                 src="/images/gugugaga-butterfly-logo.png"
                 alt="Gugu Gaga World Logo"
@@ -164,35 +163,30 @@ export default function ProductNav() {
                 sizes="32px"
               />
             </div>
-            <span className="font-chibi text-lg md:text-xl text-elegant-charcoal tracking-normal truncate pt-0.5">
+            <span className="font-chibi text-[16.5px] min-[375px]:text-[18px] sm:text-xl text-elegant-charcoal tracking-normal whitespace-nowrap leading-none pt-0.5">
               Gugu Gaga World
             </span>
           </Link>
 
-          {/* Right — Search, Wishlist & Cart */}
-          <div className="flex items-center gap-1">
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="flex items-center justify-center w-10 h-10 hover:bg-gray-100 rounded-full transition-colors"
-              aria-label="Search"
-            >
-              <SearchIcon className="w-6 h-6 text-elegant-charcoal" />
-            </button>
+          {/* Right — Wishlist & Cart */}
+          <div className="shrink-0 flex items-center gap-0.5">
             <Link
               href="/wishlist"
-              className="flex items-center justify-center w-10 h-10 hover:bg-gray-100 rounded-full transition-colors"
+              className="flex items-center justify-center w-9 h-9 hover:bg-gray-100 rounded-full transition-colors"
               aria-label="Wishlist"
             >
-              <span className="material-symbols-outlined text-[20px] text-elegant-charcoal">favorite</span>
+              <span className="material-symbols-outlined text-[20px] text-elegant-charcoal">
+                favorite
+              </span>
             </Link>
             <button
               onClick={openCart}
-              className="relative flex items-center justify-center w-10 h-10 -mr-1 hover:bg-gray-100 rounded-full transition-colors"
+              className="relative flex items-center justify-center w-9 h-9 -mr-1 hover:bg-gray-100 rounded-full transition-colors"
               aria-label="Cart"
             >
-              <ShoppingBagIcon className="w-6 h-6 text-elegant-charcoal" />
+              <ShoppingBagIcon className="w-5 h-5 text-elegant-charcoal" />
               {itemCount > 0 && (
-                <span className="absolute top-0 right-0 bg-digital-lavender text-white text-[10px] min-w-[18px] h-[18px] rounded-full flex items-center justify-center font-bold leading-none">
+                <span className="absolute top-0 right-0 bg-digital-lavender text-white text-[10px] min-w-[17px] h-[17px] rounded-full flex items-center justify-center font-bold leading-none">
                   {itemCount}
                 </span>
               )}
@@ -204,13 +198,11 @@ export default function ProductNav() {
       {/* Mobile Drawer — slides from left */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-[60] flex lg:hidden">
-          {/* Backdrop */}
           <div
             className="fixed inset-0 bg-black/40 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
 
-          {/* Drawer Panel */}
           <div className="relative flex flex-col w-[85vw] max-w-[380px] bg-white h-full shadow-2xl overflow-y-auto animate-slide-in-left">
             {/* Drawer Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
@@ -228,27 +220,35 @@ export default function ProductNav() {
                     sizes="32px"
                   />
                 </div>
-                <span className="pt-0.5">Gugu Gaga World</span>
+                <span className="pt-0.5 whitespace-nowrap">Gugu Gaga World</span>
               </Link>
               <button
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center justify-center w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+                aria-label="Close menu"
               >
                 <CloseIcon className="w-5 h-5 text-elegant-charcoal" />
               </button>
             </div>
 
-            {/* Search Bar */}
+            {/* Working Search Input Form inside Mobile Menu */}
             <div className="px-5 py-4">
-              <div 
-                onClick={() => { setSearchOpen(true); setMobileMenuOpen(false); }}
-                className="relative cursor-pointer"
-              >
-                <SearchIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                <div className="w-full bg-gray-50 border border-gray-200 rounded-full py-3 pl-11 pr-4 text-sm text-gray-400">
-                  Search products...
-                </div>
-              </div>
+              <form onSubmit={handleDrawerSearchSubmit} className="relative flex items-center">
+                <SearchIcon className="absolute left-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                <input
+                  type="search"
+                  value={drawerSearch}
+                  onChange={(e) => setDrawerSearch(e.target.value)}
+                  placeholder="Search products..."
+                  className="w-full bg-gray-50 border border-gray-200 focus:border-[#00A896] rounded-full py-3 pl-11 pr-16 text-sm text-elegant-charcoal outline-none transition-colors"
+                />
+                <button
+                  type="submit"
+                  className="absolute right-1.5 px-3 py-1.5 rounded-full bg-[#00A896] text-white font-bubble text-[11px] uppercase tracking-wider"
+                >
+                  Go
+                </button>
+              </form>
             </div>
 
             {/* Navigation Links */}
@@ -263,13 +263,24 @@ export default function ProductNav() {
                   href={link.href}
                   className="flex items-center justify-between py-3.5 px-3 rounded-xl text-elegant-charcoal hover:bg-gray-50 transition-colors group"
                 >
-                  <span className="font-bubble text-[15px] font-semibold tracking-wide">{link.label}</span>
+                  <span className="font-bubble text-[15px] font-semibold tracking-wide">
+                    {link.label}
+                  </span>
                   <ArrowForwardIosIcon className="w-4 h-4 text-gray-300 group-hover:text-digital-lavender group-hover:translate-x-0.5 transition-all" />
                 </Link>
               ))}
+              <Link
+                onClick={() => setMobileMenuOpen(false)}
+                href="/search"
+                className="flex items-center justify-between py-3.5 px-3 rounded-xl text-elegant-charcoal hover:bg-gray-50 transition-colors group"
+              >
+                <span className="font-bubble text-[15px] font-semibold tracking-wide">
+                  SEARCH PRODUCTS
+                </span>
+                <ArrowForwardIosIcon className="w-4 h-4 text-gray-300 group-hover:text-digital-lavender group-hover:translate-x-0.5 transition-all" />
+              </Link>
             </div>
 
-            {/* Divider */}
             <div className="mx-5 border-t border-gray-100" />
 
             {/* Extra Links */}
@@ -289,7 +300,9 @@ export default function ProductNav() {
               <button
                 onClick={() => {
                   if (navigator.share) {
-                    navigator.share({ title: 'Gugu Gaga World', url: window.location.origin }).catch(() => {});
+                    navigator
+                      .share({ title: 'Gugu Gaga World', url: window.location.origin })
+                      .catch(() => {});
                   } else {
                     navigator.clipboard?.writeText(window.location.origin).catch(() => {});
                   }
@@ -302,7 +315,6 @@ export default function ProductNav() {
               </button>
             </div>
 
-            {/* Divider */}
             <div className="mx-5 border-t border-gray-100" />
 
             {/* Currency Selector */}
@@ -331,8 +343,12 @@ export default function ProductNav() {
 
       <style jsx>{`
         @keyframes slideInLeft {
-          from { transform: translateX(-100%); }
-          to { transform: translateX(0); }
+          from {
+            transform: translateX(-100%);
+          }
+          to {
+            transform: translateX(0);
+          }
         }
         .animate-slide-in-left {
           animation: slideInLeft 0.3s ease-out;

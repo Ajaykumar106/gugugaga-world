@@ -117,7 +117,7 @@ const websiteSchema = {
     "@type": "SearchAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://www.gugugagaworld.com/collections?q={search_term_string}"
+      "urlTemplate": "https://www.gugugagaworld.com/search?q={search_term_string}"
     },
     "query-input": "required name=search_term_string"
   }
