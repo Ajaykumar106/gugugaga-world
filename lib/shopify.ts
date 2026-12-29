@@ -456,7 +456,7 @@ export async function getCreatorSupportVariant(): Promise<{
       const data = await shopifyFetch<{ productByHandle: RawProductNode | null }>(
         PRODUCT_BY_HANDLE_QUERY,
         { handle },
-        'collection'
+        'no-store'
       );
       if (data?.productByHandle) {
         const product = normalizeProduct(data.productByHandle);

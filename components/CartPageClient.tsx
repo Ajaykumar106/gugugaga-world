@@ -45,10 +45,10 @@ export default function CartPageClient() {
   const handleToggle = async (next: boolean) => {
     if (next) {
       setChecked(true);
-      if (supportVariantId) await setSupportAmount(selectedDollars || 3);
+      await setSupportAmount(selectedDollars || 3);
     } else {
       setChecked(false);
-      if (supportLine) await setSupportAmount(0);
+      await setSupportAmount(0);
     }
   };
 
@@ -56,7 +56,7 @@ export default function CartPageClient() {
     const clamped = Math.min(10, Math.max(1, Math.round(val)));
     setSelectedDollars(clamped);
     setChecked(true);
-    if (supportVariantId) await setSupportAmount(clamped);
+    await setSupportAmount(clamped);
   };
 
   const totalNum = parseFloat(totalAmount?.amount || '0');

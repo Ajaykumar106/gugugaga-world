@@ -78,14 +78,10 @@ export default function CartDrawer() {
     if (checked) {
       setPendingCoffeeChecked(true);
       const amt = selectedCoffeeDollars || 3;
-      if (supportVariantId) {
-        await setSupportAmount(amt);
-      }
+      await setSupportAmount(amt);
     } else {
       setPendingCoffeeChecked(false);
-      if (supportLine) {
-        await setSupportAmount(0);
-      }
+      await setSupportAmount(0);
     }
   };
 
@@ -93,9 +89,7 @@ export default function CartDrawer() {
     const clamped = Math.min(10, Math.max(1, Math.round(dollars)));
     setSelectedCoffeeDollars(clamped);
     setPendingCoffeeChecked(true);
-    if (supportVariantId) {
-      await setSupportAmount(clamped);
-    }
+    await setSupportAmount(clamped);
   };
 
   const currentTotal = totalAmount?.amount ? parseFloat(totalAmount.amount) : 0;
