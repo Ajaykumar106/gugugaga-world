@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Coiny, DynaPuff, Poppins } from "next/font/google";
 import { SoundProvider } from "@/components/SoundContext";
 import { CartProvider } from "@/components/CartContext";
 import { CurrencyProvider } from "@/components/CurrencyContext";
@@ -122,13 +123,34 @@ const websiteSchema = {
   }
 };
 
+const chibiFont = Coiny({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-chibi",
+  display: "swap",
+});
+
+const bubbleFont = DynaPuff({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-fredoka",
+  display: "swap",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="light" data-scroll-behavior="smooth">
+    <html lang="en" className={`light ${chibiFont.variable} ${bubbleFont.variable} ${poppins.variable}`} data-scroll-behavior="smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
