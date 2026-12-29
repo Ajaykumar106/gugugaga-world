@@ -28,6 +28,9 @@
 
 /* ── Custom Properties ────────────────────────────────────── */
 :root {
+  --font-chibi: "Comic Sans MS", "Trebuchet MS";
+  --font-fredoka: "Trebuchet MS", "Arial Rounded MT Bold";
+  --font-poppins: "Trebuchet MS", "Segoe UI";
   /* Brand Colors — Clean White & Teal Theme */
   --mint-green: #00A896;
   --mint-green-light: #E6F7F5;
