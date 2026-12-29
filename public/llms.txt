@@ -1,35 +1,41 @@
 # Gugu Gaga World
 
-> Gugu Gaga World is a global online store selling kawaii penguin plushies, collectibles, keychains, stationery, apparel, and gifts with worldwide tracked shipping and a 30-day return policy.
+> Gugu Gaga World is an official global online store selling Gugu Gaga penguin plushies, chibi collectibles, keychains, cozy blankets, XL gaming desk mats, stationery, and kawaii gifts with worldwide tracked shipping and a 30-day return policy.
 
 Official Website: https://www.gugugagaworld.com
 Support Email: gugugagaworld.support@gmail.com
-Primary Checkout: Shopify Checkout (worldwide payments supported including PayPal, cards, and regional methods)
+Primary Checkout: Shopify Checkout (SSL/PCI encrypted worldwide checkout)
+
+## Official Community & Channels
+
+- YouTube Channel: https://www.youtube.com/@GuguGagaCN
+- Discord Community: https://discord.gg/aWvTmu3hyW
+- Buy Me a Coffee (Creator Support): https://buymeacoffee.com/gugugagacn
 
 ## Key Store Pages
 
-- [Homepage](https://www.gugugagaworld.com/): Featured plushies, trending kawaii items, viral Gugu Gaga Shorts gallery, and seasonal offers.
+- [Homepage](https://www.gugugagaworld.com/): Featured Gugu Gaga plushies, new arrivals, trending kawaii collectibles, and @GuguGagaCN Shorts showcase.
 - [Shop All Products](https://www.gugugagaworld.com/collections/all): Full catalog with category filtering and sorting.
-- [New Arrivals](https://www.gugugagaworld.com/collections/new): Newly added plushies, toys, and gifts.
-- [Trending Now](https://www.gugugagaworld.com/collections/trending): Most popular penguin plushies and viral collectibles.
-- [Plushies](https://www.gugugagaworld.com/collections/plushies): Soft penguin plush dolls, pillows, and gift toys.
-- [Accessories](https://www.gugugagaworld.com/collections/accessories): Cute keychains, charms, and everyday kawaii essentials.
-- [Sale](https://www.gugugagaworld.com/collections/sale): Discounted plushies and gifts.
-- [Blog & Gift Guides](https://www.gugugagaworld.com/blog): Articles and buying guides on kawaii collectibles and plush toys.
-- [FAQ](https://www.gugugagaworld.com/faq): Answers about shipping times, returns, toy safety, and plush care.
-- [About](https://www.gugugagaworld.com/about): Brand story and quality overview.
-- [Contact](https://www.gugugagaworld.com/contact): Customer support email and hours.
+- [Search Products](https://www.gugugagaworld.com/search): Instant storewide search across plushies, desk mats, keychains, and gifts.
+- [New Arrivals](https://www.gugugagaworld.com/collections/new): Newly added Gugu Gaga plushies, toys, and gifts.
+- [Trending Now](https://www.gugugagaworld.com/collections/trending): Most popular Gugu Gaga penguin plushies and collectibles.
+- [Plushies](https://www.gugugagaworld.com/collections/plushies): Soft Gugu Gaga penguin plush dolls, blankets, and huggable gifts.
+- [Accessories](https://www.gugugagaworld.com/collections/accessories): Cute keychains, desk mats, figures, and everyday kawaii essentials.
+- [Blog & Plushie Care Guides](https://www.gugugagaworld.com/blog): Size guides, plushie washing tips, gift ideas, and Gugu Gaga stories.
+- [FAQ](https://www.gugugagaworld.com/faq): Answers about 7–15 business day tracked shipping, 30-day returns, and plush care.
+- [About](https://www.gugugagaworld.com/about): Official Gugu Gaga World brand story and character art gallery.
+- [Contact](https://www.gugugagaworld.com/contact): Customer support email, hours, and community links.
 
 ## Store Policies
 
-- [Shipping Policy](https://www.gugugagaworld.com/policies/shipping): Processing in 1–3 business days; standard worldwide tracked shipping in 7–15 business days.
-- [Return & Refund Policy](https://www.gugugagaworld.com/policies/refunds): 30-day return/replacement policy for eligible unused items or damaged/defective/incorrect orders; refunds processed within 5–7 business days.
-- [Privacy Policy](https://www.gugugagaworld.com/policies/privacy): How customer data, cookies, and order info are handled.
-- [Terms of Service](https://www.gugugagaworld.com/policies/terms): Store usage, pricing, billing, and order terms.
+- [Shipping Policy](https://www.gugugagaworld.com/policies/shipping): Order processing in 1–3 business days; Standard Worldwide Tracked Shipping in 7–15 business days ($5.99 flat worldwide, FREE on orders $50+).
+- [Return & Refund Policy](https://www.gugugagaworld.com/policies/refunds): 30-day return and replacement policy from delivery for eligible unused items or damaged/defective/incorrect orders; approved refunds issued within 5–7 business days.
+- [Privacy Policy](https://www.gugugagaworld.com/policies/privacy): How customer data, cookies, and order info are protected.
+- [Terms of Service](https://www.gugugagaworld.com/policies/terms): Store usage, server-verified pricing, billing, and order terms.
 
-## Current Offer
+## Welcome Offer
 
-- First-order welcome code: `GUGU10` (10% off eligible first orders; apply at checkout).
+- First-time newsletter subscribers unlock a single-use 10% welcome discount code for their very first order upon email signup.
 
 ## Machine-Readable Endpoints
 

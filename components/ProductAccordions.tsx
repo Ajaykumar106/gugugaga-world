@@ -8,6 +8,17 @@ interface ProductAccordionsProps {
   policies?: any;
 }
 
+function sanitizeRichHtml(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  return raw
+    .replace(/Product Image:/gi, '')
+    .replace(/<img[^>]*>/gi, '')
+    .replace(/<(script|iframe|object|embed|form|meta|link)[\s\S]*?>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(script|iframe|object|embed|form|meta|link)[^>]*\/?>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/javascript:/gi, '');
+}
+
 export default function ProductAccordions({ descriptionHtml, policies }: ProductAccordionsProps) {
   const [openSection, setOpenSection] = useState<string>('details');
 
@@ -15,11 +26,9 @@ export default function ProductAccordions({ descriptionHtml, policies }: Product
     setOpenSection((prev) => (prev === section ? '' : section));
   };
 
-  const cleanHtml = descriptionHtml 
-    ? descriptionHtml
-        .replace(/Product Image:/gi, '')
-        .replace(/<img[^>]*>/gi, '')
-    : null;
+  const cleanHtml = sanitizeRichHtml(descriptionHtml);
+  const safeShippingHtml = sanitizeRichHtml(policies?.shippingPolicy?.body);
+  const safeRefundHtml = sanitizeRichHtml(policies?.refundPolicy?.body);
 
   return (
     <div className="product-accordions">
@@ -48,21 +57,21 @@ export default function ProductAccordions({ descriptionHtml, policies }: Product
       </div>
 
       {/* Shipping Information from Shopify */}
-      {policies?.shippingPolicy && (
+      {safeShippingHtml && (
         <div className={`accordion-item ${openSection === 'shipping' ? 'open' : ''}`}>
           <button 
             className="accordion-trigger" 
             onClick={() => toggleSection('shipping')}
             aria-expanded={openSection === 'shipping'}
           >
-            <span>{policies.shippingPolicy.title || 'Shipping Information'}</span>
+            <span>{policies?.shippingPolicy?.title || 'Shipping Information'}</span>
             <span className="accordion-icon" />
           </button>
           <div className="accordion-content">
             <div className="accordion-content-inner">
               <div 
                 className="accordion-html" 
-                dangerouslySetInnerHTML={{ __html: policies.shippingPolicy.body }} 
+                dangerouslySetInnerHTML={{ __html: safeShippingHtml }} 
               />
             </div>
           </div>
@@ -70,21 +79,21 @@ export default function ProductAccordions({ descriptionHtml, policies }: Product
       )}
 
       {/* Refund Policy from Shopify */}
-      {policies?.refundPolicy && (
+      {safeRefundHtml && (
         <div className={`accordion-item ${openSection === 'refunds' ? 'open' : ''}`}>
           <button 
             className="accordion-trigger" 
             onClick={() => toggleSection('refunds')}
             aria-expanded={openSection === 'refunds'}
           >
-            <span>{policies.refundPolicy.title || 'Refund Policy'}</span>
+            <span>{policies?.refundPolicy?.title || 'Refund Policy'}</span>
             <span className="accordion-icon" />
           </button>
           <div className="accordion-content">
             <div className="accordion-content-inner">
               <div 
                 className="accordion-html" 
-                dangerouslySetInnerHTML={{ __html: policies.refundPolicy.body }} 
+                dangerouslySetInnerHTML={{ __html: safeRefundHtml }} 
               />
             </div>
           </div>

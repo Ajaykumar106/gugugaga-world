@@ -269,7 +269,7 @@ export default function ProductInfo({
                 aria-label="Share product"
                 title="Share link"
               >
-                <span className="material-symbols-outlined text-[19px] leading-none">
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-[19px] leading-none">
                   {copiedShare ? 'check' : 'share'}
                 </span>
               </button>
@@ -402,7 +402,7 @@ export default function ProductInfo({
                           )}
                           {isSelected && (
                             <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#00A896] text-white flex items-center justify-center shadow">
-                              <span className="material-symbols-outlined text-[11px] leading-none">
+                              <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-[11px] leading-none">
                                 check
                               </span>
                             </span>
@@ -510,7 +510,7 @@ export default function ProductInfo({
           disabled={!isAvailable || checkoutLoading}
           className="font-bubble w-full bg-[#00A896] text-white rounded-xl py-3.5 text-sm sm:text-base font-semibold uppercase tracking-wider flex items-center justify-center gap-2.5 hover:bg-[#008f80] disabled:opacity-50 transition-[background-color,transform] active:scale-95 shadow-md"
         >
-          <span className="material-symbols-outlined text-xl">payments</span>
+          <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-xl">payments</span>
           {!isAvailable
             ? 'CURRENTLY UNAVAILABLE'
             : checkoutLoading

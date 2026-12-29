@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useCurrency } from '../CurrencyContext';
+import { ChevronLeftIcon, ChevronRightIcon, ArrowForwardIosIcon } from '../Icons';
 import type { ShopifyProduct } from '@/lib/shopify-types';
 
 interface LifestyleProductSliderProps {
@@ -53,7 +54,7 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
             href="/collections?sort=newest"
             className="font-bubble text-sm font-semibold text-digital-lavender hover:text-elegant-charcoal uppercase tracking-wider transition-colors flex items-center gap-1"
           >
-            VIEW ALL <span className="material-symbols-outlined text-sm">arrow_forward_ios</span>
+            VIEW ALL <ArrowForwardIosIcon className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
@@ -68,7 +69,7 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
           }`}
           aria-label="Scroll left"
         >
-          <span className="material-symbols-outlined text-2xl">chevron_left</span>
+          <ChevronLeftIcon className="w-5 h-5" />
         </button>
 
         {/* Right Floating Arrow — auto appears/disappears */}
@@ -80,7 +81,7 @@ export default function LifestyleProductSlider({ title, products }: LifestylePro
           }`}
           aria-label="Scroll right"
         >
-          <span className="material-symbols-outlined text-2xl">chevron_right</span>
+          <ChevronRightIcon className="w-5 h-5" />
         </button>
 
         <div

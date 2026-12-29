@@ -22,7 +22,7 @@ export default function UpsellGrid() {
 
         {/* Small Feature 1 */}
         <div className="bg-secondary-container rounded-xl p-8 flex flex-col justify-center items-center text-center group cursor-pointer hover:bg-[#e2d8ab] transition-colors">
-          <span className="material-symbols-outlined text-4xl mb-4 text-secondary group-hover:scale-125 transition-transform">bedtime</span>
+          <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-4xl mb-4 text-secondary group-hover:scale-125 transition-transform">bedtime</span>
           <h4 className="font-bold text-headline-md text-secondary">Sleep Spray</h4>
           <p className="text-label-sm text-on-secondary-container/80 mt-2">Lavender &amp; Sage infusion</p>
           <span className="mt-4 font-bold text-secondary">$24.00</span>
@@ -30,7 +30,7 @@ export default function UpsellGrid() {
 
         {/* Small Feature 2 */}
         <div className="bg-surface-container-high rounded-xl p-8 flex flex-col justify-center items-center text-center group cursor-pointer hover:bg-surface-container-highest transition-colors">
-          <span className="material-symbols-outlined text-4xl mb-4 text-primary group-hover:scale-125 transition-transform">auto_awesome</span>
+          <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-4xl mb-4 text-primary group-hover:scale-125 transition-transform">auto_awesome</span>
           <h4 className="font-bold text-headline-md text-primary">Keychains</h4>
           <p className="text-label-sm text-on-surface-variant/80 mt-2">Miniature Pipsy on the go</p>
           <span className="mt-4 font-bold text-primary">$18.00</span>
@@ -47,10 +47,10 @@ export default function UpsellGrid() {
                 placeholder="Email address" 
                 type="email" 
               />
-              <button className="material-symbols-outlined p-2 text-primary hover:translate-x-1 transition-transform">arrow_forward</button>
+              <button data-nosnippet="" translate="no" className="material-symbols-outlined p-2 text-primary hover:translate-x-1 transition-transform">arrow_forward</button>
             </div>
           </div>
-          <span className="material-symbols-outlined text-[120px] text-primary/5 group-hover:rotate-12 transition-transform duration-500 mr-[-20px]">mail</span>
+          <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-[120px] text-primary/5 group-hover:rotate-12 transition-transform duration-500 mr-[-20px]">mail</span>
         </div>
       </div>
     </section>

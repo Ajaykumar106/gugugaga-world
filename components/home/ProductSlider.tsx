@@ -6,6 +6,14 @@ import Image from 'next/image';
 import { useCart } from '../CartContext';
 import { useCurrency } from '../CurrencyContext';
 import WishlistButton from '../wishlist/WishlistButton';
+import {
+  ShoppingBagIcon,
+  CheckIcon,
+  SpinnerIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ArrowForwardIosIcon,
+} from '../Icons';
 import type { ShopifyProduct } from '@/lib/shopify-types';
 
 interface ProductSliderProps {
@@ -62,7 +70,7 @@ export default function ProductSlider({ title, products, linkUrl }: ProductSlide
             href={linkUrl || '/collections'}
             className="font-bubble text-sm font-semibold text-digital-lavender hover:text-elegant-charcoal uppercase tracking-wider transition-colors flex items-center gap-1"
           >
-            VIEW ALL <span className="material-symbols-outlined text-sm">arrow_forward_ios</span>
+            VIEW ALL <ArrowForwardIosIcon className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
@@ -77,7 +85,7 @@ export default function ProductSlider({ title, products, linkUrl }: ProductSlide
           }`}
           aria-label="Scroll left"
         >
-          <span className="material-symbols-outlined text-2xl">chevron_left</span>
+          <ChevronLeftIcon className="w-5 h-5" />
         </button>
 
         {/* Right Floating Arrow — auto appears/disappears */}
@@ -89,7 +97,7 @@ export default function ProductSlider({ title, products, linkUrl }: ProductSlide
           }`}
           aria-label="Scroll right"
         >
-          <span className="material-symbols-outlined text-2xl">chevron_right</span>
+          <ChevronRightIcon className="w-5 h-5" />
         </button>
 
         <div
@@ -158,7 +166,7 @@ export default function ProductSlider({ title, products, linkUrl }: ProductSlide
                     </>
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-300">
-                      <span className="material-symbols-outlined text-4xl">image</span>
+                      <ShoppingBagIcon className="w-8 h-8" />
                     </div>
                   )}
 
@@ -210,19 +218,15 @@ export default function ProductSlider({ title, products, linkUrl }: ProductSlide
                   }`}
                 >
                   {addingId === product.id ? (
-                    <span className="material-symbols-outlined animate-spin text-sm md:text-lg">
-                      progress_activity
-                    </span>
+                    <SpinnerIcon className="w-4 h-4" />
                   ) : addedId === product.id ? (
                     <>
-                      <span className="material-symbols-outlined text-sm md:text-lg">check</span>
+                      <CheckIcon className="w-4 h-4" />
                       Added
                     </>
                   ) : (
                     <>
-                      <span className="material-symbols-outlined text-sm md:text-lg">
-                        shopping_bag
-                      </span>
+                      <ShoppingBagIcon className="w-4 h-4" />
                       Quick Add
                     </>
                   )}

@@ -12,6 +12,134 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "gugu-gaga-plushie-size-and-desk-mat-guide",
+    title: "Gugu Gaga Plushie & Desk Mat Size Guide: How to Choose Your Ideal Companion",
+    excerpt:
+      "Comparing our 5cm flocked chibi figure, pocket keychains, 25cm Classic Gugu Gaga penguin plushie, cozy throw blanket, and XL gaming desk mats so you pick the right size first time.",
+    date: "December 29, 2026",
+    category: "Size Guide",
+    image: "/images/art/gugugaga-family-crew.jpg",
+    imageAlt: "Gugu Gaga penguin plushie and collectible size comparison guide artwork",
+    keywords: [
+      "Gugu Gaga plushie size guide",
+      "25cm Gugu Gaga penguin plush",
+      "Gugu Gaga desk mat dimensions",
+      "Gugu Gaga keychain size",
+      "Gugu Gaga World buying guide",
+    ],
+    content: `
+      <h2>Choosing the Right Gugu Gaga Size for Your Space</h2>
+      <p>Whether you are decorating a compact dorm desk, clipping a charm onto your daily backpack, or looking for a huggable bedtime plushie, picking the right scale makes all the difference. Here is our official <strong>Gugu Gaga World</strong> size breakdown across our actual store lineup.</p>
+
+      <h2>1. Pocket &amp; Desk Miniatures (5cm – 12cm)</h2>
+      <ul>
+        <li><strong>5cm Flocked Chibi Gugu Gaga Figure:</strong> Roughly the height of an AirPods case, finished with a velvety matte texture. Fits neatly under monitor stands, inside PC cases, or on bookshelves.</li>
+        <li><strong>Mini Dashboard &amp; Desk Gugu Gaga Figure:</strong> Compact low-profile base engineered not to block your view on car dashboards or laptop risers.</li>
+        <li><strong>Face-Changing &amp; Glowing Sound Keychains (8cm – 12cm):</strong> Lightweight everyday carry pendants with sturdy clasps for tote bags, school backpacks, and keyrings.</li>
+      </ul>
+
+      <h2>2. Huggable Plush Companions (20cm – 25cm)</h2>
+      <p>Our <strong>Gugu Gaga Classic Kawaii Penguin Plushie (25cm / ~10 inches)</strong> and <strong>Collector Vinyl &amp; Plush Gugu Gaga Doll</strong> hit the sweet spot between display and cuddle comfort. At 25cm tall, they sit upright cleanly on beds, couches, and reading chairs while staying portable enough to pack in carry-on travel bags.</p>
+
+      <figure style="margin: 2rem 0; text-align: center;">
+        <img src="/images/art/gugugaga-blossom-hill.jpg" alt="Gugu Gaga penguin companions sitting together on a sunny blossom hill" style="border-radius: 1.5rem; max-height: 520px; width: auto; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.08);" />
+        <figcaption style="font-size: 0.9rem; color: #6b7280; margin-top: 0.75rem;">Pair a 25cm bedside Gugu Gaga plush with a mini bag charm for joy at home and on the go.</figcaption>
+      </figure>
+
+      <h2>3. XL Gaming Desk Mats &amp; Cozy Throw Blankets</h2>
+      <ul>
+        <li><strong>Compact &amp; Extended Desk Mats (from 300 &times; 600mm up to 400 &times; 900mm):</strong> Measure your keyboard + mouse sweep! A <strong>300 &times; 700mm</strong> or <strong>400 &times; 900mm</strong> mat comfortably holds both a full mechanical keyboard and wide gaming mouse movements with non-slip rubber backing.</li>
+        <li><strong>Gugu Gaga Flannel Throw Blanket &amp; Quick-Dry Towels:</strong> Full-wrap softness designed for desk chairs, sofa movie nights, and travel naps.</li>
+      </ul>
+
+      <h2>See Them in Action</h2>
+      <p>Want to see more <strong>Gugu Gaga penguin</strong> moments before choosing? Watch our latest shorts on <a href="https://www.youtube.com/@GuguGagaCN" target="_blank" rel="noopener noreferrer">YouTube (@GuguGagaCN)</a>, ask fellow collectors inside our <a href="https://discord.gg/aWvTmu3hyW" target="_blank" rel="noopener noreferrer">official Gugu Gaga Discord</a>, or browse <a href="/collections/all">all Gugu Gaga sizes &amp; variants</a>!</p>
+    `,
+  },
+  {
+    slug: "how-to-wash-and-care-for-gugu-gaga-plushies",
+    title: "How to Wash & Care for Your Gugu Gaga Penguin Plushie Without Losing Its Softness",
+    excerpt:
+      "Step-by-step gentle washing, spot-cleaning, air-drying, and fluff-restoration tips to keep your Gugu Gaga plushies, blankets, and desk mats looking brand new.",
+    date: "December 27, 2026",
+    category: "Care Tips",
+    image: "/images/art/gugugaga-lotus-rain.jpg",
+    imageAlt: "Gugu Gaga penguin staying fresh and clean beneath a green lotus leaf in soft rain",
+    keywords: [
+      "how to wash Gugu Gaga plushie",
+      "clean penguin plush toy",
+      "kawaii plushie care tips",
+      "wash Gugu Gaga desk mat",
+      "Gugu Gaga World care guide",
+    ],
+    content: `
+      <h2>Keeping Your Gugu Gaga Companion Cloud-Soft</h2>
+      <p>High-heat washing machines and harsh detergents are the #1 reason plush toys lose their velvety bounce. Follow this simple 4-step care routine to keep your <strong>Gugu Gaga penguin</strong> plushies, keychains, and desk mats fresh for years.</p>
+
+      <h2>1. Everyday Spot Cleaning (Recommended)</h2>
+      <p>For small smudges or dust, mix a bowl of lukewarm water with two drops of mild baby shampoo or gentle laundry liquid. Dip a clean microfiber cloth, wring it out well, and gently dab in the direction of the plush fibers — never scrub aggressively. Wipe once more with a plain damp cloth to lift soap residue.</p>
+
+      <h2>2. Deep Hand-Bath for Well-Loved Plushies</h2>
+      <p>For non-electronic plushies like our <strong>25cm Classic Gugu Gaga Plushie</strong> (never submerge battery/sound fidget keychains!), soak gently in cool-to-lukewarm soapy water for 10 minutes, squeeze softly with your palms without twisting seams, and rinse thoroughly in cool clean water.</p>
+
+      <figure style="margin: 2rem 0; text-align: center;">
+        <img src="/images/art/gugugaga-cloud-dreams.jpg" alt="Clean and fluffy Gugu Gaga penguin resting on soft pastel clouds" style="border-radius: 1.5rem; max-height: 520px; width: auto; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.08);" />
+        <figcaption style="font-size: 0.9rem; color: #6b7280; margin-top: 0.75rem;">Gentle air-drying keeps plush filling evenly lofted and cloud-soft.</figcaption>
+      </figure>
+
+      <h2>3. Towel Press &amp; Shade Air-Drying</h2>
+      <p>Roll your plushie inside a clean dry bath towel and press gently to absorb excess moisture. Reshape the hood, cheeks, and flippers while damp, then air-dry in a well-ventilated room away from direct radiators or harsh tumble-dryer heat. Once dry, brush lightly with a soft clean toothbrush to restore factory fluff!</p>
+
+      <h2>4. Caring for Electronic Keychains, Flocked Figures &amp; Desk Mats</h2>
+      <ul>
+        <li><strong>Glowing Sound Keychains:</strong> Wipe exterior surfaces only with a lightly dampened cloth — keep water away from speaker/LED seams.</li>
+        <li><strong>5cm Flocked Chibi Figures:</strong> Use a soft makeup brush or gentle tape dab to lift dust without wetting the velvety flocking.</li>
+        <li><strong>XL Gaming Desk Mats:</strong> Wipe spills effortlessly thanks to the waterproof surface, or hand-rinse with mild soap and air-dry flat.</li>
+      </ul>
+      <p>Need extra product care advice? Visit our <a href="/faq">FAQ page</a> or say hello in our <a href="https://discord.gg/aWvTmu3hyW" target="_blank" rel="noopener noreferrer">Gugu Gaga Discord community</a>!</p>
+    `,
+  },
+  {
+    slug: "gugu-gaga-gift-ideas-for-every-occasion",
+    title: "Gugu Gaga Gift Guide: Cute Kawaii Gift Ideas Under $15, Under $25 & Free-Shipping Bundles",
+    excerpt:
+      "Shopping for a birthday, desk upgrade, or surprise care package? Explore curated Gugu Gaga penguin gift ideas organized by budget and personality.",
+    date: "December 24, 2026",
+    category: "Gift Guide",
+    image: "/images/art/gugugaga-summer-icecream.jpg",
+    imageAlt: "Cheerful Gugu Gaga penguin gift guide illustration with pastel summer treats",
+    keywords: [
+      "Gugu Gaga gift ideas",
+      "cute penguin gifts under $25",
+      "kawaii gamer desk gifts",
+      "Gugu Gaga plush gift bundle",
+      "official Gugu Gaga World store",
+    ],
+    content: `
+      <h2>How to Pick a Gugu Gaga Gift They Will Actually Use Every Day</h2>
+      <p>The best gifts combine instant &ldquo;aww!&rdquo; unboxing charm with everyday usefulness. Here is how fans pair items from <strong>Gugu Gaga World</strong> for birthdays, anniversaries, study motivation packages, and gamer desk makeovers.</p>
+
+      <h2>1. Sweet Everyday Surprises Under $15</h2>
+      <ul>
+        <li><strong>Face-Changing Expression Keychain &amp; Glowing Sound Fidget Pendant:</strong> Playful, interactive desk and bag companions that spark conversations everywhere.</li>
+        <li><strong>Waterproof Sticker Packs &amp; 4-Pack Card Skins:</strong> Instant kawaii upgrades for laptops, water bottles, journals, and transit cards.</li>
+        <li><strong>Mini Dashboard &amp; 5cm Flocked Chibi Figures:</strong> Thoughtful desk-buddy gifts for coworkers, students, and car lovers.</li>
+      </ul>
+
+      <h2>2. Signature Comfort Gifts ($15 – $25)</h2>
+      <p>Our <strong>25cm Classic Gugu Gaga Penguin Plushie</strong>, <strong>Collector Vinyl &amp; Plush Doll</strong>, <strong>Cozy Flannel Throw Blanket</strong>, and <strong>XL Gaming &amp; Desk Mat</strong> deliver unforgettable unboxing moments — all backed by tracked worldwide delivery in 7–15 business days and our 30-day return &amp; replacement guarantee.</p>
+
+      <figure style="margin: 2rem 0; text-align: center;">
+        <img src="/images/art/gugugaga-watermelon-breeze.jpg" alt="Gugu Gaga penguin enjoying a sunny cozy afternoon by the window" style="border-radius: 1.5rem; max-height: 520px; width: auto; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.08);" />
+        <figcaption style="font-size: 0.9rem; color: #6b7280; margin-top: 0.75rem;">Curate a $50+ Gugu Gaga bundle to unlock automatic FREE Worldwide Tracked Shipping.</figcaption>
+      </figure>
+
+      <h2>3. The Ultimate $50+ Free-Shipping Care Bundle</h2>
+      <p>Combine a <strong>25cm Gugu Gaga Plushie</strong> + <strong>Cozy Flannel Throw Blanket</strong> + <strong>Interactive Keychain</strong> to cross the <strong>$50 FREE Worldwide Shipping</strong> threshold automatically at checkout! Plus, first-time email newsletter subscribers unlock a single-use 10% welcome discount on their first order.</p>
+      <p>Love what we create? You can also watch new animations on <a href="https://www.youtube.com/@GuguGagaCN" target="_blank" rel="noopener noreferrer">YouTube (@GuguGagaCN)</a> or <a href="https://buymeacoffee.com/gugugagacn" target="_blank" rel="noopener noreferrer">support Gugu Gaga on Buy Me a Coffee</a> (or right inside checkout!). <a href="/collections/all">Browse all Gugu Gaga gifts now &rarr;</a></p>
+    `,
+  },
+  {
     slug: "who-is-gugu-gaga-viral-penguin-guide",
     title: "Meet Gugu Gaga: The Story Behind the Viral Kawaii Gugu Gaga Penguin",
     excerpt:
@@ -230,7 +358,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>Ideal for gamers, designers, and students — waterproof, non-slip, and printed with vivid <strong>Gugu Gaga</strong> artwork across extended desk dimensions.</p>
 
       <h2>5. Flocked 5cm Chibi Gugu Gaga Collectible Figure</h2>
-      <p>With its velvety flocked finish and adorable miniature scale, this <strong>Gugu Gaga</strong> desk figure looks right at home under monitors, on bookshelves, or on car dashboards. Explore all <a href="/collections">Gugu Gaga gifts</a> today and enjoy 10% off your first order with code <strong>GUGU10</strong>!</p>
+      <p>With its velvety flocked finish and adorable miniature scale, this <strong>Gugu Gaga</strong> desk figure looks right at home under monitors, on bookshelves, or on car dashboards. Explore all <a href="/collections">Gugu Gaga gifts</a> today — and subscribe to our email newsletter at the bottom of the page to unlock a single-use 10% welcome code on your very first order!</p>
     `,
   },
 ];

@@ -44,7 +44,7 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
   if (!mainImage) {
     return (
       <div className="rounded-[2rem] overflow-hidden shadow-md aspect-square flex flex-col items-center justify-center bg-surface-variant/30 border border-outline-variant">
-        <span className="material-symbols-outlined text-6xl text-outline-variant mb-4">image</span>
+        <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-6xl text-outline-variant mb-4">image</span>
         <span className="text-label-lg font-bold text-on-surface-variant uppercase tracking-widest">No Image Provided</span>
       </div>
     );
@@ -92,14 +92,14 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
                 className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
                 aria-label="Previous image"
               >
-                <span className="material-symbols-outlined text-elegant-charcoal">chevron_left</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-elegant-charcoal">chevron_left</span>
               </button>
               <button 
                 onClick={(e) => { e.stopPropagation(); goNext(); }}
                 className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full shadow-lg flex items-center justify-center hover:bg-white transition-all z-10 border border-outline-variant/20"
                 aria-label="Next image"
               >
-                <span className="material-symbols-outlined text-elegant-charcoal">chevron_right</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-elegant-charcoal">chevron_right</span>
               </button>
             </>
           )}
@@ -134,7 +134,7 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
             />
             <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
               <div className="bg-white/80 p-3 rounded-full backdrop-blur-sm shadow-md translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                <span className="material-symbols-outlined text-elegant-charcoal">zoom_in</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-elegant-charcoal">zoom_in</span>
               </div>
             </div>
           </div>
@@ -171,7 +171,7 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
             onClick={() => setIsLightboxOpen(false)}
             className="absolute top-6 right-6 md:top-10 md:right-10 text-white/70 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-50"
           >
-            <span className="material-symbols-outlined text-3xl">close</span>
+            <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-3xl">close</span>
           </button>
 
           {/* Prev / Next in lightbox */}
@@ -181,13 +181,13 @@ export default function HeroGallery({ images: propImages, activeImage }: { image
                 onClick={goPrev}
                 className="absolute left-4 md:left-10 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-50"
               >
-                <span className="material-symbols-outlined text-white text-3xl">chevron_left</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-white text-3xl">chevron_left</span>
               </button>
               <button 
                 onClick={goNext}
                 className="absolute right-4 md:right-10 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-50"
               >
-                <span className="material-symbols-outlined text-white text-3xl">chevron_right</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-white text-3xl">chevron_right</span>
               </button>
             </>
           )}

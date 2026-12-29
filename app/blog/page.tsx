@@ -5,6 +5,7 @@ import Link from 'next/link';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 import AdBanner from '@/components/blog/AdBanner';
+import { ArrowForwardIcon } from '@/components/Icons';
 import { BLOG_POSTS } from './data';
 
 export const metadata: Metadata = {
@@ -59,8 +60,9 @@ const ART_STRIP = [
 ];
 
 export default function BlogPage() {
-  const featuredPost = BLOG_POSTS[0];
-  const remainingPosts = BLOG_POSTS.slice(1);
+  const featuredPost =
+    BLOG_POSTS.find((p) => p.slug === 'who-is-gugu-gaga-viral-penguin-guide') || BLOG_POSTS[0];
+  const remainingPosts = BLOG_POSTS.filter((p) => p.slug !== featuredPost?.slug);
 
   const blogSchema = {
     '@context': 'https://schema.org',
@@ -131,9 +133,7 @@ export default function BlogPage() {
               </p>
               <span className="font-bubble text-xs md:text-sm uppercase tracking-wider text-[#00A896] inline-flex items-center gap-1.5">
                 Read Gugu Gaga Story
-                <span className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">
-                  arrow_forward
-                </span>
+                <ArrowForwardIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </span>
             </div>
           </Link>

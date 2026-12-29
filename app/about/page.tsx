@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
+import { YouTubeIcon, DiscordIcon, CoffeeIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
   title: 'About Gugu Gaga World — Official Gugu Gaga Penguin Plushies, Art & Story',
@@ -238,7 +239,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="text-center p-8 rounded-3xl bg-[#FAFDFC] border border-gray-100">
                 <div className="w-14 h-14 rounded-full bg-[#00A896]/10 flex items-center justify-center mx-auto mb-5">
-                  <span className="material-symbols-outlined text-[#00A896] text-3xl">eco</span>
+                  <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-[#00A896] text-3xl">eco</span>
                 </div>
                 <h3 className="font-bubble text-lg text-elegant-charcoal mb-2.5">
                   Skin-Safe Soft Materials
@@ -249,7 +250,7 @@ export default function AboutPage() {
               </div>
               <div className="text-center p-8 rounded-3xl bg-[#FAFDFC] border border-gray-100">
                 <div className="w-14 h-14 rounded-full bg-[#00A896]/10 flex items-center justify-center mx-auto mb-5">
-                  <span className="material-symbols-outlined text-[#00A896] text-3xl">verified</span>
+                  <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-[#00A896] text-3xl">verified</span>
                 </div>
                 <h3 className="font-bubble text-lg text-elegant-charcoal mb-2.5">
                   Signature Gugu Gaga Detail
@@ -260,7 +261,7 @@ export default function AboutPage() {
               </div>
               <div className="text-center p-8 rounded-3xl bg-[#FAFDFC] border border-gray-100">
                 <div className="w-14 h-14 rounded-full bg-[#00A896]/10 flex items-center justify-center mx-auto mb-5">
-                  <span className="material-symbols-outlined text-[#00A896] text-3xl">public</span>
+                  <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-[#00A896] text-3xl">public</span>
                 </div>
                 <h3 className="font-bubble text-lg text-elegant-charcoal mb-2.5">
                   Worldwide Tracked Delivery
@@ -295,6 +296,50 @@ export default function AboutPage() {
               >
                 Read the Gugu Gaga Journal
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Official Gugu Gaga Community Channels */}
+        <section className="py-16 bg-[#FAFDFC] border-b border-gray-100">
+          <div className="max-w-5xl mx-auto px-4 md:px-margin-desktop text-center">
+            <span className="text-[#00A896] font-bubble text-xs uppercase tracking-[0.2em] block mb-2">
+              Official Gugu Gaga Channels
+            </span>
+            <h2 className="font-chibi text-3xl md:text-4xl text-elegant-charcoal mb-4">
+              Follow, Chat &amp; Support Gugu Gaga
+            </h2>
+            <p className="text-sm md:text-base text-elegant-charcoal/70 max-w-2xl mx-auto mb-8">
+              Watch new Gugu Gaga penguin shorts on YouTube, hang out with fans in our Discord community, or buy Gugu Gaga a coffee to support upcoming animations and drops!
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="https://www.youtube.com/@GuguGagaCN"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#FF0000] hover:bg-[#d90000] text-white font-bubble text-xs md:text-sm uppercase tracking-wider shadow-md transition-all hover:scale-105"
+              >
+                <YouTubeIcon className="w-5 h-5" />
+                YouTube @GuguGagaCN
+              </a>
+              <a
+                href="https://discord.gg/aWvTmu3hyW"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#5865F2] hover:bg-[#4752C4] text-white font-bubble text-xs md:text-sm uppercase tracking-wider shadow-md transition-all hover:scale-105"
+              >
+                <DiscordIcon className="w-5 h-5" />
+                Gugu Gaga Discord
+              </a>
+              <a
+                href="https://buymeacoffee.com/gugugagacn"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#FFDD00] hover:bg-[#f5d000] text-elegant-charcoal font-bubble text-xs md:text-sm uppercase tracking-wider shadow-md transition-all hover:scale-105"
+              >
+                <CoffeeIcon className="w-5 h-5" />
+                Buy Me a Coffee
+              </a>
             </div>
           </div>
         </section>

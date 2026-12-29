@@ -42,7 +42,7 @@ export default function WishlistGrid() {
   if (products.length === 0) {
     return (
       <div className="text-center py-24 bg-white rounded-3xl shadow-sm border border-outline-variant/20">
-        <span className="material-symbols-outlined text-6xl text-gray-300 mb-4 block">heart_broken</span>
+        <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-6xl text-gray-300 mb-4 block">heart_broken</span>
         <h2 className="font-display-lg text-2xl font-bold mb-2">Your wishlist is empty</h2>
         <p className="text-gray-500 mb-8">It looks like you haven't added any adorable plushies yet!</p>
         <Link href="/collections" className="inline-block bg-digital-lavender text-white font-bold py-3 px-8 rounded-full shadow-md hover:scale-105 transition-transform">

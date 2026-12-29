@@ -145,7 +145,7 @@ export default function TrackOrderClient({
         {/* Header */}
         <div className="text-center max-w-xl mx-auto mb-8">
           <div className="w-14 h-14 bg-[#00A896]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-            <span className="material-symbols-outlined text-[#00A896] text-3xl">local_shipping</span>
+            <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-[#00A896] text-3xl">local_shipping</span>
           </div>
           <h1 className="font-chibi text-3xl md:text-4xl text-elegant-charcoal mb-2">
             Track Your Companion
@@ -189,7 +189,7 @@ export default function TrackOrderClient({
               className="flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto"
             >
               <div className="relative flex-1">
-                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl">
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl">
                   package_2
                 </span>
                 <input
@@ -205,7 +205,7 @@ export default function TrackOrderClient({
                 type="submit"
                 className="font-bubble px-7 py-3.5 rounded-2xl bg-[#00A896] hover:bg-[#008f80] text-white text-sm uppercase tracking-wider shadow-md hover:shadow-lg active:scale-95 transition-all shrink-0 flex items-center justify-center gap-2"
               >
-                <span className="material-symbols-outlined text-lg">travel_explore</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-lg">travel_explore</span>
                 Track Now
               </button>
             </form>
@@ -232,7 +232,7 @@ export default function TrackOrderClient({
                         rel="noopener noreferrer"
                         className="text-xs font-semibold text-gray-500 hover:text-[#00A896] flex items-center gap-1"
                       >
-                        Full Screen <span className="material-symbols-outlined text-sm">open_in_new</span>
+                        Full Screen <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-sm">open_in_new</span>
                       </a>
                     </div>
                   </div>
@@ -268,7 +268,7 @@ export default function TrackOrderClient({
                         className="bg-white rounded-xl p-4 border border-gray-100 text-center flex flex-col items-center"
                       >
                         <div className="w-10 h-10 rounded-full bg-[#00A896]/10 text-[#00A896] flex items-center justify-center mb-2.5">
-                          <span className="material-symbols-outlined text-xl">{s.icon}</span>
+                          <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-xl">{s.icon}</span>
                         </div>
                         <p className="font-bold text-xs text-elegant-charcoal">{s.step}</p>
                         <p className="text-[11px] text-gray-500 mt-0.5">{s.sub}</p>
@@ -367,7 +367,7 @@ export default function TrackOrderClient({
                       onClick={() => openOrderPortalPopup(orderResult.portalUrl)}
                       className="font-bubble inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#00A896] text-white text-xs uppercase tracking-wider shadow-md hover:bg-[#008f80] transition-colors"
                     >
-                      <span className="material-symbols-outlined text-base">account_circle</span>
+                      <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-base">account_circle</span>
                       Open Order Portal Window
                     </button>
                   </div>
@@ -390,7 +390,7 @@ export default function TrackOrderClient({
                 onClick={() => openOrderPortalPopup()}
                 className="shrink-0 font-bubble px-5 py-2.5 rounded-xl bg-white border border-gray-200 hover:border-[#00A896] text-elegant-charcoal hover:text-[#00A896] text-xs uppercase tracking-wider shadow-sm transition-colors flex items-center gap-1.5"
               >
-                <span className="material-symbols-outlined text-base">open_in_browser</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-base">open_in_browser</span>
                 Order Account
               </button>
             </div>
@@ -404,7 +404,7 @@ export default function TrackOrderClient({
             href="mailto:gugugagaworld.support@gmail.com"
             className="inline-flex items-center gap-1.5 text-[#00A896] font-bold hover:underline"
           >
-            <span className="material-symbols-outlined text-sm">mail</span>
+            <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-sm">mail</span>
             gugugagaworld.support@gmail.com
           </a>
         </div>

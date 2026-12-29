@@ -24,10 +24,10 @@ const BANNERS = [
     cta: "GRAB THE DEAL",
   },
   {
-    id: 4, src: "/images/penguin_gifts_hero.png", alt: "Christmas Gift Special", href: "/collections/all",
-    title: "CHRISTMAS GIFT SPECIAL",
-    subtitle: "First Order 10% OFF — Use Code GUGU10",
-    cta: "SHOP GIFTS",
+    id: 4, src: "/images/penguin_gifts_hero.png", alt: "Gugu Gaga Cozy Kawaii Gift Collection", href: "/collections/all",
+    title: "COZY KAWAII GIFT COLLECTION",
+    subtitle: "Subscribe to Our Newsletter for 10% OFF Your First Order",
+    cta: "EXPLORE GIFTS",
   }
 ];
 

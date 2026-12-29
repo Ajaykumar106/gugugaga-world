@@ -6,7 +6,17 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCart } from '../CartContext';
 import { useCurrency, CurrencyCode } from '../CurrencyContext';
-import { SearchIcon, ShoppingBagIcon, MenuIcon, CloseIcon, ArrowForwardIosIcon } from '../Icons';
+import {
+  SearchIcon,
+  ShoppingBagIcon,
+  MenuIcon,
+  CloseIcon,
+  ArrowForwardIosIcon,
+  FavoriteIcon,
+  YouTubeIcon,
+  DiscordIcon,
+  CoffeeIcon,
+} from '../Icons';
 
 const UserIcon = ({ className = "w-6 h-6" }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
@@ -112,7 +122,7 @@ export default function ProductNav() {
               className="relative w-9 h-9 xl:w-10 xl:h-10 flex items-center justify-center rounded-full hover:bg-red-50 text-gray-700 hover:text-red-500 transition-colors"
               aria-label="Wishlist"
             >
-              <span className="material-symbols-outlined text-[20px]">favorite</span>
+              <FavoriteIcon className="w-5 h-5" />
             </Link>
 
             <Link
@@ -175,9 +185,7 @@ export default function ProductNav() {
               className="flex items-center justify-center w-9 h-9 hover:bg-gray-100 rounded-full transition-colors"
               aria-label="Wishlist"
             >
-              <span className="material-symbols-outlined text-[20px] text-elegant-charcoal">
-                favorite
-              </span>
+              <FavoriteIcon className="w-5 h-5 text-elegant-charcoal" />
             </Link>
             <button
               onClick={openCart}
@@ -313,6 +321,44 @@ export default function ProductNav() {
                 <span className="text-[15px] font-semibold tracking-wide">Share Website</span>
                 <span className="text-gray-400 text-lg">↗</span>
               </button>
+            </div>
+
+            <div className="mx-5 border-t border-gray-100" />
+
+            {/* Official Community Links */}
+            <div className="px-5 py-4">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-2.5 block">
+                Gugu Gaga Community
+              </span>
+              <div className="flex flex-col gap-2">
+                <a
+                  href="https://www.youtube.com/@GuguGagaCN"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-red-50/70 hover:bg-red-50 text-elegant-charcoal text-xs font-bold transition-colors"
+                >
+                  <YouTubeIcon className="w-4 h-4 text-red-600 shrink-0" />
+                  <span>YouTube @GuguGagaCN</span>
+                </a>
+                <a
+                  href="https://discord.gg/aWvTmu3hyW"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#5865F2]/10 hover:bg-[#5865F2]/15 text-elegant-charcoal text-xs font-bold transition-colors"
+                >
+                  <DiscordIcon className="w-4 h-4 text-[#5865F2] shrink-0" />
+                  <span>Official Discord Server</span>
+                </a>
+                <a
+                  href="https://buymeacoffee.com/gugugagacn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#FFDD00]/30 hover:bg-[#FFDD00]/50 text-elegant-charcoal text-xs font-bold transition-colors"
+                >
+                  <CoffeeIcon className="w-4 h-4 text-amber-700 shrink-0" />
+                  <span>Buy Me a Coffee</span>
+                </a>
+              </div>
             </div>
 
             <div className="mx-5 border-t border-gray-100" />

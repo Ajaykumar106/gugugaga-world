@@ -87,7 +87,7 @@ export default function ProductClientLayout({
           <div className="grid grid-cols-2 gap-6">
             <div className="flex flex-col gap-1.5">
               <div className="w-10 h-10 rounded-full bg-digital-lavender/10 flex items-center justify-center">
-                <span className="material-symbols-outlined text-digital-lavender">
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-digital-lavender">
                   local_shipping
                 </span>
               </div>
@@ -100,7 +100,7 @@ export default function ProductClientLayout({
             </div>
             <div className="flex flex-col gap-1.5">
               <div className="w-10 h-10 rounded-full bg-[#00A896]/10 flex items-center justify-center">
-                <span className="material-symbols-outlined text-[#00A896]">verified</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-[#00A896]">verified</span>
               </div>
               <span className="font-bold text-sm text-elegant-charcoal">Premium Quality</span>
               <span className="text-xs text-on-surface-variant">
@@ -109,7 +109,7 @@ export default function ProductClientLayout({
             </div>
             <div className="flex flex-col gap-1.5">
               <div className="w-10 h-10 rounded-full bg-[#FF6B6B]/10 flex items-center justify-center">
-                <span className="material-symbols-outlined text-[#FF6B6B]">favorite</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-[#FF6B6B]">favorite</span>
               </div>
               <span className="font-bold text-sm text-elegant-charcoal">100% Satisfaction</span>
               <span className="text-xs text-on-surface-variant">
@@ -118,7 +118,7 @@ export default function ProductClientLayout({
             </div>
             <div className="flex flex-col gap-1.5">
               <div className="w-10 h-10 rounded-full bg-[#F59E0B]/10 flex items-center justify-center">
-                <span className="material-symbols-outlined text-[#F59E0B]">support_agent</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-[#F59E0B]">support_agent</span>
               </div>
               <span className="font-bold text-sm text-elegant-charcoal">24/7 Support</span>
               <span className="text-xs text-on-surface-variant">Always here to help you out.</span>

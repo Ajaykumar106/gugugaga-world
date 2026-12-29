@@ -134,7 +134,7 @@ export default function HappyCuties() {
           }`}
           aria-label="Scroll left"
         >
-          <span className="material-symbols-outlined text-2xl">chevron_left</span>
+          <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-2xl">chevron_left</span>
         </button>
 
         {/* Right Arrow */}
@@ -145,7 +145,7 @@ export default function HappyCuties() {
           }`}
           aria-label="Scroll right"
         >
-          <span className="material-symbols-outlined text-2xl">chevron_right</span>
+          <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-2xl">chevron_right</span>
         </button>
 
         <div 

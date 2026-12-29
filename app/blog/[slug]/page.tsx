@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import ProductNav from '@/components/product/ProductNav';
 import ProductFooter from '@/components/product/ProductFooter';
 import AdBanner from '@/components/blog/AdBanner';
+import { ChevronLeftIcon } from '@/components/Icons';
 import { BLOG_POSTS } from '../data';
 
 export function generateStaticParams() {
@@ -105,15 +106,8 @@ export default async function BlogPostPage({
           </time>
         </header>
 
-        {/* Uncropped Storybook Art Hero Frame (soft blurred backdrop + crisp full artwork) */}
-        <div className="relative w-full h-[340px] sm:h-[440px] md:h-[520px] rounded-3xl overflow-hidden mb-12 bg-[#EEF5FA] shadow-md border border-white">
-          <Image
-            src={post.image}
-            alt=""
-            fill
-            aria-hidden="true"
-            className="object-cover scale-110 blur-2xl opacity-45"
-          />
+        {/* Uncropped Storybook Art Hero Frame */}
+        <div className="relative w-full h-[340px] sm:h-[440px] md:h-[520px] rounded-3xl overflow-hidden mb-12 bg-gradient-to-br from-[#EAF3FA] via-[#FFF9F2] to-[#E6F7F5] shadow-md border border-white">
           <Image
             src={post.image}
             alt={post.imageAlt}
@@ -173,7 +167,7 @@ export default async function BlogPostPage({
             href="/blog"
             className="font-bubble inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-stone-200 text-elegant-charcoal hover:border-[#00A896] hover:text-[#00A896] text-xs uppercase tracking-wider shadow-sm transition-colors"
           >
-            <span className="material-symbols-outlined text-sm">arrow_back</span>
+            <ChevronLeftIcon className="w-4 h-4" />
             Back to Gugu Gaga Journal
           </Link>
         </div>

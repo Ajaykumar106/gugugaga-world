@@ -7,10 +7,15 @@ import {
   addToCart as shopifyAddToCart,
   updateCartLine as shopifyUpdateCartLine,
   removeCartLine as shopifyRemoveCartLine,
+  getCreatorSupportVariant,
 } from '@/lib/shopify';
 
 export async function isShopifyEnabled(): Promise<boolean> {
   return isShopifyConfigured();
+}
+
+export async function getCreatorSupportVariantAction() {
+  return getCreatorSupportVariant();
 }
 
 export async function createCartAction(variantId?: string, quantity = 1) {

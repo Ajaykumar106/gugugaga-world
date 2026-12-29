@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useCart } from '../CartContext';
 import { useCurrency } from '../CurrencyContext';
 import { truncateTitle } from '@/lib/truncateTitle';
+import { ShoppingBagIcon, CheckIcon } from '@/components/Icons';
 import type { ShopifyProduct } from '@/lib/shopify-types';
 
 export default function CollectionsClient({ initialProducts, initialCategory = 'All', initialSearchQuery = '', initialSort = 'Featured' }: { initialProducts?: ShopifyProduct[], collectionTitle?: string, collectionDescription?: string, initialCategory?: string, initialSearchQuery?: string, initialSort?: string }) {
@@ -163,9 +164,9 @@ export default function CollectionsClient({ initialProducts, initialCategory = '
                 aria-label="Sort products"
                 aria-expanded={isSortOpen}
               >
-                <span className="material-symbols-outlined text-base">sort</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-base">sort</span>
                 <span className="hidden sm:inline">{sortOption}</span>
-                <span className="material-symbols-outlined text-sm">expand_more</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-sm">expand_more</span>
               </button>
               {isSortOpen && (
                 <>
@@ -201,7 +202,7 @@ export default function CollectionsClient({ initialProducts, initialCategory = '
           {filteredProducts.length === 0 ? (
             <div className="col-span-full pb-16">
               <div className="py-16 text-center">
-                <span className="material-symbols-outlined text-5xl text-gray-300 mb-4 block">
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-5xl text-gray-300 mb-4 block">
                   {products.length === 0 ? 'inventory_2' : 'search_off'}
                 </span>
                 <p className="font-body-lg text-on-surface-variant text-lg md:text-xl mb-4">
@@ -234,7 +235,7 @@ export default function CollectionsClient({ initialProducts, initialCategory = '
                               <Image alt={product.title} fill sizes="(max-width: 768px) 50vw, 20vw" className="object-cover transition-transform duration-500 group-hover:scale-105" src={product.image} />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center bg-gray-100">
-                                <span className="material-symbols-outlined text-4xl text-gray-300">image</span>
+                                <ShoppingBagIcon className="w-8 h-8 text-gray-300" />
                               </div>
                             )}
                           </div>
@@ -267,14 +268,19 @@ export default function CollectionsClient({ initialProducts, initialCategory = '
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-gray-100">
-                        <span className="material-symbols-outlined text-4xl text-gray-300">image</span>
+                        <ShoppingBagIcon className="w-8 h-8 text-gray-300" />
                       </div>
                     )}
                     <button
                       onClick={(e) => handleAddToCart(e, product.id)}
+                      aria-label="Quick add to cart"
                       className="absolute bottom-2 right-2 w-9 h-9 bg-white/95 backdrop-blur text-gray-900 rounded-full shadow-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:scale-110 hover:text-[#00A896]"
                     >
-                      <span className="material-symbols-outlined text-base">{addingId === product.id ? 'check' : 'shopping_bag'}</span>
+                      {addingId === product.id ? (
+                        <CheckIcon className="w-4 h-4 text-[#00A896]" />
+                      ) : (
+                        <ShoppingBagIcon className="w-4 h-4" />
+                      )}
                     </button>
                   </div>
                   <div className="p-2.5 md:p-3 flex flex-col flex-1">

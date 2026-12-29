@@ -1,7 +1,7 @@
 // components/CartContext.tsx
 'use client';
 
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react';
 import {
   isShopifyEnabled,
   createCartAction,
@@ -9,6 +9,7 @@ import {
   addToCartAction,
   updateCartLineAction,
   removeCartLineAction,
+  getCreatorSupportVariantAction,
 } from '@/app/actions/cart';
 import {
   normalizeCheckoutUrl,
@@ -17,9 +18,20 @@ import {
   type ShopifyMoney,
 } from '@/lib/shopify-types';
 
+const SUPPORT_HANDLES = new Set([
+  'buy-gugu-gaga-a-coffee',
+  'gugu-gaga-coffee-support',
+  'support-gugu-gaga',
+]);
+
 interface CartContextType {
   cart: ShopifyCart | null;
   lines: ShopifyCartLine[];
+  productLines: ShopifyCartLine[];
+  supportLine: ShopifyCartLine | null;
+  supportVariantId: string | null;
+  supportAmountDollars: number;
+  setSupportAmount: (dollars: number) => Promise<void>;
   totalAmount: ShopifyMoney;
   checkoutUrl: string | null;
   isOpen: boolean;
@@ -40,21 +52,28 @@ const CartContext = createContext<CartContextType | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<ShopifyCart | null>(null);
+  const [supportVariantId, setSupportVariantId] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [useShopify, setUseShopify] = useState<boolean>(false);
   const [initialized, setInitialized] = useState(false);
 
-  // Boot: verify Shopify connection and restore any active cart from localStorage
+  // Boot: verify Shopify connection, fetch optional $1 coffee support variant, and restore active cart
   useEffect(() => {
     let active = true;
 
     async function boot() {
       try {
-        const enabled = await isShopifyEnabled();
+        const [enabled, supportInfo] = await Promise.all([
+          isShopifyEnabled(),
+          getCreatorSupportVariantAction().catch(() => null),
+        ]);
         if (!active) return;
         setUseShopify(enabled);
+        if (supportInfo?.variantId) {
+          setSupportVariantId(supportInfo.variantId);
+        }
 
         const savedCartId = localStorage.getItem(CART_STORAGE_KEY);
         if (enabled && savedCartId && !savedCartId.startsWith('mock-')) {
@@ -66,7 +85,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                 checkoutUrl: normalizeCheckoutUrl(recovered.checkoutUrl),
               });
             } else {
-              // Cart expired or completed on Shopify — clear stale ID
               localStorage.removeItem(CART_STORAGE_KEY);
             }
           }
@@ -96,7 +114,31 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [cart, initialized]);
 
-  const lines = cart?.lines?.edges?.map((e) => e.node) ?? [];
+  const lines = useMemo(() => cart?.lines?.edges?.map((e) => e.node) ?? [], [cart]);
+
+  const isSupportCartLine = useCallback(
+    (line: ShopifyCartLine) => {
+      if (supportVariantId && line.merchandise.id === supportVariantId) return true;
+      const handle = (line.merchandise.product?.handle || '').toLowerCase();
+      return SUPPORT_HANDLES.has(handle);
+    },
+    [supportVariantId]
+  );
+
+  const supportLine = useMemo(
+    () => lines.find((l) => isSupportCartLine(l)) || null,
+    [lines, isSupportCartLine]
+  );
+
+  const productLines = useMemo(
+    () => lines.filter((l) => !isSupportCartLine(l)),
+    [lines, isSupportCartLine]
+  );
+
+  const supportAmountDollars = supportLine
+    ? Math.min(10, Math.max(1, supportLine.quantity))
+    : 0;
+
   const totalAmount: ShopifyMoney = cart?.cost?.totalAmount ?? {
     amount: '0.00',
     currencyCode: 'USD',
@@ -128,7 +170,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           try {
             updatedCart = await addToCartAction(cart.id, variantId, quantity);
           } catch {
-            // Stale or expired Shopify cart — transparently recreate a fresh cart
             localStorage.removeItem(CART_STORAGE_KEY);
             updatedCart = await createCartAction(variantId, quantity);
           }
@@ -196,6 +237,58 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [cart]
   );
 
+  // Add, adjust ($1..$10), or remove ($0) the Buy Gugu Gaga a Coffee support line directly on Shopify Cart
+  const setSupportAmount = useCallback(
+    async (rawDollars: number) => {
+      const clamped = rawDollars <= 0 ? 0 : Math.min(10, Math.max(1, Math.round(rawDollars)));
+      setError(null);
+
+      let resolvedVariantId = supportVariantId;
+      if (!resolvedVariantId && clamped > 0) {
+        const info = await getCreatorSupportVariantAction().catch(() => null);
+        if (info?.variantId) {
+          resolvedVariantId = info.variantId;
+          setSupportVariantId(info.variantId);
+        }
+      }
+
+      if (clamped === 0) {
+        if (supportLine && cart?.id) {
+          await removeItem(supportLine.id);
+        }
+        return;
+      }
+
+      if (!resolvedVariantId) {
+        return;
+      }
+
+      setLoading(true);
+      try {
+        let updated: ShopifyCart | null = null;
+        if (!cart?.id) {
+          updated = await createCartAction(resolvedVariantId, clamped);
+        } else if (supportLine) {
+          updated = await updateCartLineAction(cart.id, supportLine.id, clamped);
+        } else {
+          updated = await addToCartAction(cart.id, resolvedVariantId, clamped);
+        }
+        if (updated) {
+          setCart({
+            ...updated,
+            checkoutUrl: normalizeCheckoutUrl(updated.checkoutUrl),
+          });
+        }
+      } catch (err) {
+        console.error('setSupportAmount error:', err);
+        setError('Could not update coffee support amount. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    },
+    [cart?.id, supportLine, supportVariantId, removeItem]
+  );
+
   const goToCheckout = useCallback(() => {
     const url = normalizeCheckoutUrl(cart?.checkoutUrl);
     if (!url) {
@@ -210,6 +303,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       value={{
         cart,
         lines,
+        productLines,
+        supportLine,
+        supportVariantId,
+        supportAmountDollars,
+        setSupportAmount,
         totalAmount,
         checkoutUrl,
         isOpen,
@@ -221,7 +319,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         updateItem,
         removeItem,
         goToCheckout,
-        itemCount: lines.reduce((sum, l) => sum + l.quantity, 0),
+        itemCount: productLines.reduce((sum, l) => sum + l.quantity, 0),
       }}
     >
       {children}

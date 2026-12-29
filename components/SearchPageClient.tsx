@@ -7,6 +7,14 @@ import { useRouter } from 'next/navigation';
 import { useCart } from './CartContext';
 import { useCurrency } from './CurrencyContext';
 import WishlistButton from './wishlist/WishlistButton';
+import {
+  SearchIcon,
+  CloseIcon,
+  ArrowForwardIosIcon,
+  ShoppingBagIcon,
+  CheckIcon,
+  SpinnerIcon,
+} from './Icons';
 import type { ShopifyProduct } from '@/lib/shopify-types';
 
 const QUICK_KEYWORDS = [
@@ -101,9 +109,7 @@ export default function SearchPageClient({
         </p>
 
         <form onSubmit={handleFormSubmit} className="relative flex items-center">
-          <span className="material-symbols-outlined absolute left-5 text-gray-400 text-2xl pointer-events-none">
-            search
-          </span>
+          <SearchIcon className="absolute left-5 w-5 h-5 text-gray-400 pointer-events-none" />
           <input
             type="search"
             value={query}
@@ -122,7 +128,7 @@ export default function SearchPageClient({
               aria-label="Clear search"
               className="absolute right-28 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 flex items-center justify-center transition-colors"
             >
-              <span className="material-symbols-outlined text-base">close</span>
+              <CloseIcon className="w-4 h-4" />
             </button>
           )}
           <button
@@ -170,16 +176,14 @@ export default function SearchPageClient({
           className="font-bubble text-xs md:text-sm text-[#00A896] hover:text-elegant-charcoal uppercase tracking-wider flex items-center gap-1"
         >
           Browse Collections
-          <span className="material-symbols-outlined text-sm">arrow_forward_ios</span>
+          <ArrowForwardIosIcon className="w-3.5 h-3.5" />
         </Link>
       </div>
 
       {/* Results Grid */}
       {filteredProducts.length === 0 ? (
         <div className="text-center py-16 bg-[#FAFDFC] rounded-3xl border border-gray-100 px-4">
-          <span className="material-symbols-outlined text-5xl text-gray-300 mb-3 block">
-            search_off
-          </span>
+          <SearchIcon className="w-12 h-12 text-gray-300 mb-3 mx-auto" />
           <h3 className="font-bubble text-xl text-elegant-charcoal mb-2">
             No matches for &ldquo;{trimmed}&rdquo;
           </h3>
@@ -287,17 +291,15 @@ export default function SearchPageClient({
                     }`}
                   >
                     {addingId === product.id ? (
-                      <span className="material-symbols-outlined animate-spin text-sm">
-                        progress_activity
-                      </span>
+                      <SpinnerIcon className="w-4 h-4" />
                     ) : addedId === product.id ? (
                       <>
-                        <span className="material-symbols-outlined text-sm">check</span>
+                        <CheckIcon className="w-4 h-4" />
                         Added
                       </>
                     ) : (
                       <>
-                        <span className="material-symbols-outlined text-sm">shopping_bag</span>
+                        <ShoppingBagIcon className="w-4 h-4" />
                         Quick Add
                       </>
                     )}

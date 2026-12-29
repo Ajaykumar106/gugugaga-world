@@ -17,7 +17,10 @@ export async function generateMetadata(props: { params: Promise<{ handle: string
   const product = await getProductByHandle(handle);
   
   if (!product) {
-    return { title: 'Product Not Found' };
+    return {
+      title: 'Product Not Found',
+      robots: { index: false, follow: false },
+    };
   }
 
   const shortTitle = truncateTitle(product.title);

@@ -1,4 +1,5 @@
 // lib/shopify.ts
+import crypto from 'crypto';
 import {
   cleanShopifyDomain,
   normalizeCheckoutUrl,
@@ -279,7 +280,47 @@ const CUSTOMER_CREATE_MUTATION = `
   }
 `;
 
-// ─── Helpers ────────────────────────────────────────────────────────────────
+// ─── Helpers & Brand Safety Guardrails ───────────────────────────────────────
+
+/**
+ * Blocks accidental off-brand dropshipping items (e.g. gun socks, hiking vests,
+ * camo gloves, luggage wheels) from polluting storefront pages or Google sitemaps.
+ */
+const OFF_BRAND_PATTERNS = [
+  /\bgun\s*(sock|case|holster|sleeve|bag)s?\b/i,
+  /\b(rifle|firearm|shotgun|pistol|ammo|tactical\s*vest)s?\b/i,
+  /\bhiking\s*vests?\b/i,
+  /\b(camo|camouflage|hunting)\s*gloves?\b/i,
+  /\b(luggage|suitcase|caster)\s*wheels?\b/i,
+];
+
+export const CREATOR_SUPPORT_HANDLES = [
+  'buy-gugu-gaga-a-coffee',
+  'gugu-gaga-coffee-support',
+  'support-gugu-gaga',
+];
+
+export function isCreatorSupportProduct(product: Pick<ShopifyProduct, 'handle' | 'tags'>): boolean {
+  const handle = (product.handle || '').toLowerCase();
+  if (CREATOR_SUPPORT_HANDLES.includes(handle)) return true;
+  return (product.tags || []).some((t) =>
+    ['creator-support', 'coffee-support', 'donation-addon'].includes(t.toLowerCase())
+  );
+}
+
+export function isBrandRelevantProduct(
+  product: Pick<ShopifyProduct, 'handle' | 'title' | 'description' | 'productType' | 'tags'>
+): boolean {
+  const haystack = [
+    product.handle,
+    product.title,
+    product.productType,
+    ...(product.tags || []),
+  ]
+    .filter(Boolean)
+    .join(' ');
+  return !OFF_BRAND_PATTERNS.some((re) => re.test(haystack));
+}
 
 interface RawProductNode {
   id: string;
@@ -368,7 +409,13 @@ export async function getProducts(first = 250, query?: string): Promise<ShopifyP
     }>(gqlQuery, variables, strategy);
 
     const results = (data?.products?.edges || []).map((e) => normalizeProduct(e.node));
-    return results.filter((p) => p.availableForSale && parseFloat(p.price.amount) > 0);
+    return results.filter(
+      (p) =>
+        p.availableForSale &&
+        parseFloat(p.price.amount) > 0 &&
+        isBrandRelevantProduct(p) &&
+        !isCreatorSupportProduct(p)
+    );
   } catch (err) {
     console.error('getProducts fetch error:', err);
     return [];
@@ -386,11 +433,48 @@ export async function getProductByHandle(handle: string): Promise<ShopifyProduct
       'product-page'
     );
     if (!data?.productByHandle) return null;
-    return normalizeProduct(data.productByHandle);
+    const product = normalizeProduct(data.productByHandle);
+    if (!isBrandRelevantProduct(product) || isCreatorSupportProduct(product)) {
+      return null;
+    }
+    return product;
   } catch (error) {
     console.error(`getProductByHandle(${handle}) failed:`, error);
     return null;
   }
+}
+
+export async function getCreatorSupportVariant(): Promise<{
+  variantId: string;
+  unitPrice: number;
+  currencyCode: string;
+  handle: string;
+} | null> {
+  if (!isShopifyConfigured()) return null;
+  for (const handle of CREATOR_SUPPORT_HANDLES) {
+    try {
+      const data = await shopifyFetch<{ productByHandle: RawProductNode | null }>(
+        PRODUCT_BY_HANDLE_QUERY,
+        { handle },
+        'collection'
+      );
+      if (data?.productByHandle) {
+        const product = normalizeProduct(data.productByHandle);
+        const variant = product.variants.find((v) => v.availableForSale) || product.variants[0];
+        if (variant?.id) {
+          return {
+            variantId: variant.id,
+            unitPrice: parseFloat(variant.price.amount || '1') || 1,
+            currencyCode: variant.price.currencyCode || 'USD',
+            handle: product.handle,
+          };
+        }
+      }
+    } catch {
+      // Try next candidate handle
+    }
+  }
+  return null;
 }
 
 export async function getCollectionProducts(handle: string, first = 50): Promise<ShopifyProduct[]> {
@@ -404,7 +488,13 @@ export async function getCollectionProducts(handle: string, first = 50): Promise
 
     if (!data?.collectionByHandle?.products?.edges) return [];
     const results = data.collectionByHandle.products.edges.map((e) => normalizeProduct(e.node));
-    return results.filter((p) => p.availableForSale && parseFloat(p.price.amount) > 0);
+    return results.filter(
+      (p) =>
+        p.availableForSale &&
+        parseFloat(p.price.amount) > 0 &&
+        isBrandRelevantProduct(p) &&
+        !isCreatorSupportProduct(p)
+    );
   } catch (error) {
     console.error(`getCollectionProducts(${handle}) failed:`, error);
     return [];
@@ -496,22 +586,50 @@ export async function getShopPolicies(): Promise<ShopPolicies | null> {
   }
 }
 
-export async function subscribeNewsletter(email: string) {
+export async function subscribeNewsletter(email: string): Promise<{
+  success: boolean;
+  alreadySubscribed: boolean;
+  message: string;
+}> {
   if (!isShopifyConfigured()) {
-    return { success: true, message: 'Subscribed successfully!' };
+    return { success: true, alreadySubscribed: false, message: 'Subscribed successfully!' };
   }
   try {
+    // Shopify Storefront API customerCreate requires a non-empty password string.
+    // Generating a strong random password records the marketing subscriber in Shopify
+    // and lets Shopify return code === 'TAKEN' on any repeat signup attempt.
+    const generatedPassword = `${crypto.randomBytes(18).toString('base64url')}Aa1!`;
     const data = await shopifyFetch<{
-      customerCreate?: { customerUserErrors?: Array<{ message: string }> };
+      customerCreate?: {
+        customer?: { id: string } | null;
+        customerUserErrors?: Array<{ code?: string; message: string }>;
+      };
     }>(CUSTOMER_CREATE_MUTATION, {
-      input: { email, acceptsMarketing: true },
+      input: {
+        email,
+        password: generatedPassword,
+        acceptsMarketing: true,
+      },
     });
-    if (data?.customerCreate?.customerUserErrors?.length) {
-      return { success: true, message: 'Already subscribed!' };
+    const errors = data?.customerCreate?.customerUserErrors || [];
+    if (errors.length > 0) {
+      const isAlreadyTaken = errors.some(
+        (e) =>
+          e.code === 'TAKEN' ||
+          e.code === 'CUSTOMER_DISABLED' ||
+          /taken|already|exists|activated/i.test(e.message || '')
+      );
+      if (isAlreadyTaken) {
+        return {
+          success: true,
+          alreadySubscribed: true,
+          message: 'Already subscribed!',
+        };
+      }
     }
-    return { success: true, message: 'Subscribed successfully!' };
+    return { success: true, alreadySubscribed: false, message: 'Subscribed successfully!' };
   } catch (error) {
     console.error('subscribeNewsletter failed:', error);
-    return { success: true, message: 'Subscribed successfully!' };
+    return { success: true, alreadySubscribed: false, message: 'Subscribed successfully!' };
   }
 }

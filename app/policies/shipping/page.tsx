@@ -48,16 +48,17 @@ export default function ShippingPolicyPage() {
 
           <section>
             <h2 className="text-xl font-bold text-elegant-charcoal mb-2">
-              2. Estimated Delivery Times
+              2. Estimated Delivery Times &amp; Rates
             </h2>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <strong>Standard Worldwide Shipping:</strong> 7 to 15 business days from dispatch,
-                depending on destination and customs clearance.
+                <strong>Standard Worldwide Tracked Shipping:</strong> 7 to 15 business days from
+                dispatch, depending on destination and customs clearance.
               </li>
               <li>
-                Shipping rates (and free shipping eligibility) are clearly displayed at checkout
-                before you pay.
+                <strong>Shipping Rates:</strong> Flat <strong>$5.99 USD</strong> worldwide on
+                orders under $50, and <strong>FREE Worldwide Shipping</strong> on orders of $50 or
+                more.
               </li>
             </ul>
           </section>

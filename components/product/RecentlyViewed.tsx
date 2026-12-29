@@ -40,14 +40,14 @@ export default function RecentlyViewed() {
             className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all"
             aria-label="Scroll left"
           >
-            <span className="material-symbols-outlined text-xl">arrow_back</span>
+            <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-xl">arrow_back</span>
           </button>
           <button
             onClick={() => scrollBy('right')}
             className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-elegant-charcoal hover:bg-elegant-charcoal hover:text-white transition-all"
             aria-label="Scroll right"
           >
-            <span className="material-symbols-outlined text-xl">arrow_forward</span>
+            <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-xl">arrow_forward</span>
           </button>
         </div>
       </div>

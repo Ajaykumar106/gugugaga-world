@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCurrency } from '../CurrencyContext';
+import { ArrowForwardIcon, ChevronLeftIcon, ChevronRightIcon } from '../Icons';
 
 interface MiniHeroBannerProps {
   title?: string;
@@ -93,7 +94,7 @@ export default function MiniHeroBanner({
               className="group relative inline-flex items-center gap-3 bg-elegant-charcoal text-white hover:bg-digital-lavender transition-all duration-300 px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs md:text-sm shadow-md hover:shadow-lg hover:scale-[1.02]"
             >
               <span key={displayCtaText} className="animate-fade-in-up">{displayCtaText}</span>
-              <span className="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
+              <ArrowForwardIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
           
@@ -132,15 +133,17 @@ export default function MiniHeroBanner({
               <>
                 <button 
                   onClick={goPrev}
+                  aria-label="Previous featured product"
                   className="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 rounded-full shadow-lg flex items-center justify-center text-elegant-charcoal hover:bg-digital-lavender hover:text-white transition-all z-20 opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-2"
                 >
-                  <span className="material-symbols-outlined">chevron_left</span>
+                  <ChevronLeftIcon className="w-5 h-5" />
                 </button>
                 <button 
                   onClick={goNext}
+                  aria-label="Next featured product"
                   className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/90 rounded-full shadow-lg flex items-center justify-center text-elegant-charcoal hover:bg-digital-lavender hover:text-white transition-all z-20 opacity-0 group-hover:opacity-100 translate-x-4 group-hover:-translate-x-2"
                 >
-                  <span className="material-symbols-outlined">chevron_right</span>
+                  <ChevronRightIcon className="w-5 h-5" />
                 </button>
               </>
             )}

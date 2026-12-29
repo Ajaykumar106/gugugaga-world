@@ -9,7 +9,7 @@ const BADGES = [
   },
   {
     title: 'Worldwide Shipping',
-    desc: 'Premium Delivery (7-12 Days)',
+    desc: 'Tracked Delivery (7–15 Business Days)',
     icon: 'public',
     color: 'bg-[#F3EFFB] text-digital-lavender'
   },
@@ -38,7 +38,7 @@ export default function TrustBadges() {
               className="flex flex-col items-center justify-center p-8 bg-surface-container-lowest rounded-[2rem] border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-center group"
             >
               <div className={`w-16 h-16 rounded-full ${badge.color} flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform duration-500`}>
-                <span className="material-symbols-outlined text-[32px]">{badge.icon}</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-[32px]">{badge.icon}</span>
               </div>
               <h3 className="font-display-lg text-lg font-bold text-elegant-charcoal mb-2">{badge.title}</h3>
               <p className="text-sm font-medium text-on-surface-variant">{badge.desc}</p>

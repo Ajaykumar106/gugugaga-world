@@ -9,13 +9,13 @@ export default function OurJourney() {
         <div className="bg-[#FFF8E9] rounded-3xl p-8 mb-16 shadow-sm border border-[#FDF2D9]">
           <div className="grid grid-cols-2 gap-6 items-start text-center">
             <div className="flex flex-col items-center gap-4">
-              <span className="material-symbols-outlined text-4xl text-[#F4C430]">cloud</span>
+              <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-4xl text-[#F4C430]">cloud</span>
               <h3 className="font-display-lg text-lg md:text-2xl text-elegant-charcoal font-bold uppercase tracking-wide leading-tight" style={{ textShadow: '2px 2px 0px rgba(0, 168, 150, 0.2)' }}>
                 DESIGNED FOR EVERYDAY JOY
               </h3>
             </div>
             <div className="flex flex-col items-center gap-4">
-              <span className="material-symbols-outlined text-4xl text-[#F4C430]">redeem</span>
+              <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-4xl text-[#F4C430]">redeem</span>
               <h3 className="font-display-lg text-lg md:text-2xl text-elegant-charcoal font-bold uppercase tracking-wide leading-tight" style={{ textShadow: '2px 2px 0px rgba(0, 168, 150, 0.2)' }}>
                 THOUGHTFUL GIFTING MADE EASY
               </h3>

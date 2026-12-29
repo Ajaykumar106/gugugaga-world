@@ -25,12 +25,12 @@ export default function ProductVideoCard() {
 
         {!isPlaying ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/20 text-white p-6">
-            <span className="material-symbols-outlined text-7xl md:text-8xl drop-shadow-lg mb-4 animate-pulse">play_circle</span>
+            <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-7xl md:text-8xl drop-shadow-lg mb-4 animate-pulse">play_circle</span>
             <span className="font-bold tracking-widest uppercase text-sm md:text-base drop-shadow-md">Play Video</span>
           </div>
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-black/80 text-white flex-col">
-            <span className="material-symbols-outlined text-5xl mb-4">movie</span>
+            <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-5xl mb-4">movie</span>
             <p className="font-bold uppercase tracking-widest text-center px-4">
               Upload your .mp4 product video here!
             </p>

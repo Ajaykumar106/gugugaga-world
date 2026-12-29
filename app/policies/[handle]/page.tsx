@@ -59,28 +59,26 @@ export default async function PolicyPage({ params }: PolicyPageProps) {
     `;
   } else if (handle === 'refunds') {
     fallbackBody += `
-      <h2>1. 100% Satisfaction Guarantee</h2>
-      <p>We want you to love your Gugu Gaga companions! Our return policy lasts 30 days from the date of delivery. If you are not completely satisfied with your purchase, you may return it within 30 days for a full refund or exchange.</p>
+      <h2>1. 30-Day Return &amp; Replacement Window</h2>
+      <p>We stand behind the quality of our Gugu Gaga plushies and collectibles. You have <strong>30 days from delivery</strong> to request a return, replacement, or refund for eligible orders.</p>
       <h2>2. Eligibility for Returns</h2>
-      <p>To be eligible for a return, your item must be unused, in the same condition that you received it, and in its original premium packaging. Items that show signs of use, wear and tear, or damage caused by the customer are not eligible for refunds.</p>
-      <h2>3. Refund Process</h2>
-      <p>Once your return is received and inspected at our warehouse, we will send you an email to notify you. If approved, your refund will be processed immediately, and a credit will automatically be applied to your original method of payment (Credit Card, UPI, Razorpay) within 5-7 business days.</p>
-      <h2>4. Defective or Damaged Items</h2>
-      <p>If you received a defective or damaged item, please contact us within 48 hours of delivery with photo evidence. We will immediately ship a replacement at no extra cost to you.</p>
+      <p>To be eligible for a return, items must be unused, unwashed, in the same condition you received them, and in their original packaging with tags attached.</p>
+      <h2>3. Damaged, Defective, or Incorrect Items</h2>
+      <p>If your order arrives damaged, defective, or incorrect, email <a href="mailto:gugugagaworld.support@gmail.com">gugugagaworld.support@gmail.com</a> within 30 days of delivery with your order number and clear photo or video proof. We will arrange a free replacement or full refund right away.</p>
+      <h2>4. Refund Processing</h2>
+      <p>Once your return request is approved (and the item is received and inspected where applicable), we will notify you by email. Approved refunds are credited back to your original payment method within <strong>5 to 7 business days</strong>.</p>
     `;
   } else if (handle === 'shipping') {
     fallbackBody += `
-      <h2>1. Free Worldwide Shipping</h2>
-      <p>We are proud to offer Free Standard Shipping globally on all orders! No minimum purchase required.</p>
-      <h2>2. Processing & Dispatch Times</h2>
-      <p>All orders are processed and dispatched within 24-48 hours. Orders are not shipped on Sundays or national holidays. You will receive a tracking number via email as soon as your package ships.</p>
-      <h2>3. Estimated Delivery Times</h2>
+      <h2>1. Order Processing Time</h2>
+      <p>Orders are verified, packed, and processed within <strong>1 to 3 business days</strong> (excluding weekends and holidays) after order confirmation. You will receive a shipping confirmation email with your tracking number once dispatched.</p>
+      <h2>2. Worldwide Shipping Rates &amp; Delivery Time</h2>
       <ul>
-        <li><strong>Domestic (India):</strong> 3-5 business days via premium couriers.</li>
-        <li><strong>International:</strong> 7-14 business days depending on customs clearance.</li>
+        <li><strong>Standard Worldwide Tracked Shipping:</strong> <strong>7 to 15 business days</strong> from dispatch, depending on destination and customs clearance.</li>
+        <li><strong>Shipping Cost:</strong> Flat <strong>$5.99 USD</strong> worldwide on orders under $50, and <strong>FREE Worldwide Shipping</strong> on orders of $50 or more.</li>
       </ul>
-      <h2>4. Customs, Duties and Taxes</h2>
-      <p>Gugu Gaga World is not responsible for any customs and taxes applied to your order. All fees imposed during or after shipping are the responsibility of the customer (tariffs, taxes, etc.).</p>
+      <h2>3. Customs, Duties &amp; Tracking</h2>
+      <p>Track your parcel anytime on our <a href="/track-order">Track Order</a> page. International shipments may occasionally be subject to local import duties or customs delays outside our control; contact us if a parcel has not arrived within 20 business days of dispatch so we can assist immediately.</p>
     `;
   }
 

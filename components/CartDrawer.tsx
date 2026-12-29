@@ -5,16 +5,22 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useCart } from './CartContext';
 import { useCurrency } from './CurrencyContext';
+import { CoffeeIcon } from './Icons';
 import { fetchAllProducts } from '@/app/actions/products';
 import type { ShopifyProduct } from '@/lib/shopify-types';
 import './CartDrawer.css';
 
 const FREE_SHIPPING_THRESHOLD = 50;
-const CHRISTMAS_COUPON = 'GUGU10';
+const PRESET_COFFEE_AMOUNTS = [1, 3, 5, 10];
 
 export default function CartDrawer() {
   const {
     lines,
+    productLines,
+    supportLine,
+    supportVariantId,
+    supportAmountDollars,
+    setSupportAmount,
     totalAmount,
     isOpen,
     closeCart,
@@ -30,7 +36,21 @@ export default function CartDrawer() {
   const [upsellProducts, setUpsellProducts] = useState<ShopifyProduct[]>([]);
   const [upsellLoading, setUpsellLoading] = useState(false);
   const [addedUpsellId, setAddedUpsellId] = useState<string | null>(null);
-  const [couponCopied, setCouponCopied] = useState(false);
+  const [pendingCoffeeChecked, setPendingCoffeeChecked] = useState(false);
+  const [selectedCoffeeDollars, setSelectedCoffeeDollars] = useState<number>(3);
+
+  // Keep UI checkbox & slider synced with live Shopify cart support line
+  const isCoffeeChecked = Boolean(supportLine) || pendingCoffeeChecked;
+  const activeCoffeeDollars = supportAmountDollars > 0 ? supportAmountDollars : selectedCoffeeDollars;
+
+  useEffect(() => {
+    if (supportAmountDollars > 0) {
+      setSelectedCoffeeDollars(supportAmountDollars);
+      setPendingCoffeeChecked(true);
+    } else if (!supportLine && supportVariantId) {
+      setPendingCoffeeChecked(false);
+    }
+  }, [supportAmountDollars, supportLine, supportVariantId]);
 
   useEffect(() => {
     if (!isOpen || upsellProducts.length > 0) return;
@@ -54,27 +74,51 @@ export default function CartDrawer() {
     };
   }, [isOpen, upsellProducts.length]);
 
-  const handleCopyCoupon = () => {
-    navigator.clipboard?.writeText(CHRISTMAS_COUPON).catch(() => {});
-    setCouponCopied(true);
-    setTimeout(() => setCouponCopied(false), 2000);
+  const handleToggleCoffee = async (checked: boolean) => {
+    if (checked) {
+      setPendingCoffeeChecked(true);
+      const amt = selectedCoffeeDollars || 3;
+      if (supportVariantId) {
+        await setSupportAmount(amt);
+      }
+    } else {
+      setPendingCoffeeChecked(false);
+      if (supportLine) {
+        await setSupportAmount(0);
+      }
+    }
+  };
+
+  const handleChangeCoffeeAmount = async (dollars: number) => {
+    const clamped = Math.min(10, Math.max(1, Math.round(dollars)));
+    setSelectedCoffeeDollars(clamped);
+    setPendingCoffeeChecked(true);
+    if (supportVariantId) {
+      await setSupportAmount(clamped);
+    }
   };
 
   const currentTotal = totalAmount?.amount ? parseFloat(totalAmount.amount) : 0;
+  const supportLineCost = supportLine ? parseFloat(supportLine.cost?.totalAmount?.amount || '0') : 0;
+  const merchandiseSubtotal = Math.max(0, currentTotal - supportLineCost);
   const cartCurrency = totalAmount?.currencyCode || 'USD';
-  const thresholdInCartCurrency = cartCurrency === 'INR' ? FREE_SHIPPING_THRESHOLD * 84 : FREE_SHIPPING_THRESHOLD;
-  const progressPercent = Math.min(100, (currentTotal / thresholdInCartCurrency) * 100);
-  const amountNeeded = Math.max(0, thresholdInCartCurrency - currentTotal);
+  const thresholdInCartCurrency =
+    cartCurrency === 'INR' ? FREE_SHIPPING_THRESHOLD * 84 : FREE_SHIPPING_THRESHOLD;
+  const progressPercent = Math.min(100, (merchandiseSubtotal / thresholdInCartCurrency) * 100);
+  const amountNeeded = Math.max(0, thresholdInCartCurrency - merchandiseSubtotal);
 
   if (!isOpen) return null;
 
   return (
     <>
-      {/* Backdrop */}
       <div className="cart-backdrop animate-fade-in" onClick={closeCart} />
 
-      {/* Drawer */}
-      <div className="cart-drawer bg-white cart-drawer--open" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <div
+        className="cart-drawer bg-white cart-drawer--open"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping Cart"
+      >
         <div className="cart-drawer__header border-b border-outline-variant/30 pb-4">
           <h2 className="font-display-lg text-2xl text-elegant-charcoal flex items-center gap-2">
             Your Cart{' '}
@@ -93,29 +137,38 @@ export default function CartDrawer() {
           </button>
         </div>
 
-        {/* Error banner if a Shopify cart call fails */}
         {error && (
           <div className="bg-red-50 border-b border-red-200 px-5 py-3 text-xs font-semibold text-red-700 text-center">
             {error}
           </div>
         )}
 
-        {/* Gamification: Free Shipping Bar */}
-        {lines.length > 0 && (
-          <div className="bg-surface-container-low px-6 py-4 border-b border-outline-variant/20">
-            {currentTotal >= thresholdInCartCurrency ? (
+        {/* Free Shipping Progress Bar ($50+ Worldwide Free Shipping) */}
+        {productLines.length > 0 && (
+          <div className="bg-surface-container-low px-6 py-3.5 border-b border-outline-variant/20">
+            {merchandiseSubtotal >= thresholdInCartCurrency ? (
               <div className="flex items-center justify-center gap-2">
-                <span className="material-symbols-outlined text-[#00A896]">flight_takeoff</span>
+                <span
+                  aria-hidden="true"
+                  data-nosnippet=""
+                  translate="no"
+                  className="material-symbols-outlined text-[#00A896]"
+                >
+                  flight_takeoff
+                </span>
                 <p className="text-center text-sm font-bold text-elegant-charcoal">
                   Congratulations! Your order qualifies for{' '}
-                  <span className="text-[#00A896]">FREE Worldwide Delivery</span>
+                  <span className="text-[#00A896]">FREE Worldwide Shipping</span>
                 </p>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-2">
                 <p className="text-center text-sm font-bold text-elegant-charcoal">
-                  Add <span className="text-[#00A896]">{globalFormatPrice(amountNeeded, cartCurrency)}</span> more for{' '}
-                  <span className="text-[#00A896]">FREE Shipping!</span>
+                  Add{' '}
+                  <span className="text-[#00A896]">
+                    {globalFormatPrice(amountNeeded, cartCurrency)}
+                  </span>{' '}
+                  more for <span className="text-[#00A896]">FREE Worldwide Shipping!</span>
                 </p>
                 <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
                   <div
@@ -137,7 +190,7 @@ export default function CartDrawer() {
                   Your cart is empty!
                 </h3>
                 <p className="text-on-surface-variant max-w-[260px] mx-auto">
-                  Looks like you haven&apos;t added any cute companions yet. Let&apos;s find you a friend!
+                  Looks like you haven&apos;t added any Gugu Gaga companions yet. Let&apos;s find you a friend!
                 </p>
               </div>
               <button
@@ -149,12 +202,15 @@ export default function CartDrawer() {
             </div>
           ) : (
             <ul className="cart-drawer__list">
-              {lines.map((item) => {
+              {productLines.map((item) => {
                 const { id, quantity, merchandise } = item;
                 const { title: variantTitle, price, product, image } = merchandise;
                 const imgUrl =
-                  image?.url || product?.featuredImage?.url || '/images/gugugaga-logo.png';
-                const lineTotal = globalFormatPrice(parseFloat(price.amount) * quantity, price.currencyCode);
+                  image?.url || product?.featuredImage?.url || '/images/gugugaga-butterfly-logo.png';
+                const lineTotal = globalFormatPrice(
+                  parseFloat(price.amount) * quantity,
+                  price.currencyCode
+                );
 
                 return (
                   <li key={id} className="cart-drawer__item animate-fade-in">
@@ -196,6 +252,8 @@ export default function CartDrawer() {
                           onClick={() => removeItem(id)}
                           disabled={loading}
                           aria-label="Remove item"
+                          data-nosnippet=""
+                          translate="no"
                         >
                           delete
                         </button>
@@ -207,29 +265,116 @@ export default function CartDrawer() {
             </ul>
           )}
 
-          {/* Christmas Offer Strip */}
+          {/* Buy Gugu Gaga a Coffee ($1 - $10) Optional Checkout Support Checkmark */}
           {lines.length > 0 && (
-            <div className="mx-4 mt-4 mb-1 rounded-xl border border-dashed border-[#00A896]/60 bg-[#00A896]/5 px-3.5 py-2.5 flex items-center justify-between gap-2 animate-fade-in">
-              <div className="min-w-0">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#00A896]">
-                  Christmas Offer &bull; 10% Off
-                </p>
-                <p className="text-xs text-elegant-charcoal/80 truncate">
-                  First order code: <strong>{CHRISTMAS_COUPON}</strong>
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleCopyCoupon}
-                className="shrink-0 px-3 py-1.5 rounded-lg bg-white border border-[#00A896]/30 text-[11px] font-bold uppercase tracking-wider text-[#00A896] hover:bg-[#00A896] hover:text-white transition-colors"
-              >
-                {couponCopied ? 'Copied!' : 'Copy'}
-              </button>
+            <div className="mx-4 mt-4 mb-2 rounded-2xl border border-[#FFDD00]/80 bg-[#FFFDF0] p-3.5 shadow-sm animate-fade-in">
+              <label className="flex items-start gap-3 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={isCoffeeChecked}
+                  disabled={loading}
+                  onChange={(e) => handleToggleCoffee(e.target.checked)}
+                  className="mt-0.5 w-4 h-4 rounded border-gray-300 text-[#00A896] focus:ring-[#00A896] accent-[#00A896] cursor-pointer"
+                />
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bubble text-xs sm:text-[13px] text-elegant-charcoal flex items-center gap-1.5">
+                      <CoffeeIcon className="w-4 h-4 text-amber-600 shrink-0" />
+                      Buy Gugu Gaga a Coffee (Support Us)
+                    </span>
+                    {isCoffeeChecked && (
+                      <span className="text-xs font-extrabold text-[#00A896] bg-white px-2 py-0.5 rounded-full border border-[#00A896]/30">
+                        +{globalFormatPrice(activeCoffeeDollars, 'USD')}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-elegant-charcoal/70 mt-0.5 leading-snug">
+                    Add an optional $1–$10 creator tip directly to your checkout total!
+                  </p>
+                </div>
+              </label>
+
+              {isCoffeeChecked && (
+                <div className="mt-3 pt-3 border-t border-amber-200/60 space-y-2.5">
+                  {/* Preset Quick Pills */}
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {PRESET_COFFEE_AMOUNTS.map((amt) => {
+                      const selected = activeCoffeeDollars === amt;
+                      return (
+                        <button
+                          key={amt}
+                          type="button"
+                          disabled={loading}
+                          onClick={() => handleChangeCoffeeAmount(amt)}
+                          className={`py-1.5 rounded-lg text-xs font-bubble transition-all ${
+                            selected
+                              ? 'bg-elegant-charcoal text-white shadow-sm'
+                              : 'bg-white border border-amber-200 text-elegant-charcoal hover:border-[#00A896]'
+                          }`}
+                        >
+                          ${amt}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Smooth $1 - $10 Metric Slider + Stepper */}
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      disabled={loading || activeCoffeeDollars <= 1}
+                      onClick={() => handleChangeCoffeeAmount(activeCoffeeDollars - 1)}
+                      aria-label="Decrease support by $1"
+                      className="w-7 h-7 rounded-lg bg-white border border-amber-200 font-bold text-sm text-elegant-charcoal hover:border-[#00A896] disabled:opacity-40"
+                    >
+                      −
+                    </button>
+                    <input
+                      type="range"
+                      min={1}
+                      max={10}
+                      step={1}
+                      value={activeCoffeeDollars}
+                      disabled={loading}
+                      onChange={(e) => handleChangeCoffeeAmount(Number(e.target.value))}
+                      aria-label="Support amount from $1 to $10"
+                      className="flex-1 accent-[#00A896] cursor-pointer h-1.5"
+                    />
+                    <button
+                      type="button"
+                      disabled={loading || activeCoffeeDollars >= 10}
+                      onClick={() => handleChangeCoffeeAmount(activeCoffeeDollars + 1)}
+                      aria-label="Increase support by $1"
+                      className="w-7 h-7 rounded-lg bg-white border border-amber-200 font-bold text-sm text-elegant-charcoal hover:border-[#00A896] disabled:opacity-40"
+                    >
+                      +
+                    </button>
+                    <span className="text-xs font-extrabold text-elegant-charcoal min-w-[34px] text-right">
+                      ${activeCoffeeDollars}
+                    </span>
+                  </div>
+
+                  {!supportVariantId && (
+                    <p className="text-[11px] text-amber-800/80 leading-snug">
+                      You can also enter your ${activeCoffeeDollars} tip in the <strong>Add tip</strong> box on the next checkout step or{' '}
+                      <a
+                        href="https://buymeacoffee.com/gugugagacn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline font-bold text-elegant-charcoal"
+                      >
+                        support on Buy Me a Coffee
+                      </a>
+                      .
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           )}
 
           {/* Upsells Section */}
-          {lines.length > 0 && (upsellLoading || upsellProducts.length > 0) && (
+          {productLines.length > 0 && (upsellLoading || upsellProducts.length > 0) && (
             <div className="border-t border-outline-variant/20 mt-4 px-4 py-5 bg-surface-container-low">
               <h3 className="font-display-lg text-sm md:text-base text-elegant-charcoal font-bold mb-3.5 uppercase tracking-widest text-center">
                 You May Also Like
@@ -315,37 +460,53 @@ export default function CartDrawer() {
         </div>
 
         {lines.length > 0 && (
-          <div className="cart-drawer__footer border-t border-outline-variant/20 bg-white p-6 pb-8 shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
-            <div className="flex justify-between items-center mb-4">
-              <span className="font-bold text-on-surface-variant">Subtotal</span>
+          <div className="cart-drawer__footer border-t border-outline-variant/20 bg-white p-6 pb-7 shadow-[0_-10px_30px_rgba(0,0,0,0.05)]">
+            {supportLine && (
+              <div className="flex justify-between items-center text-xs text-[#00A896] font-bold mb-1.5">
+                <span>☕ Gugu Gaga Coffee Support</span>
+                <span>+{globalFormatPrice(supportLineCost, cartCurrency)}</span>
+              </div>
+            )}
+            <div className="flex justify-between items-center mb-3">
+              <span className="font-bold text-on-surface-variant">Checkout Total</span>
               <strong className="text-xl text-elegant-charcoal">
                 {globalFormatPrice(currentTotal, cartCurrency)}
               </strong>
             </div>
 
             <p className="text-xs text-center text-on-surface-variant mb-4">
-              Taxes and shipping calculated at checkout
+              Server-verified pricing &bull; Shipping calculated at checkout
             </p>
 
             <button
               type="button"
               onClick={goToCheckout}
               disabled={loading}
-              className="font-bubble w-full bg-[#00A896] text-white rounded-full py-4 font-semibold text-lg hover:bg-[#008f80] disabled:opacity-60 transition-[background-color,transform] active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-4 uppercase tracking-wider"
+              className="font-bubble w-full bg-[#00A896] text-white rounded-full py-4 font-semibold text-lg hover:bg-[#008f80] disabled:opacity-60 transition-[background-color,transform] active:scale-95 shadow-lg flex items-center justify-center gap-2 mb-3 uppercase tracking-wider"
             >
-              <span className="material-symbols-outlined">lock</span>
+              <span
+                aria-hidden="true"
+                data-nosnippet=""
+                translate="no"
+                className="material-symbols-outlined"
+              >
+                lock
+              </span>
               {loading ? 'UPDATING CART...' : 'SECURE CHECKOUT'}
             </button>
 
             <div className="flex items-center justify-center gap-4 text-outline-variant mt-2">
-              <span className="material-symbols-outlined text-[32px] opacity-70">credit_card</span>
-              <span className="material-symbols-outlined text-[32px] opacity-70">
-                account_balance
+              <span
+                aria-hidden="true"
+                data-nosnippet=""
+                translate="no"
+                className="material-symbols-outlined text-[28px] opacity-70"
+              >
+                credit_card
               </span>
-              <span className="font-bold font-sans text-xl opacity-70 tracking-tighter italic">
-                Pay
+              <span className="text-xs font-semibold text-gray-400">
+                256-Bit SSL Encrypted Checkout
               </span>
-              <span className="font-bold font-sans text-xl opacity-70 tracking-tighter">G Pay</span>
             </div>
           </div>
         )}

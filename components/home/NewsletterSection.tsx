@@ -2,18 +2,20 @@
 
 import React, { useState } from 'react';
 import { submitNewsletter } from '@/app/actions/newsletter';
-
-const COUPON_CODE = 'GUGU10';
+import { CheckIcon } from '@/components/Icons';
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'already' | 'error'>('idle');
+  const [unlockedCode, setUnlockedCode] = useState<string | null>(null);
+  const [feedbackMsg, setFeedbackMsg] = useState('');
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText(COUPON_CODE).catch(() => {});
+    if (!unlockedCode) return;
+    navigator.clipboard?.writeText(unlockedCode).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -22,23 +24,35 @@ export default function NewsletterSection() {
     e.preventDefault();
     if (!email.trim()) return;
     setStatus('loading');
-    setErrorMessage('');
+    setFeedbackMsg('');
     try {
       const formData = new FormData();
       formData.append('email', email.trim());
+      formData.append('website', honeypot);
       const result = await submitNewsletter(formData);
       if (result.success) {
-        setStatus('success');
         setEmail('');
-        setToast(`Email sent! Use code ${COUPON_CODE} for 10% OFF.`);
+        if (result.firstTime && result.couponCode) {
+          setUnlockedCode(result.couponCode);
+          setStatus('success');
+          setToast('Welcome! Your one-time 10% first-order coupon is unlocked.');
+        } else {
+          setUnlockedCode(null);
+          setStatus('already');
+          setFeedbackMsg(
+            result.message ||
+              'This email is already subscribed! Your one-time 10% welcome code was issued on your first signup.'
+          );
+          setToast('Already subscribed to Gugu Gaga World updates!');
+        }
         setTimeout(() => setToast(null), 5000);
       } else {
         setStatus('error');
-        setErrorMessage(result.error || 'Something went wrong. Please try again.');
+        setFeedbackMsg(result.error || 'Something went wrong. Please try again.');
       }
     } catch {
       setStatus('error');
-      setErrorMessage('Something went wrong. Please try again.');
+      setFeedbackMsg('Something went wrong. Please try again.');
     }
   };
 
@@ -49,7 +63,7 @@ export default function NewsletterSection() {
           role="status"
           className="fixed top-5 left-1/2 z-[150] bg-elegant-charcoal text-white px-5 py-3 rounded-full shadow-xl text-xs md:text-sm font-bold flex items-center gap-2 animate-toast-in whitespace-nowrap"
         >
-          <span className="material-symbols-outlined text-[#4FD1C5] text-lg">check_circle</span>
+          <CheckIcon className="w-4 h-4 text-[#4FD1C5]" />
           <span>{toast}</span>
         </div>
       )}
@@ -60,23 +74,23 @@ export default function NewsletterSection() {
         </div>
         <div className="relative z-10 max-w-xl mx-auto">
           <div className="inline-block bg-digital-lavender text-white px-6 py-2 rounded-full text-xs md:text-sm font-bold mb-6 tracking-wide uppercase">
-            Christmas Offer &bull; 10% Off First Order
+            Subscriber Exclusive &bull; 10% Off First Order
           </div>
           <h2 className="font-display-lg text-4xl md:text-5xl font-bold mb-4 text-elegant-charcoal">
-            Join the Penguin Waddle.
+            Join the Gugu Gaga Club
           </h2>
           <p className="font-body-lg text-base md:text-lg text-elegant-charcoal/80 mb-8 font-medium">
-            Sign up with your email to unlock <strong>10% OFF</strong> your first order with code{' '}
-            <strong>{COUPON_CODE}</strong> plus early access to new drops.
+            Subscribe with your email to receive a <strong>single-use 10% OFF welcome code</strong> for your very first order, plus early access to new plushie drops.
           </p>
-          {status === 'success' ? (
+
+          {status === 'success' && unlockedCode ? (
             <div className="bg-white border border-[#00A896]/20 text-elegant-charcoal p-6 rounded-2xl shadow-sm animate-fade-in-up space-y-3">
               <div className="flex items-center justify-center gap-2 text-[#00A896] font-bold text-lg">
-                <span className="material-symbols-outlined">mark_email_read</span>
-                <span>You&apos;re subscribed!</span>
+                <CheckIcon className="w-5 h-5" />
+                <span>Welcome! Your First-Order Code Is Unlocked</span>
               </div>
               <p className="text-sm text-gray-600">
-                Check your email inbox. Apply this coupon at checkout for 10% OFF:
+                Save or copy your one-time subscriber code now (valid once at checkout with your subscribed email):
               </p>
               <button
                 type="button"
@@ -84,15 +98,30 @@ export default function NewsletterSection() {
                 className="mx-auto inline-flex items-center gap-4 border-2 border-dashed border-[#00A896] bg-[#00A896]/5 hover:bg-[#00A896]/10 rounded-xl px-6 py-2.5 transition-colors"
               >
                 <span className="font-black tracking-[0.2em] text-xl text-[#00A896]">
-                  {COUPON_CODE}
+                  {unlockedCode}
                 </span>
                 <span className="text-xs font-bold uppercase tracking-wider text-elegant-charcoal">
                   {copied ? 'Copied!' : 'Copy'}
                 </span>
               </button>
             </div>
+          ) : status === 'already' ? (
+            <div className="bg-white border border-gray-200 text-elegant-charcoal p-6 rounded-2xl shadow-sm animate-fade-in-up space-y-2">
+              <p className="font-bold text-base text-elegant-charcoal">You&apos;re Already on the List!</p>
+              <p className="text-sm text-gray-600">{feedbackMsg}</p>
+            </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="text"
+                name="website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <input
                 className="flex-1 bg-white border border-outline-variant/50 rounded-full px-6 py-4 text-elegant-charcoal placeholder:text-on-surface-variant/50 focus:ring-2 focus:ring-elegant-charcoal focus:outline-none transition-shadow"
                 placeholder="Your email address"
@@ -109,7 +138,7 @@ export default function NewsletterSection() {
                 {status === 'loading' ? (
                   <>
                     <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                    <span>Sending...</span>
+                    <span>Unlocking...</span>
                   </>
                 ) : (
                   'Get 10% Off'
@@ -117,12 +146,13 @@ export default function NewsletterSection() {
               </button>
             </form>
           )}
+
           {status === 'error' && (
-            <p className="mt-5 text-sm text-red-500 font-bold">{errorMessage}</p>
+            <p className="mt-5 text-sm text-red-500 font-bold">{feedbackMsg}</p>
           )}
           {status === 'idle' && (
             <p className="mt-5 text-xs text-on-surface-variant font-medium">
-              No spam. Unsubscribe anytime.
+              First-time subscribers only &bull; Single use per customer &bull; Unsubscribe anytime.
             </p>
           )}
         </div>

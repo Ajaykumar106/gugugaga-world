@@ -82,9 +82,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
         
         {/* Search Input Bar */}
         <div className="flex items-center p-3 md:p-6 border-b border-gray-100 shrink-0">
-          <span className="material-symbols-outlined text-outline-variant ml-2 text-2xl hidden md:block">search</span>
+          <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-outline-variant ml-2 text-2xl hidden md:block">search</span>
           <button onClick={onClose} className="md:hidden p-2 mr-2">
-             <span className="material-symbols-outlined text-elegant-charcoal">arrow_back</span>
+             <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-elegant-charcoal">arrow_back</span>
           </button>
           <input
             ref={inputRef}
@@ -98,7 +98,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             onClick={onClose}
             className="hidden md:flex w-10 h-10 items-center justify-center bg-gray-100 rounded-full hover:bg-gray-200 transition-colors ml-4"
           >
-            <span className="material-symbols-outlined text-elegant-charcoal text-lg">close</span>
+            <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-elegant-charcoal text-lg">close</span>
           </button>
         </div>
 
@@ -112,7 +112,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             <>
               {query.trim() === '' && (
                 <h3 className="text-base md:text-xl font-bold text-elegant-charcoal mb-4 flex items-center gap-2">
-                  <span className="material-symbols-outlined text-digital-lavender">trending_up</span>
+                  <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-digital-lavender">trending_up</span>
                   Trending Now
                 </h3>
               )}
@@ -131,7 +131,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           <Image src={imageSrc} alt={product.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-gray-300">
-                            <span className="material-symbols-outlined text-4xl">image</span>
+                            <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-4xl">image</span>
                           </div>
                         )}
                       </div>
@@ -158,7 +158,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </>
             ) : (
               <div className="flex flex-col items-center py-8">
-                <span className="material-symbols-outlined text-4xl text-outline-variant/50 mb-2">search_off</span>
+                <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-4xl text-outline-variant/50 mb-2">search_off</span>
                 <p className="font-bold text-lg text-elegant-charcoal mb-1">
                   {query.trim() ? `No cute finds for "${query}"` : 'Fresh products arriving soon!'}
                 </p>
@@ -168,7 +168,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     
                     <div className="w-full text-left">
                       <h3 className="text-xl font-bold text-elegant-charcoal mb-4 flex items-center gap-2">
-                        <span className="material-symbols-outlined text-digital-lavender">trending_up</span>
+                        <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-digital-lavender">trending_up</span>
                         Trending Now
                       </h3>
                       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-5 pb-20">
@@ -186,7 +186,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                                   <Image src={imageSrc} alt={product.title} fill sizes="(max-width: 768px) 50vw, 20vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                                 ) : (
                                   <div className="w-full h-full flex items-center justify-center text-gray-300">
-                                    <span className="material-symbols-outlined text-4xl">image</span>
+                                    <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined text-4xl">image</span>
                                   </div>
                                 )}
                               </div>

@@ -83,7 +83,7 @@ export default function ProductForm({ variants }: ProductFormProps) {
         ) : (
           <div className="flex flex-col gap-2 p-4 bg-red-50 rounded-xl border border-red-100">
             <span className="font-bold text-red-600 text-lg uppercase flex items-center gap-2">
-              <span className="material-symbols-outlined">error</span>
+              <span aria-hidden="true" data-nosnippet="" translate="no" className="material-symbols-outlined">error</span>
               NOT AVAILABLE
             </span>
             <p className="text-sm text-red-500">This item is currently sold out. Check below for similar products you might love!</p>

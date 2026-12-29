@@ -101,9 +101,9 @@ const organizationSchema = {
     "returnMethod": "https://schema.org/ReturnByMail"
   },
   "sameAs": [
-    "https://youtube.com/@gugugagacn",
-    "https://instagram.com/gugugagaworld",
-    "https://tiktok.com/@gugugagaworld"
+    "https://www.youtube.com/@GuguGagaCN",
+    "https://discord.gg/aWvTmu3hyW",
+    "https://buymeacoffee.com/gugugagacn"
   ]
 };
 
