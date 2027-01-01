@@ -4,12 +4,30 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
-const BANNERS = [
+interface HeroBanner {
+  id: number;
+  src: string;
+  alt: string;
+  href: string;
+  title: string;
+  subtitle: string;
+  cta: string;
+  objectPosition?: string;
+}
+
+const BANNERS: HeroBanner[] = [
   { 
     id: 1, src: "/images/image1.jpeg", alt: "Gugu Gaga Mascot", href: "/collections",
     title: "Gugu Gaga World",
     subtitle: "Your Kawaii Journey Starts Here",
     cta: "DISCOVER MORE",
+  },
+  {
+    id: 5, src: "/images/gugugaga_happy_new_year.jpg", alt: "Happy New Year from Gugu Gaga World", href: "/collections?sort=newest",
+    title: "HAPPY NEW YEAR!",
+    subtitle: "Wishing You Cozy Cuddles, Joy & Magical Gugu Gaga Moments All Year",
+    cta: "SHOP NEW ARRIVALS",
+    objectPosition: "object-[32%_center] md:object-center",
   },
   { 
     id: 2, src: "/images/hero_ad_sale.png", alt: "Huge Summer Sale", href: "/collections/sale",
@@ -111,7 +129,7 @@ export default function HomeHeroCarousel() {
                   src={banner.src}
                   alt={banner.alt}
                   fill
-                  className="object-cover object-center"
+                  className={`object-cover ${banner.objectPosition ?? "object-center"}`}
                   priority={index === 0}
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : "auto"}
